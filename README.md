@@ -1,22 +1,32 @@
 # Les Royaumes de l’Éclipse
 
-**Candidate 1.7-rc1 — Onze héros, combat et duels.** Jeu d’action fantastique 3D pour navigateur sur PC et téléphone. Trois chapitres d’aventure, dix héros disponibles dès le départ et un onzième personnage secret. [Contrôles et limites de cette livraison](design/VALIDATION-1.7.md) · [Publication vérifiée](design/PUBLICATION-1.7.json).
+**Candidate 1.8-rc1 — Onze héros, combat et duels.** Jeu d’action fantastique 3D pour navigateur sur PC et téléphone. Trois chapitres d’aventure, dix héros disponibles dès le départ et un onzième personnage secret. [Contrôles et limites de cette livraison](design/VALIDATION-1.8.md) · [Publication vérifiée](https://github.com/mativ117/royaumes-eclipse/blob/main/design/PUBLICATION-1.8.json).
 
-**[Jouer](https://mativ117.github.io/royaumes-eclipse/?v=1.7-rc1)** · [Projet courant éditable](https://github.com/mativ117/royaumes-eclipse/raw/refs/heads/main/historique/livraisons-zip/royaumes-eclipse-1.7-rc1-projet.zip) · [Toutes les sources et archives](https://github.com/mativ117/royaumes-eclipse/archive/refs/heads/main.zip) · [Suivi](design/SUIVI.md) · [Audit profond](design/AUDIT-PROFOND-1.5.md)
+**[Jouer](https://mativ117.github.io/royaumes-eclipse/?v=1.8-rc1)** · [Projet courant éditable](https://github.com/mativ117/royaumes-eclipse/raw/refs/heads/main/historique/livraisons-zip/royaumes-eclipse-1.8-rc1-projet.zip) · [Toutes les sources et archives](https://github.com/mativ117/royaumes-eclipse/archive/refs/heads/main.zip) · [Suivi](design/SUIVI.md) · [Audit profond](design/AUDIT-PROFOND-1.5.md)
 
 La cible confirmée est de rapprocher **le jeu entier de la qualité des meilleurs jeux AAA**, dans notre univers : héros, créatures, mouvements, combats, décors, récit, musiques, effets, interface et technique. Cette qualité reste un objectif de production. Les contrôles automatisés ne valident ni l’esthétique ni le plaisir. [Consigne durable](design/EXIGENCE-QUALITE.md) · [Instructions du dépôt](AGENTS.md).
 
-## Correction 1.7 : silhouettes et coups
+## Qualité globale · 1.8
+
+La passe corrige deux défauts de fond : les atlas des onze héros et trois créatures étaient décodés deux fois et devenaient trop sombres ; tirer en se déplaçant de côté ou en arrière faisait repasser les jambes en marche avant. Les matières retrouvent leur interprétation correcte dans le jeu et l’atelier, sans modifier les modèles approuvés ; les appuis orientés sont conservés dans le tir et les récupérations compatibles.
+
+La sortie colorimétrique Haute/Léger est harmonisée ; une unique lumière de lecture sans ombre éclaire les deux combattants. L’interface sépare vitalité, objectif et outils, conserve les informations essentielles et leurs raccourcis remappables. Les impacts utilisent des timbres de matière, sans le doublon générique des réactions ; les anciennes attaques reçues transmettent désormais leur origine.
+
+[Audit du jeu entier et travail restant](design/AUDIT-QUALITE-1.8.md) · [Rendu](design/RENDU-1.8.md) · [Mouvement](design/MOUVEMENT-1.8.md) · [Interface](design/INTERFACE-1.8.md). Les nouveaux contrôles ne prouvent ni esthétique AAA, ni cadence sur appareil, ni connexion native entre téléphones.
+
+La publication déploie uniquement les fichiers publics et les anciens HTML jouables. Les sources et tous les ZIP restent dans GitHub aux mêmes adresses de téléchargement ; le dépôt complet n’est plus téléversé dans Pages. [Publication](design/PUBLICATION-PAGES-1.8.md).
+
+## Base conservée · correction 1.7 : silhouettes et coups
 
 Trois silhouettes ennemies sont reprises : crânes moins allongés, mâchoires plus profondes, griffes courtes, masses de prédateur et matières moins brillantes. Le Veilleur porte un masque vertical fendu ; la Raie une tête spectrale avec mandibule. Les squelettes, appuis, gabarits et règles de combat sont conservés.
 
-Les impacts suivent les PV réellement perdus et la direction du coup ; mêlée, projectile, pouvoir et garde emploient des signes distincts. Les anciennes sphères/cercles de contact et grands rubans sont remplacés par des fragments et traits courts à hauteur du corps. Les onze profils d’armes, les réglages Haute/Léger et les effets réduits sont couverts. [Comparer les captures du moteur](https://mativ117.github.io/royaumes-eclipse/docs/gestes-et-creatures.html?v=1.7-rc1) · [Technique et limites](design/COMBAT-VISUEL-1.7.md).
+Les impacts suivent les PV réellement perdus et la direction du coup ; mêlée, projectile, pouvoir et garde emploient des signes distincts. Les anciennes sphères/cercles de contact et grands rubans sont remplacés par des fragments et traits courts à hauteur du corps. Les onze profils d’armes, les réglages Haute/Léger et les effets réduits sont couverts. [Comparer les captures du moteur](https://mativ117.github.io/royaumes-eclipse/docs/gestes-et-creatures.html?v=1.8-rc1) · [Technique et limites](design/COMBAT-VISUEL-1.7.md).
 
 Les familles restantes et les boss gardent leur fabrication précédente. L’animation complète et la finition artistique restent à poursuivre ; aucun niveau AAA atteint n’est annoncé.
 
 ## Base conservée · passe 1.6
 
-[Comparaison aux références AAA](design/COMPARAISON-AAA-1.6.md) · [Avant/après dans le moteur](https://mativ117.github.io/royaumes-eclipse/docs/gestes-et-creatures.html?v=1.7-rc1).
+[Comparaison aux références AAA](design/COMPARAISON-AAA-1.6.md) · [Avant/après dans le moteur](https://mativ117.github.io/royaumes-eclipse/docs/gestes-et-creatures.html?v=1.8-rc1).
 
 Deux familles deviennent des créatures originales animées : le **Veilleur des fils**, archer digitigrade à bras-arc, et la **Raie du reflet**, dont les ailes se replient près des obstacles. Préparation, tir ou charge, récupération, réaction et mort suivent leurs clips et leurs collisions. La caméra solo resserre progressivement un combat en conservant les deux corps dans le cadre ; un remplissage local aide à lire les personnages sombres.
 

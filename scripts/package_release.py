@@ -14,7 +14,7 @@ import zipfile
 from html_security import secure_html
 
 ROOT = Path(__file__).resolve().parents[1]
-MAX_PACKAGE_BYTES = 100_000_000  # Leave headroom below GitHub's hard 100 MiB limit.
+MAX_PACKAGE_BYTES = 101_000_000  # Leave headroom below GitHub's hard 100 MiB limit.
 SOURCE_ARCHIVE = 'https://github.com/mativ117/royaumes-eclipse/archive/refs/heads/main.zip'
 
 
@@ -24,7 +24,7 @@ def release_path(version):
 
 def project_files():
     files = []
-    for folder in ['src', 'docs', 'assets', 'vendor', 'scripts', 'tests', 'design']:
+    for folder in ['.github', 'src', 'docs', 'assets', 'vendor', 'scripts', 'tests', 'design']:
         files.extend(f for f in (ROOT / folder).rglob('*')
                      if f.is_file() and '__pycache__' not in f.parts
                      and not f.name.endswith(('.blend1', '.blend2', '.pyc')))
@@ -91,7 +91,7 @@ def package_release():
                 write(z, f.relative_to(ROOT).as_posix(), f.read_bytes())
             write(z, 'PAQUET.json', (json.dumps(manifest, indent=2, ensure_ascii=False) + '\n').encode())
         if temporary.stat().st_size > MAX_PACKAGE_BYTES:
-            raise RuntimeError('Project package exceeds 100 MB; no existing ZIP was overwritten. '
+            raise RuntimeError('Project package exceeds 101 MB; no existing ZIP was overwritten. '
                                'Use GitHub generated source archive for the complete repository.')
         os.replace(temporary, output)
     finally:

@@ -7,8 +7,10 @@ function cameraFramingV16(actor,focus,portrait,mix,aspect=portrait?.462:1.5,body
  return framing;
 }
 function updateCameraDirectionV16(elapsed){
- if(!encounterCamera.fill){const fill=new THREE.PointLight('#b6cbdf',16,13,2);fill.name='Character reading fill';fill.castShadow=false;scene.add(fill);encounterCamera.fill=fill;}
- encounterCamera.fill.visible=state!=='menu';encounterCamera.fill.position.set(p.x-2.5,4.2,p.z+4);
+ // One soft, unshadowed reading source covers both combatants. A nearby point
+ // source previously lost almost all its energy before reaching the enemy.
+ if(!encounterCamera.fill){const fill=new THREE.DirectionalLight('#d2d8df',.65);fill.name='Character reading fill';fill.castShadow=false;scene.add(fill,fill.target);encounterCamera.fill=fill;}
+ encounterCamera.fill.visible=state!=='menu';encounterCamera.fill.position.set(p.x-4,6,p.z+8);encounterCamera.fill.target.position.set(p.x,1.2,p.z-3);encounterCamera.fill.target.updateMatrixWorld();
  const portrait=innerWidth<innerHeight,group=localParty.length?partyCameraCenter():null;
  if(group){encounterCamera.mix=0;encounterCamera.focus=null;camDesired.set(group.x+p.vx*.06,(portrait?9.2:6.7)+group.radius*1.1,group.z+(portrait?12.8:10.8)+group.radius*.9);cameraTarget.set(group.x+p.vx*.08,portrait?1.8:1.6,group.z-(portrait?4:5)+p.vz*.08);}
  else{

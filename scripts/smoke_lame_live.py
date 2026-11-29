@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 import sys as _check_sys
 from pathlib import Path as _CheckPath
 _check_sys.path.insert(0,str(_CheckPath(__file__).resolve().parents[1]/'scripts'))
-from browser_checks import install_csp_wait
+from browser_checks import install_csp_wait, click_tool
 install_csp_wait()
 version=(Path(__file__).resolve().parents[1]/'VERSION').read_text().strip()
 with sync_playwright() as pw:
@@ -15,7 +15,7 @@ with sync_playwright() as pw:
   page.select_option('#motion',name);page.evaluate('mixer.update(.16);frame(performance.now())')
  page.click('a.play');page.wait_for_url('**/index.html?hero=lame&v=*');page.wait_for_load_state('load');page.wait_for_function('typeof avatarRuntime!=="undefined"&&avatarRuntime.status==="ready"',polling=50);assert page.evaluate('hero')=='lame';page.click('#start');page.evaluate('soundOn=false;p.inv=999;for(let i=0;i<20;i++)update(1/60);updateVisualWorld();renderPresentation()')
  assert page.evaluate('avatarRuntime.current.state')=='guard'
- page.click('#inputSettingsButton');assert page.evaluate('state')=='input-settings';page.keyboard.press('Escape');assert page.evaluate('state')=='playing'
+ click_tool(page, '#inputSettingsButton');assert page.evaluate('state')=='input-settings';page.keyboard.press('Escape');assert page.evaluate('state')=='playing'
  assert not errors,errors
  assert not missing,missing
  b.close()

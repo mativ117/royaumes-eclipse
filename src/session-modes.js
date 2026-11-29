@@ -130,7 +130,7 @@ function partyHurt(actor,amount,source=null){
  if(!duelAuthority()||battle.ended||state!=='playing'||actor.downed||!Number.isFinite(amount)||amount<=0)return;
  if(actor.shield>0||actor.leap>0||actor.inv>0||actor.dashT>0)return;
  amount*=actor.formT>0?.55:actor.incarnateT>0?.5:actor.wardT>0?.6:actor.fragileT>0?1.5:1;const beforeHP=actor.hp;actor.hp=Math.max(0,actor.hp-amount);if(typeof combatFeedbackContactV17==='function')combatFeedbackContactV17(actor,beforeHP,source);actor.inv=.65;actor.stagger=.2;cancelDuelAttack(actor);actor.recoil=.4;
- playWorldSound('impact',.8,{x:actor.x,z:actor.z});
+ playCombatContactSoundV18(actor,beforeHP-actor.hp);
  if(actor.hp<=0){actor.downed=true;actor.root.rotation.z=1.15;actor.proxy.dead=true;}
  syncDuelProxy(actor);
 }
@@ -229,8 +229,8 @@ function hitBattleProjectile(b){
  if(!duelAuthority()||!b.partyShot)return false;
  for(const target of [p,...localParty])if(!target.downed&&(target.team||0)!==(b.owner?.team||0)&&distance(target,b)<.85){battleDamage(target,b.damage||34,b.owner);b.t=0;effect(target.x,target.z,1,HERO_DEFS[b.heroId].color,.2);return true;}return false;
 }
-function hitPartyProjectile(b){for(const actor of localParty)if(!battle&&!actor.downed&&distance(actor,b)<.8){partyHurt(actor,14);b.t=0;return true;}return false;}
-function hurtPartyFromHazard(h){if(!battle)for(const actor of localParty)if(!actor.downed&&distance(actor,h)<h.r+.3)partyHurt(actor,h.damage);}
+function hitPartyProjectile(b){for(const actor of localParty)if(!battle&&!actor.downed&&distance(actor,b)<.8){partyHurt(actor,14,{x:b.x-b.dx*.2,z:b.z-b.dz*.2,feedbackKind:'projectile'});b.t=0;return true;}return false;}
+function hurtPartyFromHazard(h){if(!battle)for(const actor of localParty)if(!actor.downed&&distance(actor,h)<h.r+.3)partyHurt(actor,h.damage,{x:h.x,z:h.z,feedbackKind:'power'});}
 function updateBattle(dt){
  if(!duelAuthority()||battle.ended||partyLoading)return;battle.time=Math.max(0,battle.time-dt);mapClock+=dt;if(mapClock>.15){drawCampaignMap($('#miniMap'));mapClock=0;}
  const opponent=localParty[0];if(!opponent)return;

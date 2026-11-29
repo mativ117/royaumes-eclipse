@@ -1,0 +1,78 @@
+{
+  "version": "1.7-rc1",
+  "captured_at_utc": "2026-11-26T23:11:11Z",
+  "html_sha256": "841a2ced2b8396b478c94fc08e28c7efdafabf673594ae1d70479cbb46645049",
+  "scope": "Actual game frame path and studio, camera fill initialised; fixed-step normal-playback video, no hardware FPS or listening claim",
+  "outputs": [
+    {
+      "file": "docs/previews/r8-desktop-light-before.jpg",
+      "sha256": "bc4a4a7a42d49d2493c248e02e75aede7d528069d065b82dc6a967eaa006cfaa",
+      "quality": "light",
+      "camera": {
+        "position": [
+          17.399770680433377,
+          5.745435051746468,
+          -1.918216906856355
+        ],
+        "rotation": [
+          -0.15589507756728016,
+          0.007291465583848187,
+          0.0011508055202477485,
+          0.9877460376871101
+        ]
+      }
+    },
+    {
+      "file": "docs/previews/r8-desktop-high-before.jpg",
+      "sha256": "679d4ec0042e6e2f2d0a8fc911850337cad410c0ca5e37018801318f6c4001ea",
+      "quality": "standard",
+      "camera": {
+        "position": [
+          17.399770680433377,
+          5.745435051746468,
+          -1.918216906856355
+        ],
+        "rotation": [
+          -0.15589507756728016,
+          0.007291465583848187,
+          0.0011508055202477485,
+          0.9877460376871101
+        ]
+      }
+    },
+    {
+      "file": "docs/previews/r8-studio-before.jpg",
+      "sha256": "3a20451a432f582c02b7f2bcc4e39f06d820c62b10d7c2eaafbfda2cd9895921",
+      "hero": "lame"
+    },
+    {
+      "file": "docs/previews/r8-portrait-before.jpg",
+      "sha256": "09d90de9976546cc678df8120802fd0feaf6a21cc568db076d1b83ef856afc53",
+      "quality": "light",
+      "input": "touch"
+    },
+    {
+      "file": "docs/previews/r8-landscape-before.jpg",
+      "sha256": "dd130561d43af888230a7d0baf4acbf017764e768a7581f286add2112679b900",
+      "quality": "light",
+      "input": "touch"
+    },
+    {
+      "file": "docs/previews/r8-strafe-before.mp4",
+      "sha256": "70dc4e685678b86b4b74cd999078126110ca70095aaf5b36a20b4a7727fc4c11",
+      "seconds": 2,
+      "simulation_hz": 120,
+      "playback_fps": 24,
+      "audio": false,
+      "input": "actual D keyboard held, shooting, mouse ray at screen centre",
+      "start": {
+        "x": 14,
+        "z": -12
+      },
+      "end": {
+        "x": 16.113383995389768,
+        "z": -12
+      }
+    }
+  ]
+}

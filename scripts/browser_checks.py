@@ -26,3 +26,10 @@ def install_csp_wait():
     Page.wait_for_function = wait
     Frame.wait_for_function = wait
     Page._eclipse_csp_wait = True
+
+
+def click_tool(page, selector):
+    """Follow the compact toolbar disclosure before activating a tool."""
+    if not page.locator(selector).is_visible():
+        page.click('#interfaceToolsButtonV18')
+    page.click(selector)

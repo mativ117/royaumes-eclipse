@@ -14,7 +14,7 @@ async function initEnemyDirectionV16(options={}){
    else if(typeof embedded==='string'&&embedded)bytes=Uint8Array.from(atob(embedded),c=>c.charCodeAt(0)).buffer;
    else{const suffix=typeof ROYAUMES_VERSION==='undefined'?'':('?v='+encodeURIComponent(ROYAUMES_VERSION)),response=await fetch((options.base||'./assets/creatures/')+file+suffix);if(!response.ok)throw Error('Créature indisponible : '+file);bytes=await response.arrayBuffer();}
    const gltf=await new Promise((resolve,reject)=>(options.loader||new RoyaumesGLTFLoader()).parse(bytes,'',resolve,reject));
-   const clips=Object.create(null);for(const clip of gltf.animations)clips[clip.name]=clip;
+   if(typeof restoreAuthoredAtlasEncoding==='function')restoreAuthoredAtlasEncoding(gltf.scene,role);const clips=Object.create(null);for(const clip of gltf.animations)clips[clip.name]=clip;
    for(const key of ['idle','move','windup','release','recover','hit','death'])if(!clips[key])throw Error(role+' : mouvement manquant '+key);
    let metadata=null;gltf.scene.traverse(o=>{if(!metadata&&o.userData.enemyProduction){try{metadata=typeof o.userData.enemyProduction==='string'?JSON.parse(o.userData.enemyProduction):o.userData.enemyProduction;}catch(_){}}});
    return[role,{root:gltf.scene,clips,metadata}];
@@ -147,7 +147,7 @@ function updateEnemyDirectionV16(e,dt,target=null){
  if(c.ai.phase==='idle'&&distance(e,p)>26&&e.alert<=0){e.root.position.set(e.x,0,e.z);return true;}
  if(c.ai.phase==='idle'&&typeof perceiveEnemy==='function'&&!perceiveEnemy(e,dt)){e.root.position.set(e.x,0,e.z);return true;}
  c.ai.folded=Math.max(0,c.ai.folded-dt*4.8);enemyV16Fold(e);
- const env={line:(from,to)=>classLine(from,to),visible:actor=>shadeVulnerable(actor),commit:actor=>actor.type==='archer'||enemies.filter(q=>q!==actor&&!q.dead&&['warden','shade'].includes(q.type)&&['windup','charge'].includes(q.mode)&&distance(q,p)<7).length<2,steer:enemyV16Steer,move:enemyV16Move,actors:()=>[p,...localParty],hit:(actor,n)=>actor===p?hurt(n):partyHurt(actor,n),shoot:enemyV16Shoot,tell:actor=>enemyV16Sound(actor.type==='archer'?'bow_draw':'shade_reveal',actor,.7)};
+ const env={line:(from,to)=>classLine(from,to),visible:actor=>shadeVulnerable(actor),commit:actor=>actor.type==='archer'||enemies.filter(q=>q!==actor&&!q.dead&&['warden','shade'].includes(q.type)&&['windup','charge'].includes(q.mode)&&distance(q,p)<7).length<2,steer:enemyV16Steer,move:enemyV16Move,actors:()=>[p,...localParty],hit:(actor,n,enemy)=>{const source={x:enemy.x,z:enemy.z,feedbackKind:'melee'};return actor===p?hurt(n,source):partyHurt(actor,n,source);},shoot:enemyV16Shoot,tell:actor=>enemyV16Sound(actor.type==='archer'?'bow_draw':'shade_reveal',actor,.7)};
  const oldHeading=c.ai.heading;stepEnemyTacticsV16(e,dt,target,env);c.ai.heading=enemyV16Turn(e,oldHeading,c.ai.heading);if(c.ai.phase==='windup'&&!c.ai.locked)c.ai.angle=c.ai.heading;c.footprintHeading=c.ai.heading;e.root.rotation.set(0,c.ai.heading,0);e.root.position.set(e.x,0,e.z);return true;
 }
 function playEnemyClipV16(c,name){
@@ -176,7 +176,7 @@ function poseEnemyDirectionV16(e,dt){
 function enemyDirectionV16Hit(e,amount){
  const c=e.authoredEnemy;if(!c||c.disposed||!(amount>0))return false;
  if(e.hp<=0){enterEnemyPhaseV16(c.ai,'death',c.clips.death.duration);c.deathClock=0;c.lane.visible=false;return true;}
- if(c.ai.reactLock<=0){c.ai.react=.3;c.ai.reactLock=.5;c.hitSerial++;if(c.ai.phase==='windup'&&amount>=20){enterEnemyPhaseV16(c.ai,'recover',.65);c.ai.cooldown=.3;}enemyV16Sound('ceramic_hit',e,Math.min(1,amount/60));}return true;
+ if(c.ai.reactLock<=0){c.ai.react=.3;c.ai.reactLock=.5;c.hitSerial++;if(c.ai.phase==='windup'&&amount>=20){enterEnemyPhaseV16(c.ai,'recover',.65);c.ai.cooldown=.3;}}return true;
 }
 function poseEnemyDirectionV16Fallen(root,dt){
  const e=enemyDirectionV16.owners.get(root),c=e?.authoredEnemy;if(!c||c.disposed)return false;

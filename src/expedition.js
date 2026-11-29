@@ -92,7 +92,7 @@ function updateShade(e,dt){
  const visible=shadeVulnerable(e);e.robe.material.opacity=visible?1:.18;
  if(e.mode==='idle'&&e.timer<=0&&visible&&distance(e,target)<15){e.mode='windup';e.timer=.85;e.dx=target.x-e.x;e.dz=target.z-e.z;const d=Math.max(.1,Math.hypot(e.dx,e.dz));e.dx/=d;e.dz/=d;effect(e.x,e.z,2,'#c5a4ff',.85);}
  else if(e.mode==='windup'&&e.timer<=0){e.mode='charge';e.timer=.4;}
- else if(e.mode==='charge'){moveEntity(e,e.dx*11*dt,e.dz*11*dt,.55);if(distance(e,p)<1.5)hurt(18);if(e.timer<=0){e.mode='recover';e.timer=1.3;}}
+ else if(e.mode==='charge'){moveEntity(e,e.dx*11*dt,e.dz*11*dt,.55);if(distance(e,p)<1.5)hurt(18,{x:e.x,z:e.z,feedbackKind:'melee'});if(e.timer<=0){e.mode='recover';e.timer=1.3;}}
  else if(e.mode==='recover'&&e.timer<=0){e.mode='idle';e.timer=1.4;}
  e.root.position.set(e.x,Math.sin(t*3)*.1,e.z);
 }
@@ -115,7 +115,7 @@ function updateTrials(dt){
   }
   campaign.soul.x=e.x;campaign.soul.z=e.z;campaign.soul.root.position.set(e.x,0,e.z);campaign.soul.tag.position.set(e.x,3.6,e.z);
  }
- for(const v of campaign.ventModels){const active=!q.forge.valves.includes(v.id)&&((t+v.offset*1.1)%4)>2;v.mesh.material.opacity=q.forge.valves.includes(v.id)?.03:active?.7:.14;if(active&&Math.abs(p.x-v.x)<2.5&&Math.abs(p.z-v.z)<2)hurt(18);}
+ for(const v of campaign.ventModels){const active=!q.forge.valves.includes(v.id)&&((t+v.offset*1.1)%4)>2;v.mesh.material.opacity=q.forge.valves.includes(v.id)?.03:active?.7:.14;if(active&&Math.abs(p.x-v.x)<2.5&&Math.abs(p.z-v.z)<2)hurt(18,{x:v.x,z:v.z,feedbackKind:'power'});}
  if(q.forge.carrying&&distance(p,CAMPS[0])<3){q.forge.carrying=false;q.forge.done=true;campaign.core.root.visible=false;snapshotCampaign(CAMPS[0]);announce('Noyau stabilisé au refuge. Le sceau oriental peut maintenant être chargé.');}
  for(const model of campaign.trialModels)if(model.tag)model.tag.visible=model.root.visible&&distance(p,model)<20;
  const anchorAlive=enemies.some(a=>a.type==='anchor'&&!a.dead);
@@ -159,4 +159,4 @@ function wireExpeditionUI(){
  $('#continueRun').hidden=!readRun();$('#continueRun').onclick=continueRun;
  $('#copyReport').onclick=async()=>{const text=expeditionReport();try{await navigator.clipboard.writeText(text);$('#copyReport').textContent='Bilan copié';}catch(_){$('#endText').textContent+=' '+text;}};
 }
-function expeditionReport(){return JSON.stringify({version:'1.7-rc1',hero,serment:boon,activeSeconds:Math.round(campaign.activeSeconds||campaign.time),deaths:campaign.deaths||0,kills,finished:state==='won',chapters:campaign.chapterTimes||{}},null,2)}
+function expeditionReport(){return JSON.stringify({version:'1.8-rc1',hero,serment:boon,activeSeconds:Math.round(campaign.activeSeconds||campaign.time),deaths:campaign.deaths||0,kills,finished:state==='won',chapters:campaign.chapterTimes||{}},null,2)}

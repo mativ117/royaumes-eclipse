@@ -140,6 +140,11 @@
     "sha256": "31c6b5753af08c428409cf82d40fb53c0bb3dd212c1449ed552ba7cad5ba5af8"
   },
   {
+    "file": "historique/livraisons-zip/royaumes-eclipse-1.8-rc1-projet.zip",
+    "bytes": 100240119,
+    "sha256": "dec885eda435b63658278349baecbf6c813f9dbc65e4505be7e20b55ffe8902e"
+  },
+  {
     "file": "historique/livraisons-zip/royaumes-eclipse-3d-v0.10.zip",
     "bytes": 467182,
     "sha256": "c5ee9b2a19d0143b746c588c45938dbc5ee6f2b80907e0a551471bc25d2743e1"
@@ -303,6 +308,11 @@
     "file": "historique/royaumes-v1.7-rc1.html",
     "bytes": 50956200,
     "sha256": "286b2579775186794daf4e693f79351cd63da97e4d4d9e74357480acd7e858b7"
+  },
+  {
+    "file": "historique/royaumes-v1.8-rc1.html",
+    "bytes": 50979898,
+    "sha256": "af23f773522e6aacc7034971d0d5077565204b3b9153b937aeadeb58eda7c09e"
   },
   {
     "file": "historique/sources-v0.7/art.js",

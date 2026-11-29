@@ -27,7 +27,12 @@ assert(settled.every(v=>v.distanceTo(settled[1])<.015),'Unstable framing across 
 const first=enemies[0];enemies.push({x:1,z:-4.9,root:{visible:true},mode:'idle',type:'archer'});updateCameraDirectionV16(1/60);assert(vm.runInThisContext('encounterCamera.focus')===first,'Tiny range changes must not flip framing focus');
 localProfile.settings.reduced=true;for(let i=0;i<180;i++)updateCameraDirectionV16(1/60);assert(vm.runInThisContext('encounterCamera.mix')<.001,'Reduced motion disables combat zoom');
 localParty=[{}];updateCameraDirectionV16(.016);assert(Math.abs(camDesired.y-7.8)<1e-9&&Math.abs(camDesired.z-9.7)<1e-9,'Keep existing party/LAN frame');
-assert(scene.children.filter(o=>o.isPointLight).length===1,'Do not leak lights');
+const fill=vm.runInThisContext('encounterCamera.fill');
+assert(fill.isDirectionalLight&&fill.intensity>0&&fill.intensity<1&&!fill.castShadow,'Bounded reading fill must cover the pair without another shadow pass');
+assert(scene.children.filter(o=>o.isLight).length===1&&fill.target.parent===scene,'Do not leak lights or detach the moving target');
+const direction=fill.position.clone().sub(fill.target.position).normalize();p.x=38;p.z=-70;updateCameraDirectionV16(.016);
+assert(direction.distanceTo(fill.position.clone().sub(fill.target.position).normalize())<1e-10,'Reading light direction must remain stable across chapters');
+state='menu';updateCameraDirectionV16(.016);assert(!fill.visible,'Hide the reading light at the menu');
 console.log('PASS: 24 real projected body pairs, portrait/landscape and jump height, stable30/60/120Hz framing, target hysteresis, reduced motion, one unshadowed fill and unchanged party frame. CPU only.');
 '''
 subprocess.run(['node','-'],input=code,text=True,cwd=ROOT,check=True)

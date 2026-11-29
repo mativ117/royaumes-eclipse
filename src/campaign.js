@@ -112,7 +112,7 @@ function updateCampaign(dt){
   if(!campaign.completed.has('camp-'+point.id)&&distance(p,point)<2.8){campaign.completed.add('camp-'+point.id);snapshotCampaign(point);}
  }
  const cycle=t%5,active=cycle>2.1&&cycle<(boon==='vigor'?3.65:3),warning=cycle>1&&cycle<=2.1;
- for(const trap of campaign.traps){trap.material.opacity=active?.7:warning?.22:.06;trap.material.color.set(active?'#ff5635':warning?'#ffae65':'#7bc4c9');if(active&&Math.abs(p.z-trap.userData.z)<.65&&Math.abs(p.x-trap.userData.gap)>2.3)hurt(22);}
+ for(const trap of campaign.traps){trap.material.opacity=active?.7:warning?.22:.06;trap.material.color.set(active?'#ff5635':warning?'#ffae65':'#7bc4c9');if(active&&Math.abs(p.z-trap.userData.z)<.65&&Math.abs(p.x-trap.userData.gap)>2.3)hurt(22,{x:p.x,z:trap.userData.z,feedbackKind:'power'});}
  updateTrials(dt);if(boss?.dead){portal.visible=true;startExtraction();}
  updateCampaignGates();updateLandmarkReadability();
  mapClock+=dt;if(mapClock>.12){drawCampaignMap($('#miniMap'));mapClock=0;}

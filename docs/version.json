@@ -1,5 +1,5 @@
 {
-  "version": "1.7-rc1",
+  "version": "1.8-rc1",
   "modes": [
     "solo",
     "duel",
@@ -34,5 +34,5 @@
     "voleur.glb": "8f809d212c6aaddd4edda8140e6bec3c619730d9bc9645593544144c80bd0760",
     "voltigeur.glb": "6563ebe508cc1add60acadc34aa13915d604a50a513366b44fdb8c53f41e4d4f"
   },
-  "source_sha256": "bafe713864b90932c201bf460b076e271783d0e6ae9ef7353dca39892a75dc29"
+  "source_sha256": "ec5ba31fe053270564d3100b3ea59b53e335cba4cd86795fd3a7d32f88950d03"
 }

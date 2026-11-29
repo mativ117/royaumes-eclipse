@@ -6,7 +6,7 @@ async function initCreatureReference(options={}){
  creatureReference.status='loading';creatureReference.promise=(async()=>{
   const encoded=options.data??(typeof ROYAUMES_CREATURE_DATA!=='undefined'?ROYAUMES_CREATURE_DATA:null);let buffer;
   if(encoded instanceof ArrayBuffer)buffer=encoded;else if(encoded)buffer=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)).buffer;else{const response=await fetch(options.url||'./assets/creatures/obsidian-warden.glb');if(!response.ok)throw Error('Créature manquante : '+response.status);buffer=await response.arrayBuffer();}
-  const loader=options.loader||new RoyaumesGLTFLoader();const gltf=await new Promise((resolve,reject)=>loader.parse(buffer,'',resolve,reject));creatureReference.template=gltf.scene;creatureReference.status='ready';return gltf.scene;
+  const loader=options.loader||new RoyaumesGLTFLoader();const gltf=await new Promise((resolve,reject)=>loader.parse(buffer,'',resolve,reject));if(typeof restoreAuthoredAtlasEncoding==='function')restoreAuthoredAtlasEncoding(gltf.scene,'warden');creatureReference.template=gltf.scene;creatureReference.status='ready';return gltf.scene;
  })();try{return await creatureReference.promise;}catch(error){creatureReference.status='error';creatureReference.error=String(error);creatureReference.promise=null;throw error;}
 }
 function cloneCreatureSkeleton(source){

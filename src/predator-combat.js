@@ -11,7 +11,7 @@ function updatePredatorCombat(e,dt,target){
  else if(e.mode==='charge'){
   const previous=e.chargeElapsed||0,next=Math.min(e.chargeDuration,previous+dt),f=u=>u*u*(3-2*u),travel=2.4*(f(next/e.chargeDuration)-f(previous/e.chargeDuration)),oldX=e.x,oldZ=e.z;
   moveEntity(e,e.dx*travel,e.dz*travel,.65);e.chargeElapsed=next;e.root.rotation.y=e.lockAngle;
-  for(const actor of [p,...localParty]){if(actor.downed||e.predatorVictims.has(actor))continue;const dx=actor.x-e.x,dz=actor.z-e.z,d=Math.hypot(dx,dz);if(d<1.12&&(d<.001||(dx*e.dx+dz*e.dz)/d>-.15)){e.predatorVictims.add(actor);if(actor===p)hurt(22);else partyHurt(actor,22);}}
+  for(const actor of [p,...localParty]){if(actor.downed||e.predatorVictims.has(actor))continue;const dx=actor.x-e.x,dz=actor.z-e.z,d=Math.hypot(dx,dz);if(d<1.12&&(d<.001||(dx*e.dx+dz*e.dz)/d>-.15)){e.predatorVictims.add(actor);const source={x:e.x,z:e.z,feedbackKind:'melee'};if(actor===p)hurt(22,source);else partyHurt(actor,22,source);}}
   // Saboteurs retain their objective contact; the decorative lane itself never deals damage.
   if(e.sabotage&&typeof journey!=='undefined'&&journey.level===3&&journey.step===4&&!e.predatorVictims.has(journey)){
    const dx=-e.x,dz=-73-e.z,d=Math.hypot(dx,dz),n=Math.max(.001,d),surface={x:-dx/n*.95,z:-73-dz/n*.95};

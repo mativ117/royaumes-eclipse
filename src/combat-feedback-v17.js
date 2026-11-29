@@ -81,7 +81,7 @@ function combatFeedbackContactV17(target,beforeHP,source,options={}){
 // Only call from a real shield/plate/invulnerability branch, never from a miss.
 function combatFeedbackBlockV17(target,source,options={}){
  if(!target||![target.x,target.z].every(Number.isFinite)||!combatFeedbackEventV17())return false;
- const s=combatFeedbackV17,d=combatFeedbackDirectionV17(target,source,options),point=combatFeedbackPointV17(target,d,options),side={x:-d.z,y:0,z:d.x};s.stats.blocks++;
+ const s=combatFeedbackV17,d=combatFeedbackDirectionV17(target,source,options),point=combatFeedbackPointV17(target,d,options),side={x:-d.z,y:0,z:d.x};s.stats.blocks++;if(typeof playCombatContactSoundV18==='function')playCombatContactSoundV18(target,0,true);
  for(const sign of[-1,1])combatFeedbackSpawnV17(s.glow,point,{x:side.x*sign-d.x*.4,y:.8,z:side.z*sign-d.z*.4},.30,.024,.16,'#e0c393',combatFeedbackLimitsV17().reduced?0:.8);
  return true;
 }

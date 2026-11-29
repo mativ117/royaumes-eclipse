@@ -30,7 +30,7 @@ function makeHeroAvatar(root,clips,name,parent=player.root){
 async function ensureHeroModel(name){
  if(!isHeroId(name))throw Error('Héros inconnu.');
  if(Object.hasOwn(avatarRuntime.heroes,name))return avatarRuntime.heroes[name];if(Object.hasOwn(heroLoads,name))return heroLoads[name];
- heroLoads[name]=(async()=>{let buffer;if(Object.hasOwn(ROYAUMES_CHARACTER_DATA,name))buffer=Uint8Array.from(atob(ROYAUMES_CHARACTER_DATA[name]),c=>c.charCodeAt(0)).buffer;else{const response=await fetch('./assets/characters/'+name+'.glb?v='+encodeURIComponent(ROYAUMES_VERSION));if(!response.ok)throw Error('Modèle indisponible : '+name);buffer=await response.arrayBuffer();}const gltf=await new Promise((resolve,reject)=>new RoyaumesGLTFLoader().parse(buffer,'',resolve,reject));const avatar=makeHeroAvatar(gltf.scene,gltf.animations,name);avatarRuntime.heroes[name]=avatar;return avatar;})();
+ heroLoads[name]=(async()=>{let buffer;if(Object.hasOwn(ROYAUMES_CHARACTER_DATA,name))buffer=Uint8Array.from(atob(ROYAUMES_CHARACTER_DATA[name]),c=>c.charCodeAt(0)).buffer;else{const response=await fetch('./assets/characters/'+name+'.glb?v='+encodeURIComponent(ROYAUMES_VERSION));if(!response.ok)throw Error('Modèle indisponible : '+name);buffer=await response.arrayBuffer();}const gltf=await new Promise((resolve,reject)=>new RoyaumesGLTFLoader().parse(buffer,'',resolve,reject));restoreAuthoredAtlasEncoding(gltf.scene,name);const avatar=makeHeroAvatar(gltf.scene,gltf.animations,name);avatarRuntime.heroes[name]=avatar;return avatar;})();
  try{return await heroLoads[name];}catch(e){delete heroLoads[name];throw e;}
 }
 async function prepareHeroSelection(){

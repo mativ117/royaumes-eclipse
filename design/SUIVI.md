@@ -1,3 +1,15 @@
+# Suivi courant — candidate 1.8-rc1
+
+Reprise du 29 novembre 2026 après interruption de quota : douze suites de clôture, les contrôles ciblés et le paquet déterministe passent ; publication distante en cours. La 1.7 reste la dernière livraison vérifiée tant que le nouveau relevé n’est pas ajouté. Le [relevé de validation](VALIDATION-1.8.md) et l’[audit du jeu entier](AUDIT-QUALITE-1.8.md) distinguent code, contrôles et travail artistique/matériel restant.
+
+- Double décodage des atlas corrigé sur quatorze acteurs, dans le jeu et l’atelier, sans toucher aux binaires approuvés. Sortie native r160 commune, vrai HDR et repli matériel, lumière de lecture unique.
+- Onze héros : sélection directionnelle des jambes conservée pendant tirs/récupérations libres ; fenêtres engagées inchangées. Baseline et 99 scénarios CPU réels conservés.
+- HUD, tiroir Outils et focus repris ; informations essentielles et remappage restent accessibles en PC/tactile.
+- Impacts par matière, suppression du double son de réaction, origines des dégâts reçus transmises ; valeurs et règles inchangées.
+- Publication publique séparée des ZIP/sources pour rester sous la limite Pages ; anciennes pages HTML conservées et archives intactes dans GitHub.
+
+La cible AAA globale reste ouverte : créatures/boss restants, animation complète, relief, composition détaillée, récit incarné, timbres/mix et parties sur appareils identifiés. Les relevés suivants restent historiques.
+
 # Suivi courant — candidate 1.7-rc1
 
 26 novembre 2026 : correction ciblée après critique des silhouettes et des impacts de la 1.6. Trois sculptures reprises dans leurs sources Blender ; temps, squelettes, gabarits et onze héros conservés. Contacts directionnels fondés sur la perte réelle de PV, traces de sockets en fenêtre active, petites pointes ennemies, nettoyage et effets réduits. Le LAN invité lit uniquement les PV autoritaires et affiche un accent neutre.

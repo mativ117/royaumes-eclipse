@@ -1,0 +1,4229 @@
+{
+  "version": "1.8-rc1",
+  "date_utc": "2026-11-29",
+  "scope": "CPU and controlled software Chromium, not physical-device, artistic or native WebRTC evidence",
+  "final_suites": [
+    {
+      "test": "camera_direction_v16",
+      "passed": true,
+      "seconds": 0.22
+    },
+    {
+      "test": "interface_quality_v18",
+      "passed": true,
+      "seconds": 7.12
+    },
+    {
+      "test": "encounter_presentation_v16",
+      "passed": true,
+      "seconds": 3.8
+    },
+    {
+      "test": "combat_audio_v18",
+      "passed": true,
+      "seconds": 2.27
+    },
+    {
+      "test": "combat_feedback_integration",
+      "passed": true,
+      "seconds": 14.09
+    },
+    {
+      "test": "complete_campaign",
+      "passed": true,
+      "seconds": 61.21
+    },
+    {
+      "test": "render_complete",
+      "passed": true,
+      "seconds": 60.68
+    },
+    {
+      "test": "session_actors",
+      "passed": true,
+      "seconds": 69.44
+    },
+    {
+      "test": "lan_game",
+      "passed": true,
+      "seconds": 11.16
+    },
+    {
+      "test": "input_settings",
+      "passed": true,
+      "seconds": 15.91
+    },
+    {
+      "test": "interaction_visibility",
+      "passed": true,
+      "seconds": 11.51
+    },
+    {
+      "test": "story_sound",
+      "passed": true,
+      "seconds": 13.26
+    }
+  ],
+  "render_integration": {
+    "atlases": [
+      {
+        "id": "lame",
+        "maps": [
+          "color"
+        ]
+      },
+      {
+        "id": "rempart",
+        "maps": [
+          "color"
+        ]
+      },
+      {
+        "id": "voltigeur",
+        "maps": [
+          "color"
+        ]
+      },
+      {
+        "id": "tisseuse",
+        "maps": [
+          "color"
+        ]
+      },
+      {
+        "id": "cendres",
+        "maps": [
+          "color"
+        ]
+      },
+      {
+        "id": "voleur",
+        "maps": [
+          "color"
+        ]
+      },
+      {
+        "id": "bergere",
+        "maps": [
+          "color"
+        ]
+      },
+      {
+        "id": "colosse",
+        "maps": [
+          "color"
+        ]
+      },
+      {
+        "id": "accordeur",
+        "maps": [
+          "color"
+        ]
+      },
+      {
+        "id": "neant",
+        "maps": [
+          "color"
+        ]
+      },
+      {
+        "id": "eclipse",
+        "maps": [
+          "color"
+        ]
+      },
+      {
+        "id": "warden",
+        "maps": [
+          "base"
+        ]
+      },
+      {
+        "id": "archer",
+        "maps": [
+          "archer_color"
+        ]
+      },
+      {
+        "id": "shade",
+        "maps": [
+          "shade_color"
+        ]
+      }
+    ],
+    "reference_render": {
+      "light": {
+        "pixel": [
+          133,
+          133,
+          133,
+          255
+        ],
+        "passes": 0,
+        "hdr": true,
+        "output": "srgb",
+        "tone": 4,
+        "exposure": 1.08
+      },
+      "standard": {
+        "pixel": [
+          133,
+          133,
+          133,
+          255
+        ],
+        "passes": 3,
+        "hdr": true,
+        "output": "srgb",
+        "tone": 4,
+        "exposure": 1.08
+      }
+    }
+  },
+  "motion": {
+    "reports": [
+      {
+        "hero": "rempart",
+        "hz": 30,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 19,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004625518085549507,
+        "start": 30,
+        "end": 49,
+        "maxShotFootDifference": 3.15353554388441e-09
+      },
+      {
+        "hero": "rempart",
+        "hz": 30,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 19,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00036301879167395523,
+        "start": 30,
+        "end": 49,
+        "maxShotFootDifference": 0
+      },
+      {
+        "hero": "rempart",
+        "hz": 30,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 19,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004509798252992775,
+        "start": 30,
+        "end": 49,
+        "maxShotFootDifference": 0
+      },
+      {
+        "hero": "rempart",
+        "hz": 60,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 38,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004278392163179906,
+        "start": 60,
+        "end": 98,
+        "maxShotFootDifference": 6.118659987771028e-09
+      },
+      {
+        "hero": "rempart",
+        "hz": 60,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 38,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004112585539166741,
+        "start": 60,
+        "end": 98,
+        "maxShotFootDifference": 9.818462934512452e-08
+      },
+      {
+        "hero": "rempart",
+        "hz": 60,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 38,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00035352851490545734,
+        "start": 60,
+        "end": 98,
+        "maxShotFootDifference": 4.4654988809488167e-07
+      },
+      {
+        "hero": "rempart",
+        "hz": 120,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 76,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00046701467771098626,
+        "start": 120,
+        "end": 196,
+        "maxShotFootDifference": 8.386558392389014e-09
+      },
+      {
+        "hero": "rempart",
+        "hz": 120,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 76,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004900202828221623,
+        "start": 120,
+        "end": 196,
+        "maxShotFootDifference": 9.763698293134097e-08
+      },
+      {
+        "hero": "rempart",
+        "hz": 120,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 76,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00042115437382925225,
+        "start": 120,
+        "end": 196,
+        "maxShotFootDifference": 2.0589160565682518e-08
+      },
+      {
+        "hero": "voltigeur",
+        "hz": 30,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -5.205591426804546e-07,
+        "start": 30,
+        "end": 43,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "voltigeur",
+        "hz": 30,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -3.6863805735753985e-07,
+        "start": 30,
+        "end": 43,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "voltigeur",
+        "hz": 30,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -7.836647211156844e-07,
+        "start": 30,
+        "end": 43,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "voltigeur",
+        "hz": 60,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00040491371531774234,
+        "start": 60,
+        "end": 86,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "voltigeur",
+        "hz": 60,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004556356580382587,
+        "start": 60,
+        "end": 86,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "voltigeur",
+        "hz": 60,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0003535334004001467,
+        "start": 60,
+        "end": 86,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "voltigeur",
+        "hz": 120,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004907810143716662,
+        "start": 120,
+        "end": 172,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "voltigeur",
+        "hz": 120,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004822450543179868,
+        "start": 120,
+        "end": 172,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "voltigeur",
+        "hz": 120,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00048490460813524483,
+        "start": 120,
+        "end": 172,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "lame",
+        "hz": 30,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 15,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -5.5545319918443026e-06,
+        "start": 30,
+        "end": 58,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "lame",
+        "hz": 30,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 15,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -5.240306439058262e-06,
+        "start": 30,
+        "end": 58,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "lame",
+        "hz": 30,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 15,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -7.75319234475047e-06,
+        "start": 30,
+        "end": 58,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "lame",
+        "hz": 60,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 30,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00040687655046015014,
+        "start": 60,
+        "end": 116,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "lame",
+        "hz": 60,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 30,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00046884394237588223,
+        "start": 60,
+        "end": 116,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "lame",
+        "hz": 60,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 30,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.000494655452554893,
+        "start": 60,
+        "end": 116,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "lame",
+        "hz": 120,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 60,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004521947872057619,
+        "start": 120,
+        "end": 232,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "lame",
+        "hz": 120,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 60,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00046857551407263054,
+        "start": 120,
+        "end": 232,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "lame",
+        "hz": 120,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 60,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004935869879482829,
+        "start": 120,
+        "end": 232,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "tisseuse",
+        "hz": 30,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 15,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004815156092343176,
+        "start": 30,
+        "end": 45,
+        "maxShotFootDifference": 4.270669321251041e-10
+      },
+      {
+        "hero": "tisseuse",
+        "hz": 30,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 15,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00023644294261158938,
+        "start": 30,
+        "end": 45,
+        "maxShotFootDifference": 4.545024697775723e-08
+      },
+      {
+        "hero": "tisseuse",
+        "hz": 30,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 15,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0003967241636673169,
+        "start": 30,
+        "end": 45,
+        "maxShotFootDifference": 1.0039917824166577e-08
+      },
+      {
+        "hero": "tisseuse",
+        "hz": 60,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 30,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004279438656519252,
+        "start": 60,
+        "end": 90,
+        "maxShotFootDifference": 1.1437742956154036e-08
+      },
+      {
+        "hero": "tisseuse",
+        "hz": 60,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 30,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00041122572542248714,
+        "start": 60,
+        "end": 90,
+        "maxShotFootDifference": 1.5924246084350102e-07
+      },
+      {
+        "hero": "tisseuse",
+        "hz": 60,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 30,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0003535224245515556,
+        "start": 60,
+        "end": 90,
+        "maxShotFootDifference": 1.2720182699046705e-07
+      },
+      {
+        "hero": "tisseuse",
+        "hz": 120,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 60,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004776272102222645,
+        "start": 120,
+        "end": 180,
+        "maxShotFootDifference": 1.1427883013442225e-08
+      },
+      {
+        "hero": "tisseuse",
+        "hz": 120,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 60,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004898125503941947,
+        "start": 120,
+        "end": 180,
+        "maxShotFootDifference": 1.4594061517950137e-07
+      },
+      {
+        "hero": "tisseuse",
+        "hz": 120,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 60,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004211465396158631,
+        "start": 120,
+        "end": 180,
+        "maxShotFootDifference": 3.989854149844447e-07
+      },
+      {
+        "hero": "cendres",
+        "hz": 30,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 19,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004625518085549507,
+        "start": 30,
+        "end": 49,
+        "maxShotFootDifference": 3.15353554388441e-09
+      },
+      {
+        "hero": "cendres",
+        "hz": 30,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 19,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00036301879167395523,
+        "start": 30,
+        "end": 49,
+        "maxShotFootDifference": 0
+      },
+      {
+        "hero": "cendres",
+        "hz": 30,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 19,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004509798252992775,
+        "start": 30,
+        "end": 49,
+        "maxShotFootDifference": 0
+      },
+      {
+        "hero": "cendres",
+        "hz": 60,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 38,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004278392163179906,
+        "start": 60,
+        "end": 98,
+        "maxShotFootDifference": 6.118659987771028e-09
+      },
+      {
+        "hero": "cendres",
+        "hz": 60,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 38,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004112585539166741,
+        "start": 60,
+        "end": 98,
+        "maxShotFootDifference": 9.818462934512452e-08
+      },
+      {
+        "hero": "cendres",
+        "hz": 60,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 38,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00035352851490545734,
+        "start": 60,
+        "end": 98,
+        "maxShotFootDifference": 4.4654988809488167e-07
+      },
+      {
+        "hero": "cendres",
+        "hz": 120,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 76,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00046701467771098626,
+        "start": 120,
+        "end": 196,
+        "maxShotFootDifference": 8.386558392389014e-09
+      },
+      {
+        "hero": "cendres",
+        "hz": 120,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 76,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004900202828221623,
+        "start": 120,
+        "end": 196,
+        "maxShotFootDifference": 9.763698293134097e-08
+      },
+      {
+        "hero": "cendres",
+        "hz": 120,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 76,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00042115437382925225,
+        "start": 120,
+        "end": 196,
+        "maxShotFootDifference": 2.0589160565682518e-08
+      },
+      {
+        "hero": "voleur",
+        "hz": 30,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 17,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -5.205591616097571e-07,
+        "start": 30,
+        "end": 57,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "voleur",
+        "hz": 30,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 17,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -3.2195900333265026e-07,
+        "start": 30,
+        "end": 57,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "voleur",
+        "hz": 30,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 17,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -7.836647491765714e-07,
+        "start": 30,
+        "end": 57,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "voleur",
+        "hz": 60,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 33,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00040491276305232304,
+        "start": 60,
+        "end": 113,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "voleur",
+        "hz": 60,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 33,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004556043723055181,
+        "start": 60,
+        "end": 113,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "voleur",
+        "hz": 60,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 33,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00035447982180261683,
+        "start": 60,
+        "end": 113,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "voleur",
+        "hz": 120,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 65,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004907781292185914,
+        "start": 120,
+        "end": 225,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "voleur",
+        "hz": 120,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 65,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00045509483102779136,
+        "start": 120,
+        "end": 225,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "voleur",
+        "hz": 120,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 65,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004223722161166843,
+        "start": 120,
+        "end": 225,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "bergere",
+        "hz": 30,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 15,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004815156092343176,
+        "start": 30,
+        "end": 45,
+        "maxShotFootDifference": 4.270669321251041e-10
+      },
+      {
+        "hero": "bergere",
+        "hz": 30,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 15,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00023644294261158938,
+        "start": 30,
+        "end": 45,
+        "maxShotFootDifference": 4.545024697775723e-08
+      },
+      {
+        "hero": "bergere",
+        "hz": 30,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 15,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0003967241636673169,
+        "start": 30,
+        "end": 45,
+        "maxShotFootDifference": 1.0039917824166577e-08
+      },
+      {
+        "hero": "bergere",
+        "hz": 60,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 30,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004279438656519252,
+        "start": 60,
+        "end": 90,
+        "maxShotFootDifference": 1.1437742956154036e-08
+      },
+      {
+        "hero": "bergere",
+        "hz": 60,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 30,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00041122572542248714,
+        "start": 60,
+        "end": 90,
+        "maxShotFootDifference": 1.5924246084350102e-07
+      },
+      {
+        "hero": "bergere",
+        "hz": 60,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 30,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0003535224245515556,
+        "start": 60,
+        "end": 90,
+        "maxShotFootDifference": 1.2720182699046705e-07
+      },
+      {
+        "hero": "bergere",
+        "hz": 120,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 60,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004776272102222645,
+        "start": 120,
+        "end": 180,
+        "maxShotFootDifference": 1.1427883013442225e-08
+      },
+      {
+        "hero": "bergere",
+        "hz": 120,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 60,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004898125503941947,
+        "start": 120,
+        "end": 180,
+        "maxShotFootDifference": 1.4594061517950137e-07
+      },
+      {
+        "hero": "bergere",
+        "hz": 120,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 60,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004211465396158631,
+        "start": 120,
+        "end": 180,
+        "maxShotFootDifference": 3.989854149844447e-07
+      },
+      {
+        "hero": "colosse",
+        "hz": 30,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 20,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -4.1472440465151195e-07,
+        "start": 30,
+        "end": 60,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "colosse",
+        "hz": 30,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 20,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -4.14724545982903e-07,
+        "start": 30,
+        "end": 60,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "colosse",
+        "hz": 30,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 20,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -6.962612172645155e-07,
+        "start": 30,
+        "end": 60,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "colosse",
+        "hz": 60,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 40,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00037913640146694516,
+        "start": 60,
+        "end": 119,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "colosse",
+        "hz": 60,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 40,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00047664970946745266,
+        "start": 60,
+        "end": 119,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "colosse",
+        "hz": 60,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 40,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.000370743392928391,
+        "start": 60,
+        "end": 119,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "colosse",
+        "hz": 120,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 80,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00046338906964546456,
+        "start": 120,
+        "end": 237,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "colosse",
+        "hz": 120,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 80,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00047602721159620276,
+        "start": 120,
+        "end": 237,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "colosse",
+        "hz": 120,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 80,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00044209090652130856,
+        "start": 120,
+        "end": 237,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "accordeur",
+        "hz": 30,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 15,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004815156092343176,
+        "start": 30,
+        "end": 45,
+        "maxShotFootDifference": 4.270669321251041e-10
+      },
+      {
+        "hero": "accordeur",
+        "hz": 30,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 15,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00023644294261158938,
+        "start": 30,
+        "end": 45,
+        "maxShotFootDifference": 4.545024697775723e-08
+      },
+      {
+        "hero": "accordeur",
+        "hz": 30,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 15,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0003967241636673169,
+        "start": 30,
+        "end": 45,
+        "maxShotFootDifference": 1.0039917824166577e-08
+      },
+      {
+        "hero": "accordeur",
+        "hz": 60,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 30,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004279438656519252,
+        "start": 60,
+        "end": 90,
+        "maxShotFootDifference": 1.1437742956154036e-08
+      },
+      {
+        "hero": "accordeur",
+        "hz": 60,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 30,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00041122572542248714,
+        "start": 60,
+        "end": 90,
+        "maxShotFootDifference": 1.5924246084350102e-07
+      },
+      {
+        "hero": "accordeur",
+        "hz": 60,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 30,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0003535224245515556,
+        "start": 60,
+        "end": 90,
+        "maxShotFootDifference": 1.2720182699046705e-07
+      },
+      {
+        "hero": "accordeur",
+        "hz": 120,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 60,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004776272102222645,
+        "start": 120,
+        "end": 180,
+        "maxShotFootDifference": 1.1427883013442225e-08
+      },
+      {
+        "hero": "accordeur",
+        "hz": 120,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 60,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004898125503941947,
+        "start": 120,
+        "end": 180,
+        "maxShotFootDifference": 1.4594061517950137e-07
+      },
+      {
+        "hero": "accordeur",
+        "hz": 120,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 60,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004211465396158631,
+        "start": 120,
+        "end": 180,
+        "maxShotFootDifference": 3.989854149844447e-07
+      },
+      {
+        "hero": "neant",
+        "hz": 30,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -8.79176485668598e-07,
+        "start": 30,
+        "end": 43,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "neant",
+        "hz": 30,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -2.9179970451043147e-07,
+        "start": 30,
+        "end": 43,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "neant",
+        "hz": 30,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -9.715036410340439e-07,
+        "start": 30,
+        "end": 43,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "neant",
+        "hz": 60,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004721378912152796,
+        "start": 60,
+        "end": 86,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "neant",
+        "hz": 60,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004372091263336042,
+        "start": 60,
+        "end": 86,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "neant",
+        "hz": 60,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00044259701115409444,
+        "start": 60,
+        "end": 86,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "neant",
+        "hz": 120,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004711543500949267,
+        "start": 120,
+        "end": 172,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "neant",
+        "hz": 120,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004355759524769659,
+        "start": 120,
+        "end": 172,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "neant",
+        "hz": 120,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00044227848550078275,
+        "start": 120,
+        "end": 172,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "eclipse",
+        "hz": 30,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -5.205591426804546e-07,
+        "start": 30,
+        "end": 43,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "eclipse",
+        "hz": 30,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -3.6863805735753985e-07,
+        "start": 30,
+        "end": 43,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "eclipse",
+        "hz": 30,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -7.836647211156844e-07,
+        "start": 30,
+        "end": 43,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "eclipse",
+        "hz": 60,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00040491371531774234,
+        "start": 60,
+        "end": 86,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "eclipse",
+        "hz": 60,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004556356580382587,
+        "start": 60,
+        "end": 86,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "eclipse",
+        "hz": 60,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0003535334004001467,
+        "start": 60,
+        "end": 86,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "eclipse",
+        "hz": 120,
+        "dx": -1,
+        "dz": 0,
+        "expected": "strafe_left",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004907810143716662,
+        "start": 120,
+        "end": 172,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "eclipse",
+        "hz": 120,
+        "dx": 1,
+        "dz": 0,
+        "expected": "strafe_right",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.0004822450543179868,
+        "start": 120,
+        "end": 172,
+        "maxShotFootDifference": null
+      },
+      {
+        "hero": "eclipse",
+        "hz": 120,
+        "dx": 0,
+        "dz": 1,
+        "expected": "walk_back",
+        "checkedFrames": 0,
+        "wrongDirectionalFrames": 0,
+        "modeChangesDuringShot": 0,
+        "maxCorrection": 0,
+        "soleMin": -0.00048490460813524483,
+        "start": 120,
+        "end": 172,
+        "maxShotFootDifference": null
+      }
+    ],
+    "failures": []
+  },
+  "interface": [
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": false,
+      "plate": {
+        "x": 12,
+        "y": 64,
+        "right": 378,
+        "bottom": 245.1875,
+        "width": 366,
+        "height": 181.1875
+      },
+      "bar": {
+        "x": 12,
+        "y": 12,
+        "right": 378,
+        "bottom": 56,
+        "width": 366,
+        "height": 44
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "overflow": false,
+      "actions": [
+        {
+          "id": "mapButton",
+          "hidden": false,
+          "rect": {
+            "x": 12,
+            "y": 12,
+            "right": 99,
+            "bottom": 56,
+            "width": 87,
+            "height": 44
+          }
+        },
+        {
+          "id": "guidePing",
+          "hidden": false,
+          "rect": {
+            "x": 105,
+            "y": 12,
+            "right": 192,
+            "bottom": 56,
+            "width": 87,
+            "height": 44
+          }
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "hidden": false,
+          "rect": {
+            "x": 198,
+            "y": 12,
+            "right": 285,
+            "bottom": 56,
+            "width": 87,
+            "height": 44
+          }
+        },
+        {
+          "id": "pause",
+          "hidden": false,
+          "rect": {
+            "x": 291,
+            "y": 12,
+            "right": 378,
+            "bottom": 56,
+            "width": 87,
+            "height": 44
+          }
+        }
+      ],
+      "essentials": [
+        {
+          "id": "trackedTitle",
+          "display": "block"
+        },
+        {
+          "id": "trackedAction",
+          "display": "block"
+        },
+        {
+          "id": "cooldown",
+          "display": "block"
+        },
+        {
+          "id": "classMeter",
+          "display": "block"
+        }
+      ],
+      "hp": "150/150 PV",
+      "presentation": "immersive"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": false,
+      "plate": {
+        "x": 12,
+        "y": 64,
+        "right": 378,
+        "bottom": 374.578125,
+        "width": 366,
+        "height": 310.578125
+      },
+      "bar": {
+        "x": 12,
+        "y": 12,
+        "right": 378,
+        "bottom": 56,
+        "width": 366,
+        "height": 44
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "overflow": false,
+      "actions": [
+        {
+          "id": "mapButton",
+          "hidden": false,
+          "rect": {
+            "x": 12,
+            "y": 12,
+            "right": 99,
+            "bottom": 56,
+            "width": 87,
+            "height": 44
+          }
+        },
+        {
+          "id": "guidePing",
+          "hidden": false,
+          "rect": {
+            "x": 105,
+            "y": 12,
+            "right": 192,
+            "bottom": 56,
+            "width": 87,
+            "height": 44
+          }
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "hidden": false,
+          "rect": {
+            "x": 198,
+            "y": 12,
+            "right": 285,
+            "bottom": 56,
+            "width": 87,
+            "height": 44
+          }
+        },
+        {
+          "id": "pause",
+          "hidden": false,
+          "rect": {
+            "x": 291,
+            "y": 12,
+            "right": 378,
+            "bottom": 56,
+            "width": 87,
+            "height": 44
+          }
+        }
+      ],
+      "essentials": [
+        {
+          "id": "trackedTitle",
+          "display": "block"
+        },
+        {
+          "id": "trackedAction",
+          "display": "block"
+        },
+        {
+          "id": "cooldown",
+          "display": "block"
+        },
+        {
+          "id": "classMeter",
+          "display": "block"
+        }
+      ],
+      "hp": "150/150 PV",
+      "presentation": "detailed"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "mobile": false,
+      "plate": {
+        "x": 12,
+        "y": 12,
+        "right": 302,
+        "bottom": 190,
+        "width": 290,
+        "height": 178
+      },
+      "bar": {
+        "x": 604.75,
+        "y": 12,
+        "right": 832,
+        "bottom": 56,
+        "width": 227.25,
+        "height": 44
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "overflow": false,
+      "actions": [
+        {
+          "id": "mapButton",
+          "hidden": false,
+          "rect": {
+            "x": 604.75,
+            "y": 12,
+            "right": 653.125,
+            "bottom": 56,
+            "width": 48.375,
+            "height": 44
+          }
+        },
+        {
+          "id": "guidePing",
+          "hidden": false,
+          "rect": {
+            "x": 659.125,
+            "y": 12,
+            "right": 717,
+            "bottom": 56,
+            "width": 57.875,
+            "height": 44
+          }
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "hidden": false,
+          "rect": {
+            "x": 723,
+            "y": 12,
+            "right": 774.0625,
+            "bottom": 56,
+            "width": 51.0625,
+            "height": 44
+          }
+        },
+        {
+          "id": "pause",
+          "hidden": false,
+          "rect": {
+            "x": 780.0625,
+            "y": 12,
+            "right": 832,
+            "bottom": 56,
+            "width": 51.9375,
+            "height": 44
+          }
+        }
+      ],
+      "essentials": [
+        {
+          "id": "trackedTitle",
+          "display": "block"
+        },
+        {
+          "id": "trackedAction",
+          "display": "block"
+        },
+        {
+          "id": "cooldown",
+          "display": "block"
+        },
+        {
+          "id": "classMeter",
+          "display": "block"
+        }
+      ],
+      "hp": "150/150 PV",
+      "presentation": "immersive"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "mobile": false,
+      "plate": {
+        "x": 12,
+        "y": 12,
+        "right": 302,
+        "bottom": 297,
+        "width": 290,
+        "height": 285
+      },
+      "bar": {
+        "x": 604.75,
+        "y": 12,
+        "right": 832,
+        "bottom": 56,
+        "width": 227.25,
+        "height": 44
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "overflow": false,
+      "actions": [
+        {
+          "id": "mapButton",
+          "hidden": false,
+          "rect": {
+            "x": 604.75,
+            "y": 12,
+            "right": 653.125,
+            "bottom": 56,
+            "width": 48.375,
+            "height": 44
+          }
+        },
+        {
+          "id": "guidePing",
+          "hidden": false,
+          "rect": {
+            "x": 659.125,
+            "y": 12,
+            "right": 717,
+            "bottom": 56,
+            "width": 57.875,
+            "height": 44
+          }
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "hidden": false,
+          "rect": {
+            "x": 723,
+            "y": 12,
+            "right": 774.0625,
+            "bottom": 56,
+            "width": 51.0625,
+            "height": 44
+          }
+        },
+        {
+          "id": "pause",
+          "hidden": false,
+          "rect": {
+            "x": 780.0625,
+            "y": 12,
+            "right": 832,
+            "bottom": 56,
+            "width": 51.9375,
+            "height": 44
+          }
+        }
+      ],
+      "essentials": [
+        {
+          "id": "trackedTitle",
+          "display": "block"
+        },
+        {
+          "id": "trackedAction",
+          "display": "block"
+        },
+        {
+          "id": "cooldown",
+          "display": "block"
+        },
+        {
+          "id": "classMeter",
+          "display": "block"
+        }
+      ],
+      "hp": "150/150 PV",
+      "presentation": "detailed"
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "mobile": false,
+      "plate": {
+        "x": 12,
+        "y": 12,
+        "right": 338,
+        "bottom": 198.390625,
+        "width": 326,
+        "height": 186.390625
+      },
+      "bar": {
+        "x": 759.125,
+        "y": 12,
+        "right": 1012,
+        "bottom": 56,
+        "width": 252.875,
+        "height": 44
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "overflow": false,
+      "actions": [
+        {
+          "id": "mapButton",
+          "hidden": false,
+          "rect": {
+            "x": 759.125,
+            "y": 12,
+            "right": 815.125,
+            "bottom": 56,
+            "width": 56,
+            "height": 44
+          }
+        },
+        {
+          "id": "guidePing",
+          "hidden": false,
+          "rect": {
+            "x": 821.125,
+            "y": 12,
+            "right": 885,
+            "bottom": 56,
+            "width": 63.875,
+            "height": 44
+          }
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "hidden": false,
+          "rect": {
+            "x": 891,
+            "y": 12,
+            "right": 948.0625,
+            "bottom": 56,
+            "width": 57.0625,
+            "height": 44
+          }
+        },
+        {
+          "id": "pause",
+          "hidden": false,
+          "rect": {
+            "x": 954.0625,
+            "y": 12,
+            "right": 1012,
+            "bottom": 56,
+            "width": 57.9375,
+            "height": 44
+          }
+        }
+      ],
+      "essentials": [
+        {
+          "id": "trackedTitle",
+          "display": "block"
+        },
+        {
+          "id": "trackedAction",
+          "display": "block"
+        },
+        {
+          "id": "cooldown",
+          "display": "block"
+        },
+        {
+          "id": "classMeter",
+          "display": "block"
+        }
+      ],
+      "hp": "150/150 PV",
+      "presentation": "immersive"
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "mobile": false,
+      "plate": {
+        "x": 12,
+        "y": 12,
+        "right": 338,
+        "bottom": 327.78125,
+        "width": 326,
+        "height": 315.78125
+      },
+      "bar": {
+        "x": 759.125,
+        "y": 12,
+        "right": 1012,
+        "bottom": 56,
+        "width": 252.875,
+        "height": 44
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "overflow": false,
+      "actions": [
+        {
+          "id": "mapButton",
+          "hidden": false,
+          "rect": {
+            "x": 759.125,
+            "y": 12,
+            "right": 815.125,
+            "bottom": 56,
+            "width": 56,
+            "height": 44
+          }
+        },
+        {
+          "id": "guidePing",
+          "hidden": false,
+          "rect": {
+            "x": 821.125,
+            "y": 12,
+            "right": 885,
+            "bottom": 56,
+            "width": 63.875,
+            "height": 44
+          }
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "hidden": false,
+          "rect": {
+            "x": 891,
+            "y": 12,
+            "right": 948.0625,
+            "bottom": 56,
+            "width": 57.0625,
+            "height": 44
+          }
+        },
+        {
+          "id": "pause",
+          "hidden": false,
+          "rect": {
+            "x": 954.0625,
+            "y": 12,
+            "right": 1012,
+            "bottom": 56,
+            "width": 57.9375,
+            "height": 44
+          }
+        }
+      ],
+      "essentials": [
+        {
+          "id": "trackedTitle",
+          "display": "block"
+        },
+        {
+          "id": "trackedAction",
+          "display": "block"
+        },
+        {
+          "id": "cooldown",
+          "display": "block"
+        },
+        {
+          "id": "classMeter",
+          "display": "block"
+        }
+      ],
+      "hp": "150/150 PV",
+      "presentation": "detailed"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "mobile": false,
+      "plate": {
+        "x": 12,
+        "y": 12,
+        "right": 338,
+        "bottom": 198.390625,
+        "width": 326,
+        "height": 186.390625
+      },
+      "bar": {
+        "x": 746.8125,
+        "y": 12,
+        "right": 1354,
+        "bottom": 56,
+        "width": 607.1875,
+        "height": 44
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "overflow": false,
+      "actions": [
+        {
+          "id": "mapButton",
+          "hidden": false,
+          "rect": {
+            "x": 746.8125,
+            "y": 12,
+            "right": 827.265625,
+            "bottom": 56,
+            "width": 80.453125,
+            "height": 44
+          }
+        },
+        {
+          "id": "guidePing",
+          "hidden": false,
+          "rect": {
+            "x": 833.265625,
+            "y": 12,
+            "right": 921.421875,
+            "bottom": 56,
+            "width": 88.15625,
+            "height": 44
+          }
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "hidden": false,
+          "rect": {
+            "x": 1232.671875,
+            "y": 12,
+            "right": 1290.0625,
+            "bottom": 56,
+            "width": 57.390625,
+            "height": 44
+          }
+        },
+        {
+          "id": "pause",
+          "hidden": false,
+          "rect": {
+            "x": 1296.0625,
+            "y": 12,
+            "right": 1354,
+            "bottom": 56,
+            "width": 57.9375,
+            "height": 44
+          }
+        }
+      ],
+      "essentials": [
+        {
+          "id": "trackedTitle",
+          "display": "block"
+        },
+        {
+          "id": "trackedAction",
+          "display": "block"
+        },
+        {
+          "id": "cooldown",
+          "display": "block"
+        },
+        {
+          "id": "classMeter",
+          "display": "block"
+        }
+      ],
+      "hp": "150/150 PV",
+      "presentation": "immersive"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "mobile": false,
+      "plate": {
+        "x": 12,
+        "y": 12,
+        "right": 338,
+        "bottom": 327.78125,
+        "width": 326,
+        "height": 315.78125
+      },
+      "bar": {
+        "x": 810.203125,
+        "y": 12,
+        "right": 1354,
+        "bottom": 56,
+        "width": 543.796875,
+        "height": 44
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "overflow": false,
+      "actions": [
+        {
+          "id": "mapButton",
+          "hidden": false,
+          "rect": {
+            "x": 810.203125,
+            "y": 12,
+            "right": 890.65625,
+            "bottom": 56,
+            "width": 80.453125,
+            "height": 44
+          }
+        },
+        {
+          "id": "guidePing",
+          "hidden": false,
+          "rect": {
+            "x": 896.65625,
+            "y": 12,
+            "right": 984.8125,
+            "bottom": 56,
+            "width": 88.15625,
+            "height": 44
+          }
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "hidden": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "right": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          }
+        },
+        {
+          "id": "pause",
+          "hidden": false,
+          "rect": {
+            "x": 1296.0625,
+            "y": 12,
+            "right": 1354,
+            "bottom": 56,
+            "width": 57.9375,
+            "height": 44
+          }
+        }
+      ],
+      "essentials": [
+        {
+          "id": "trackedTitle",
+          "display": "block"
+        },
+        {
+          "id": "trackedAction",
+          "display": "block"
+        },
+        {
+          "id": "cooldown",
+          "display": "block"
+        },
+        {
+          "id": "classMeter",
+          "display": "block"
+        }
+      ],
+      "hp": "150/150 PV",
+      "presentation": "detailed"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mobile": false,
+      "plate": {
+        "x": 12,
+        "y": 12,
+        "right": 338,
+        "bottom": 198.390625,
+        "width": 326,
+        "height": 186.390625
+      },
+      "bar": {
+        "x": 1300.8125,
+        "y": 12,
+        "right": 1908,
+        "bottom": 56,
+        "width": 607.1875,
+        "height": 44
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "overflow": false,
+      "actions": [
+        {
+          "id": "mapButton",
+          "hidden": false,
+          "rect": {
+            "x": 1300.8125,
+            "y": 12,
+            "right": 1381.265625,
+            "bottom": 56,
+            "width": 80.453125,
+            "height": 44
+          }
+        },
+        {
+          "id": "guidePing",
+          "hidden": false,
+          "rect": {
+            "x": 1387.265625,
+            "y": 12,
+            "right": 1475.421875,
+            "bottom": 56,
+            "width": 88.15625,
+            "height": 44
+          }
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "hidden": false,
+          "rect": {
+            "x": 1786.671875,
+            "y": 12,
+            "right": 1844.0625,
+            "bottom": 56,
+            "width": 57.390625,
+            "height": 44
+          }
+        },
+        {
+          "id": "pause",
+          "hidden": false,
+          "rect": {
+            "x": 1850.0625,
+            "y": 12,
+            "right": 1908,
+            "bottom": 56,
+            "width": 57.9375,
+            "height": 44
+          }
+        }
+      ],
+      "essentials": [
+        {
+          "id": "trackedTitle",
+          "display": "block"
+        },
+        {
+          "id": "trackedAction",
+          "display": "block"
+        },
+        {
+          "id": "cooldown",
+          "display": "block"
+        },
+        {
+          "id": "classMeter",
+          "display": "block"
+        }
+      ],
+      "hp": "150/150 PV",
+      "presentation": "immersive"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mobile": false,
+      "plate": {
+        "x": 12,
+        "y": 12,
+        "right": 338,
+        "bottom": 327.78125,
+        "width": 326,
+        "height": 315.78125
+      },
+      "bar": {
+        "x": 1364.203125,
+        "y": 12,
+        "right": 1908,
+        "bottom": 56,
+        "width": 543.796875,
+        "height": 44
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "overflow": false,
+      "actions": [
+        {
+          "id": "mapButton",
+          "hidden": false,
+          "rect": {
+            "x": 1364.203125,
+            "y": 12,
+            "right": 1444.65625,
+            "bottom": 56,
+            "width": 80.453125,
+            "height": 44
+          }
+        },
+        {
+          "id": "guidePing",
+          "hidden": false,
+          "rect": {
+            "x": 1450.65625,
+            "y": 12,
+            "right": 1538.8125,
+            "bottom": 56,
+            "width": 88.15625,
+            "height": 44
+          }
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "hidden": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "right": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          }
+        },
+        {
+          "id": "pause",
+          "hidden": false,
+          "rect": {
+            "x": 1850.0625,
+            "y": 12,
+            "right": 1908,
+            "bottom": 56,
+            "width": 57.9375,
+            "height": 44
+          }
+        }
+      ],
+      "essentials": [
+        {
+          "id": "trackedTitle",
+          "display": "block"
+        },
+        {
+          "id": "trackedAction",
+          "display": "block"
+        },
+        {
+          "id": "cooldown",
+          "display": "block"
+        },
+        {
+          "id": "classMeter",
+          "display": "block"
+        }
+      ],
+      "hp": "150/150 PV",
+      "presentation": "detailed"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "mobile": false,
+      "plate": {
+        "x": 12,
+        "y": 64,
+        "right": 308,
+        "bottom": 245.1875,
+        "width": 296,
+        "height": 181.1875
+      },
+      "bar": {
+        "x": 12,
+        "y": 12,
+        "right": 308,
+        "bottom": 56,
+        "width": 296,
+        "height": 44
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "overflow": false,
+      "actions": [
+        {
+          "id": "mapButton",
+          "hidden": false,
+          "rect": {
+            "x": 12,
+            "y": 12,
+            "right": 81.5,
+            "bottom": 56,
+            "width": 69.5,
+            "height": 44
+          }
+        },
+        {
+          "id": "guidePing",
+          "hidden": false,
+          "rect": {
+            "x": 87.5,
+            "y": 12,
+            "right": 157,
+            "bottom": 56,
+            "width": 69.5,
+            "height": 44
+          }
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "hidden": false,
+          "rect": {
+            "x": 163,
+            "y": 12,
+            "right": 232.5,
+            "bottom": 56,
+            "width": 69.5,
+            "height": 44
+          }
+        },
+        {
+          "id": "pause",
+          "hidden": false,
+          "rect": {
+            "x": 238.5,
+            "y": 12,
+            "right": 308,
+            "bottom": 56,
+            "width": 69.5,
+            "height": 44
+          }
+        }
+      ],
+      "essentials": [
+        {
+          "id": "trackedTitle",
+          "display": "block"
+        },
+        {
+          "id": "trackedAction",
+          "display": "block"
+        },
+        {
+          "id": "cooldown",
+          "display": "block"
+        },
+        {
+          "id": "classMeter",
+          "display": "block"
+        }
+      ],
+      "hp": "150/150 PV",
+      "presentation": "immersive"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "mobile": false,
+      "plate": {
+        "x": 12,
+        "y": 64,
+        "right": 308,
+        "bottom": 374.578125,
+        "width": 296,
+        "height": 310.578125
+      },
+      "bar": {
+        "x": 12,
+        "y": 12,
+        "right": 308,
+        "bottom": 56,
+        "width": 296,
+        "height": 44
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "overflow": false,
+      "actions": [
+        {
+          "id": "mapButton",
+          "hidden": false,
+          "rect": {
+            "x": 12,
+            "y": 12,
+            "right": 81.5,
+            "bottom": 56,
+            "width": 69.5,
+            "height": 44
+          }
+        },
+        {
+          "id": "guidePing",
+          "hidden": false,
+          "rect": {
+            "x": 87.5,
+            "y": 12,
+            "right": 157,
+            "bottom": 56,
+            "width": 69.5,
+            "height": 44
+          }
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "hidden": false,
+          "rect": {
+            "x": 163,
+            "y": 12,
+            "right": 232.5,
+            "bottom": 56,
+            "width": 69.5,
+            "height": 44
+          }
+        },
+        {
+          "id": "pause",
+          "hidden": false,
+          "rect": {
+            "x": 238.5,
+            "y": 12,
+            "right": 308,
+            "bottom": 56,
+            "width": 69.5,
+            "height": 44
+          }
+        }
+      ],
+      "essentials": [
+        {
+          "id": "trackedTitle",
+          "display": "block"
+        },
+        {
+          "id": "trackedAction",
+          "display": "block"
+        },
+        {
+          "id": "cooldown",
+          "display": "block"
+        },
+        {
+          "id": "classMeter",
+          "display": "block"
+        }
+      ],
+      "hp": "150/150 PV",
+      "presentation": "detailed"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "plate": {
+        "x": 12,
+        "y": 64,
+        "right": 378,
+        "bottom": 245.1875,
+        "width": 366,
+        "height": 181.1875
+      },
+      "bar": {
+        "x": 12,
+        "y": 12,
+        "right": 378,
+        "bottom": 56,
+        "width": 366,
+        "height": 44
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "overflow": false,
+      "actions": [
+        {
+          "id": "mapButton",
+          "hidden": false,
+          "rect": {
+            "x": 12,
+            "y": 12,
+            "right": 99,
+            "bottom": 56,
+            "width": 87,
+            "height": 44
+          }
+        },
+        {
+          "id": "guidePing",
+          "hidden": false,
+          "rect": {
+            "x": 105,
+            "y": 12,
+            "right": 192,
+            "bottom": 56,
+            "width": 87,
+            "height": 44
+          }
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "hidden": false,
+          "rect": {
+            "x": 198,
+            "y": 12,
+            "right": 285,
+            "bottom": 56,
+            "width": 87,
+            "height": 44
+          }
+        },
+        {
+          "id": "pause",
+          "hidden": false,
+          "rect": {
+            "x": 291,
+            "y": 12,
+            "right": 378,
+            "bottom": 56,
+            "width": 87,
+            "height": 44
+          }
+        }
+      ],
+      "essentials": [
+        {
+          "id": "trackedTitle",
+          "display": "block"
+        },
+        {
+          "id": "trackedAction",
+          "display": "block"
+        },
+        {
+          "id": "cooldown",
+          "display": "block"
+        },
+        {
+          "id": "classMeter",
+          "display": "block"
+        }
+      ],
+      "hp": "150/150 PV",
+      "presentation": "immersive"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "plate": {
+        "x": 12,
+        "y": 64,
+        "right": 378,
+        "bottom": 388.578125,
+        "width": 366,
+        "height": 324.578125
+      },
+      "bar": {
+        "x": 12,
+        "y": 12,
+        "right": 378,
+        "bottom": 56,
+        "width": 366,
+        "height": 44
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "overflow": false,
+      "actions": [
+        {
+          "id": "mapButton",
+          "hidden": false,
+          "rect": {
+            "x": 12,
+            "y": 12,
+            "right": 99,
+            "bottom": 56,
+            "width": 87,
+            "height": 44
+          }
+        },
+        {
+          "id": "guidePing",
+          "hidden": false,
+          "rect": {
+            "x": 105,
+            "y": 12,
+            "right": 192,
+            "bottom": 56,
+            "width": 87,
+            "height": 44
+          }
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "hidden": false,
+          "rect": {
+            "x": 198,
+            "y": 12,
+            "right": 285,
+            "bottom": 56,
+            "width": 87,
+            "height": 44
+          }
+        },
+        {
+          "id": "pause",
+          "hidden": false,
+          "rect": {
+            "x": 291,
+            "y": 12,
+            "right": 378,
+            "bottom": 56,
+            "width": 87,
+            "height": 44
+          }
+        }
+      ],
+      "essentials": [
+        {
+          "id": "trackedTitle",
+          "display": "block"
+        },
+        {
+          "id": "trackedAction",
+          "display": "block"
+        },
+        {
+          "id": "cooldown",
+          "display": "block"
+        },
+        {
+          "id": "classMeter",
+          "display": "block"
+        }
+      ],
+      "hp": "150/150 PV",
+      "presentation": "detailed"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "mobile": true,
+      "plate": {
+        "x": 12,
+        "y": 12,
+        "right": 302,
+        "bottom": 190,
+        "width": 290,
+        "height": 178
+      },
+      "bar": {
+        "x": 604.75,
+        "y": 12,
+        "right": 832,
+        "bottom": 56,
+        "width": 227.25,
+        "height": 44
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "overflow": false,
+      "actions": [
+        {
+          "id": "mapButton",
+          "hidden": false,
+          "rect": {
+            "x": 604.75,
+            "y": 12,
+            "right": 653.125,
+            "bottom": 56,
+            "width": 48.375,
+            "height": 44
+          }
+        },
+        {
+          "id": "guidePing",
+          "hidden": false,
+          "rect": {
+            "x": 659.125,
+            "y": 12,
+            "right": 717,
+            "bottom": 56,
+            "width": 57.875,
+            "height": 44
+          }
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "hidden": false,
+          "rect": {
+            "x": 723,
+            "y": 12,
+            "right": 774.0625,
+            "bottom": 56,
+            "width": 51.0625,
+            "height": 44
+          }
+        },
+        {
+          "id": "pause",
+          "hidden": false,
+          "rect": {
+            "x": 780.0625,
+            "y": 12,
+            "right": 832,
+            "bottom": 56,
+            "width": 51.9375,
+            "height": 44
+          }
+        }
+      ],
+      "essentials": [
+        {
+          "id": "trackedTitle",
+          "display": "block"
+        },
+        {
+          "id": "trackedAction",
+          "display": "block"
+        },
+        {
+          "id": "cooldown",
+          "display": "block"
+        },
+        {
+          "id": "classMeter",
+          "display": "block"
+        }
+      ],
+      "hp": "150/150 PV",
+      "presentation": "immersive"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "mobile": true,
+      "plate": {
+        "x": 12,
+        "y": 12,
+        "right": 302,
+        "bottom": 311,
+        "width": 290,
+        "height": 299
+      },
+      "bar": {
+        "x": 604.75,
+        "y": 12,
+        "right": 832,
+        "bottom": 56,
+        "width": 227.25,
+        "height": 44
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "overflow": false,
+      "actions": [
+        {
+          "id": "mapButton",
+          "hidden": false,
+          "rect": {
+            "x": 604.75,
+            "y": 12,
+            "right": 653.125,
+            "bottom": 56,
+            "width": 48.375,
+            "height": 44
+          }
+        },
+        {
+          "id": "guidePing",
+          "hidden": false,
+          "rect": {
+            "x": 659.125,
+            "y": 12,
+            "right": 717,
+            "bottom": 56,
+            "width": 57.875,
+            "height": 44
+          }
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "hidden": false,
+          "rect": {
+            "x": 723,
+            "y": 12,
+            "right": 774.0625,
+            "bottom": 56,
+            "width": 51.0625,
+            "height": 44
+          }
+        },
+        {
+          "id": "pause",
+          "hidden": false,
+          "rect": {
+            "x": 780.0625,
+            "y": 12,
+            "right": 832,
+            "bottom": 56,
+            "width": 51.9375,
+            "height": 44
+          }
+        }
+      ],
+      "essentials": [
+        {
+          "id": "trackedTitle",
+          "display": "block"
+        },
+        {
+          "id": "trackedAction",
+          "display": "block"
+        },
+        {
+          "id": "cooldown",
+          "display": "block"
+        },
+        {
+          "id": "classMeter",
+          "display": "block"
+        }
+      ],
+      "hp": "150/150 PV",
+      "presentation": "detailed"
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "mobile": true,
+      "plate": {
+        "x": 12,
+        "y": 12,
+        "right": 338,
+        "bottom": 198.390625,
+        "width": 326,
+        "height": 186.390625
+      },
+      "bar": {
+        "x": 759.125,
+        "y": 12,
+        "right": 1012,
+        "bottom": 56,
+        "width": 252.875,
+        "height": 44
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "overflow": false,
+      "actions": [
+        {
+          "id": "mapButton",
+          "hidden": false,
+          "rect": {
+            "x": 759.125,
+            "y": 12,
+            "right": 815.125,
+            "bottom": 56,
+            "width": 56,
+            "height": 44
+          }
+        },
+        {
+          "id": "guidePing",
+          "hidden": false,
+          "rect": {
+            "x": 821.125,
+            "y": 12,
+            "right": 885,
+            "bottom": 56,
+            "width": 63.875,
+            "height": 44
+          }
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "hidden": false,
+          "rect": {
+            "x": 891,
+            "y": 12,
+            "right": 948.0625,
+            "bottom": 56,
+            "width": 57.0625,
+            "height": 44
+          }
+        },
+        {
+          "id": "pause",
+          "hidden": false,
+          "rect": {
+            "x": 954.0625,
+            "y": 12,
+            "right": 1012,
+            "bottom": 56,
+            "width": 57.9375,
+            "height": 44
+          }
+        }
+      ],
+      "essentials": [
+        {
+          "id": "trackedTitle",
+          "display": "block"
+        },
+        {
+          "id": "trackedAction",
+          "display": "block"
+        },
+        {
+          "id": "cooldown",
+          "display": "block"
+        },
+        {
+          "id": "classMeter",
+          "display": "block"
+        }
+      ],
+      "hp": "150/150 PV",
+      "presentation": "immersive"
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "mobile": true,
+      "plate": {
+        "x": 12,
+        "y": 12,
+        "right": 338,
+        "bottom": 341.78125,
+        "width": 326,
+        "height": 329.78125
+      },
+      "bar": {
+        "x": 759.125,
+        "y": 12,
+        "right": 1012,
+        "bottom": 56,
+        "width": 252.875,
+        "height": 44
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "overflow": false,
+      "actions": [
+        {
+          "id": "mapButton",
+          "hidden": false,
+          "rect": {
+            "x": 759.125,
+            "y": 12,
+            "right": 815.125,
+            "bottom": 56,
+            "width": 56,
+            "height": 44
+          }
+        },
+        {
+          "id": "guidePing",
+          "hidden": false,
+          "rect": {
+            "x": 821.125,
+            "y": 12,
+            "right": 885,
+            "bottom": 56,
+            "width": 63.875,
+            "height": 44
+          }
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "hidden": false,
+          "rect": {
+            "x": 891,
+            "y": 12,
+            "right": 948.0625,
+            "bottom": 56,
+            "width": 57.0625,
+            "height": 44
+          }
+        },
+        {
+          "id": "pause",
+          "hidden": false,
+          "rect": {
+            "x": 954.0625,
+            "y": 12,
+            "right": 1012,
+            "bottom": 56,
+            "width": 57.9375,
+            "height": 44
+          }
+        }
+      ],
+      "essentials": [
+        {
+          "id": "trackedTitle",
+          "display": "block"
+        },
+        {
+          "id": "trackedAction",
+          "display": "block"
+        },
+        {
+          "id": "cooldown",
+          "display": "block"
+        },
+        {
+          "id": "classMeter",
+          "display": "block"
+        }
+      ],
+      "hp": "150/150 PV",
+      "presentation": "detailed"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "mobile": true,
+      "plate": {
+        "x": 12,
+        "y": 12,
+        "right": 338,
+        "bottom": 198.390625,
+        "width": 326,
+        "height": 186.390625
+      },
+      "bar": {
+        "x": 1101.125,
+        "y": 12,
+        "right": 1354,
+        "bottom": 56,
+        "width": 252.875,
+        "height": 44
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "overflow": false,
+      "actions": [
+        {
+          "id": "mapButton",
+          "hidden": false,
+          "rect": {
+            "x": 1101.125,
+            "y": 12,
+            "right": 1157.125,
+            "bottom": 56,
+            "width": 56,
+            "height": 44
+          }
+        },
+        {
+          "id": "guidePing",
+          "hidden": false,
+          "rect": {
+            "x": 1163.125,
+            "y": 12,
+            "right": 1227,
+            "bottom": 56,
+            "width": 63.875,
+            "height": 44
+          }
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "hidden": false,
+          "rect": {
+            "x": 1233,
+            "y": 12,
+            "right": 1290.0625,
+            "bottom": 56,
+            "width": 57.0625,
+            "height": 44
+          }
+        },
+        {
+          "id": "pause",
+          "hidden": false,
+          "rect": {
+            "x": 1296.0625,
+            "y": 12,
+            "right": 1354,
+            "bottom": 56,
+            "width": 57.9375,
+            "height": 44
+          }
+        }
+      ],
+      "essentials": [
+        {
+          "id": "trackedTitle",
+          "display": "block"
+        },
+        {
+          "id": "trackedAction",
+          "display": "block"
+        },
+        {
+          "id": "cooldown",
+          "display": "block"
+        },
+        {
+          "id": "classMeter",
+          "display": "block"
+        }
+      ],
+      "hp": "150/150 PV",
+      "presentation": "immersive"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "mobile": true,
+      "plate": {
+        "x": 12,
+        "y": 12,
+        "right": 338,
+        "bottom": 341.78125,
+        "width": 326,
+        "height": 329.78125
+      },
+      "bar": {
+        "x": 1101.125,
+        "y": 12,
+        "right": 1354,
+        "bottom": 56,
+        "width": 252.875,
+        "height": 44
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "overflow": false,
+      "actions": [
+        {
+          "id": "mapButton",
+          "hidden": false,
+          "rect": {
+            "x": 1101.125,
+            "y": 12,
+            "right": 1157.125,
+            "bottom": 56,
+            "width": 56,
+            "height": 44
+          }
+        },
+        {
+          "id": "guidePing",
+          "hidden": false,
+          "rect": {
+            "x": 1163.125,
+            "y": 12,
+            "right": 1227,
+            "bottom": 56,
+            "width": 63.875,
+            "height": 44
+          }
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "hidden": false,
+          "rect": {
+            "x": 1233,
+            "y": 12,
+            "right": 1290.0625,
+            "bottom": 56,
+            "width": 57.0625,
+            "height": 44
+          }
+        },
+        {
+          "id": "pause",
+          "hidden": false,
+          "rect": {
+            "x": 1296.0625,
+            "y": 12,
+            "right": 1354,
+            "bottom": 56,
+            "width": 57.9375,
+            "height": 44
+          }
+        }
+      ],
+      "essentials": [
+        {
+          "id": "trackedTitle",
+          "display": "block"
+        },
+        {
+          "id": "trackedAction",
+          "display": "block"
+        },
+        {
+          "id": "cooldown",
+          "display": "block"
+        },
+        {
+          "id": "classMeter",
+          "display": "block"
+        }
+      ],
+      "hp": "150/150 PV",
+      "presentation": "detailed"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mobile": true,
+      "plate": {
+        "x": 12,
+        "y": 12,
+        "right": 338,
+        "bottom": 198.390625,
+        "width": 326,
+        "height": 186.390625
+      },
+      "bar": {
+        "x": 1655.125,
+        "y": 12,
+        "right": 1908,
+        "bottom": 56,
+        "width": 252.875,
+        "height": 44
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "overflow": false,
+      "actions": [
+        {
+          "id": "mapButton",
+          "hidden": false,
+          "rect": {
+            "x": 1655.125,
+            "y": 12,
+            "right": 1711.125,
+            "bottom": 56,
+            "width": 56,
+            "height": 44
+          }
+        },
+        {
+          "id": "guidePing",
+          "hidden": false,
+          "rect": {
+            "x": 1717.125,
+            "y": 12,
+            "right": 1781,
+            "bottom": 56,
+            "width": 63.875,
+            "height": 44
+          }
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "hidden": false,
+          "rect": {
+            "x": 1787,
+            "y": 12,
+            "right": 1844.0625,
+            "bottom": 56,
+            "width": 57.0625,
+            "height": 44
+          }
+        },
+        {
+          "id": "pause",
+          "hidden": false,
+          "rect": {
+            "x": 1850.0625,
+            "y": 12,
+            "right": 1908,
+            "bottom": 56,
+            "width": 57.9375,
+            "height": 44
+          }
+        }
+      ],
+      "essentials": [
+        {
+          "id": "trackedTitle",
+          "display": "block"
+        },
+        {
+          "id": "trackedAction",
+          "display": "block"
+        },
+        {
+          "id": "cooldown",
+          "display": "block"
+        },
+        {
+          "id": "classMeter",
+          "display": "block"
+        }
+      ],
+      "hp": "150/150 PV",
+      "presentation": "immersive"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mobile": true,
+      "plate": {
+        "x": 12,
+        "y": 12,
+        "right": 338,
+        "bottom": 341.78125,
+        "width": 326,
+        "height": 329.78125
+      },
+      "bar": {
+        "x": 1655.125,
+        "y": 12,
+        "right": 1908,
+        "bottom": 56,
+        "width": 252.875,
+        "height": 44
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "overflow": false,
+      "actions": [
+        {
+          "id": "mapButton",
+          "hidden": false,
+          "rect": {
+            "x": 1655.125,
+            "y": 12,
+            "right": 1711.125,
+            "bottom": 56,
+            "width": 56,
+            "height": 44
+          }
+        },
+        {
+          "id": "guidePing",
+          "hidden": false,
+          "rect": {
+            "x": 1717.125,
+            "y": 12,
+            "right": 1781,
+            "bottom": 56,
+            "width": 63.875,
+            "height": 44
+          }
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "hidden": false,
+          "rect": {
+            "x": 1787,
+            "y": 12,
+            "right": 1844.0625,
+            "bottom": 56,
+            "width": 57.0625,
+            "height": 44
+          }
+        },
+        {
+          "id": "pause",
+          "hidden": false,
+          "rect": {
+            "x": 1850.0625,
+            "y": 12,
+            "right": 1908,
+            "bottom": 56,
+            "width": 57.9375,
+            "height": 44
+          }
+        }
+      ],
+      "essentials": [
+        {
+          "id": "trackedTitle",
+          "display": "block"
+        },
+        {
+          "id": "trackedAction",
+          "display": "block"
+        },
+        {
+          "id": "cooldown",
+          "display": "block"
+        },
+        {
+          "id": "classMeter",
+          "display": "block"
+        }
+      ],
+      "hp": "150/150 PV",
+      "presentation": "detailed"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "mobile": true,
+      "plate": {
+        "x": 12,
+        "y": 64,
+        "right": 308,
+        "bottom": 245.1875,
+        "width": 296,
+        "height": 181.1875
+      },
+      "bar": {
+        "x": 12,
+        "y": 12,
+        "right": 308,
+        "bottom": 56,
+        "width": 296,
+        "height": 44
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "overflow": false,
+      "actions": [
+        {
+          "id": "mapButton",
+          "hidden": false,
+          "rect": {
+            "x": 12,
+            "y": 12,
+            "right": 81.5,
+            "bottom": 56,
+            "width": 69.5,
+            "height": 44
+          }
+        },
+        {
+          "id": "guidePing",
+          "hidden": false,
+          "rect": {
+            "x": 87.5,
+            "y": 12,
+            "right": 157,
+            "bottom": 56,
+            "width": 69.5,
+            "height": 44
+          }
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "hidden": false,
+          "rect": {
+            "x": 163,
+            "y": 12,
+            "right": 232.5,
+            "bottom": 56,
+            "width": 69.5,
+            "height": 44
+          }
+        },
+        {
+          "id": "pause",
+          "hidden": false,
+          "rect": {
+            "x": 238.5,
+            "y": 12,
+            "right": 308,
+            "bottom": 56,
+            "width": 69.5,
+            "height": 44
+          }
+        }
+      ],
+      "essentials": [
+        {
+          "id": "trackedTitle",
+          "display": "block"
+        },
+        {
+          "id": "trackedAction",
+          "display": "block"
+        },
+        {
+          "id": "cooldown",
+          "display": "block"
+        },
+        {
+          "id": "classMeter",
+          "display": "block"
+        }
+      ],
+      "hp": "150/150 PV",
+      "presentation": "immersive"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "mobile": true,
+      "plate": {
+        "x": 12,
+        "y": 64,
+        "right": 308,
+        "bottom": 388.578125,
+        "width": 296,
+        "height": 324.578125
+      },
+      "bar": {
+        "x": 12,
+        "y": 12,
+        "right": 308,
+        "bottom": 56,
+        "width": 296,
+        "height": 44
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "overflow": false,
+      "actions": [
+        {
+          "id": "mapButton",
+          "hidden": false,
+          "rect": {
+            "x": 12,
+            "y": 12,
+            "right": 81.5,
+            "bottom": 56,
+            "width": 69.5,
+            "height": 44
+          }
+        },
+        {
+          "id": "guidePing",
+          "hidden": false,
+          "rect": {
+            "x": 87.5,
+            "y": 12,
+            "right": 157,
+            "bottom": 56,
+            "width": 69.5,
+            "height": 44
+          }
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "hidden": false,
+          "rect": {
+            "x": 163,
+            "y": 12,
+            "right": 232.5,
+            "bottom": 56,
+            "width": 69.5,
+            "height": 44
+          }
+        },
+        {
+          "id": "pause",
+          "hidden": false,
+          "rect": {
+            "x": 238.5,
+            "y": 12,
+            "right": 308,
+            "bottom": 56,
+            "width": 69.5,
+            "height": 44
+          }
+        }
+      ],
+      "essentials": [
+        {
+          "id": "trackedTitle",
+          "display": "block"
+        },
+        {
+          "id": "trackedAction",
+          "display": "block"
+        },
+        {
+          "id": "cooldown",
+          "display": "block"
+        },
+        {
+          "id": "classMeter",
+          "display": "block"
+        }
+      ],
+      "hp": "150/150 PV",
+      "presentation": "detailed"
+    }
+  ],
+  "audio": {
+    "materials": [
+      {
+        "kind": "ceramic",
+        "peak": 0.017117653042078018,
+        "crossings": 7825,
+        "energy": [
+          0.00026774954828652183,
+          0.04322751034115162
+        ],
+        "atStart": 1,
+        "created": 1,
+        "disposed": 1,
+        "remaining": 0,
+        "dropped": 0,
+        "unchanged": true
+      },
+      {
+        "kind": "metal",
+        "peak": 0.011255383491516113,
+        "crossings": 6047,
+        "energy": [
+          9.62226810165438e-05,
+          0.015534916590554275
+        ],
+        "atStart": 1,
+        "created": 1,
+        "disposed": 1,
+        "remaining": 0,
+        "dropped": 0,
+        "unchanged": true
+      },
+      {
+        "kind": "stone",
+        "peak": 0.005108703393489122,
+        "crossings": 291,
+        "energy": [
+          2.8042238883943287e-05,
+          0.004527350902006863
+        ],
+        "atStart": 1,
+        "created": 1,
+        "disposed": 1,
+        "remaining": 0,
+        "dropped": 0,
+        "unchanged": true
+      },
+      {
+        "kind": "cloth",
+        "peak": 0.003162454580888152,
+        "crossings": 667,
+        "energy": [
+          4.2272687546167155e-06,
+          0.0006824822063096289
+        ],
+        "atStart": 1,
+        "created": 1,
+        "disposed": 1,
+        "remaining": 0,
+        "dropped": 0,
+        "unchanged": true
+      },
+      {
+        "kind": "void",
+        "peak": 0.002615027828142047,
+        "crossings": 1276,
+        "energy": [
+          5.880046529925558e-06,
+          0.0009493191353812155
+        ],
+        "atStart": 1,
+        "created": 1,
+        "disposed": 1,
+        "remaining": 0,
+        "dropped": 0,
+        "unchanged": true
+      },
+      {
+        "kind": "guard",
+        "peak": 0.011292370036244392,
+        "crossings": 5105,
+        "energy": [
+          7.139160668908715e-05,
+          0.011526000448692128
+        ],
+        "atStart": 1,
+        "created": 1,
+        "disposed": 1,
+        "remaining": 0,
+        "dropped": 0,
+        "unchanged": true
+      }
+    ],
+    "dense": {
+      "kind": "metal",
+      "peak": 0.18006108701229095,
+      "crossings": 6047,
+      "energy": [
+        0.024613206834373496,
+        3.9737421256251872
+      ],
+      "atStart": 16,
+      "created": 16,
+      "disposed": 16,
+      "remaining": 0,
+      "dropped": 84,
+      "unchanged": true
+    },
+    "guard": {
+      "kind": "guard",
+      "peak": 0.011292370036244392,
+      "crossings": 5087,
+      "energy": [
+        7.139160668810008e-05,
+        0.011526000448532765
+      ],
+      "atStart": 1,
+      "created": 1,
+      "disposed": 1,
+      "remaining": 0,
+      "dropped": 0,
+      "unchanged": true
+    },
+    "mute": {
+      "kind": null,
+      "peak": 0,
+      "crossings": 0,
+      "energy": [
+        0,
+        0
+      ],
+      "atStart": 0,
+      "created": 0,
+      "disposed": 0,
+      "remaining": 0,
+      "dropped": 0,
+      "unchanged": true
+    },
+    "scope": "PCM/CPU only, not physical listening"
+  },
+  "publication_allowlist_cpu": true,
+  "native_rtc": "SKIP: managed browser policy blocks local ICE; in-memory game synchronization only",
+  "package": {
+    "passed": true,
+    "two_identical_builds": true,
+    "standalone_loaded_without_glb_requests": true,
+    "old_archives_unchanged": true,
+    "workflow_and_editable_sources_included": true
+  },
+  "staged_public_artifact": {
+    "bytes": 370804741,
+    "files": 219,
+    "scope": "Public site plus unchanged historical HTML; editable sources and all ZIPs stay in GitHub"
+  }
+}

@@ -2,9 +2,9 @@
 
 ## Exigence globale confirmée
 
-L’utilisateur demande explicitement de pousser **le jeu entier aussi près que possible de la qualité des meilleurs jeux AAA**, dans notre univers. Cette cible de production concerne tous les héros, ennemis, mouvements, combats, niveaux, décors, lumières et ombres, récit, mise en scène, musiques, effets sonores, interface, physique et performances PC/téléphone. Elle ne se limite pas à la Lame ou à une séquence de démonstration. Ne pas présenter cette qualité comme déjà atteinte.
+**Clarification de l’utilisateur du 30 novembre 2026 : « on doit pas être proche d’un triple A, on doit être au même niveau sur tous les aspects ».** La cible est donc la parité de qualité avec les meilleurs jeux AAA pour **le jeu entier**, dans notre univers. Elle concerne tous les héros, ennemis, mouvements, combats, niveaux, décors, lumières et ombres, récit, mise en scène, musiques, effets sonores, interface, physique et performances PC/téléphone. Elle ne se limite pas à la Lame ou à une séquence de démonstration. Cette exigence ne prouve pas qu’elle est atteinte et ne garantit pas une équivalence automatique.
 
-Lire [l’exigence durable](design/EXIGENCE-QUALITE.md) et l’appliquer aux travaux suivants. Une séquence de référence sert à établir puis étendre une méthode ; elle ne réduit pas le périmètre final du jeu.
+Lire [l’exigence durable](design/EXIGENCE-QUALITE.md) et les [critères d’acceptation](design/ACCEPTATION-AAA.md), puis les appliquer aux travaux suivants. Une séquence de référence sert à établir puis étendre une méthode ; elle ne réduit pas le périmètre final du jeu. La 1.8 et les livraisons suivantes restent des candidates à cette exigence tant que les preuves et revues correspondantes manquent ; un numéro de version ne termine aucun travail.
 
 ## Reprise et continuité
 
@@ -16,11 +16,11 @@ Lire [l’exigence durable](design/EXIGENCE-QUALITE.md) et l’appliquer aux tra
 ## Choix à préserver
 
 - Jeu par lien dans le navigateur sur PC et téléphone ; pas de migration de moteur imposée.
-- Sans serveur cloud ni appel API pour le jeu ou les bots. Nouvelle demande confirmée : conserver l’aventure solo et ajouter des duels contre une IA tactique locale ainsi qu’entre navigateurs du même réseau, y compris téléphone ↔ téléphone sans PC. WebRTC direct avec appairage manuel ; ne pas réintroduire les anciens modes inutiles. Les archives restent intactes.
+- Aventure solo et bots utilisables hors ligne, sans serveur cloud ni appel API. Conserver les duels contre une IA tactique locale ainsi que le LAN WebRTC direct expérimental avec appairage manuel entre navigateurs du même réseau, y compris téléphone ↔ téléphone sans PC. Son fonctionnement natif reste à démontrer ; ne pas réintroduire les anciens modes inutiles. Les archives restent intactes.
 - Détails visuels privilégiés avec réglage Léger. Une baisse de qualité doit préserver les informations, les contacts et les règles nécessaires pour jouer.
 - Trois chapitres, dix héros disponibles au départ et un héros secret ; profils locaux, export/import, anciennes reprises et archives à conserver.
 - Étendre explicitement le niveau de fabrication et de jouabilité de la Lame aux dix autres personnages, avec identité visuelle, gestuelle et pouvoirs propres.
-- Direction de la Lame déjà approuvée. Univers noir/ambre, monumental et drapé ; les références artistiques guident une production originale, sans prétendre reproduire leur qualité à ce stade.
+- Direction de la Lame déjà approuvée. Univers noir/ambre, monumental et drapé ; les références artistiques guident une production originale. Leur niveau de qualité est la cible, sans le déclarer acquis à ce stade.
 
 ## Production et preuves
 
@@ -30,5 +30,6 @@ Lire [l’exigence durable](design/EXIGENCE-QUALITE.md) et l’appliquer aux tra
 - Exécuter les régressions appropriées au changement. Les tests GPU sont séquentiels dans cet environnement. Un test réussi ne valide ni l’esthétique, ni le plaisir, ni la durée humaine d’un niveau.
 - Mesurer la cadence et les ressources sur un PC et un téléphone identifiés avant de revendiquer une performance matérielle. Un navigateur simulé ou WebGL logiciel ne prouve pas les performances d’un iPhone.
 - Mettre à jour le suivi avec les axes et contenus couverts, les preuves réelles, les limites et le prochain travail. Garder la cible de qualité sur l’ensemble du jeu, y compris les héros, familles ennemies et zones encore provisoires.
+- Évaluer chaque domaine selon les critères d’acceptation, avec jeu réel à vitesse normale, revue artistique, essais humains et mesures sur appareils identifiés. Ne pas inventer de score AAA, de pourcentage de parité ou de performance matérielle non mesurée.
 
 Le skill `design/skills/quality-pass/SKILL.md` est une procédure locale réutilisable. Sa présence ne crée pas de connecteur cloud et ne forme pas le modèle.

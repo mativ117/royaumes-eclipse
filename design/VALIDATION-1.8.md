@@ -24,3 +24,7 @@ Le test du paquet passe : deux constructions identiques, manifeste de chaque fic
 Cible AAA ouverte, familles/boss et animations complètes encore à produire, géographie plane et présentation narrative à approfondir. Les PCM ne remplacent pas l’écoute ; les captures ne mesurent pas les FPS. Synchronisation LAN testée en mémoire, connexion native et téléphones non validés. Les sources et binaires des quatorze acteurs restent inchangés : la compatibilité d’encodage corrige leur lecture, pas la précision déjà perdue de certains atlas 8 bits.
 
 Le paquet courant conserve les médias de revue historiques. Son plafond interne est de 101 000 000 octets, avec marge sous la limite GitHub de 100 Mio (104 857 600 octets) ; il ne faut pas confondre Mo décimaux et Mio. Les anciennes archives ne sont pas réécrites.
+
+## Publication du 30 novembre
+
+Code et workflow envoyés. Le contrôle strict des fichiers publics a passé HTML, modèles et médias, puis échoué sur `publication.json` (404) à cause du déploiement legacy concurrent. La migration allégée n’est donc pas validée. Le refus API de configuration (403) impose une action de l’administrateur ; le suivi et `PUBLICATION-1.8.json` distinguent cette étape des contrôles du jeu.

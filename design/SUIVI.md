@@ -1,3 +1,9 @@
+# Clarification du 30 novembre 2026
+
+La cible demandée est le même niveau de qualité que les meilleurs jeux AAA dans tous les aspects du jeu entier. La proximité seule n’est plus un critère d’acceptation. Les [critères](ACCEPTATION-AAA.md) doivent être appliqués à tous les contenus ; aucun score artificiel ou succès technique ne certifie cette parité.
+
+La 1.8 (`aa1efba`) est envoyée sur main ; le workflow `Publish game` a réussi. Pages reste toutefois configuré en mode legacy main/racine : son déploiement concurrent a également réussi et le manifeste du site allégé est absent (404). La modification de configuration par la connexion a été refusée en 403. Le passage de Source à GitHub Actions doit être effectué par l’administrateur avant de valider la migration. Les contrôles publics d’aventure, atelier et duel sont consignés dans le relevé de publication ; aucun résultat réseau natif ou matériel n’est déduit de ces contrôles.
+
 # Suivi courant — candidate 1.8-rc1
 
 Reprise du 29 novembre 2026 après interruption de quota : douze suites de clôture, les contrôles ciblés et le paquet déterministe passent ; publication distante en cours. La 1.7 reste la dernière livraison vérifiée tant que le nouveau relevé n’est pas ajouté. Le [relevé de validation](VALIDATION-1.8.md) et l’[audit du jeu entier](AUDIT-QUALITE-1.8.md) distinguent code, contrôles et travail artistique/matériel restant.

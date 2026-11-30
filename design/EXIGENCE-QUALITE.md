@@ -1,6 +1,6 @@
-# Exigence durable — viser la qualité des meilleurs jeux sur l’ensemble du jeu
+# Exigence durable — parité de qualité AAA sur l’ensemble du jeu
 
-**Priorité explicitement confirmée par l’utilisateur le 17 novembre 2026 : pousser le jeu entier aussi près que possible de la qualité des meilleurs jeux AAA, dans notre univers.** Cette demande guide la production à venir et les arbitrages de chaque passe. Elle ne constitue ni une description du rendu actuel, ni une promesse commerciale, ni une qualité acquise par la réussite des tests.
+**Clarification explicite de l’utilisateur le 30 novembre 2026 : « on doit pas être proche d’un triple A, on doit être au même niveau sur tous les aspects ».** Elle précise l’exigence exprimée le 17 novembre : la cible est désormais formulée comme une **parité de qualité avec les meilleurs jeux AAA sur tous les aspects du jeu**, dans notre univers. Une simple proximité ne constitue pas le critère d’acceptation. Cette demande guide la production et les arbitrages ; elle ne décrit pas l’état actuel, ne garantit pas une équivalence automatique et n’est pas satisfaite par la seule réussite des tests.
 
 La cible porte sur la cohérence de l’expérience complète : ce que le joueur voit, entend, comprend et ressent lorsqu’il explore, choisit, se déplace et combat. Une scène spectaculaire isolée ne suffit pas si les autres personnages, zones ou systèmes restent sommaires. La Lame et Fauche-Cendre sont des premières références de travail ; elles n’épuisent pas le périmètre final.
 
@@ -23,11 +23,11 @@ La cible porte sur la cohérence de l’expérience complète : ce que le joueur
 
 ## Décisions produit conservées
 
-Le jeu reste accessible par lien, dans le navigateur, sur PC et téléphone. Le choix sans serveur est conservé. Le périmètre courant conserve l’aventure solo, les duels contre une IA tactique locale et le module LAN direct demandé ensuite, y compris téléphone ↔ téléphone sans PC obligatoire. Le transfert natif du LAN reste à éprouver. Les anciens modes inutiles restent dans les archives. Les créatures et boss conservent leur IA locale, sans service connecté.
+Le jeu reste accessible par lien, dans le navigateur, sur PC et téléphone. L’aventure solo, les bots, les créatures et les boss restent utilisables hors ligne, sans serveur cloud ni appel API. Le périmètre courant conserve aussi le module LAN WebRTC direct expérimental avec appairage manuel, y compris téléphone ↔ téléphone sans PC obligatoire. Le transfert natif du LAN reste à éprouver. Les anciens modes inutiles restent dans les archives.
 
 Les détails visuels sont privilégiés avec un réglage Léger. Les trois chapitres, les dix héros disponibles dès le début, le onzième personnage secret, les profils locaux, l’export/import, les anciennes reprises et l’historique restent à préserver. La direction de la Lame déjà approuvée est une base de production ; elle ne demande pas une nouvelle validation pour chaque correction déjà autorisée.
 
-La direction artistique reste originale : noir et ambre, espaces monumentaux, silhouettes et tissus, avec les références transmises par l’utilisateur. Le rapprochement avec les jeux de référence concerne l’exigence de fabrication et de sensation ; il ne justifie pas d’en copier les ressources.
+La direction artistique reste originale : noir et ambre, espaces monumentaux, silhouettes et tissus, avec les références transmises par l’utilisateur. La parité recherchée avec les jeux de référence concerne la qualité de fabrication et de sensation ; elle ne justifie pas d’en copier les ressources. Ces contraintes produit restent applicables à la cible ; elles ne permettent ni d’en réduire silencieusement le niveau, ni d’affirmer qu’il est déjà atteint.
 
 ## Méthode pour atteindre cette cible
 
@@ -51,6 +51,8 @@ Chaque livraison doit permettre de répondre aux questions suivantes :
 
 Le suivi doit garder une couverture explicite : tous les héros et le secret, toutes les familles ennemies et boss, les trois chapitres et leurs zones, les gestes et contacts, la présentation du récit, l’audio, l’interface, la physique et les deux qualités graphiques. Un axe peut avoir des éléments appliqués tout en restant à revoir ailleurs. « Testé » ne signifie pas « fini ».
 
+Appliquer les [critères d’acceptation AAA](ACCEPTATION-AAA.md) à cette couverture. Chaque conclusion doit être reliée à une référence pertinente, une séquence réelle à vitesse normale et la revue adaptée : artistique, humaine ou technique sur appareil identifié. Aucun score AAA inventé, pourcentage arbitraire de parité ou résultat matériel non mesuré ne peut remplacer ces preuves. Un domaine réussi ne compense pas un domaine insuffisant.
+
 Les captures du moteur, séquences à 1×, provenance des ressources et résultats de tests constituent les preuves techniques du travail. La cadence doit être relevée sur des appareils physiques identifiés, avec p50/p95/p99, durée, résolution et réglage ; les cibles à établir et les compromis appartiennent au référentiel, pas à un label AAA. L’esthétique, le plaisir et la compréhension doivent aussi être évalués en partie humaine.
 
 Une augmentation de particules, de polygones, de taille des textures ou de quantité d’assets n’est pas un progrès suffisant en soi. La priorité reste la cohérence, la lisibilité, la jouabilité et la sensation d’un jeu abouti sur son ensemble.
@@ -60,6 +62,7 @@ Une augmentation de particules, de polygones, de taille des textures ou de quant
 - [AGENTS.md](../AGENTS.md) : consigne d’entrée pour les agents travaillant dans le dépôt.
 - [Suivi du projet](SUIVI.md) et matrice de la livraison courante : état et couverture du contenu ; la matrice 1.4 reste un relevé de cette étape, pas la définition du périmètre final.
 - [Référentiel qualité](REFERENTIEL-QUALITE.md) : sources, constats, critères de revue, mesures et limites.
+- [Acceptation AAA](ACCEPTATION-AAA.md) : critères et preuves nécessaires pour évaluer la parité sur tout le contenu.
 - [Workflow](WORKFLOW-QUALITE.md) et [skill local](skills/quality-pass/SKILL.md) : procédure réutilisable de recherche, production, intégration, comparaison et vérification.
 
-Cette exigence est une cible durable de production pour tout le jeu. Aucun document, score de test ou nom de version ne doit la transformer en déclaration prématurée de qualité atteinte.
+Cette exigence est une cible durable de production pour tout le jeu. La 1.8 et les livraisons suivantes restent des candidates à cette exigence tant que la couverture, les preuves et les revues ne la démontrent pas. Un travail annoncé pour une version future reste à faire ; aucun document, score de test, déploiement ou nom de version ne le transforme en qualité acquise.

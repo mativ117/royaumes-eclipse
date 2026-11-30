@@ -1,10 +1,10 @@
 # Les Royaumes de l’Éclipse
 
-**Candidate 1.8-rc1 — Onze héros, combat et duels.** Jeu d’action fantastique 3D pour navigateur sur PC et téléphone. Trois chapitres d’aventure, dix héros disponibles dès le départ et un onzième personnage secret. [Contrôles et limites de cette livraison](design/VALIDATION-1.8.md) · [Publication vérifiée](https://github.com/mativ117/royaumes-eclipse/blob/main/design/PUBLICATION-1.8.json).
+**Candidate 1.8-rc1 — Onze héros, combat et duels.** Jeu d’action fantastique 3D pour navigateur sur PC et téléphone. Trois chapitres d’aventure, dix héros disponibles dès le départ et un onzième personnage secret. [Contrôles et limites de cette livraison](design/VALIDATION-1.8.md) · [État de publication](https://github.com/mativ117/royaumes-eclipse/blob/main/design/PUBLICATION-1.8.json).
 
 **[Jouer](https://mativ117.github.io/royaumes-eclipse/?v=1.8-rc1)** · [Projet courant éditable](https://github.com/mativ117/royaumes-eclipse/raw/refs/heads/main/historique/livraisons-zip/royaumes-eclipse-1.8-rc1-projet.zip) · [Toutes les sources et archives](https://github.com/mativ117/royaumes-eclipse/archive/refs/heads/main.zip) · [Suivi](design/SUIVI.md) · [Audit profond](design/AUDIT-PROFOND-1.5.md)
 
-La cible confirmée est de rapprocher **le jeu entier de la qualité des meilleurs jeux AAA**, dans notre univers : héros, créatures, mouvements, combats, décors, récit, musiques, effets, interface et technique. Cette qualité reste un objectif de production. Les contrôles automatisés ne valident ni l’esthétique ni le plaisir. [Consigne durable](design/EXIGENCE-QUALITE.md) · [Instructions du dépôt](AGENTS.md).
+La cible précisée le 30 novembre est **le même niveau de qualité que les meilleurs jeux AAA, sur tous les aspects du jeu entier**, dans notre univers : héros, créatures, mouvements, combats, décors, récit, musiques, effets, interface et technique. Cette qualité reste un objectif de production. Les contrôles automatisés ne valident ni l’esthétique ni le plaisir. [Consigne durable](design/EXIGENCE-QUALITE.md) · [Critères d’acceptation AAA](design/ACCEPTATION-AAA.md) · [Instructions du dépôt](AGENTS.md).
 
 ## Qualité globale · 1.8
 

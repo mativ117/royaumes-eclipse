@@ -1,0 +1,63 @@
+{
+  "version": "1.8-rc1",
+  "verified_at_utc": "2026-11-30T09:50:46.128322+00:00",
+  "code_commit": "aa1efba5a806459a9000c0db52435ef550ab0ad4",
+  "state": "pages_source_confirmation_pending",
+  "entry_url": "https://mativ117.github.io/royaumes-eclipse/?v=1.8-rc1",
+  "html_sha256": "36b02e5bb51e8794b5037a73ed185a24435125c4da5efc5bab961c29ef19f484",
+  "verified_models": 11,
+  "verified_creatures": 3,
+  "public_browser_suites": [
+    {
+      "test": "smoke_live",
+      "passed": true,
+      "seconds": 11.95
+    },
+    {
+      "test": "smoke_lame_live",
+      "passed": true,
+      "seconds": 25.57
+    },
+    {
+      "test": "smoke_sessions_live",
+      "passed": true,
+      "seconds": 9.3
+    }
+  ],
+  "pages_workflow_url": "https://github.com/mativ117/royaumes-eclipse/actions/runs/46393481785",
+  "pages_workflow_conclusion": "success",
+  "pages_build_type": "legacy",
+  "pages_source": {
+    "branch": "main",
+    "path": "/"
+  },
+  "public_artifact_manifest_http": 404,
+  "public_artifact_bytes": null,
+  "configuration_api_update_http": 403,
+  "configuration_action_required": "Settings > Pages > Build and deployment > Source > GitHub Actions",
+  "package_file": "historique/livraisons-zip/royaumes-eclipse-1.8-rc1-projet.zip",
+  "zip_bytes": 100240119,
+  "zip_sha256": "dec885eda435b63658278349baecbf6c813f9dbc65e4505be7e20b55ffe8902e",
+  "quality_requirement": "Parity with best AAA games in all aspects, clarified 2026-11-30; not yet demonstrated",
+  "real_device_lan_validation": false,
+  "native_rtc_round_trip": "SKIP: managed browser policy blocks local ICE; in-memory synchronization only",
+  "hardware_fps_measured": false,
+  "model_sha256": {
+    "accordeur.glb": "d5c1d418fe95a747176dc3654c25bbb6a43f0b5430c5f618b32e188126af7ed6",
+    "bergere.glb": "38b7c059b652c43aa63ab65123106e9495297027268a15471d0f971edec528e1",
+    "cendres.glb": "5961211bc512609909663c2613d7a6e21ecf82b23384e4d0dbba86c03066d13d",
+    "colosse.glb": "5dcd7a69c276a9675323d8bdcb54c795221c54ba2aa895db4d7210826c405588",
+    "eclipse.glb": "9b2810dba81da76cd2f080dbfaa0bfef896f0b11ced0e4cf4b6a023a467406ea",
+    "lame.glb": "200c30d20d5ef4735f27871ebcd8165d95a8bedbf98a7cb3d3c23b43a72312f6",
+    "neant.glb": "c00c762940bf03218bcf6bc8aab41fb8efaa3ab46e0d37e7d1d51daeb8bdc425",
+    "rempart.glb": "69c5196560435460f2bfd4c452e4040c562405c6c92fa52783d2f9a8da55c7a4",
+    "tisseuse.glb": "e67b1a2ec703bb6f3e26e4f9228bb25f81a247d2a9802479917dc7ad901dbcb8",
+    "voleur.glb": "8f809d212c6aaddd4edda8140e6bec3c619730d9bc9645593544144c80bd0760",
+    "voltigeur.glb": "6563ebe508cc1add60acadc34aa13915d604a50a513366b44fdb8c53f41e4d4f"
+  },
+  "creature_sha256": {
+    "archer-thorn.glb": "bf0304aad6cdedab73b0b86ef522c18deb888dbfe62f835a83317e9ea6f97555",
+    "obsidian-warden.glb": "7f2b7d42ccd35827e19bb0674a02736a9ac2353e0926f77b77a1726872476827",
+    "shade-manta.glb": "e3d9e3f9e1748b134c560c6248ad80fa01a765a6df191e0d1d9dfcb69b25c136"
+  }
+}

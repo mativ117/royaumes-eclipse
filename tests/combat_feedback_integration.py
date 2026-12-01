@@ -19,7 +19,7 @@ try:
   page=browser.new_page(viewport={'width':900,'height':600});page.add_init_script('requestAnimationFrame=()=>0');errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto(f'http://127.0.0.1:{server.server_port}/index.html?hero=lame')
   page.wait_for_function('avatarRuntime.status==="ready"&&enemyDirectionV16.status==="ready"',polling=50)
-  page.select_option('#quality','light');page.click('#start')
+  page.click('#openingComfortV19 > summary');page.select_option('#quality','light');page.click('#start')
   report=page.evaluate('''()=>{
    soundOn=false;chooseBoon('vigor');for(let i=0;i<120;i++)updateCraftedGates(1/60);
    for(const e of enemies)cleanupObject(e.root);enemies=[];clearFX();resetHeroAt(17.5,-12);

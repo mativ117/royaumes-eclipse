@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "author": "Original key-pose choreography for Les Royaumes de l’Éclipse",
+  "license": "Original project work; no external animation or generated media",
+  "coordinates": "glTF model space: +Y up, +Z forward, +X left; gameplay owns horizontal root travel",
+  "sampleRate": 120,
+  "clips": {"forward": "evade_forward", "back": "evade_back", "left": "evade_left", "right": "evade_right"},
+  "phases": [0, 0.14, 0.36, 0.60, 0.78, 1],
+  "families": {
+    "supported": {
+      "intent": "Upright rifle shuffle: shoulder and right palm retain the guard, left hand stays on the foregrip; clear leading-foot catch.",
+      "drop": [0, 0.055, 0.11, 0.15, 0.10, 0],
+      "lean": [0, -0.035, 0.105, 0.08, -0.04, 0],
+      "twist": [0, -0.025, 0.06, 0.04, -0.025, 0],
+      "leadSwing": [0.12, 0.74], "trailSwing": [0.23, 0.89],
+      "footLift": 0.085, "stance": 0.025, "float": 0, "armTuck": 0
+    },
+    "blade": {
+      "intent": "Fencer's displacement: load the back leg, lead with the hip, keep the blade outside the torso and catch on a bent knee.",
+      "drop": [0, 0.06, 0.12, 0.15, 0.085, 0],
+      "lean": [0, -0.055, 0.18, 0.12, -0.06, 0],
+      "twist": [0, -0.07, 0.12, 0.07, -0.04, 0],
+      "leadSwing": [0.10, 0.73], "trailSwing": [0.22, 0.88],
+      "footLift": 0.11, "stance": 0.035, "float": 0, "armTuck": 0.07
+    },
+    "lowSlip": {
+      "intent": "Dagger slip: head and hips drop below the guard, elbows close around the blades, quick narrow catch and late rise.",
+      "drop": [0, 0.09, 0.205, 0.19, 0.13, 0],
+      "lean": [0, -0.055, 0.32, 0.23, -0.065, 0],
+      "twist": [0, -0.10, 0.23, 0.11, -0.065, 0],
+      "leadSwing": [0.08, 0.70], "trailSwing": [0.20, 0.86],
+      "footLift": 0.095, "stance": -0.015, "float": 0, "armTuck": 0.19
+    },
+    "weight": {
+      "intent": "Greatweapon brace: deeper early load, restrained chest acceleration, wide planted catch and a delayed shoulder settle.",
+      "drop": [0, 0.105, 0.185, 0.19, 0.15, 0],
+      "lean": [0, -0.07, 0.13, 0.11, -0.075, 0],
+      "twist": [0, -0.07, 0.105, 0.075, -0.06, 0],
+      "leadSwing": [0.15, 0.77], "trailSwing": [0.25, 0.92],
+      "footLift": 0.075, "stance": 0.065, "float": 0, "armTuck": 0.035
+    },
+    "glide": {
+      "intent": "Spectral glide: almost level shoulders, feet draw inward and float together, then open into a quiet directional catch.",
+      "drop": [0, 0.02, 0.045, 0.055, 0.035, 0],
+      "lean": [0, -0.02, 0.065, 0.055, -0.02, 0],
+      "twist": [0, -0.035, 0.16, 0.11, -0.04, 0],
+      "leadSwing": [0.12, 0.77], "trailSwing": [0.16, 0.83],
+      "footLift": 0.15, "stance": -0.035, "float": 0.055, "armTuck": -0.08
+    },
+    "ritual": {
+      "intent": "Caster's protective step: free shoulder counterbalances the staff or focus, moderate hip load and measured return.",
+      "drop": [0, 0.055, 0.14, 0.18, 0.13, 0],
+      "lean": [0, -0.035, 0.135, 0.09, -0.045, 0],
+      "twist": [0, -0.065, 0.15, 0.09, -0.045, 0],
+      "leadSwing": [0.11, 0.74], "trailSwing": [0.23, 0.89],
+      "footLift": 0.095, "stance": 0.025, "float": 0, "armTuck": -0.045
+    }
+  },
+  "heroes": {
+    "lame": {"family": "blade", "dropScale": 1, "leanScale": 1, "twistScale": 1, "liftScale": 1, "lead": "L"},
+    "rempart": {"family": "supported", "dropScale": 1, "leanScale": 0.85, "twistScale": 0.85, "liftScale": 0.95, "lead": "L"},
+    "cendres": {"family": "supported", "dropScale": 1.10, "leanScale": 1.2, "twistScale": 1.15, "liftScale": 1.05, "lead": "R"},
+    "voltigeur": {"family": "blade", "dropScale": 0.9, "leanScale": 1.25, "twistScale": 1.2, "liftScale": 1.25, "lead": "R"},
+    "voleur": {"family": "lowSlip", "dropScale": 1, "leanScale": 1, "twistScale": 1, "liftScale": 1, "lead": "R"},
+    "colosse": {"family": "weight", "dropScale": 1, "leanScale": 1, "twistScale": 1, "liftScale": 1, "lead": "L"},
+    "neant": {"family": "glide", "dropScale": 1, "leanScale": 0.8, "twistScale": 1, "liftScale": 1, "lead": "R"},
+    "eclipse": {"family": "glide", "dropScale": 1.2, "leanScale": 1.25, "twistScale": 1.25, "liftScale": 0.85, "lead": "L"},
+    "tisseuse": {"family": "ritual", "dropScale": 0.9, "leanScale": 0.9, "twistScale": 1.2, "liftScale": 1.05, "lead": "L"},
+    "bergere": {"family": "ritual", "dropScale": 1.1, "leanScale": 0.8, "twistScale": 0.8, "liftScale": 0.9, "lead": "R"},
+    "accordeur": {"family": "ritual", "dropScale": 1, "leanScale": 1.15, "twistScale": 1.05, "liftScale": 1.15, "lead": "L"}
+  }
+}

@@ -1,3 +1,7 @@
+# Suivi de production · 1.9
+
+La reprise courante est documentée dans [l’audit de production](AUDIT-PRODUCTION-1.9.md), la [bible commune](LORE-DIRECTION-1.9.md) et la [validation 1.9](VALIDATION-1.9.md). Trois boss produits, quatre esquives par héros, ouverture/récit et composition des trois chapitres remplacent les éléments concernés. Les critères AAA restent ouverts sur le jeu entier ; la validation technique et la revue artistique sont distinctes. Les états et preuves des anciennes livraisons ci-dessous sont historiques.
+
 # Clarification du 30 novembre 2026
 
 La cible demandée est le même niveau de qualité que les meilleurs jeux AAA dans tous les aspects du jeu entier. La proximité seule n’est plus un critère d’acceptation. Les [critères](ACCEPTATION-AAA.md) doivent être appliqués à tous les contenus ; aucun score artificiel ou succès technique ne certifie cette parité.

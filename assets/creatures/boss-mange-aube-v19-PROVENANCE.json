@@ -1,0 +1,111 @@
+{
+  "asset": "boss-mange-aube-v19.glb",
+  "name": "Le Mange-Aube",
+  "role": "abyss",
+  "source": "assets/source/bosses/boss-mange-aube-v19.blend",
+  "generator": "scripts/author_boss_v19.py",
+  "license": "CC0-1.0",
+  "original_art": true,
+  "external_assets": [],
+  "author": "Original procedural sculpture and authored keyframes for Les Royaumes de l’Éclipse",
+  "geometry": "Continuous lofted skins, tailored folded panels, anatomical limb chains, authored mask and integrated material detail; no imported kitbash",
+  "joints": 24,
+  "vertices": 5857,
+  "polygons": 5383,
+  "clips": {
+    "idle": 2.4,
+    "windup": 1.0,
+    "attack": 0.4,
+    "recover": 1.2,
+    "hit": 0.3,
+    "death": 1.6
+  },
+  "metadata": {
+    "version": 19,
+    "role": "abyss",
+    "name": "Le Mange-Aube",
+    "units": "model",
+    "front": "positiveZ",
+    "clips": {
+      "idle": 2.4,
+      "windup": 1.0,
+      "attack": 0.4,
+      "recover": 1.2,
+      "hit": 0.3,
+      "death": 1.6
+    },
+    "attack_contact_at": 0.2,
+    "attack_total": 0.4,
+    "source_fps": 30,
+    "native_contact": [
+      1.25,
+      1.24,
+      1.2
+    ],
+    "atlas_encoding": "actual sRGB PNG bytes; ORM and normal Non-Color",
+    "no_gameplay_override": true
+  },
+  "atlas": {
+    "color": {
+      "space": "sRGB",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "b5388e7ac3bad7bae08a78d35bd05f35d0bb73bbf9424d27925b84304264a6ca",
+      "sample_0_0": [
+        244,
+        161,
+        60
+      ],
+      "sample_uv_origin": [
+        63,
+        62,
+        60
+      ]
+    },
+    "normal": {
+      "space": "Non-Color",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "935ccff717ba7bc26e161d0f77ec1894f2ee4e4d898bdd6edb984c024de960e0",
+      "sample_0_0": [
+        128,
+        129,
+        255
+      ],
+      "sample_uv_origin": [
+        128,
+        128,
+        255
+      ]
+    },
+    "orm": {
+      "space": "Non-Color",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "0c0fdbddeb1590fe955bb28f12782ebfbdef8cf55bdfe0980bdad63d82b98025",
+      "sample_0_0": [
+        255,
+        91,
+        135
+      ],
+      "sample_uv_origin": [
+        255,
+        153,
+        210
+      ]
+    }
+  },
+  "glb_bytes": 819292,
+  "sha256": "cfc59e54d6563b75ecef68dce44333a0df2c9901e6508d8fa10c568c40665b0d",
+  "limits": [
+    "No cloth simulation or high resolution scanned surface",
+    "CPU skin/clip verification does not certify art quality",
+    "Runtime game-camera and human play review required; no AAA parity claim"
+  ]
+}

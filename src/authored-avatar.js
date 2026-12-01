@@ -39,7 +39,7 @@ async function prepareHeroSelection(){
 }
 async function loadAuthoredHeroes(){
  $('#start').disabled=true;$('#start').textContent='Préparation de l’expédition…';
- try{await waitReferenceMaterials();await Promise.all([typeof initCreatureReference==='function'?initCreatureReference():null,typeof initEnemyDirectionV16==='function'?initEnemyDirectionV16():null]);await ensureHeroModel(hero);avatarRuntime.status='ready';syncAvatarSelection();$('#start').disabled=false;$('#start').textContent='Commencer le voyage →';}
+ try{await waitReferenceMaterials();await Promise.all([typeof initCreatureReference==='function'?initCreatureReference():null,typeof initEnemyDirectionV16==='function'?initEnemyDirectionV16():null,typeof initBossProductionV19==='function'?initBossProductionV19():null]);await ensureHeroModel(hero);avatarRuntime.status='ready';syncAvatarSelection();$('#start').disabled=false;$('#start').textContent='Commencer le voyage →';}
  catch(e){avatarRuntime.status='error';avatarRuntime.error=String(e);$('#intro').textContent='Le modèle du héros ne s’est pas chargé. Rechargez la page.';console.error(e);}
 }
 function syncAvatarSelection(){
@@ -54,14 +54,14 @@ function playAvatarAction(avatar,name,fade=.13,restart=false,duration=null){
  const action=avatar.actions[name]||avatar.actions.idle;if(avatar.action===action&&!restart)return;
  const previous=avatar.action,phase=previous&&avatar.motionCalibration&&LOCOMOTION_CLIPS.includes(avatar.state)&&LOCOMOTION_CLIPS.includes(name)?previous.time/previous.getClip().duration:null;action.reset().setEffectiveWeight(1).setEffectiveTimeScale(1);
  if(duration)action.setEffectiveTimeScale(action.getClip().duration/duration);
- if(['attack1','attack2','attack3','shot','dash','leap','interact','hit','power','start','stop','turn_left','turn_right','dodge_left','dodge_right'].includes(name)){action.setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;}else{action.setLoop(THREE.LoopRepeat,Infinity);action.clampWhenFinished=false;}
+ if(['attack1','attack2','attack3','shot','dash','leap','interact','hit','power','start','stop','turn_left','turn_right','dodge_left','dodge_right','evade_forward','evade_back','evade_left','evade_right'].includes(name)){action.setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;}else{action.setLoop(THREE.LoopRepeat,Infinity);action.clampWhenFinished=false;}
  if(phase!==null)action.time=motionTransferPhase(avatar,avatar.state,name,phase)*action.getClip().duration;action.play();if(previous&&previous!==action){previous.fadeOut(fade);action.fadeIn(fade);}avatar.action=action;avatar.state=name;
 }
 function playLowerAction(avatar,name,fade=.11,restart=false,duration=null){
  const action=avatar.lowerActions[name]||avatar.lowerActions.idle;if(avatar.lowerAction===action&&!restart)return;
  const previous=avatar.lowerAction,phase=previous?previous.time/previous.getClip().duration:0;
  action.reset().setEffectiveWeight(1).setEffectiveTimeScale(duration?action.getClip().duration/duration:1);
- const once=['attack1','attack2','attack3','dash','leap','interact','hit','power','start','stop','turn_left','turn_right','dodge_left','dodge_right'].includes(name);action.setLoop(once?THREE.LoopOnce:THREE.LoopRepeat,once?1:Infinity);action.clampWhenFinished=once;
+ const once=['attack1','attack2','attack3','dash','leap','interact','hit','power','start','stop','turn_left','turn_right','dodge_left','dodge_right','evade_forward','evade_back','evade_left','evade_right'].includes(name);action.setLoop(once?THREE.LoopOnce:THREE.LoopRepeat,once?1:Infinity);action.clampWhenFinished=once;
  if(LOCOMOTION_CLIPS.includes(name)&&LOCOMOTION_CLIPS.includes(avatar.lowerState))action.time=motionTransferPhase(avatar,avatar.lowerState,name,phase)*action.getClip().duration;
  action.play();if(previous&&previous!==action){previous.fadeOut(fade);action.fadeIn(fade);}avatar.lowerAction=action;avatar.lowerState=name;
 }

@@ -61,6 +61,7 @@ try:
             page.on('request',lambda r:external.append(r.url) if r.url.startswith('http') and not r.url.startswith('http://127.0.0.1:') else None)
             page.goto(f'http://127.0.0.1:{server.server_port}/')
             page.wait_for_function('avatarRuntime.status==="ready"&&typeof initSessionUI==="function"',polling=50)
+            page.click('#openingModesV19 > summary')
             page.select_option('#playMode','lan');page.evaluate(MEMORY_PEER,SDP);pages.append(page)
         host,guest=pages
         host.click('[data-hero=rempart]');guest.click('[data-hero=lame]')

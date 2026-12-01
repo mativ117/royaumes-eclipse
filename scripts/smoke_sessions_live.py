@@ -22,7 +22,9 @@ with sync_playwright() as pw:
     page.wait_for_function('avatarRuntime.status==="ready"', polling=50)
     assert page.evaluate('ROYAUMES_VERSION') == version
     assert page.locator('#playMode option').count() == 3
+    page.click('#openingComfortV19 > summary')
     page.select_option('#quality', 'light')
+    page.click('#openingModesV19 > summary')
     page.select_option('#playMode', 'duel')
     page.select_option('#duelOpponentHero', 'voleur')
     page.select_option('#botDifficulty', 'tactician')
@@ -33,7 +35,7 @@ with sync_playwright() as pw:
     assert page.evaluate('Math.abs(localParty[0].avatar.root.quaternion.dot(new THREE.Quaternion().setFromEuler(new THREE.Euler(0,Math.PI,0))))>1-1e-6')
     page.keyboard.press('e')
     assert page.evaluate('p.power>0&&p.shield>0')
-    page.screenshot(path='/tmp/royaumes-live-duel-1.5.png')
+    page.screenshot(path=f'/tmp/royaumes-live-duel-{version}.png')
     page.evaluate('pause()')
     page.click('#back')
     assert page.evaluate('state==="menu"&&battle===null&&localParty.length===0')
@@ -43,7 +45,7 @@ with sync_playwright() as pw:
     assert page.evaluate('!lanActive()&&!lanSession.peer?.connected&&document.documentElement.scrollWidth<=innerWidth')
     assert 'expérimental' in page.locator('#menu').text_content()
     page.locator('#lanPanel').scroll_into_view_if_needed()
-    page.screenshot(path='/tmp/royaumes-live-lan-lobby-1.5.png')
+    page.screenshot(path=f'/tmp/royaumes-live-lan-lobby-{version}.png')
     assert not errors, errors
     assert not missing, missing
     assert not forbidden, forbidden

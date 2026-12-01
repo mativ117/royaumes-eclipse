@@ -1,5 +1,5 @@
 {
-  "version": "1.8-rc1",
+  "version": "1.9-rc1",
   "modes": [
     "solo",
     "duel",
@@ -18,21 +18,24 @@
   },
   "creatures": {
     "archer-thorn.glb": "bf0304aad6cdedab73b0b86ef522c18deb888dbfe62f835a83317e9ea6f97555",
+    "boss-mange-aube-v19.glb": "cfc59e54d6563b75ecef68dce44333a0df2c9901e6508d8fa10c568c40665b0d",
+    "boss-souverain-v19.glb": "fce3c27dae6db77091a7585b9f5ca84202cfcdeb2412c40bf7daadc87badd581",
+    "boss-veilleur-v19.glb": "37ab3d01f26c4e72abe18b7a18f7903f305cfe8a393372ba136f173ff2a4f543",
     "obsidian-warden.glb": "7f2b7d42ccd35827e19bb0674a02736a9ac2353e0926f77b77a1726872476827",
     "shade-manta.glb": "e3d9e3f9e1748b134c560c6248ad80fa01a765a6df191e0d1d9dfcb69b25c136"
   },
   "models": {
-    "accordeur.glb": "d5c1d418fe95a747176dc3654c25bbb6a43f0b5430c5f618b32e188126af7ed6",
-    "bergere.glb": "38b7c059b652c43aa63ab65123106e9495297027268a15471d0f971edec528e1",
-    "cendres.glb": "5961211bc512609909663c2613d7a6e21ecf82b23384e4d0dbba86c03066d13d",
-    "colosse.glb": "5dcd7a69c276a9675323d8bdcb54c795221c54ba2aa895db4d7210826c405588",
-    "eclipse.glb": "9b2810dba81da76cd2f080dbfaa0bfef896f0b11ced0e4cf4b6a023a467406ea",
-    "lame.glb": "200c30d20d5ef4735f27871ebcd8165d95a8bedbf98a7cb3d3c23b43a72312f6",
-    "neant.glb": "c00c762940bf03218bcf6bc8aab41fb8efaa3ab46e0d37e7d1d51daeb8bdc425",
-    "rempart.glb": "69c5196560435460f2bfd4c452e4040c562405c6c92fa52783d2f9a8da55c7a4",
-    "tisseuse.glb": "e67b1a2ec703bb6f3e26e4f9228bb25f81a247d2a9802479917dc7ad901dbcb8",
-    "voleur.glb": "8f809d212c6aaddd4edda8140e6bec3c619730d9bc9645593544144c80bd0760",
-    "voltigeur.glb": "6563ebe508cc1add60acadc34aa13915d604a50a513366b44fdb8c53f41e4d4f"
+    "accordeur.glb": "ad975b622582217651cf19918b09147a8a8ba4230f16835b1883f105fb5844f0",
+    "bergere.glb": "b45014fa834ea52e15c780ec532f971eac44cc61856bff742a3f5605ea96c1b9",
+    "cendres.glb": "bfd7b0a95c2a7b68f885761406aa15ebb62737ecc4ff4e2a21b69884888d8d76",
+    "colosse.glb": "565affdd5ab520b3994233225c2cbfed9b73cf7b118438d2040ca8dfca16bf17",
+    "eclipse.glb": "5d74e4374fff28f4be7bfea7bf6f9aad807e49de7b6e3e8adff2bd69fbab4147",
+    "lame.glb": "d67219b03418dfd1c6af5e90c25cecc36645a4362b39c225267da9f07bf89f1d",
+    "neant.glb": "627f70f5305d5c81fc5cba22f3d3f077ef468287e508d2b32a94d3f4004b9004",
+    "rempart.glb": "d2bc049aa9085d846acc2ea34fa7be4405435ce6094c73c5838b6a20688dfa08",
+    "tisseuse.glb": "42320a6e4e534416c90c2b5786c020e220d900dcd468bc3a0cdd96a531822100",
+    "voleur.glb": "af46e477914de4eca4102099946e2035951266cbf6f5cd0f030f366fffeb097b",
+    "voltigeur.glb": "cc19e5f7264a25c26c9cd1027b7255d3538c00be2dc028151de7b275348b0fc5"
   },
-  "source_sha256": "ec5ba31fe053270564d3100b3ea59b53e335cba4cd86795fd3a7d32f88950d03"
+  "source_sha256": "390d66821f4eeedaa51c5e24d952a10deb30489c0b39565cf4e6adbd9f8672f2"
 }

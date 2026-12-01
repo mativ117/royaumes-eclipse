@@ -298,6 +298,7 @@ try:
           localProfile.journey={level:2,hero:'rempart',boon:'vigor',checkpoint:1,route:'',core:180};
           localProfile.completed=[1];persistProfile();document.querySelector('#back').click();
           window.adventureBeforeDuels=duelTest.save();''')
+        page.click('#openingModesV19 > summary')
         page.select_option('#playMode', 'duel')
         page.select_option('#duelOpponentHero', 'rempart')
         page.select_option('#botDifficulty', 'tactician')

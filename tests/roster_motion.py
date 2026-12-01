@@ -8,6 +8,8 @@ from pathlib import Path
 import argparse
 import json
 import subprocess
+import struct
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 ROLES = ['rempart', 'voltigeur', 'lame', 'tisseuse', 'cendres', 'voleur',
@@ -16,6 +18,26 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--hero', choices=ROLES, action='append')
 parser.add_argument('--report', type=Path, default=Path('/tmp/roster-motion-report.json'))
 args = parser.parse_args()
+
+# Compare against the immutable approved release, not a whole-file hash that
+# would forbid appending animation. Materials, geometry, UVs, skin weights,
+# bind transforms and every old track must still be byte-for-byte intact.
+with zipfile.ZipFile(ROOT/'historique/livraisons-zip/royaumes-eclipse-1.8-rc1-projet.zip') as archive:
+    for role in args.hero or ROLES:
+        old_raw = archive.read(f'assets/characters/{role}.glb')
+        raw = (ROOT/f'assets/characters/{role}.glb').read_bytes()
+        old_length, length = struct.unpack_from('<I',old_raw,12)[0], struct.unpack_from('<I',raw,12)[0]
+        old, current = json.loads(old_raw[20:20+old_length]), json.loads(raw[20:20+length])
+        old_binary, binary = old_raw[28+old_length:], raw[28+length:]
+        assert binary[:len(old_binary)] == old_binary, f'{role}: original binary changed'
+        assert current['animations'][:len(old['animations'])] == old['animations'], f'{role}: old animation changed'
+        assert len(current['animations']) == len(old['animations']) + 4
+        for key in ['meshes','skins','materials','images','textures','samplers']:
+            assert current.get(key) == old.get(key), f'{role}: approved {key} changed'
+        nodes = json.loads(json.dumps(current['nodes']))
+        for node in nodes:
+            node.get('extras',{}).pop('directionalDodgeProduction',None)
+        assert nodes == old['nodes'], f'{role}: approved skeleton/bind changed'
 
 NODE = r'''
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),crypto=require('crypto');
@@ -31,7 +53,8 @@ for(const file of ['roster.js','lame-motion.js','avatar-kinematics.js','authored
 vm.runInThisContext('updateBladeTrail=()=>{};');
 const raw=fs.readFileSync('assets/characters/'+hero+'.glb');
 const hash=crypto.createHash('sha256').update(raw).digest('hex');
-if(hero==='lame')assert.strictEqual(hash,'200c30d20d5ef4735f27871ebcd8165d95a8bedbf98a7cb3d3c23b43a72312f6','Approved Lame asset changed');
+const production=JSON.parse(fs.readFileSync('assets/source/motion/PRODUCTION-1.9.json','utf8')).characters[hero];
+assert.strictEqual(hash,production.sha256,'Current sampled-motion export identity changed');
 const length=raw.readUInt32LE(12),doc=JSON.parse(raw.subarray(20,20+length)),binary=raw.subarray(20+length);
 const imageCount=doc.images?.length||0,materialCount=doc.materials?.length||0;
 assert(imageCount>=3&&materialCount>=8,'Retain the authored PBR material maps');
@@ -46,7 +69,7 @@ const gltf=await load();global.a=makeHeroAvatar(gltf.scene,gltf.animations,hero)
 vm.runInThisContext('avatarRuntime.current=a;avatarRuntime.heroes[hero]=a;avatarRuntime.status="ready";');
 assert(a.motionCalibration,'Missing or rejected physical motion calibration: '+hero);
 assert.strictEqual(a.motionCalibration.heroId,hero);
-const required=['idle','guard','walk','run','walk_back','strafe_left','strafe_right','attack1','attack2','attack3','shot','power','dash','dodge_left','dodge_right','start','stop','turn_left','turn_right','leap','shield','interact','carry','hit'];
+const required=['idle','guard','walk','run','walk_back','strafe_left','strafe_right','attack1','attack2','attack3','shot','power','dash','dodge_left','dodge_right','start','stop','turn_left','turn_right','leap','shield','interact','carry','hit','evade_forward','evade_back','evade_left','evade_right'];
 for(const name of required)if(name!=='power'||hero!=='lame')assert(a.actions[name]&&a.lowerActions[name],hero+' missing '+name);
 for(const clip of gltf.animations){assert(clip.duration>0&&clip.duration<=5,clip.name+' invalid duration');for(const track of clip.tracks)assert([...track.times,...track.values].every(Number.isFinite),clip.name+' nonfinite authored keys');}
 for(const name of ['walk','run'])assert(Math.abs(a.actions[name].getClip().duration-a.motionCalibration.gaits[name].duration)<.002,'Blank/missing cycle frame '+name);

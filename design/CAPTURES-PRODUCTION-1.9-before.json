@@ -1,0 +1,115 @@
+{
+  "version": "1.8-rc1",
+  "captured_at_utc": "2026-11-30T16:06:10Z",
+  "html_sha256": "36b02e5bb51e8794b5037a73ed185a24435125c4da5efc5bab961c29ef19f484",
+  "scope": "Real engine/DOM, normal-speed fixed-step encounter; not hardware FPS, listening, human difficulty or duration evidence",
+  "outputs": [
+    {
+      "file": "docs/previews/r9-menu-before.jpg",
+      "sha256": "7b24f7cad26d5551150d3fdc7e50a1d7ad799b6b4bfc334b80a9870a56b3c230",
+      "width": 1000,
+      "height": 700,
+      "html_sha256": "36b02e5bb51e8794b5037a73ed185a24435125c4da5efc5bab961c29ef19f484",
+      "studio_html_sha256": "ed3397fb4491b626b39cbee19aa30e5903b5f2850cb419b6f59966d18f316b0f",
+      "kind": "Actual first menu screen with explicitly rendered real studio",
+      "captured_at_utc": "2026-12-01T00:41:53Z"
+    },
+    {
+      "file": "docs/previews/r9-arrival-before.jpg",
+      "sha256": "3465e2ad900fe7a0c645d5fb9241ef5b1bbc3d2c502ec83ca78bdc10cd8eaab1"
+    },
+    {
+      "file": "docs/previews/r9-boss-cathedral-before.jpg",
+      "sha256": "e7ac6f2bc53bddbd005808f02c7f86afa2d20ac2828a094f32f6204540faa2cc"
+    },
+    {
+      "file": "docs/previews/r9-garden-before.jpg",
+      "sha256": "6f1a008e7664dcdc94bb7a76f682b625c4645a3ee0e2b99d6264bf9f21936f35"
+    },
+    {
+      "file": "docs/previews/r9-boss-garden-before.jpg",
+      "sha256": "479728a22113a1953f417cd9dae52b3f20f2b8f58feb560415b17544d5d69bac"
+    },
+    {
+      "file": "docs/previews/r9-convoy-before.jpg",
+      "sha256": "98123050683c88ac78a737fc9c53d9c5a73515ba8cb32739193b6cba5adecfdf"
+    },
+    {
+      "file": "docs/previews/r9-boss-convoy-before.jpg",
+      "sha256": "d771448b0c5483cc7f146379ed761a3827b71a8e6bda3af04790819759b265f1"
+    },
+    {
+      "file": "docs/previews/r9-encounter-before.mp4",
+      "sha256": "f155845ec17641f2c6ff6c0f7f9ab8831a4260e34950345acb2f3c92b10f58f1",
+      "seconds": 2,
+      "simulation_hz": 120,
+      "playback_fps": 24,
+      "audio": false,
+      "controlled_immunity": true
+    }
+  ],
+  "menu_capture": {
+    "label": "before",
+    "viewport": {
+      "width": 1000,
+      "height": 700
+    },
+    "hero": "lame",
+    "mobile_emulation": false,
+    "git_revision": "df7dd95edcd3158ba5c92afa1f05de9ae6c1db30",
+    "html_sha256": "36b02e5bb51e8794b5037a73ed185a24435125c4da5efc5bab961c29ef19f484",
+    "studio_html_sha256": "ed3397fb4491b626b39cbee19aa30e5903b5f2850cb419b6f59966d18f316b0f",
+    "version": "1.8-rc1",
+    "archive": "historique/livraisons-zip/royaumes-eclipse-1.8-rc1-projet.zip",
+    "archive_sha256": "dec885eda435b63658278349baecbf6c813f9dbc65e4505be7e20b55ffe8902e",
+    "captured_at_utc": "2026-12-01T00:41:53Z",
+    "harness": "RAF suppressed in parent and iframe; waited for actual heroPreviewRuntime.readyHero and studio reviewReady; manually rendered real iframe frame(performance.now()) and parent frame(last).",
+    "scroll": "Studio visited briefly to trigger normal lazy loading; menu restored to scrollTop=0 before capture. Same actual first screen viewport for both versions; the old studio may remain below the fold.",
+    "correction": "Replaces the initial menu still whose frozen iframe RAF had left its studio canvas black; the capture harness does not substitute visual content.",
+    "studio_render": {
+      "ready": true,
+      "hero": "lame",
+      "active": true,
+      "draw_calls": 15,
+      "triangles": 88378,
+      "render_frames": 16,
+      "model_children": 1,
+      "canvas": {
+        "width": 459,
+        "height": 273
+      }
+    },
+    "first_screen": {
+      "scroll_top": 0,
+      "studio": {
+        "left": 462.5,
+        "right": 923,
+        "top": 843.53125,
+        "bottom": 1263.53125
+      },
+      "studio_intersects_first_screen": false,
+      "selected": "lame",
+      "state": "menu"
+    },
+    "historical_glb_responses": [
+      {
+        "file": "docs/assets/creatures/archer-thorn.glb",
+        "sha256": "bf0304aad6cdedab73b0b86ef522c18deb888dbfe62f835a83317e9ea6f97555"
+      },
+      {
+        "file": "docs/assets/creatures/shade-manta.glb",
+        "sha256": "e3d9e3f9e1748b134c560c6248ad80fa01a765a6df191e0d1d9dfcb69b25c136"
+      },
+      {
+        "file": "docs/assets/characters/lame.glb",
+        "sha256": "200c30d20d5ef4735f27871ebcd8165d95a8bedbf98a7cb3d3c23b43a72312f6"
+      },
+      {
+        "file": "docs/assets/characters/lame.glb",
+        "sha256": "200c30d20d5ef4735f27871ebcd8165d95a8bedbf98a7cb3d3c23b43a72312f6"
+      }
+    ],
+    "browser": "156.0.8078.79",
+    "scope": "Actual built menu DOM plus actual rendered 3D studio still. Software WebGL capture; no physical-device FPS, interaction, listening or human aesthetic claim."
+  }
+}

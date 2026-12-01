@@ -25,8 +25,21 @@ def geometry_digest(document,binary):
  return hashlib.sha256(json.dumps(sorted(result),separators=(',',':')).encode()).hexdigest()
 raw=(ROOT/'assets/characters/lame.glb').read_bytes();document,binary=glb(raw)
 production=json.loads((ROOT/'assets/characters/LAME-PRODUCTION.json').read_text())
-assert hashlib.sha256(raw).hexdigest()==production['sha256']
-assert len(document['animations'])==23 and len({a['name'] for a in document['animations']})==23
+with zipfile.ZipFile(ROOT/'historique/livraisons-zip/royaumes-eclipse-1.8-rc1-projet.zip') as archive:
+ approved_raw=archive.read('assets/characters/lame.glb')
+approved,approved_binary=glb(approved_raw)
+assert hashlib.sha256(approved_raw).hexdigest()==production['sha256'],'Retain the approved base export identity'
+assert binary[:len(approved_binary)]==approved_binary,'Approved original binary must be immutable'
+for key in ['meshes','skins','materials','images','textures','samplers']:
+ assert document.get(key)==approved.get(key),'Approved art/rig changed: '+key
+nodes=json.loads(json.dumps(document['nodes']))
+for node in nodes:node.get('extras',{}).pop('directionalDodgeProduction',None)
+assert nodes==approved['nodes'],'Approved skeleton/bind transforms changed'
+assert document['animations'][:23]==approved['animations'],'Retain every old animation track'
+directional=json.loads((ROOT/'assets/source/motion/PRODUCTION-1.9.json').read_text())['characters']['lame']
+assert hashlib.sha256(raw).hexdigest()==directional['sha256']
+new_clips={'evade_forward','evade_back','evade_left','evade_right'}
+assert len(document['animations'])==27 and {a['name']for a in document['animations']}=={a['name']for a in approved['animations']}|new_clips
 assert len(document['materials'])==8 and len(document['images'])==3
 assert all('bufferView' in image for image in document['images'])
 lookup={node.get('name'):i for i,node in enumerate(document['nodes'])}
@@ -55,7 +68,7 @@ for animation in document['animations']:
  for sampler in animation['samplers']:
   assert all(math.isfinite(x) for values in accessor(document,binary,sampler['output']) for x in values)
  # New actor displacement remains under the physical controller, not hidden root translations.
- if animation['name'] in production['retargeted_clips']:
+ if animation['name'] in set(production['retargeted_clips'])|new_clips:
   for channel in animation['channels']:
    if channel['target']=={'node':lookup['root'],'path':'translation'}:
     assert all(abs(v[0])+abs(v[2])<1e-6 for v in accessor(document,binary,animation['samplers'][channel['sampler']]['output']))
@@ -64,4 +77,4 @@ for source in provenance['assets']:
  path=ROOT/'assets/animations/quaternius'/source['file'];assert hashlib.sha256(path.read_bytes()).hexdigest()==source['sha256']
  assert 'Standard' in source['download_edition'] and 'CC0' in source['license']
 assert 'https://' not in json.dumps(production.get('temporary_download_urls',[]))
-print('PASS: original geometry/UVs and PBR atlas retained; 23 valid clips, independent weapon anchors, exact timing metadata, realistic jog cadence, finite keys, in-place root and immutable CC0 Standard sources. Artistic quality still needs normal-speed review.')
+print('PASS: approved 1.8 binary/art/rig and 23 old clips immutable; four new sampled dodges, PBR atlas, independent weapon anchors, exact timing, finite keys, in-place root and immutable CC0 Standard sources. Artistic quality still needs normal-speed review.')

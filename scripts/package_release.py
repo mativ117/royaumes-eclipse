@@ -12,6 +12,7 @@ import os
 import zipfile
 
 from html_security import secure_html
+from materialize_assets import materialize_assets, deduplicated_model_copies
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_PACKAGE_BYTES = 101_000_000  # Leave headroom below GitHub's hard 100 MiB limit.
@@ -22,17 +23,20 @@ def release_path(version):
     return ROOT / 'historique/livraisons-zip' / f'royaumes-eclipse-{version}-projet.zip'
 
 
-def project_files():
+def project_files(root=None):
+    root = ROOT if root is None else Path(root).resolve()
     files = []
     for folder in ['.github', 'src', 'docs', 'assets', 'vendor', 'scripts', 'tests', 'design']:
-        files.extend(f for f in (ROOT / folder).rglob('*')
+        files.extend(f for f in (root / folder).rglob('*')
                      if f.is_file() and '__pycache__' not in f.parts
                      and not f.name.endswith(('.blend1', '.blend2', '.pyc')))
     for name in ['AGENTS.md', 'README.md', 'VERSION', 'index.html',
                  'cathedrale-v03.html', '.nojekyll', '.gitignore']:
-        if (ROOT / name).exists():
-            files.append(ROOT / name)
-    return sorted(set(files))
+        if (root / name).exists():
+            files.append(root / name)
+    unique = sorted(set(files))
+    omitted = {root / row['file'] for row in deduplicated_model_copies(root, unique)}
+    return [f for f in unique if f not in omitted]
 
 
 def write(z, name, data):
@@ -43,6 +47,7 @@ def write(z, name, data):
 
 
 def package_release():
+    materialize_assets(ROOT)
     version = (ROOT / 'VERSION').read_text().strip()
     html = (ROOT / 'docs/index.html').read_text()
     built = json.loads((ROOT / 'docs/version.json').read_text())
@@ -63,6 +68,10 @@ def package_release():
     marker='const ROYAUMES_ENEMY_DIRECTION_DATA='
     start=snapshot.index(marker);end=snapshot.index(';\n',start)+1
     snapshot=snapshot[:start]+marker+json.dumps(enemies,separators=(',',':'))+';'+snapshot[end:]
+    bosses={role:base64.b64encode((ROOT/'assets/creatures'/name).read_bytes()).decode() for role,name in [('bell','boss-veilleur-v19.glb'),('root','boss-souverain-v19.glb'),('abyss','boss-mange-aube-v19.glb')]}
+    marker='const ROYAUMES_BOSS_DATA='
+    start=snapshot.index(marker);end=snapshot.index(';\n',start)+1
+    snapshot=snapshot[:start]+marker+json.dumps(bosses,separators=(',',':'))+';'+snapshot[end:]
     icon = base64.b64encode((ROOT / 'docs/favicon.svg').read_bytes()).decode()
     snapshot = snapshot.replace('href="./favicon.svg"',
                                 'href="data:image/svg+xml;base64,' + icon + '"')
@@ -80,6 +89,12 @@ def package_release():
         'scope': 'Current playable and editable project; historical snapshots and ZIPs excluded',
         'history': SOURCE_ARCHIVE,
         'launch': 'python -m http.server 8000 --directory docs',
+        'asset_storage': {
+            'layout': 'One identical GLB export under docs/assets; editable sources and provenance retained',
+            'restore': 'python scripts/materialize_assets.py',
+            'build_restores_missing': True,
+            'copies': deduplicated_model_copies(ROOT),
+        },
         'files': [
             {'file': f.relative_to(ROOT).as_posix(), 'bytes': f.stat().st_size,
              'sha256': hashlib.sha256(f.read_bytes()).hexdigest()} for f in files

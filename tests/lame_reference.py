@@ -18,10 +18,10 @@ try:
   b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--enable-unsafe-swiftshader']);errors=[]
   for width,height in [(1100,760),(390,844)]:
    page=b.new_page(viewport={'width':width,'height':height});page.add_init_script('requestAnimationFrame=()=>0');page.on('pageerror',lambda e:errors.append(str(e)));page.goto(f'http://127.0.0.1:{server.server_port}/atelier-lame.html');page.wait_for_function('window.reviewReady===true',polling=50);run=page.evaluate
-   assert run('Object.keys(actions).length===23')
+   assert run('Object.keys(actions).length===27&&["evade_forward","evade_back","evade_left","evade_right"].every(name=>actions[name])')
    assert run('model.getObjectsByProperty("isSkinnedMesh",true).length>=2')
    assert run('model.getObjectsByProperty("isMesh",true).every(o=>(Array.isArray(o.material)?o.material:[o.material]).every(m=>m.map&&m.normalMap&&m.roughnessMap))')
-   for clip in ['walk_back','strafe_left','strafe_right','attack1','attack2','attack3','dodge_left','dodge_right']:
+   for clip in ['walk_back','strafe_left','strafe_right','attack1','attack2','attack3','dodge_left','dodge_right','evade_forward','evade_back','evade_left','evade_right']:
     page.select_option('#motion',clip);run('mixer.update(.18);frame(performance.now())');assert run('active.getClip().name')==clip
    page.select_option('#motion','idle');run('mixer.update(.2);frame(performance.now())');assert run('document.documentElement.scrollWidth<=innerWidth')
    page.screenshot(path=f'/tmp/lame-review-{width}.png');page.close()
@@ -31,5 +31,5 @@ try:
   run('cancelAttack();resetHeroAt(0,24);p.motionSpeed=2;for(let i=0;i<45;i++){p.x+=.033;player.root.position.set(p.x,0,p.z);updateRigAvatar(1/60)}');assert run('avatarRuntime.current.lowerState==="strafe_right"')
   assert not errors,errors
   b.close()
- print('PASS: 23 Lame clips and embedded PBR textures, actual 3D studio at PC/phone sizes, direct hero selection, guard, distinct blade paths and directional locomotion.')
+ print('PASS: 23 retained Lame clips plus four sampled directional dodges and embedded PBR textures, actual 3D studio at PC/phone sizes, direct hero selection, guard, distinct blade paths and directional locomotion.')
 finally:server.shutdown()

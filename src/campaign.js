@@ -82,6 +82,7 @@ function restoreCampaign(){
  const saved=campaign.checkpoint;
  if(saved){rebuildCampaign(saved);resetHeroAt(saved.x,saved.z);}
  else {campaign.keys=new Set();campaign.completed=new Set();campaign.defeated=new Set();campaign.trials=freshTrials();kills=0;rebuildCampaign();resetHeroAt(0,23);}
+ if(typeof resetOpeningExperienceV19==='function')resetOpeningExperienceV19('restore');
 }
 function updateCampaignGates(){for(const o of world.obstacles)if(o.gate&&!o.craftedGate)o.mesh.visible=campaignGateClosed(o.gate);}
 function objectiveTargets(){

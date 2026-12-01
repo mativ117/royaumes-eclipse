@@ -51,6 +51,7 @@ function combatFeedbackPointV17(target,direction,options={},source=null){
 }
 function combatFeedbackMaterialV17(target,options={}){
  if(options.material)return options.material;
+ if(target.authoredBoss)return{bell:'metal',root:'stone',abyss:'void'}[target.authoredBoss.role]||'metal';
  const id=target.heroId||(typeof p!=='undefined'&&target===p&&typeof hero!=='undefined'?hero:'');
  if(target.type==='sentinel'||target.type==='boss'||id==='rempart')return'metal';
  if(target.type==='anchor'||target.type==='porter'||id==='colosse')return'stone';

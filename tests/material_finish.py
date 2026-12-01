@@ -25,8 +25,9 @@ assert any(m['name']=='Oiled leather' for m in gltf['materials'])
 assert all('bufferView' in image for image in gltf['images']), 'Lame images must remain embedded'
 provenance=json.loads((ROOT/'assets/characters/PROVENANCE.json').read_text())
 production=json.loads((ROOT/'assets/characters/LAME-PRODUCTION.json').read_text())
-assert hashlib.sha256(model).hexdigest()==production['sha256']==provenance['sha256']['lame.glb']
-assert provenance['per_character']['lame']['sha256']==production['sha256']
+assert hashlib.sha256(model).hexdigest()==provenance['sha256']['lame.glb']
+assert production['sha256']==provenance['per_character']['lame']['base_export_sha256']
+assert provenance['per_character']['lame']['sha256']==provenance['sha256']['lame.glb']
 
 surfaces={kind:{field:'data:image/jpeg;base64,'+base64.b64encode((ROOT/f'assets/materials/{kind}-{field}.jpg').read_bytes()).decode() for field in ['map','normal','rough']} for kind in ['stone','masonry']}
 bootstrap='''

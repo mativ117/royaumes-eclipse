@@ -6,6 +6,8 @@
 
 Lire [l’exigence durable](design/EXIGENCE-QUALITE.md) et les [critères d’acceptation](design/ACCEPTATION-AAA.md), puis les appliquer aux travaux suivants. Une séquence de référence sert à établir puis étendre une méthode ; elle ne réduit pas le périmètre final du jeu. La 1.8 et les livraisons suivantes restent des candidates à cette exigence tant que les preuves et revues correspondantes manquent ; un numéro de version ne termine aucun travail.
 
+La reprise courante 1.9 est détaillée dans `design/AUDIT-PRODUCTION-1.9.md`, `design/COUVERTURE-1.9.md`, `design/VALIDATION-1.9.md` et `design/CONTROLES-1.9.json`. Les nouveaux exports de héros ajoutent quatre clips en préservant les octets de l’art, du rig et des anciennes pistes contre l’archive 1.8 ; conserver cette vérification lors des travaux suivants.
+
 ## Reprise et continuité
 
 - Identifier la version dans `VERSION` et le périmètre dans `README.md`. Lire `design/SUIVI.md`, la matrice de prise en charge de la livraison courante et son relevé de validation pour distinguer implémentation, vérification et travail restant.

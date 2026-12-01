@@ -1,0 +1,28 @@
+'use strict';
+// Original French writing. Extends STORY_CHAPTERS; never changes quest or save data.
+const LORE_DIRECTION_V19=Object.freeze({
+ premise:'Le soleil noir efface les noms. Sans eux, les routes se ferment et les vivants deviennent des ombres. Vous portez ce qui reste : une voix, une promesse, la possibilité d’une aube.',
+ chapters:{
+  1:{numeral:'I',place:'La Cathédrale vivante',hook:'Rendre une voix aux disparus.',goal:'Réveillez le Carillon des Âmes. Il garde le premier chemin vers l’aube.',first:'Dans l’atrium, approchez une offrande et choisissez le prix de votre serment.',voice:'L’âme égarée',intro:'Je savais mon nom, avant. Maintenant, même les portes m’oublient.',reply:'Le Carillon se souvient encore. Je vous y conduirai.',resume:'La pierre reconnaît vos pas. Le serment tient ; reprenez le chemin du Carillon.',ending:'« Je me souviens. » L’âme prononce enfin ces mots. Dans la porte ouverte, le jardin répond.'},
+  2:{numeral:'II',place:'La Chasse aux Souverains',hook:'Retrouver ceux qui gardaient le jardin.',goal:'Lisez les traces des Souverains. Leur colère garde un passage qu’ils ne reconnaissent plus.',first:'Suivez la trace de fer à l’ouest. Les gardes protègent ce qu’il reste de sa mémoire.',voice:'La mémoire du jardin',intro:'Ils nous protégeaient. Puis ils ont oublié de qui.',reply:'Je chercherai ce qu’ils défendent, avant de chercher leur couronne.',resume:'Le gué garde vos accords. Les traces déjà lues vous accompagnent jusqu’au Trône des racines.',ending:'Les racines cèdent. Le Souverain laisse passer la lumière ; sous le jardin, le colosse s’éveille.'},
+  3:{numeral:'III',place:'Le Convoi de l’Impossible',hook:'Porter l’aube au-delà de la cendre.',goal:'Un peuple voyage sur le dos d’un colosse. Protégez la lumière qui bat dans sa poitrine.',first:'Approchez la lanterne, puis faites-la sonner. Le dernier porteur attend votre appel.',voice:'Les voix du convoi',intro:'Nous avons emporté les noms. Mais la lumière… elle ne tiendra pas toute seule.',reply:'Alors nous la porterons ensemble. Jusqu’à l’autre horizon.',resume:'Le convoi se souvient des liens réparés. Rejoignez son cœur et gardez votre horizon.',ending:'Les lanternes s’éteignent. Devant le colosse, quelqu’un dit « matin » ; cette fois, le monde répond.'}
+ },
+ motives:{
+  rempart:'Que personne ne reste derrière la dernière porte.',voltigeur:'Ouvrir un chemin là où la nuit a dressé des murs.',lame:'Trancher ce qui sépare encore les vivants de leurs noms.',tisseuse:'Recoudre les chemins que l’Éclipse a déchirés.',cendres:'Garder une braise assez vive pour rallumer le matin.',voleur:'Reprendre à la nuit ce qu’elle croyait pouvoir garder.',bergere:'Ramener les voix perdues vers une même lumière.',colosse:'Porter ceux que le monde ne peut plus soutenir.',accordeur:'Rendre au monde la note qu’il a oubliée.',neant:'Trouver une place pour ceux que personne ne sait plus nommer.',eclipse:'Faire du soleil noir un passage, et non une fin.'
+ },
+ beats:{
+  oath:{title:'Le serment répond',voice:'La pierre',text:'Un don. Un prix. La Cathédrale vous reconnaît désormais.',reply:'Je tiendrai parole, même quand le chemin se divisera.'},
+  encounter:{title:'Ce qui garde le passage',voice:'Votre héros',text:'Ils défendent encore ce lieu. Ils ont seulement oublié pourquoi.',reply:'Je lirai leur geste avant de m’approcher.'},
+  escort:{title:'Quelqu’un marche avec vous',voice:'L’âme égarée',text:'Vous êtes resté. J’avais oublié que cela se pouvait.',reply:'Encore quelques pas. Le Carillon nous attend.'},
+  bells:{title:'Une voix dans la pierre',voice:'Le Carillon',text:'Une note répond. Les Archives ont gardé les noms ; la Forge, le moyen de les porter.',reply:'Alors je réunirai ce que la Cathédrale a séparé.'},
+  cathedralThreshold:{title:'La dernière promesse',voice:'Votre héros',text:'Le Veilleur ne protège plus une porte. Il protège un serment dont il a perdu le sens.',reply:'Je lui montrerai le passage qu’il gardait.'},
+  trace:{title:'Sous la colère, un souvenir',voice:'La mémoire du jardin',text:'Le fer répond au silence. La cendre craint la pluie. Leurs noms vivent encore dans ces gestes.',reply:'Ce ne sont pas des trophées. Ce sont des gardiens à retrouver.'},
+  observatory:{title:'Le jardin vous entend',voice:'La mémoire du jardin',text:'Deux voix accordées. L’Observatoire ouvre enfin le chemin du trône.',reply:'Quelqu’un attend encore, au milieu des racines.'},
+  sovereign:{title:'Le gardien sans nom',voice:'Votre héros',text:'Il fait du jardin une prison pour ne plus rien perdre.',reply:'Je garderai une issue. Pour lui comme pour nous.'},
+  wake:{title:'Le dernier porteur',voice:'Les voix du convoi',text:'Il nous a entendus. Écoutez : les maisons bougent avec son souffle.',reply:'Il porte tout un peuple. À nous de soutenir ses liens.'},
+  repair:{title:'Ce qui nous tient ensemble',voice:'Les voix du convoi',text:'Les liens tiennent. Le cœur peut avancer, mais il lui faut maintenant un horizon.',reply:'Le couchant ou l’orage. Aucun voyage sans choix.'},
+  route:{title:'Un horizon choisi',voice:'Votre héros',text:'Nous ne portons pas seulement une lumière. Nous portons ceux qui l’attendent.',reply:'L’escale nous donnera de quoi tenir la dernière traversée.'},
+  heart:{title:'La lumière exposée',voice:'Les voix du convoi',text:'Ils sont près du cœur. Si les liens cèdent, c’est notre matin qui s’arrête.',reply:'Restez ensemble. Je garde le passage.'},
+  dawn:{title:'Celui qui dévore l’aube',voice:'Votre héros',text:'Le Mange-Aube ne nous poursuit pas. Il poursuit ce que nous avons sauvé.',reply:'Alors il devra passer par moi.'}
+ }
+});

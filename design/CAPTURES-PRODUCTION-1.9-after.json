@@ -1,0 +1,265 @@
+{
+  "version": "1.9-rc1",
+  "captured_at_utc": "2026-11-30T16:39:05Z",
+  "html_sha256": "5d9b6080bfdb31c783d552771132d401ce7b307234cc6274514b514fccfef91e",
+  "scope": "Real engine/DOM, normal-speed fixed-step encounter; not hardware FPS, listening, human difficulty or duration evidence",
+  "outputs": [
+    {
+      "file": "docs/previews/r9-menu-after.jpg",
+      "sha256": "31ae8f175d8329cf9e9cbb49669d8e218fada975e920cb12a737279f229c2d0b",
+      "width": 1000,
+      "height": 700,
+      "html_sha256": "5d9b6080bfdb31c783d552771132d401ce7b307234cc6274514b514fccfef91e",
+      "studio_html_sha256": "b395d1ac2cfa530b2a2d3c820353270558a5d0b1844fcc733edddfea5b7a4a50",
+      "kind": "Actual first menu screen with explicitly rendered real studio",
+      "captured_at_utc": "2026-12-01T00:42:00Z"
+    },
+    {
+      "file": "docs/previews/r9-arrival-after.jpg",
+      "sha256": "7e0626674e21f51c424965956c428998076571629f2322922a06c9b8a385d64a"
+    },
+    {
+      "file": "docs/previews/r9-boss-cathedral-after.jpg",
+      "sha256": "4e576f3610e1e636768217ca2000ea22c91030470e57704889c04ec7ee92602f"
+    },
+    {
+      "file": "docs/previews/r9-garden-after.jpg",
+      "sha256": "da060ad2c4fe022c77d8be686ba203560c9b6fb3402b1a082f8f939020bad9c6"
+    },
+    {
+      "file": "docs/previews/r9-boss-garden-after.jpg",
+      "sha256": "6403092c20e327492151b859caca1cdfc1cc851f1486f3bb89207b85aaf8318e"
+    },
+    {
+      "file": "docs/previews/r9-convoy-after.jpg",
+      "sha256": "cb003efc675648fb4589c335e0c9fb149ec88dc98ae9d08ecced90188caf14aa"
+    },
+    {
+      "file": "docs/previews/r9-boss-convoy-after.jpg",
+      "sha256": "2c83c2fa1bac80935ceef05b4d0ea301eb81c7f4bd722dfb6c4607e67a168559"
+    },
+    {
+      "file": "docs/previews/r9-encounter-after.mp4",
+      "sha256": "331548bfe5a9a3cd64a2e5c013bffb3a25a47d19b9bff8763a0eabcdf800933d",
+      "seconds": 2,
+      "simulation_hz": 120,
+      "playback_fps": 24,
+      "audio": false,
+      "controlled_immunity": true
+    },
+    {
+      "file": "docs/previews/r9-menu-phone-after.jpg",
+      "sha256": "0907a295a1dd1177b91eb4b52e9eae3465a8c84552a411f6c93c8e7fe0b0064d",
+      "width": 390,
+      "height": 844,
+      "html_sha256": "5d9b6080bfdb31c783d552771132d401ce7b307234cc6274514b514fccfef91e",
+      "studio_html_sha256": "b395d1ac2cfa530b2a2d3c820353270558a5d0b1844fcc733edddfea5b7a4a50",
+      "kind": "Actual phone hero selection after scrolling to the real studio",
+      "captured_at_utc": "2026-12-01T00:42:05Z"
+    }
+  ],
+  "menu_capture": {
+    "label": "after",
+    "viewport": {
+      "width": 1000,
+      "height": 700
+    },
+    "hero": "lame",
+    "mobile_emulation": false,
+    "html_sha256": "5d9b6080bfdb31c783d552771132d401ce7b307234cc6274514b514fccfef91e",
+    "studio_html_sha256": "b395d1ac2cfa530b2a2d3c820353270558a5d0b1844fcc733edddfea5b7a4a50",
+    "version": "1.9-rc1",
+    "model_sha256": "d67219b03418dfd1c6af5e90c25cecc36645a4362b39c225267da9f07bf89f1d",
+    "source": "Current built docs, served normally without response substitutions",
+    "captured_at_utc": "2026-12-01T00:42:00Z",
+    "harness": "RAF suppressed in parent and iframe; waited for actual heroPreviewRuntime.readyHero and studio reviewReady; manually rendered real iframe frame(performance.now()) and parent frame(last).",
+    "scroll": "Studio visited briefly to trigger normal lazy loading; menu restored to scrollTop=0 before capture. Same actual first screen viewport for both versions; the old studio may remain below the fold.",
+    "correction": "Replaces the initial menu still whose frozen iframe RAF had left its studio canvas black; the capture harness does not substitute visual content.",
+    "studio_render": {
+      "ready": true,
+      "hero": "lame",
+      "active": true,
+      "draw_calls": 15,
+      "triangles": 88378,
+      "render_frames": 16,
+      "model_children": 1,
+      "canvas": {
+        "width": 495,
+        "height": 311
+      },
+      "framing": {
+        "projected_bounds": {
+          "left": -0.20728200496164093,
+          "right": 0.3422176403333187,
+          "bottom": -0.779009780798271,
+          "top": 0.786876457146163
+        },
+        "camera_distance": 4.344768830090896,
+        "canvas": {
+          "left": 0,
+          "right": 495,
+          "top": 0,
+          "bottom": 311,
+          "width": 495,
+          "height": 311
+        },
+        "controls": [
+          {
+            "id": "motion",
+            "left": 13,
+            "right": 353.65625,
+            "top": 316,
+            "bottom": 360,
+            "width": 340.65625,
+            "height": 44
+          },
+          {
+            "id": "quality",
+            "left": 65.8125,
+            "right": 482,
+            "top": 364,
+            "bottom": 408,
+            "width": 416.1875,
+            "height": 44
+          },
+          {
+            "id": "replay",
+            "left": 357.65625,
+            "right": 417.390625,
+            "top": 316,
+            "bottom": 360,
+            "width": 59.734375,
+            "height": 44
+          },
+          {
+            "id": "rotate",
+            "left": 421.390625,
+            "right": 482,
+            "top": 316,
+            "bottom": 360,
+            "width": 60.609375,
+            "height": 44
+          }
+        ],
+        "overflow": false
+      }
+    },
+    "first_screen": {
+      "scroll_top": 0,
+      "studio": {
+        "left": 459.59375,
+        "right": 955,
+        "top": 225.046875,
+        "bottom": 645.046875
+      },
+      "studio_intersects_first_screen": true,
+      "selected": "lame",
+      "state": "menu"
+    },
+    "historical_glb_responses": [],
+    "browser": "156.0.8078.79",
+    "scope": "Actual built menu DOM plus actual rendered 3D studio still. Software WebGL capture; no physical-device FPS, interaction, listening or human aesthetic claim."
+  },
+  "menu_phone_capture": {
+    "label": "after",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "hero": "lame",
+    "mobile_emulation": true,
+    "html_sha256": "5d9b6080bfdb31c783d552771132d401ce7b307234cc6274514b514fccfef91e",
+    "studio_html_sha256": "b395d1ac2cfa530b2a2d3c820353270558a5d0b1844fcc733edddfea5b7a4a50",
+    "version": "1.9-rc1",
+    "model_sha256": "d67219b03418dfd1c6af5e90c25cecc36645a4362b39c225267da9f07bf89f1d",
+    "source": "Current built docs, served normally without response substitutions",
+    "captured_at_utc": "2026-12-01T00:42:05Z",
+    "harness": "RAF suppressed in parent and iframe; waited for actual heroPreviewRuntime.readyHero and studio reviewReady; manually rendered real iframe frame(performance.now()) and parent frame(last).",
+    "scroll": "Phone selection view: scrolled to center the actual 3D studio; this is not the first screen.",
+    "correction": "Additional phone selection view; actual studio and 44px controls checked after the source framing improvement.",
+    "studio_render": {
+      "ready": true,
+      "hero": "lame",
+      "active": true,
+      "draw_calls": 15,
+      "triangles": 88378,
+      "render_frames": 16,
+      "model_children": 1,
+      "canvas": {
+        "width": 350,
+        "height": 231
+      },
+      "framing": {
+        "projected_bounds": {
+          "left": -0.2177460804532736,
+          "right": 0.35949357908969526,
+          "bottom": -0.779009780798271,
+          "top": 0.786876457146163
+        },
+        "camera_distance": 4.344768830090896,
+        "canvas": {
+          "left": 0,
+          "right": 350,
+          "top": 0,
+          "bottom": 231,
+          "width": 350,
+          "height": 231
+        },
+        "controls": [
+          {
+            "id": "motion",
+            "left": 13,
+            "right": 208.65625,
+            "top": 236,
+            "bottom": 280,
+            "width": 195.65625,
+            "height": 44
+          },
+          {
+            "id": "quality",
+            "left": 65.8125,
+            "right": 337,
+            "top": 284,
+            "bottom": 328,
+            "width": 271.1875,
+            "height": 44
+          },
+          {
+            "id": "replay",
+            "left": 212.65625,
+            "right": 272.390625,
+            "top": 236,
+            "bottom": 280,
+            "width": 59.734375,
+            "height": 44
+          },
+          {
+            "id": "rotate",
+            "left": 276.390625,
+            "right": 337,
+            "top": 236,
+            "bottom": 280,
+            "width": 60.609375,
+            "height": 44
+          }
+        ],
+        "overflow": false
+      }
+    },
+    "selection_view": {
+      "scroll_top": 471,
+      "studio": {
+        "left": 20,
+        "right": 370,
+        "top": 252.421875,
+        "bottom": 592.421875
+      },
+      "studio_intersects_first_screen": true,
+      "selected": "lame",
+      "state": "menu"
+    },
+    "historical_glb_responses": [],
+    "browser": "156.0.8078.79",
+    "scope": "Actual built menu DOM plus actual rendered 3D studio still. Software WebGL capture; no physical-device FPS, interaction, listening or human aesthetic claim."
+  }
+}

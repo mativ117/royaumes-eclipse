@@ -1,0 +1,187 @@
+{
+  "materials": [
+    {
+      "kind": "ceramic",
+      "peak": 0.017117653042078018,
+      "crossings": 7836,
+      "energy": [
+        0.00026774954813916347,
+        0.04322751044665168
+      ],
+      "atStart": 1,
+      "created": 1,
+      "disposed": 1,
+      "remaining": 0,
+      "dropped": 0,
+      "unchanged": true
+    },
+    {
+      "kind": "metal",
+      "peak": 0.011255383491516113,
+      "crossings": 6033,
+      "energy": [
+        9.622268096603676e-05,
+        0.015534916651431967
+      ],
+      "atStart": 1,
+      "created": 1,
+      "disposed": 1,
+      "remaining": 0,
+      "dropped": 0,
+      "unchanged": true
+    },
+    {
+      "kind": "stone",
+      "peak": 0.005108703393489122,
+      "crossings": 291,
+      "energy": [
+        2.8042238883943287e-05,
+        0.004527350902006863
+      ],
+      "atStart": 1,
+      "created": 1,
+      "disposed": 1,
+      "remaining": 0,
+      "dropped": 0,
+      "unchanged": true
+    },
+    {
+      "kind": "cloth",
+      "peak": 0.003162454580888152,
+      "crossings": 667,
+      "energy": [
+        4.2272687546167155e-06,
+        0.0006824822063096289
+      ],
+      "atStart": 1,
+      "created": 1,
+      "disposed": 1,
+      "remaining": 0,
+      "dropped": 0,
+      "unchanged": true
+    },
+    {
+      "kind": "void",
+      "peak": 0.0026150282938033342,
+      "crossings": 1269,
+      "energy": [
+        5.880046496698531e-06,
+        0.0009493191339256376
+      ],
+      "atStart": 1,
+      "created": 1,
+      "disposed": 1,
+      "remaining": 0,
+      "dropped": 0,
+      "unchanged": true
+    },
+    {
+      "kind": "guard",
+      "peak": 0.011292370036244392,
+      "crossings": 5087,
+      "energy": [
+        7.139160660471957e-05,
+        0.011526000434180598
+      ],
+      "atStart": 1,
+      "created": 1,
+      "disposed": 1,
+      "remaining": 0,
+      "dropped": 0,
+      "unchanged": true
+    }
+  ],
+  "bosses": [
+    {
+      "kind": "metal",
+      "peak": 0.011255383491516113,
+      "crossings": 6047,
+      "energy": [
+        9.62226810165438e-05,
+        0.015534916590554275
+      ],
+      "atStart": 1,
+      "created": 1,
+      "disposed": 1,
+      "remaining": 0,
+      "dropped": 0,
+      "unchanged": true
+    },
+    {
+      "kind": "stone",
+      "peak": 0.005108702927827835,
+      "crossings": 297,
+      "energy": [
+        2.804223892776824e-05,
+        0.004527350898889004
+      ],
+      "atStart": 1,
+      "created": 1,
+      "disposed": 1,
+      "remaining": 0,
+      "dropped": 0,
+      "unchanged": true
+    },
+    {
+      "kind": "void",
+      "peak": 0.002615027828142047,
+      "crossings": 1269,
+      "energy": [
+        5.880046529925558e-06,
+        0.0009493191353812155
+      ],
+      "atStart": 1,
+      "created": 1,
+      "disposed": 1,
+      "remaining": 0,
+      "dropped": 0,
+      "unchanged": true
+    }
+  ],
+  "dense": {
+    "kind": "metal",
+    "peak": 0.18006108701229095,
+    "crossings": 6047,
+    "energy": [
+      0.02461320683142976,
+      3.9737421288858696
+    ],
+    "atStart": 16,
+    "created": 16,
+    "disposed": 16,
+    "remaining": 0,
+    "dropped": 84,
+    "unchanged": true
+  },
+  "guard": {
+    "kind": "guard",
+    "peak": 0.011292370036244392,
+    "crossings": 5087,
+    "energy": [
+      7.139160668810008e-05,
+      0.011526000448532765
+    ],
+    "atStart": 1,
+    "created": 1,
+    "disposed": 1,
+    "remaining": 0,
+    "dropped": 0,
+    "unchanged": true
+  },
+  "mute": {
+    "kind": null,
+    "peak": 0,
+    "crossings": 0,
+    "energy": [
+      0,
+      0
+    ],
+    "atStart": 0,
+    "created": 0,
+    "disposed": 0,
+    "remaining": 0,
+    "dropped": 0,
+    "unchanged": true
+  },
+  "scope": "PCM/CPU only, not physical listening"
+}

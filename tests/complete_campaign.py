@@ -63,6 +63,7 @@ try:
   run('updateClassAbilities(8.1)');assert run('p.fragileT===4')
   run('enterChapter(2,3);saveJourneyCheckpoint(false);restoreJourney()');assert run('journey.level===2&&journey.step===3&&Number.isFinite(p.x)')
   run('updateHUD();updateJourneyScenery(.02);updateSanctuary(.02);renderer.render(scene,camera)');page.screenshot(path='/tmp/royaumes-complete-hunt.png')
+  run('enterChapter(3,3);journey.root.updateMatrixWorld(true)');assert run('new THREE.Box3().setFromObject(journey.hullHead).max.y<-.4'),'Colossus anatomy must stay below the walkable deck'
   run('enterChapter(3,3);updateHUD();updateJourneyScenery(.02);updateSanctuary(.02);renderer.render(scene,camera)');page.screenshot(path='/tmp/royaumes-complete-convoy.png')
   assert not errors,errors
   browser.close()

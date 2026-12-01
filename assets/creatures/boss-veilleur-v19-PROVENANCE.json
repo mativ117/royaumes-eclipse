@@ -1,0 +1,107 @@
+{
+  "asset": "boss-veilleur-v19.glb",
+  "name": "Le Veilleur des cloches",
+  "role": "bell",
+  "source": "assets/source/bosses/boss-veilleur-v19.blend",
+  "generator": "scripts/author_boss_v19.py",
+  "license": "CC0-1.0",
+  "original_art": true,
+  "external_assets": [],
+  "author": "Original procedural sculpture and authored keyframes for Les Royaumes de l’Éclipse",
+  "geometry": "Continuous lofted skins, tailored folded panels, anatomical limb chains, authored mask and integrated material detail; no imported kitbash",
+  "joints": 22,
+  "vertices": 7507,
+  "polygons": 6605,
+  "clips": {
+    "idle": 2.4,
+    "windup": 1.0,
+    "attack": 0.4,
+    "recover": 1.2,
+    "hit": 0.3,
+    "death": 1.4
+  },
+  "metadata": {
+    "version": 19,
+    "role": "bell",
+    "name": "Le Veilleur des cloches",
+    "units": "model",
+    "front": "positiveZ",
+    "clips": {
+      "idle": 2.4,
+      "windup": 1.0,
+      "attack": 0.4,
+      "recover": 1.2,
+      "hit": 0.3,
+      "death": 1.4
+    },
+    "attack_contact_at": 0.2,
+    "attack_total": 0.4,
+    "source_fps": 30,
+    "native_contact": "windupTotal - .04 (+ .035 for line)",
+    "atlas_encoding": "actual sRGB PNG bytes; ORM and normal Non-Color",
+    "no_gameplay_override": true
+  },
+  "atlas": {
+    "color": {
+      "space": "sRGB",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "2d6bdf8c5ecd8446959a477809c3f8979d83999f58ece569ad31c5b5103e8fa5",
+      "sample_0_0": [
+        244,
+        161,
+        60
+      ],
+      "sample_uv_origin": [
+        63,
+        62,
+        60
+      ]
+    },
+    "normal": {
+      "space": "Non-Color",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "935ccff717ba7bc26e161d0f77ec1894f2ee4e4d898bdd6edb984c024de960e0",
+      "sample_0_0": [
+        128,
+        129,
+        255
+      ],
+      "sample_uv_origin": [
+        128,
+        128,
+        255
+      ]
+    },
+    "orm": {
+      "space": "Non-Color",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "0c0fdbddeb1590fe955bb28f12782ebfbdef8cf55bdfe0980bdad63d82b98025",
+      "sample_0_0": [
+        255,
+        91,
+        135
+      ],
+      "sample_uv_origin": [
+        255,
+        153,
+        210
+      ]
+    }
+  },
+  "glb_bytes": 900068,
+  "sha256": "37ab3d01f26c4e72abe18b7a18f7903f305cfe8a393372ba136f173ff2a4f543",
+  "limits": [
+    "No cloth simulation or high resolution scanned surface",
+    "CPU skin/clip verification does not certify art quality",
+    "Runtime game-camera and human play review required; no AAA parity claim"
+  ]
+}

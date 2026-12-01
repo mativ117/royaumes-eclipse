@@ -1,0 +1,18 @@
+{
+  "transport": "in-memory test bridge",
+  "native_rtc_validated": false,
+  "physical_phones_validated": false,
+  "checks": [
+    "file UI",
+    "role-bounded protocol",
+    "input-driven host movement",
+    "guest cannot assign health",
+    "shared pause and resume",
+    "physical strike damage",
+    "round transition",
+    "disconnect",
+    "save preservation",
+    "PC and portrait layout",
+    "no external API request"
+  ]
+}

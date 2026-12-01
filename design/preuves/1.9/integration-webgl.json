@@ -1,0 +1,907 @@
+{
+  "bosses": [
+    {
+      "role": "bell",
+      "clips": [
+        "attack",
+        "death",
+        "hit",
+        "idle",
+        "recover",
+        "windup"
+      ],
+      "skinned": 5,
+      "maps": 1,
+      "oldAnatomyVisible": false,
+      "contact_samples": [
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.005707762557077605,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.06278538812785366,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.11986301369862971,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.17694063926940576,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.23401826484018182,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.2910958904109579,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.3481735159817339,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.40525114155250996,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.462328767123286,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.5194063926940621,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.5764840182648382,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.6335616438356142,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.6906392694063903,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.7477168949771663,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.8047945205479423,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.8618721461187188,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.9189497716894951,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.9760273972602715,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "attack",
+          "time": 0.04833333333332979,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "attack",
+          "time": 0.13166666666666327,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "attack",
+          "time": 0.21499999999999653,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "attack",
+          "time": 0.3066666666666629,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "attack",
+          "time": 0.38999999999999596,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.03734087548803906,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.07977369199153075,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.12220650849502242,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.1646393249985141,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.20707214150200579,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.2495049580054975,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.2919377745089891,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.33437059101248084,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.3768034075159725,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.4192362240194642,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.4616690405229559,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.5041018570264476,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.5465346735299392,
+          "contact": 1,
+          "serial": 1
+        }
+      ],
+      "death": {
+        "dead": true,
+        "life": 1.399999976158142,
+        "clip": 1.399999976158142
+      }
+    },
+    {
+      "role": "root",
+      "clips": [
+        "attack",
+        "death",
+        "hit",
+        "idle",
+        "recover",
+        "windup"
+      ],
+      "skinned": 6,
+      "maps": 1,
+      "oldAnatomyVisible": false,
+      "contact_samples": [
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.007936507936507908,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.08730158730158699,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.16666666666666607,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.24603174603174516,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.32539682539682424,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.4047619047619033,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.4841269841269824,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.5634920634920615,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.6428571428571406,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.7222222222222197,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.8015873015872987,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.8809523809523782,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.9603174603174579,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "attack",
+          "time": 0.0416666666666643,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "attack",
+          "time": 0.12499999999999778,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "attack",
+          "time": 0.20833333333333104,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "attack",
+          "time": 0.2916666666666643,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "attack",
+          "time": 0.3833333333333307,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.02566844797198368,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.05775401080563745,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.08983957363929121,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.12192513647294498,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.15401069930659872,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.1860962621402525,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.21818182497390626,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.25026738780755997,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.2823529506412138,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.31443851347486756,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.3465240763085213,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.37860963914217505,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.4106952019758288,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.4427807648094826,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.4748663276431363,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.5069518904767901,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.5390374533104438,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.5711230161440977,
+          "contact": 1,
+          "serial": 1
+        }
+      ],
+      "death": {
+        "dead": true,
+        "life": 1.600000023841858,
+        "clip": 1.600000023841858
+      }
+    },
+    {
+      "role": "abyss",
+      "clips": [
+        "attack",
+        "death",
+        "hit",
+        "idle",
+        "recover",
+        "windup"
+      ],
+      "skinned": 7,
+      "maps": 1,
+      "oldAnatomyVisible": false,
+      "contact_samples": [
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.007936507936507908,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.08730158730158699,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.16666666666666607,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.24603174603174516,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.32539682539682424,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.4047619047619033,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.4841269841269824,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.5634920634920615,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.6428571428571406,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.7222222222222197,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.8015873015872987,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.8809523809523782,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "windup",
+          "time": 0.9603174603174579,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "attack",
+          "time": 0.0416666666666643,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "attack",
+          "time": 0.12499999999999778,
+          "contact": 0,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "attack",
+          "time": 0.20833333333333104,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "windup",
+          "pose": "attack",
+          "time": 0.2916666666666643,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "attack",
+          "time": 0.3833333333333307,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.02566844797198368,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.05775401080563745,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.08983957363929121,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.12192513647294498,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.15401069930659872,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.1860962621402525,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.21818182497390626,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.25026738780755997,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.2823529506412138,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.31443851347486756,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.3465240763085213,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.37860963914217505,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.4106952019758288,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.4427807648094826,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.4748663276431363,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.5069518904767901,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.5390374533104438,
+          "contact": 1,
+          "serial": 1
+        },
+        {
+          "mode": "recover",
+          "pose": "recover",
+          "time": 0.5711230161440977,
+          "contact": 1,
+          "serial": 1
+        }
+      ],
+      "death": {
+        "dead": true,
+        "life": 1.600000023841858,
+        "clip": 1.600000023841858
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "clip": "evade_forward",
+      "lower": "evade_forward",
+      "tilt": 0,
+      "inv": 0.2749999999999999,
+      "x": 0,
+      "z": 22.9807734375
+    },
+    {
+      "clip": "evade_back",
+      "lower": "evade_back",
+      "tilt": 0,
+      "inv": 0.2749999999999999,
+      "x": 0,
+      "z": 23.0192265625
+    },
+    {
+      "clip": "evade_left",
+      "lower": "evade_left",
+      "tilt": 0,
+      "inv": 0.2749999999999999,
+      "x": -0.019226562500000002,
+      "z": 23
+    },
+    {
+      "clip": "evade_right",
+      "lower": "evade_right",
+      "tilt": 0,
+      "inv": 0.2749999999999999,
+      "x": 0.019226562500000002,
+      "z": 23
+    }
+  ],
+  "render": [
+    {
+      "level": 1,
+      "quality": "light",
+      "lastPassCalls": 67,
+      "lastPassTriangles": 139430,
+      "hdr": true,
+      "role": "bell"
+    },
+    {
+      "level": 1,
+      "quality": "standard",
+      "lastPassCalls": 1,
+      "lastPassTriangles": 2,
+      "hdr": true,
+      "role": "bell"
+    },
+    {
+      "level": 2,
+      "quality": "light",
+      "lastPassCalls": 49,
+      "lastPassTriangles": 211082,
+      "hdr": true,
+      "role": "root"
+    },
+    {
+      "level": 2,
+      "quality": "standard",
+      "lastPassCalls": 1,
+      "lastPassTriangles": 2,
+      "hdr": true,
+      "role": "root"
+    },
+    {
+      "level": 3,
+      "quality": "light",
+      "lastPassCalls": 71,
+      "lastPassTriangles": 184000,
+      "hdr": true,
+      "role": "abyss"
+    },
+    {
+      "level": 3,
+      "quality": "standard",
+      "lastPassCalls": 1,
+      "lastPassTriangles": 2,
+      "hdr": true,
+      "role": "abyss"
+    }
+  ]
+}

@@ -1,0 +1,1317 @@
+{
+  "reference": "historique/livraisons-zip/royaumes-eclipse-1.8-rc1-projet.zip",
+  "artPreservation": {
+    "lame": {
+      "originalBinaryBytesPreserved": 6421284,
+      "oldClipsPreserved": 23,
+      "sha256": "d67219b03418dfd1c6af5e90c25cecc36645a4362b39c225267da9f07bf89f1d"
+    },
+    "rempart": {
+      "originalBinaryBytesPreserved": 2321192,
+      "oldClipsPreserved": 24,
+      "sha256": "d2bc049aa9085d846acc2ea34fa7be4405435ce6094c73c5838b6a20688dfa08"
+    },
+    "cendres": {
+      "originalBinaryBytesPreserved": 2331260,
+      "oldClipsPreserved": 24,
+      "sha256": "bfd7b0a95c2a7b68f885761406aa15ebb62737ecc4ff4e2a21b69884888d8d76"
+    },
+    "voltigeur": {
+      "originalBinaryBytesPreserved": 2191088,
+      "oldClipsPreserved": 24,
+      "sha256": "cc19e5f7264a25c26c9cd1027b7255d3538c00be2dc028151de7b275348b0fc5"
+    },
+    "voleur": {
+      "originalBinaryBytesPreserved": 2076412,
+      "oldClipsPreserved": 24,
+      "sha256": "af46e477914de4eca4102099946e2035951266cbf6f5cd0f030f366fffeb097b"
+    },
+    "colosse": {
+      "originalBinaryBytesPreserved": 2362612,
+      "oldClipsPreserved": 24,
+      "sha256": "565affdd5ab520b3994233225c2cbfed9b73cf7b118438d2040ca8dfca16bf17"
+    },
+    "neant": {
+      "originalBinaryBytesPreserved": 2092428,
+      "oldClipsPreserved": 24,
+      "sha256": "627f70f5305d5c81fc5cba22f3d3f077ef468287e508d2b32a94d3f4004b9004"
+    },
+    "eclipse": {
+      "originalBinaryBytesPreserved": 2400344,
+      "oldClipsPreserved": 24,
+      "sha256": "5d74e4374fff28f4be7bfea7bf6f9aad807e49de7b6e3e8adff2bd69fbab4147"
+    },
+    "tisseuse": {
+      "originalBinaryBytesPreserved": 2145100,
+      "oldClipsPreserved": 24,
+      "sha256": "42320a6e4e534416c90c2b5786c020e220d900dcd468bc3a0cdd96a531822100"
+    },
+    "bergere": {
+      "originalBinaryBytesPreserved": 2230332,
+      "oldClipsPreserved": 24,
+      "sha256": "b45014fa834ea52e15c780ec532f971eac44cc61856bff742a3f5605ea96c1b9"
+    },
+    "accordeur": {
+      "originalBinaryBytesPreserved": 2134868,
+      "oldClipsPreserved": 24,
+      "sha256": "ad975b622582217651cf19918b09147a8a8ba4230f16835b1883f105fb5844f0"
+    }
+  },
+  "runtime": [
+    {
+      "hero": "lame",
+      "family": "blade",
+      "duration": 0.4,
+      "distance": 1.7120000000000002,
+      "clips": {
+        "forward": {
+          "minimumSole": -0.0003459823643592805,
+          "endpointGap": 9.759240547982384e-08,
+          "maxForegripError": 0,
+          "headExcursion": 0.20552731946692368,
+          "footExcursion": 0.44234238720316227,
+          "maxPlantedSupportDrift": 0.0007480878048421863
+        },
+        "back": {
+          "minimumSole": -0.00036579369607191506,
+          "endpointGap": 9.759240547982384e-08,
+          "maxForegripError": 0,
+          "headExcursion": 0.1799562232837351,
+          "footExcursion": 0.4423423827521696,
+          "maxPlantedSupportDrift": 0.000683502022367792
+        },
+        "left": {
+          "minimumSole": -0.00035996109682044294,
+          "endpointGap": 3.792002707322939e-08,
+          "maxForegripError": 0,
+          "headExcursion": 0.19057691579860697,
+          "footExcursion": 0.4737277567273379,
+          "maxPlantedSupportDrift": 0.0006726959481688119
+        },
+        "right": {
+          "minimumSole": -0.00042538272151051645,
+          "endpointGap": 9.465558636206906e-08,
+          "maxForegripError": 0,
+          "headExcursion": 0.20711157326737722,
+          "footExcursion": 0.4737278972407149,
+          "maxPlantedSupportDrift": 0.000756501601075114
+        }
+      },
+      "scenarios": [
+        {
+          "hz": 30,
+          "direction": "forward",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "back",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "left",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "right",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "forward",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "back",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "left",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "right",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "forward",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "back",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "left",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "right",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        }
+      ]
+    },
+    {
+      "hero": "rempart",
+      "family": "supported",
+      "duration": 0.4,
+      "distance": 1.498,
+      "clips": {
+        "forward": {
+          "minimumSole": -0.00034789963628981124,
+          "endpointGap": 1.1867990291208885e-07,
+          "maxForegripError": 4.2374739278201605e-06,
+          "headExcursion": 0.17452315436243862,
+          "footExcursion": 0.35966429979576453,
+          "maxPlantedSupportDrift": 0.0009473446899233502
+        },
+        "back": {
+          "minimumSole": -0.00040387890804937515,
+          "endpointGap": 1.1867990291208885e-07,
+          "maxForegripError": 1.8856926738361371e-06,
+          "headExcursion": 0.1647119978009531,
+          "footExcursion": 0.359664406303055,
+          "maxPlantedSupportDrift": 0.0009471310721035383
+        },
+        "left": {
+          "minimumSole": -0.000294727298470996,
+          "endpointGap": 1.2297358582477602e-07,
+          "maxForegripError": 1.8671659274918105e-06,
+          "headExcursion": 0.16898435840646528,
+          "footExcursion": 0.38385471217850436,
+          "maxPlantedSupportDrift": 0.0009825771693343212
+        },
+        "right": {
+          "minimumSole": -0.00030829925416557546,
+          "endpointGap": 1.1078313102291792e-07,
+          "maxForegripError": 1.4706684899120532e-06,
+          "headExcursion": 0.17176321028191338,
+          "footExcursion": 0.38385473807688036,
+          "maxPlantedSupportDrift": 0.0009927656879753903
+        }
+      },
+      "scenarios": [
+        {
+          "hz": 30,
+          "direction": "forward",
+          "distance": 1.4980000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "back",
+          "distance": 1.4980000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "left",
+          "distance": 1.4980000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "right",
+          "distance": 1.4980000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "forward",
+          "distance": 1.4980000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "back",
+          "distance": 1.4980000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "left",
+          "distance": 1.4980000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "right",
+          "distance": 1.4980000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "forward",
+          "distance": 1.4980000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "back",
+          "distance": 1.4980000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "left",
+          "distance": 1.4980000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "right",
+          "distance": 1.4980000000000002,
+          "previousSupportCorrection": 0
+        }
+      ]
+    },
+    {
+      "hero": "cendres",
+      "family": "supported",
+      "duration": 0.4,
+      "distance": 1.498,
+      "clips": {
+        "forward": {
+          "minimumSole": -0.0003817688215870009,
+          "endpointGap": 1.1867990291208885e-07,
+          "maxForegripError": 7.685292738675365e-06,
+          "headExcursion": 0.199697112830593,
+          "footExcursion": 0.36277854639352913,
+          "maxPlantedSupportDrift": 0.0009074962294389253
+        },
+        "back": {
+          "minimumSole": -0.0003577193539038674,
+          "endpointGap": 1.1867990291208885e-07,
+          "maxForegripError": 3.414938983500802e-06,
+          "headExcursion": 0.18634208545184125,
+          "footExcursion": 0.3627784521804601,
+          "maxPlantedSupportDrift": 0.0009193748407474722
+        },
+        "left": {
+          "minimumSole": -0.0003310682457462119,
+          "endpointGap": 1.2297358582477602e-07,
+          "maxForegripError": 3.398534667538088e-06,
+          "headExcursion": 0.19239433721175583,
+          "footExcursion": 0.38731480761436915,
+          "maxPlantedSupportDrift": 0.0009821635902825573
+        },
+        "right": {
+          "minimumSole": -0.00034443721361716514,
+          "endpointGap": 1.1078313102291792e-07,
+          "maxForegripError": 2.4138266112497686e-06,
+          "headExcursion": 0.19615927376303147,
+          "footExcursion": 0.3873148101555677,
+          "maxPlantedSupportDrift": 0.0009877094378633003
+        }
+      },
+      "scenarios": [
+        {
+          "hz": 30,
+          "direction": "forward",
+          "distance": 1.4980000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "back",
+          "distance": 1.4980000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "left",
+          "distance": 1.4980000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "right",
+          "distance": 1.4980000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "forward",
+          "distance": 1.4980000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "back",
+          "distance": 1.4980000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "left",
+          "distance": 1.4980000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "right",
+          "distance": 1.4980000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "forward",
+          "distance": 1.4980000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "back",
+          "distance": 1.4980000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "left",
+          "distance": 1.4980000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "right",
+          "distance": 1.4980000000000002,
+          "previousSupportCorrection": 0
+        }
+      ]
+    },
+    {
+      "hero": "voltigeur",
+      "family": "blade",
+      "duration": 0.4,
+      "distance": 1.7120000000000002,
+      "clips": {
+        "forward": {
+          "minimumSole": -0.0002839863131633563,
+          "endpointGap": 9.393726431439209e-08,
+          "maxForegripError": 0,
+          "headExcursion": 0.22527159298104646,
+          "footExcursion": 0.4546877624175472,
+          "maxPlantedSupportDrift": 0.0007313699031589106
+        },
+        "back": {
+          "minimumSole": -0.00026047981757140737,
+          "endpointGap": 9.393726431439209e-08,
+          "maxForegripError": 0,
+          "headExcursion": 0.19935882224206858,
+          "footExcursion": 0.4546877026302901,
+          "maxPlantedSupportDrift": 0.0007796765731417405
+        },
+        "left": {
+          "minimumSole": -0.0003848819003680372,
+          "endpointGap": 8.912849912973142e-09,
+          "maxForegripError": 0,
+          "headExcursion": 0.21243829658525476,
+          "footExcursion": 0.4864215015911373,
+          "maxPlantedSupportDrift": 0.0006630402864061735
+        },
+        "right": {
+          "minimumSole": -0.0004229125536723555,
+          "endpointGap": 1.664300815565345e-08,
+          "maxForegripError": 0,
+          "headExcursion": 0.22841588478663932,
+          "footExcursion": 0.4864216041962324,
+          "maxPlantedSupportDrift": 0.0007562836013430816
+        }
+      },
+      "scenarios": [
+        {
+          "hz": 30,
+          "direction": "forward",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "back",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "left",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "right",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "forward",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "back",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "left",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "right",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "forward",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "back",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "left",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "right",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        }
+      ]
+    },
+    {
+      "hero": "voleur",
+      "family": "lowSlip",
+      "duration": 0.4,
+      "distance": 1.7120000000000002,
+      "clips": {
+        "forward": {
+          "minimumSole": -0.0002709668684677223,
+          "endpointGap": 9.393726431439209e-08,
+          "maxForegripError": 0,
+          "headExcursion": 0.36321349770835026,
+          "footExcursion": 0.49841228164720197,
+          "maxPlantedSupportDrift": 0.0010544163886347512
+        },
+        "back": {
+          "minimumSole": -0.00027986778199985685,
+          "endpointGap": 9.393726431439209e-08,
+          "maxForegripError": 0,
+          "headExcursion": 0.3222218992591679,
+          "footExcursion": 0.49841224383196586,
+          "maxPlantedSupportDrift": 0.0010464606152829593
+        },
+        "left": {
+          "minimumSole": -0.00029197622666035303,
+          "endpointGap": 8.912849912973142e-09,
+          "maxForegripError": 0,
+          "headExcursion": 0.34102170017948297,
+          "footExcursion": 0.48943125034734103,
+          "maxPlantedSupportDrift": 0.001448472999122844
+        },
+        "right": {
+          "minimumSole": -0.0004349042501978241,
+          "endpointGap": 1.664300815565345e-08,
+          "maxForegripError": 0,
+          "headExcursion": 0.3672255862081445,
+          "footExcursion": 0.48943142329768413,
+          "maxPlantedSupportDrift": 0.0014805779712191742
+        }
+      },
+      "scenarios": [
+        {
+          "hz": 30,
+          "direction": "forward",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "back",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "left",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "right",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "forward",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "back",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "left",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "right",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "forward",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "back",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "left",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "right",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        }
+      ]
+    },
+    {
+      "hero": "colosse",
+      "family": "weight",
+      "duration": 0.48,
+      "distance": 1.6239999999999999,
+      "clips": {
+        "forward": {
+          "minimumSole": -0.00023235032740584471,
+          "endpointGap": 1.0183852939410487e-07,
+          "maxForegripError": 0,
+          "headExcursion": 0.25755266177103747,
+          "footExcursion": 0.3873906023842354,
+          "maxPlantedSupportDrift": 0.0016167375204920436
+        },
+        "back": {
+          "minimumSole": -0.00023558221741045923,
+          "endpointGap": 1.0183852939410487e-07,
+          "maxForegripError": 0,
+          "headExcursion": 0.23140722353930068,
+          "footExcursion": 0.3873934117018596,
+          "maxPlantedSupportDrift": 0.0015552612583119207
+        },
+        "left": {
+          "minimumSole": -0.0002832745929322103,
+          "endpointGap": 9.662528731996245e-09,
+          "maxForegripError": 0,
+          "headExcursion": 0.23919848064159568,
+          "footExcursion": 0.45273617787648657,
+          "maxPlantedSupportDrift": 0.001496831108896239
+        },
+        "right": {
+          "minimumSole": -0.00022480040181009284,
+          "endpointGap": 1.8042887038605127e-08,
+          "maxForegripError": 0,
+          "headExcursion": 0.2572863510532179,
+          "footExcursion": 0.45273610832689715,
+          "maxPlantedSupportDrift": 0.0015647637170482184
+        }
+      },
+      "scenarios": [
+        {
+          "hz": 30,
+          "direction": "forward",
+          "distance": 1.6239999999999999,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "back",
+          "distance": 1.6239999999999999,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "left",
+          "distance": 1.6239999999999999,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "right",
+          "distance": 1.6239999999999999,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "forward",
+          "distance": 1.6239999999999997,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "back",
+          "distance": 1.6239999999999997,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "left",
+          "distance": 1.6239999999999997,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "right",
+          "distance": 1.6239999999999997,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "forward",
+          "distance": 1.6239999999999999,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "back",
+          "distance": 1.6239999999999999,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "left",
+          "distance": 1.6239999999999999,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "right",
+          "distance": 1.6239999999999999,
+          "previousSupportCorrection": 0
+        }
+      ]
+    },
+    {
+      "hero": "neant",
+      "family": "glide",
+      "duration": 0.4,
+      "distance": 1.3760000000000001,
+      "clips": {
+        "forward": {
+          "minimumSole": -0.00017135132475535816,
+          "endpointGap": 7.55009785524674e-08,
+          "maxForegripError": 0,
+          "headExcursion": 0.06362386305496301,
+          "footExcursion": 0.3377396593455374,
+          "maxPlantedSupportDrift": 0.0005613366842216534
+        },
+        "back": {
+          "minimumSole": -0.0001849313770030253,
+          "endpointGap": 7.55009785524674e-08,
+          "maxForegripError": 0,
+          "headExcursion": 0.05442999495376785,
+          "footExcursion": 0.33773966759735863,
+          "maxPlantedSupportDrift": 0.0005293341994933416
+        },
+        "left": {
+          "minimumSole": -0.00020798962219162678,
+          "endpointGap": 7.1635990715746e-09,
+          "maxForegripError": 0,
+          "headExcursion": 0.06266062559300545,
+          "footExcursion": 0.33281812246718306,
+          "maxPlantedSupportDrift": 0.0006452138127439961
+        },
+        "right": {
+          "minimumSole": -0.0003456901984530032,
+          "endpointGap": 1.3376623274330424e-08,
+          "maxForegripError": 0,
+          "headExcursion": 0.06639025150249797,
+          "footExcursion": 0.332818175424782,
+          "maxPlantedSupportDrift": 0.0006838535387094565
+        }
+      },
+      "scenarios": [
+        {
+          "hz": 30,
+          "direction": "forward",
+          "distance": 1.3760000000000001,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "back",
+          "distance": 1.3760000000000001,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "left",
+          "distance": 1.3760000000000001,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "right",
+          "distance": 1.3760000000000001,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "forward",
+          "distance": 1.3760000000000001,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "back",
+          "distance": 1.3760000000000001,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "left",
+          "distance": 1.3760000000000001,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "right",
+          "distance": 1.3760000000000001,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "forward",
+          "distance": 1.376,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "back",
+          "distance": 1.376,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "left",
+          "distance": 1.376,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "right",
+          "distance": 1.376,
+          "previousSupportCorrection": 0
+        }
+      ]
+    },
+    {
+      "hero": "eclipse",
+      "family": "glide",
+      "duration": 0.4,
+      "distance": 1.7120000000000002,
+      "clips": {
+        "forward": {
+          "minimumSole": -0.0003518018138332288,
+          "endpointGap": 9.393726431439209e-08,
+          "maxForegripError": 0,
+          "headExcursion": 0.10643674691763369,
+          "footExcursion": 0.4090556803462662,
+          "maxPlantedSupportDrift": 0.0006475159617963828
+        },
+        "back": {
+          "minimumSole": -0.0003724962830143827,
+          "endpointGap": 9.393726431439209e-08,
+          "maxForegripError": 0,
+          "headExcursion": 0.08922273289945971,
+          "footExcursion": 0.40905573968204223,
+          "maxPlantedSupportDrift": 0.0006879880402603946
+        },
+        "left": {
+          "minimumSole": -0.0002582907983122787,
+          "endpointGap": 8.912849912973142e-09,
+          "maxForegripError": 0,
+          "headExcursion": 0.10513063336168006,
+          "footExcursion": 0.404229668139074,
+          "maxPlantedSupportDrift": 0.000802102776160989
+        },
+        "right": {
+          "minimumSole": -0.000426251150208147,
+          "endpointGap": 1.664300815565345e-08,
+          "maxForegripError": 0,
+          "headExcursion": 0.11145218372603799,
+          "footExcursion": 0.4042297729811722,
+          "maxPlantedSupportDrift": 0.00084951303555373
+        }
+      },
+      "scenarios": [
+        {
+          "hz": 30,
+          "direction": "forward",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "back",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "left",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "right",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "forward",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "back",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "left",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "right",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "forward",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "back",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "left",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "right",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        }
+      ]
+    },
+    {
+      "hero": "tisseuse",
+      "family": "ritual",
+      "duration": 0.4,
+      "distance": 1.7120000000000002,
+      "clips": {
+        "forward": {
+          "minimumSole": -0.000555668995167069,
+          "endpointGap": 1.1202691663908526e-07,
+          "maxForegripError": 0,
+          "headExcursion": 0.19174825360506445,
+          "footExcursion": 0.41994668558614295,
+          "maxPlantedSupportDrift": 0.0009819787079135974
+        },
+        "back": {
+          "minimumSole": -0.0006246404490857435,
+          "endpointGap": 1.1202691663908526e-07,
+          "maxForegripError": 0,
+          "headExcursion": 0.18003057821232693,
+          "footExcursion": 0.41994669688347447,
+          "maxPlantedSupportDrift": 0.0009310731596352224
+        },
+        "left": {
+          "minimumSole": -0.000375046018993002,
+          "endpointGap": 4.576323969079921e-08,
+          "maxForegripError": 0,
+          "headExcursion": 0.18726433098723053,
+          "footExcursion": 0.4453827665637752,
+          "maxPlantedSupportDrift": 0.0010627998645166166
+        },
+        "right": {
+          "minimumSole": -0.0003750344159633538,
+          "endpointGap": 3.8628921988220766e-08,
+          "maxForegripError": 0,
+          "headExcursion": 0.18993718833144088,
+          "footExcursion": 0.44538276839297825,
+          "maxPlantedSupportDrift": 0.0010716882085628934
+        }
+      },
+      "scenarios": [
+        {
+          "hz": 30,
+          "direction": "forward",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "back",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "left",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "right",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "forward",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "back",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "left",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "right",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "forward",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "back",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "left",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "right",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        }
+      ]
+    },
+    {
+      "hero": "bergere",
+      "family": "ritual",
+      "duration": 0.4,
+      "distance": 1.7120000000000002,
+      "clips": {
+        "forward": {
+          "minimumSole": -0.0005149561980887715,
+          "endpointGap": 1.1202691663908526e-07,
+          "maxForegripError": 0,
+          "headExcursion": 0.2254121814733364,
+          "footExcursion": 0.41457379864440497,
+          "maxPlantedSupportDrift": 0.0009703266550183021
+        },
+        "back": {
+          "minimumSole": -0.00047430004510733495,
+          "endpointGap": 1.1202691663908526e-07,
+          "maxForegripError": 0,
+          "headExcursion": 0.21483847883958024,
+          "footExcursion": 0.414573772923666,
+          "maxPlantedSupportDrift": 0.0009779092931812901
+        },
+        "left": {
+          "minimumSole": -0.0004541510455934837,
+          "endpointGap": 4.576323969079921e-08,
+          "maxForegripError": 0,
+          "headExcursion": 0.22024131992062537,
+          "footExcursion": 0.4399242190956217,
+          "maxPlantedSupportDrift": 0.001088916879180124
+        },
+        "right": {
+          "minimumSole": -0.0004614973910364549,
+          "endpointGap": 3.8628921988220766e-08,
+          "maxForegripError": 0,
+          "headExcursion": 0.22272122885615472,
+          "footExcursion": 0.4399241984025262,
+          "maxPlantedSupportDrift": 0.0010820184488911386
+        }
+      },
+      "scenarios": [
+        {
+          "hz": 30,
+          "direction": "forward",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "back",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "left",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "right",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "forward",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "back",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "left",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "right",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "forward",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "back",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "left",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "right",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        }
+      ]
+    },
+    {
+      "hero": "accordeur",
+      "family": "ritual",
+      "duration": 0.4,
+      "distance": 1.7120000000000002,
+      "clips": {
+        "forward": {
+          "minimumSole": -0.0004719576542861065,
+          "endpointGap": 1.1202691663908526e-07,
+          "maxForegripError": 0,
+          "headExcursion": 0.21788709307298842,
+          "footExcursion": 0.4239429521975608,
+          "maxPlantedSupportDrift": 0.0010197517793422203
+        },
+        "back": {
+          "minimumSole": -0.0005166576995552334,
+          "endpointGap": 1.1202691663908526e-07,
+          "maxForegripError": 0,
+          "headExcursion": 0.20343719696826248,
+          "footExcursion": 0.4239429430613696,
+          "maxPlantedSupportDrift": 0.0010198526666918104
+        },
+        "left": {
+          "minimumSole": -0.0004126285839040032,
+          "endpointGap": 4.576323969079921e-08,
+          "maxForegripError": 0,
+          "headExcursion": 0.211630964369106,
+          "footExcursion": 0.44944467905363794,
+          "maxPlantedSupportDrift": 0.001062804905675432
+        },
+        "right": {
+          "minimumSole": -0.00042117198689680876,
+          "endpointGap": 3.8628921988220766e-08,
+          "maxForegripError": 0,
+          "headExcursion": 0.21497171807286297,
+          "footExcursion": 0.44944462402662283,
+          "maxPlantedSupportDrift": 0.0010726671531216053
+        }
+      },
+      "scenarios": [
+        {
+          "hz": 30,
+          "direction": "forward",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "back",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "left",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 30,
+          "direction": "right",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "forward",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "back",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "left",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 60,
+          "direction": "right",
+          "distance": 1.7120000000000002,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "forward",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "back",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "left",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        },
+        {
+          "hz": 120,
+          "direction": "right",
+          "distance": 1.712,
+          "previousSupportCorrection": 0
+        }
+      ]
+    }
+  ],
+  "gpuReview": "Not run by this CPU test"
+}

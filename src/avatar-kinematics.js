@@ -73,7 +73,9 @@ function updateAvatarKinematics(a,dt,speed,actor=p,heroId=hero,heading=aim){
  }
  // Two-handed rifle grip, independent of the walking legs and torso recoil.
  const armed=isRifleHero(heroId)&&!special&&!(actor===p&&campaign?.trials.forge.carrying)&&actor.shield<=0&&(a.motionCalibration||actor.attack&&!actor.attack.melee||a.aimHold>0);
- a.weaponWeight+=((armed?1:0)-a.weaponWeight)*(1-Math.exp(-dt*24));
+ // The new dodge clips already bake both palms and the foregrip together.
+ // A residual aiming correction must not overwrite that sampled support.
+ if(actor.dashT>0&&a.actions.evade_forward)a.weaponWeight=0;else a.weaponWeight+=((armed?1:0)-a.weaponWeight)*(1-Math.exp(-dt*24));
  if(a.weaponWeight>.01){
   const firing=actor.attack&&!actor.attack.melee,phase=firing?actor.attack.elapsed:1,pulse=firing&&phase>=actor.attack.hitAt?Math.exp(-(phase-actor.attack.hitAt)*26):0;
   const yawAngle=actor.attack?.aim??heading,yaw=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),yawAngle),right=new THREE.Vector3(Math.cos(yawAngle),0,-Math.sin(yawAngle)),forward=new THREE.Vector3(-Math.sin(yawAngle),0,-Math.cos(yawAngle));
@@ -106,7 +108,9 @@ function updateCalibratedFeet(a,dt,speed,actor,heading,special,travel){
   const error=leg.anchor.distanceTo(animated),budget=Math.min(.14,(leg.length1+leg.length2)*.16);if(contact&&error>budget)leg.motionReleased=true;
   const target=contact&&!leg.motionReleased?strength:0;
   leg.motionWeight=(leg.motionWeight||0)+(target-(leg.motionWeight||0))*blend;leg.motionContact=!!contact;leg.motionError=error;leg.motionCorrection=0;
-  if(committed||travel>1.5){leg.motionWeight=0;leg.motionContact=false;}
+  // A dodge/spring must take its own legs immediately even when it interrupts
+  // a fully planted gait. Decaying a previous anchor deforms the new clip.
+  if(committed||special||travel>1.5){leg.motionWeight=0;leg.motionContact=false;}
   if(leg.motionWeight>.01){const correction=leg.anchor.clone().sub(animated);if(error>budget)correction.multiplyScalar(budget/error);const targetPosition=animated.clone().addScaledVector(correction,leg.motionWeight);leg.motionCorrection=targetPosition.distanceTo(animated);solveAvatarLimb(leg,targetPosition,pole,1,orientation);}
   // Correct each boot independently; never raise the pelvis or the other foot.
   // This retains the source foot pitch while keeping its actual sole above floor.

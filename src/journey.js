@@ -29,7 +29,7 @@ function buildJourneyScenery(level,regions){
   const body=journeyMaterial('#252d36',.35,.65,'cloth'),bone=journeyMaterial('#a69b83',.2,.7);journeyBox(0,-4.5,-35,19,6,100,body);
   for(let i=0;i<14;i++)journeyBox(0,-1.35,20-i*9,23,.6,1.2,bone);
   for(const side of [-1,1])for(let i=0;i<5;i++){const leg=journeyBox(side*15,-7,3-i*22,13,2,5,body);leg.rotation.z=side*.22;journey.legs.push({mesh:leg,side,index:i});}
-  const head=mesh(sphereGeo,body,0,-2,-112,13,5,16,journey.root);head.castShadow=true;for(const side of [-1,1])mesh(sphereGeo,classProjectileMaterial('eclipse'),side*8,0,-117,.4,.3,1,journey.root);
+  const head=mesh(sphereGeo,body,0,-6,-112,13,5,16,journey.root);head.name='Colossus head beneath the deck';head.castShadow=true;journey.hullHead=head;for(const side of [-1,1])mesh(sphereGeo,classProjectileMaterial('eclipse'),side*8,-3.6,-117,.4,.3,1,journey.root);
   for(const side of [-1,1])for(const z of [-28,-42]){journeyBox(side*14,1.6,z,3,3.2,5,ivory,true);const roof=mesh(coneGeo,redLeaves,side*14,3.9,z,3,1,3,journey.root);roof.castShadow=true;}
   for(const z of [5,-18,-56,-83])arches.push({p:[0,3,z],s:[z===5?5:9,5,1]});
   for(let i=0;i<20;i++)stones.push({p:[(i%2?1:-1)*(35+i%5*6),-9,-100+i*9],s:[6+(i%5),8+(i%4)*3,7],r:[0,i*.3,.1]});
@@ -161,5 +161,5 @@ function updateJourneyScenery(dt){
  for(const leg of journey.legs)leg.mesh.rotation.z=leg.side*(.2+Math.sin(t*1.5+leg.index)*.12);
 }
 function onJourneyHazard(h){if(journey.level===3&&journey.step===4&&!h.coreChecked&&Math.hypot(h.x,h.z+73)<h.r+1.5){h.coreChecked=true;journey.core=Math.max(0,journey.core-h.damage*.65);effect(0,-73,2,'#ff8b6c');}}
-function restoreJourney(){const step=journey.checkpoint,level=journey.level;enterChapter(level,step);}
+function restoreJourney(){const step=journey.checkpoint,level=journey.level;enterChapter(level,step);if(typeof resetOpeningExperienceV19==='function')resetOpeningExperienceV19('restore');}
 function recordChapterWin(){const level=journey.level||1;if(!localProfile.completed.includes(level))localProfile.completed.push(level);localProfile.stats.wins++;localProfile.stats.kills+=kills;localProfile.stats.seconds+=Math.round(campaign.activeSeconds||campaign.time);localProfile.journey=level<3?{level:level+1,hero,boon,checkpoint:0}:null;persistProfile();}

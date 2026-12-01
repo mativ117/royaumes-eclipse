@@ -1,0 +1,200 @@
+{
+  "version": "1.9-rc1",
+  "date_utc": "2026-11-30T16:36:43.738301+00:00",
+  "base_commit": "df7dd95",
+  "built_source_sha256": "390d66821f4eeedaa51c5e24d952a10deb30489c0b39565cf4e6adbd9f8672f2",
+  "scope": "Technical checks; no AAA art grade, physical device FPS, human duration/difficulty, listening or native WebRTC proof",
+  "checks": [
+    {
+      "suite": "complete_campaign",
+      "command": "python tests/complete_campaign.py",
+      "status": "PASS",
+      "seconds": 62.29
+    },
+    {
+      "suite": "session_actors",
+      "command": "python tests/session_actors.py",
+      "status": "PASS",
+      "seconds": 70.86
+    },
+    {
+      "suite": "lan_game",
+      "command": "python tests/lan_game.py",
+      "status": "PASS",
+      "seconds": 11.42
+    },
+    {
+      "suite": "input_settings",
+      "command": "python tests/input_settings.py",
+      "status": "PASS",
+      "evidence": "Observed successful command output in execution session 86652",
+      "rerun_reason": "Adapt tests to actual disclosure navigation, loading-state owner and responsive layout; keep behavioral assertions"
+    },
+    {
+      "suite": "interaction_visibility",
+      "command": "python tests/interaction_visibility.py",
+      "status": "PASS",
+      "seconds": 12.29
+    },
+    {
+      "suite": "hero_preview",
+      "command": "python tests/hero_preview.py",
+      "status": "PASS",
+      "evidence": "Observed successful command output in execution session 55129",
+      "rerun_reason": "Adapt tests to actual disclosure navigation, loading-state owner and responsive layout; keep behavioral assertions"
+    },
+    {
+      "suite": "lame_reference",
+      "command": "python tests/lame_reference.py",
+      "status": "PASS",
+      "seconds": 51.77
+    },
+    {
+      "suite": "combat_feedback_integration",
+      "command": "python tests/combat_feedback_integration.py",
+      "status": "PASS",
+      "seconds": 15.61
+    },
+    {
+      "suite": "production_integration_v19",
+      "command": "python tests/production_integration_v19.py",
+      "status": "PASS",
+      "seconds": 49.85
+    },
+    {
+      "suite": "dodges_v19",
+      "command": "python tests/dodges_v19.py",
+      "status": "PASS",
+      "scope": "real Three CPU"
+    },
+    {
+      "suite": "boss_production_v19",
+      "command": "python tests/boss_production_v19.py",
+      "status": "PASS",
+      "scope": "real Three CPU + extracted PNG"
+    },
+    {
+      "suite": "chapter_composition_v19",
+      "command": "python tests/chapter_composition_v19.py",
+      "status": "PASS",
+      "scope": "real Three CPU"
+    },
+    {
+      "suite": "opening_experience_v19",
+      "command": "python tests/opening_experience_v19.py",
+      "status": "PASS",
+      "scope": "Chromium DOM, GPU disabled"
+    },
+    {
+      "suite": "package_materialization",
+      "command": "python tests/package_materialization.py",
+      "status": "PASS",
+      "scope": "CPU fixture ZIP"
+    },
+    {
+      "suite": "material_finish",
+      "command": "python tests/material_finish.py",
+      "status": "PASS",
+      "scope": "Chromium CPU, GPU disabled"
+    },
+    {
+      "suite": "combat_audio_v18",
+      "command": "python tests/combat_audio_v18.py",
+      "status": "PASS",
+      "scope": "OfflineAudio PCM, GPU disabled"
+    },
+    {
+      "suite": "motion_attack_direction",
+      "command": "python tests/motion_attack_direction.py",
+      "status": "PASS",
+      "scope": "real Three CPU"
+    },
+    {
+      "suite": "roster_motion",
+      "command": "python tests/roster_motion.py",
+      "status": "PASS",
+      "scope": "real Three CPU"
+    },
+    {
+      "suite": "retarget_assets",
+      "command": "python tests/retarget_assets.py",
+      "status": "PASS",
+      "scope": "GLB bytes CPU"
+    },
+    {
+      "suite": "lame_motion_quality",
+      "command": "python tests/lame_motion_quality.py",
+      "status": "PASS",
+      "scope": "real Three CPU"
+    },
+    {
+      "suite": "package_release",
+      "command": "python tests/package_release.py",
+      "status": "PASS",
+      "scope": "Two identical archives, every manifest byte checked, old archives intact, 11 heroes and three bosses in autonomous HTML with no GLB request"
+    },
+    {
+      "suite": "pages_publication",
+      "command": "python tests/pages_publication.py",
+      "status": "PASS",
+      "scope": "Public allowlist, hashes, historical URLs and no source/ZIP/symlink inclusion"
+    }
+  ],
+  "test_harness_corrections": [
+    "Opening options now require their actual disclosure; reset command path updated",
+    "Loading state has one owner: sessionUi.busy, not a manually forced disabled attribute",
+    "Mobile opening uses flex rather than grid; about:blank test checks preview fallback only; separate snapshot test checks autonomous game",
+    "Current GLBs contain four appended clips; old art/rig/payload/animations are checked against immutable1.8 archive"
+  ],
+  "reports": [
+    {
+      "file": "design/preuves/1.9/appuis-cpu.json",
+      "sha256": "bbf7b5ee08dec0d29654037466bef6791ba3661c17c36b3ec2f163de1d71f723"
+    },
+    {
+      "file": "design/preuves/1.9/boss-cpu.json",
+      "sha256": "aa77237169733f183fddba5a37d26ecd6dd0ba49b8606f26d5123d627d10332a"
+    },
+    {
+      "file": "design/preuves/1.9/contacts-pcm.json",
+      "sha256": "1b87aeea21c466452febebc8255c4281c4bdb446ea21bfd417e9311cfb52efc8"
+    },
+    {
+      "file": "design/preuves/1.9/esquives-cpu.json",
+      "sha256": "940d71a2603e836a6b66b7bfc9f08d83f5dfcc5d02e7adc493418de7688a066d"
+    },
+    {
+      "file": "design/preuves/1.9/integration-webgl.json",
+      "sha256": "2dc00e762249acdcc629c68b3b62dadf4640a88cd463bddc13da4d387f46387f"
+    },
+    {
+      "file": "design/preuves/1.9/lan-simule.json",
+      "sha256": "6bb18590471d83563dd85b2ca1cf92c75c3823c0e54794dda64454422bb5dfc1"
+    },
+    {
+      "file": "design/preuves/1.9/locomotion-tir-cpu.json",
+      "sha256": "38fac5ec87442a073c122798bb09d13a642bf298b11d65d35e33ad65d555513c"
+    },
+    {
+      "file": "design/preuves/1.9/menus-dom.json",
+      "sha256": "e91d3403689e473bb282431fd0b5e93b74b65fdca4ae385cb36d709b8b2bd443"
+    },
+    {
+      "file": "design/preuves/1.9/onze-rigs-cpu.json",
+      "sha256": "fdc86545def44b206a5735db212d1c5af56432c4bf751799df3022f059083978"
+    },
+    {
+      "file": "design/preuves/1.9/studio-dom.json",
+      "sha256": "0a5c8baf46fbec00dd89e35d4e095312c12fbf437be5121565a7c297972aae6e"
+    }
+  ],
+  "pending": [
+    "Public deployment proof; lean Pages source migration is separate"
+  ],
+  "limitations": [
+    "Native LAN/physical phones not verified",
+    "No physical listening or human10–15 minute playtest",
+    "No hardware cadence or AAA parity conclusion"
+  ],
+  "closure_date_utc": "2026-12-01"
+}

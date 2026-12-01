@@ -1,0 +1,1941 @@
+[
+  {
+    "width": 320,
+    "height": 568,
+    "overflow": false,
+    "menuOverflow": false,
+    "stage": {
+      "left": 20,
+      "right": 300,
+      "top": 747.421875,
+      "bottom": 1087.421875,
+      "width": 280,
+      "height": 340
+    },
+    "targets": [
+      {
+        "id": "storyMenuOpen",
+        "left": 172.734375,
+        "right": 246,
+        "top": 15,
+        "bottom": 59,
+        "width": 73.265625,
+        "height": 44
+      },
+      {
+        "id": "openingModesButtonV19",
+        "left": 256,
+        "right": 300,
+        "top": 15,
+        "bottom": 59,
+        "width": 44,
+        "height": 44
+      },
+      {
+        "id": "openingProfileButtonV19",
+        "left": 189.734375,
+        "right": 244.640625,
+        "top": 61,
+        "bottom": 105,
+        "width": 54.90625,
+        "height": 44
+      },
+      {
+        "id": "openingComfortButtonV19",
+        "left": 254.640625,
+        "right": 300,
+        "top": 61,
+        "bottom": 105,
+        "width": 45.359375,
+        "height": 44
+      },
+      {
+        "id": "start",
+        "left": 20,
+        "right": 300,
+        "top": 494.34375,
+        "bottom": 544.53125,
+        "width": 280,
+        "height": 50.1875
+      },
+      {
+        "id": "heroPreviewPlay",
+        "left": 20,
+        "right": 176.8125,
+        "top": 1157.421875,
+        "bottom": 1201.421875,
+        "width": 156.8125,
+        "height": 44
+      },
+      {
+        "id": "rempart",
+        "left": 23,
+        "right": 156,
+        "top": 1314.3125,
+        "bottom": 1398.90625,
+        "width": 133,
+        "height": 84.59375
+      },
+      {
+        "id": "voltigeur",
+        "left": 164,
+        "right": 297,
+        "top": 1314.3125,
+        "bottom": 1398.90625,
+        "width": 133,
+        "height": 84.59375
+      },
+      {
+        "id": "lame",
+        "left": 23,
+        "right": 156,
+        "top": 1398.90625,
+        "bottom": 1483.5,
+        "width": 133,
+        "height": 84.59375
+      },
+      {
+        "id": "tisseuse",
+        "left": 164,
+        "right": 297,
+        "top": 1398.90625,
+        "bottom": 1483.5,
+        "width": 133,
+        "height": 84.59375
+      },
+      {
+        "id": "cendres",
+        "left": 23,
+        "right": 156,
+        "top": 1483.5,
+        "bottom": 1568.09375,
+        "width": 133,
+        "height": 84.59375
+      },
+      {
+        "id": "voleur",
+        "left": 164,
+        "right": 297,
+        "top": 1483.5,
+        "bottom": 1568.09375,
+        "width": 133,
+        "height": 84.59375
+      },
+      {
+        "id": "bergere",
+        "left": 23,
+        "right": 156,
+        "top": 1568.09375,
+        "bottom": 1652.6875,
+        "width": 133,
+        "height": 84.59375
+      },
+      {
+        "id": "colosse",
+        "left": 164,
+        "right": 297,
+        "top": 1568.09375,
+        "bottom": 1652.6875,
+        "width": 133,
+        "height": 84.59375
+      },
+      {
+        "id": "accordeur",
+        "left": 23,
+        "right": 156,
+        "top": 1652.6875,
+        "bottom": 1737.28125,
+        "width": 133,
+        "height": 84.59375
+      },
+      {
+        "id": "neant",
+        "left": 164,
+        "right": 297,
+        "top": 1652.6875,
+        "bottom": 1737.28125,
+        "width": 133,
+        "height": 84.59375
+      },
+      {
+        "id": "eclipse",
+        "left": 23,
+        "right": 156,
+        "top": 1737.28125,
+        "bottom": 1821.875,
+        "width": 133,
+        "height": 84.59375
+      },
+      {
+        "id": "1",
+        "left": 20,
+        "right": 300,
+        "top": 1630.3125,
+        "bottom": 1694.3125,
+        "width": 280,
+        "height": 64
+      },
+      {
+        "id": "2",
+        "left": 20,
+        "right": 300,
+        "top": 1704.3125,
+        "bottom": 1768.3125,
+        "width": 280,
+        "height": 64
+      },
+      {
+        "id": "3",
+        "left": 20,
+        "right": 300,
+        "top": 1778.3125,
+        "bottom": 1842.3125,
+        "width": 280,
+        "height": 64
+      },
+      {
+        "id": "Autres fa\u00e7ons de jou",
+        "left": 20,
+        "right": 300,
+        "top": 2098.078125,
+        "bottom": 2146.078125,
+        "width": 280,
+        "height": 48
+      },
+      {
+        "id": "playMode",
+        "left": 20,
+        "right": 300,
+        "top": 2190.875,
+        "bottom": 2238.875,
+        "width": 280,
+        "height": 48
+      },
+      {
+        "id": "Profil et sauvegarde",
+        "left": 20,
+        "right": 300,
+        "top": 2306.671875,
+        "bottom": 2354.671875,
+        "width": 280,
+        "height": 48
+      },
+      {
+        "id": "exportSave",
+        "left": 20,
+        "right": 218.359375,
+        "top": 2602.25,
+        "bottom": 2650.25,
+        "width": 198.359375,
+        "height": 48
+      },
+      {
+        "id": "Son et confort",
+        "left": 20,
+        "right": 300,
+        "top": 2767.046875,
+        "bottom": 2815.046875,
+        "width": 280,
+        "height": 48
+      },
+      {
+        "id": "quality",
+        "left": 20,
+        "right": 300,
+        "top": 3090.828125,
+        "bottom": 3134.828125,
+        "width": 280,
+        "height": 44
+      },
+      {
+        "id": "presentation",
+        "left": 20,
+        "right": 300,
+        "top": 3180.625,
+        "bottom": 3224.625,
+        "width": 280,
+        "height": 44
+      },
+      {
+        "id": "inputSettingsMenuButton",
+        "left": 20,
+        "right": 148.640625,
+        "top": 3243.625,
+        "bottom": 3291.625,
+        "width": 128.640625,
+        "height": 48
+      },
+      {
+        "id": "Avant de partir",
+        "left": 20,
+        "right": 300,
+        "top": 3298.625,
+        "bottom": 3346.625,
+        "width": 280,
+        "height": 48
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "menuOverflow": false,
+    "stage": {
+      "left": 20,
+      "right": 370,
+      "top": 723.421875,
+      "bottom": 1063.421875,
+      "width": 350,
+      "height": 340
+    },
+    "targets": [
+      {
+        "id": "storyMenuOpen",
+        "left": 242.734375,
+        "right": 316,
+        "top": 15,
+        "bottom": 59,
+        "width": 73.265625,
+        "height": 44
+      },
+      {
+        "id": "openingModesButtonV19",
+        "left": 326,
+        "right": 370,
+        "top": 15,
+        "bottom": 59,
+        "width": 44,
+        "height": 44
+      },
+      {
+        "id": "openingProfileButtonV19",
+        "left": 259.734375,
+        "right": 314.640625,
+        "top": 61,
+        "bottom": 105,
+        "width": 54.90625,
+        "height": 44
+      },
+      {
+        "id": "openingComfortButtonV19",
+        "left": 324.640625,
+        "right": 370,
+        "top": 61,
+        "bottom": 105,
+        "width": 45.359375,
+        "height": 44
+      },
+      {
+        "id": "start",
+        "left": 20,
+        "right": 370,
+        "top": 470.34375,
+        "bottom": 520.53125,
+        "width": 350,
+        "height": 50.1875
+      },
+      {
+        "id": "heroPreviewPlay",
+        "left": 20,
+        "right": 176.8125,
+        "top": 1133.421875,
+        "bottom": 1177.421875,
+        "width": 156.8125,
+        "height": 44
+      },
+      {
+        "id": "rempart",
+        "left": 23,
+        "right": 191,
+        "top": 1290.3125,
+        "bottom": 1354.109375,
+        "width": 168,
+        "height": 63.796875
+      },
+      {
+        "id": "voltigeur",
+        "left": 199,
+        "right": 367,
+        "top": 1290.3125,
+        "bottom": 1354.109375,
+        "width": 168,
+        "height": 63.796875
+      },
+      {
+        "id": "lame",
+        "left": 23,
+        "right": 191,
+        "top": 1354.109375,
+        "bottom": 1417.90625,
+        "width": 168,
+        "height": 63.796875
+      },
+      {
+        "id": "tisseuse",
+        "left": 199,
+        "right": 367,
+        "top": 1354.109375,
+        "bottom": 1417.90625,
+        "width": 168,
+        "height": 63.796875
+      },
+      {
+        "id": "cendres",
+        "left": 23,
+        "right": 191,
+        "top": 1417.90625,
+        "bottom": 1481.703125,
+        "width": 168,
+        "height": 63.796875
+      },
+      {
+        "id": "voleur",
+        "left": 199,
+        "right": 367,
+        "top": 1417.90625,
+        "bottom": 1481.703125,
+        "width": 168,
+        "height": 63.796875
+      },
+      {
+        "id": "bergere",
+        "left": 23,
+        "right": 191,
+        "top": 1481.703125,
+        "bottom": 1566.296875,
+        "width": 168,
+        "height": 84.59375
+      },
+      {
+        "id": "colosse",
+        "left": 199,
+        "right": 367,
+        "top": 1481.703125,
+        "bottom": 1566.296875,
+        "width": 168,
+        "height": 84.59375
+      },
+      {
+        "id": "accordeur",
+        "left": 23,
+        "right": 191,
+        "top": 1566.296875,
+        "bottom": 1630.09375,
+        "width": 168,
+        "height": 63.796875
+      },
+      {
+        "id": "neant",
+        "left": 199,
+        "right": 367,
+        "top": 1566.296875,
+        "bottom": 1630.09375,
+        "width": 168,
+        "height": 63.796875
+      },
+      {
+        "id": "eclipse",
+        "left": 23,
+        "right": 191,
+        "top": 1630.09375,
+        "bottom": 1693.890625,
+        "width": 168,
+        "height": 63.796875
+      },
+      {
+        "id": "1",
+        "left": 20,
+        "right": 370,
+        "top": 1606.3125,
+        "bottom": 1670.3125,
+        "width": 350,
+        "height": 64
+      },
+      {
+        "id": "2",
+        "left": 20,
+        "right": 370,
+        "top": 1680.3125,
+        "bottom": 1744.3125,
+        "width": 350,
+        "height": 64
+      },
+      {
+        "id": "3",
+        "left": 20,
+        "right": 370,
+        "top": 1754.3125,
+        "bottom": 1818.3125,
+        "width": 350,
+        "height": 64
+      },
+      {
+        "id": "Autres fa\u00e7ons de jou",
+        "left": 20,
+        "right": 370,
+        "top": 2023.390625,
+        "bottom": 2071.390625,
+        "width": 350,
+        "height": 48
+      },
+      {
+        "id": "playMode",
+        "left": 20,
+        "right": 370,
+        "top": 2116.1875,
+        "bottom": 2164.1875,
+        "width": 350,
+        "height": 48
+      },
+      {
+        "id": "Profil et sauvegarde",
+        "left": 20,
+        "right": 370,
+        "top": 2231.984375,
+        "bottom": 2279.984375,
+        "width": 350,
+        "height": 48
+      },
+      {
+        "id": "exportSave",
+        "left": 20,
+        "right": 218.359375,
+        "top": 2485.96875,
+        "bottom": 2533.96875,
+        "width": 198.359375,
+        "height": 48
+      },
+      {
+        "id": "Son et confort",
+        "left": 20,
+        "right": 370,
+        "top": 2650.765625,
+        "bottom": 2698.765625,
+        "width": 350,
+        "height": 48
+      },
+      {
+        "id": "quality",
+        "left": 20,
+        "right": 370,
+        "top": 2953.75,
+        "bottom": 2997.75,
+        "width": 350,
+        "height": 44
+      },
+      {
+        "id": "presentation",
+        "left": 20,
+        "right": 370,
+        "top": 3043.546875,
+        "bottom": 3087.546875,
+        "width": 350,
+        "height": 44
+      },
+      {
+        "id": "inputSettingsMenuButton",
+        "left": 20,
+        "right": 148.640625,
+        "top": 3106.546875,
+        "bottom": 3154.546875,
+        "width": 128.640625,
+        "height": 48
+      },
+      {
+        "id": "Avant de partir",
+        "left": 20,
+        "right": 370,
+        "top": 3161.546875,
+        "bottom": 3209.546875,
+        "width": 350,
+        "height": 48
+      }
+    ]
+  },
+  {
+    "width": 680,
+    "height": 800,
+    "overflow": false,
+    "menuOverflow": false,
+    "stage": {
+      "left": 20,
+      "right": 660,
+      "top": 751.859375,
+      "bottom": 1091.859375,
+      "width": 640,
+      "height": 340
+    },
+    "targets": [
+      {
+        "id": "storyMenuOpen",
+        "left": 532.734375,
+        "right": 606,
+        "top": 15,
+        "bottom": 59,
+        "width": 73.265625,
+        "height": 44
+      },
+      {
+        "id": "openingModesButtonV19",
+        "left": 616,
+        "right": 660,
+        "top": 15,
+        "bottom": 59,
+        "width": 44,
+        "height": 44
+      },
+      {
+        "id": "openingProfileButtonV19",
+        "left": 549.734375,
+        "right": 604.640625,
+        "top": 61,
+        "bottom": 105,
+        "width": 54.90625,
+        "height": 44
+      },
+      {
+        "id": "openingComfortButtonV19",
+        "left": 614.640625,
+        "right": 660,
+        "top": 61,
+        "bottom": 105,
+        "width": 45.359375,
+        "height": 44
+      },
+      {
+        "id": "start",
+        "left": 20,
+        "right": 660,
+        "top": 500.78125,
+        "bottom": 550.96875,
+        "width": 640,
+        "height": 50.1875
+      },
+      {
+        "id": "heroPreviewPlay",
+        "left": 20,
+        "right": 176.8125,
+        "top": 1143.859375,
+        "bottom": 1187.859375,
+        "width": 156.8125,
+        "height": 44
+      },
+      {
+        "id": "rempart",
+        "left": 23,
+        "right": 336,
+        "top": 1300.75,
+        "bottom": 1364.546875,
+        "width": 313,
+        "height": 63.796875
+      },
+      {
+        "id": "voltigeur",
+        "left": 344,
+        "right": 657,
+        "top": 1300.75,
+        "bottom": 1364.546875,
+        "width": 313,
+        "height": 63.796875
+      },
+      {
+        "id": "lame",
+        "left": 23,
+        "right": 336,
+        "top": 1364.546875,
+        "bottom": 1428.34375,
+        "width": 313,
+        "height": 63.796875
+      },
+      {
+        "id": "tisseuse",
+        "left": 344,
+        "right": 657,
+        "top": 1364.546875,
+        "bottom": 1428.34375,
+        "width": 313,
+        "height": 63.796875
+      },
+      {
+        "id": "cendres",
+        "left": 23,
+        "right": 336,
+        "top": 1428.34375,
+        "bottom": 1492.140625,
+        "width": 313,
+        "height": 63.796875
+      },
+      {
+        "id": "voleur",
+        "left": 344,
+        "right": 657,
+        "top": 1428.34375,
+        "bottom": 1492.140625,
+        "width": 313,
+        "height": 63.796875
+      },
+      {
+        "id": "bergere",
+        "left": 23,
+        "right": 336,
+        "top": 1492.140625,
+        "bottom": 1555.9375,
+        "width": 313,
+        "height": 63.796875
+      },
+      {
+        "id": "colosse",
+        "left": 344,
+        "right": 657,
+        "top": 1492.140625,
+        "bottom": 1555.9375,
+        "width": 313,
+        "height": 63.796875
+      },
+      {
+        "id": "accordeur",
+        "left": 23,
+        "right": 336,
+        "top": 1555.9375,
+        "bottom": 1619.734375,
+        "width": 313,
+        "height": 63.796875
+      },
+      {
+        "id": "neant",
+        "left": 344,
+        "right": 657,
+        "top": 1555.9375,
+        "bottom": 1619.734375,
+        "width": 313,
+        "height": 63.796875
+      },
+      {
+        "id": "eclipse",
+        "left": 23,
+        "right": 336,
+        "top": 1619.734375,
+        "bottom": 1683.53125,
+        "width": 313,
+        "height": 63.796875
+      },
+      {
+        "id": "1",
+        "left": 20,
+        "right": 660,
+        "top": 1616.75,
+        "bottom": 1680.75,
+        "width": 640,
+        "height": 64
+      },
+      {
+        "id": "2",
+        "left": 20,
+        "right": 660,
+        "top": 1690.75,
+        "bottom": 1754.75,
+        "width": 640,
+        "height": 64
+      },
+      {
+        "id": "3",
+        "left": 20,
+        "right": 660,
+        "top": 1764.75,
+        "bottom": 1828.75,
+        "width": 640,
+        "height": 64
+      },
+      {
+        "id": "Autres fa\u00e7ons de jou",
+        "left": 20,
+        "right": 660,
+        "top": 1995.421875,
+        "bottom": 2043.421875,
+        "width": 640,
+        "height": 48
+      },
+      {
+        "id": "playMode",
+        "left": 20,
+        "right": 660,
+        "top": 2088.21875,
+        "bottom": 2136.21875,
+        "width": 640,
+        "height": 48
+      },
+      {
+        "id": "Profil et sauvegarde",
+        "left": 20,
+        "right": 660,
+        "top": 2204.015625,
+        "bottom": 2252.015625,
+        "width": 640,
+        "height": 48
+      },
+      {
+        "id": "exportSave",
+        "left": 20,
+        "right": 218.359375,
+        "top": 2437.203125,
+        "bottom": 2485.203125,
+        "width": 198.359375,
+        "height": 48
+      },
+      {
+        "id": "Son et confort",
+        "left": 20,
+        "right": 660,
+        "top": 2581.203125,
+        "bottom": 2629.203125,
+        "width": 640,
+        "height": 48
+      },
+      {
+        "id": "quality",
+        "left": 20,
+        "right": 660,
+        "top": 2884.1875,
+        "bottom": 2928.1875,
+        "width": 640,
+        "height": 44
+      },
+      {
+        "id": "presentation",
+        "left": 20,
+        "right": 660,
+        "top": 2973.984375,
+        "bottom": 3017.984375,
+        "width": 640,
+        "height": 44
+      },
+      {
+        "id": "inputSettingsMenuButton",
+        "left": 20,
+        "right": 148.640625,
+        "top": 3036.984375,
+        "bottom": 3084.984375,
+        "width": 128.640625,
+        "height": 48
+      },
+      {
+        "id": "Avant de partir",
+        "left": 20,
+        "right": 660,
+        "top": 3091.984375,
+        "bottom": 3139.984375,
+        "width": 640,
+        "height": 48
+      }
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "overflow": false,
+    "menuOverflow": false,
+    "stage": {
+      "left": 416.4375,
+      "right": 806.015625,
+      "top": 223.890625,
+      "bottom": 503.890625,
+      "width": 389.578125,
+      "height": 280
+    },
+    "targets": [
+      {
+        "id": "storyMenuOpen",
+        "left": 544.359375,
+        "right": 623.734375,
+        "top": 22,
+        "bottom": 66,
+        "width": 79.375,
+        "height": 44
+      },
+      {
+        "id": "openingModesButtonV19",
+        "left": 633.734375,
+        "right": 677.734375,
+        "top": 22,
+        "bottom": 66,
+        "width": 44,
+        "height": 44
+      },
+      {
+        "id": "openingProfileButtonV19",
+        "left": 687.734375,
+        "right": 747.09375,
+        "top": 22,
+        "bottom": 66,
+        "width": 59.359375,
+        "height": 44
+      },
+      {
+        "id": "openingComfortButtonV19",
+        "left": 757.09375,
+        "right": 806.03125,
+        "top": 22,
+        "bottom": 66,
+        "width": 48.9375,
+        "height": 44
+      },
+      {
+        "id": "start",
+        "left": 37.96875,
+        "right": 242.125,
+        "top": 461.953125,
+        "bottom": 512.140625,
+        "width": 204.15625,
+        "height": 50.1875
+      },
+      {
+        "id": "heroPreviewPlay",
+        "left": 416.4375,
+        "right": 573.25,
+        "top": 555.890625,
+        "bottom": 599.890625,
+        "width": 156.8125,
+        "height": 44
+      },
+      {
+        "id": "rempart",
+        "left": 40.96875,
+        "right": 284.3125,
+        "top": 687.78125,
+        "bottom": 751.578125,
+        "width": 243.34375,
+        "height": 63.796875
+      },
+      {
+        "id": "voltigeur",
+        "left": 300.3125,
+        "right": 543.671875,
+        "top": 687.78125,
+        "bottom": 751.578125,
+        "width": 243.359375,
+        "height": 63.796875
+      },
+      {
+        "id": "lame",
+        "left": 559.671875,
+        "right": 803.03125,
+        "top": 687.78125,
+        "bottom": 751.578125,
+        "width": 243.359375,
+        "height": 63.796875
+      },
+      {
+        "id": "tisseuse",
+        "left": 40.96875,
+        "right": 284.3125,
+        "top": 751.578125,
+        "bottom": 815.375,
+        "width": 243.34375,
+        "height": 63.796875
+      },
+      {
+        "id": "cendres",
+        "left": 300.3125,
+        "right": 543.671875,
+        "top": 751.578125,
+        "bottom": 815.375,
+        "width": 243.359375,
+        "height": 63.796875
+      },
+      {
+        "id": "voleur",
+        "left": 559.671875,
+        "right": 803.03125,
+        "top": 751.578125,
+        "bottom": 815.375,
+        "width": 243.359375,
+        "height": 63.796875
+      },
+      {
+        "id": "bergere",
+        "left": 40.96875,
+        "right": 284.3125,
+        "top": 815.375,
+        "bottom": 879.171875,
+        "width": 243.34375,
+        "height": 63.796875
+      },
+      {
+        "id": "colosse",
+        "left": 300.3125,
+        "right": 543.671875,
+        "top": 815.375,
+        "bottom": 879.171875,
+        "width": 243.359375,
+        "height": 63.796875
+      },
+      {
+        "id": "accordeur",
+        "left": 559.671875,
+        "right": 803.03125,
+        "top": 815.375,
+        "bottom": 879.171875,
+        "width": 243.359375,
+        "height": 63.796875
+      },
+      {
+        "id": "neant",
+        "left": 40.96875,
+        "right": 284.3125,
+        "top": 879.171875,
+        "bottom": 942.96875,
+        "width": 243.34375,
+        "height": 63.796875
+      },
+      {
+        "id": "eclipse",
+        "left": 300.3125,
+        "right": 543.671875,
+        "top": 879.171875,
+        "bottom": 942.96875,
+        "width": 243.359375,
+        "height": 63.796875
+      },
+      {
+        "id": "1",
+        "left": 37.96875,
+        "right": 280.65625,
+        "top": 975.78125,
+        "bottom": 1053.46875,
+        "width": 242.6875,
+        "height": 77.6875
+      },
+      {
+        "id": "2",
+        "left": 300.65625,
+        "right": 543.34375,
+        "top": 975.78125,
+        "bottom": 1053.46875,
+        "width": 242.6875,
+        "height": 77.6875
+      },
+      {
+        "id": "3",
+        "left": 563.34375,
+        "right": 806.03125,
+        "top": 975.78125,
+        "bottom": 1053.46875,
+        "width": 242.6875,
+        "height": 77.6875
+      },
+      {
+        "id": "Autres fa\u00e7ons de jou",
+        "left": 37.96875,
+        "right": 806.03125,
+        "top": 1169.953125,
+        "bottom": 1217.953125,
+        "width": 768.0625,
+        "height": 48
+      },
+      {
+        "id": "playMode",
+        "left": 37.96875,
+        "right": 806.03125,
+        "top": 1262.75,
+        "bottom": 1310.75,
+        "width": 768.0625,
+        "height": 48
+      },
+      {
+        "id": "Profil et sauvegarde",
+        "left": 37.96875,
+        "right": 806.03125,
+        "top": 1378.546875,
+        "bottom": 1426.546875,
+        "width": 768.0625,
+        "height": 48
+      },
+      {
+        "id": "exportSave",
+        "left": 37.96875,
+        "right": 236.328125,
+        "top": 1611.734375,
+        "bottom": 1659.734375,
+        "width": 198.359375,
+        "height": 48
+      },
+      {
+        "id": "Son et confort",
+        "left": 37.96875,
+        "right": 806.03125,
+        "top": 1755.734375,
+        "bottom": 1803.734375,
+        "width": 768.0625,
+        "height": 48
+      },
+      {
+        "id": "quality",
+        "left": 37.96875,
+        "right": 806.03125,
+        "top": 2058.71875,
+        "bottom": 2102.71875,
+        "width": 768.0625,
+        "height": 44
+      },
+      {
+        "id": "presentation",
+        "left": 37.96875,
+        "right": 806.03125,
+        "top": 2148.515625,
+        "bottom": 2192.515625,
+        "width": 768.0625,
+        "height": 44
+      },
+      {
+        "id": "inputSettingsMenuButton",
+        "left": 37.96875,
+        "right": 166.609375,
+        "top": 2211.515625,
+        "bottom": 2259.515625,
+        "width": 128.640625,
+        "height": 48
+      },
+      {
+        "id": "Avant de partir",
+        "left": 37.96875,
+        "right": 806.03125,
+        "top": 2266.515625,
+        "bottom": 2314.515625,
+        "width": 768.0625,
+        "height": 48
+      }
+    ]
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "overflow": false,
+    "menuOverflow": false,
+    "stage": {
+      "left": 470.625,
+      "right": 977.921875,
+      "top": 225.78125,
+      "bottom": 655.859375,
+      "width": 507.296875,
+      "height": 430.078125
+    },
+    "targets": [
+      {
+        "id": "storyMenuOpen",
+        "left": 696.109375,
+        "right": 781.59375,
+        "top": 22,
+        "bottom": 66,
+        "width": 85.484375,
+        "height": 44
+      },
+      {
+        "id": "openingModesButtonV19",
+        "left": 793.59375,
+        "right": 837.59375,
+        "top": 22,
+        "bottom": 66,
+        "width": 44,
+        "height": 44
+      },
+      {
+        "id": "openingProfileButtonV19",
+        "left": 849.59375,
+        "right": 913.40625,
+        "top": 22,
+        "bottom": 66,
+        "width": 63.8125,
+        "height": 44
+      },
+      {
+        "id": "openingComfortButtonV19",
+        "left": 925.40625,
+        "right": 977.921875,
+        "top": 22,
+        "bottom": 66,
+        "width": 52.515625,
+        "height": 44
+      },
+      {
+        "id": "start",
+        "left": 46.078125,
+        "right": 250.234375,
+        "top": 577,
+        "bottom": 627.1875,
+        "width": 204.15625,
+        "height": 50.1875
+      },
+      {
+        "id": "heroPreviewPlay",
+        "left": 470.625,
+        "right": 627.4375,
+        "top": 707.859375,
+        "bottom": 751.859375,
+        "width": 156.8125,
+        "height": 44
+      },
+      {
+        "id": "rempart",
+        "left": 49.078125,
+        "right": 268.53125,
+        "top": 839.75,
+        "bottom": 903.546875,
+        "width": 219.453125,
+        "height": 63.796875
+      },
+      {
+        "id": "voltigeur",
+        "left": 284.53125,
+        "right": 504,
+        "top": 839.75,
+        "bottom": 903.546875,
+        "width": 219.46875,
+        "height": 63.796875
+      },
+      {
+        "id": "lame",
+        "left": 520,
+        "right": 739.453125,
+        "top": 839.75,
+        "bottom": 903.546875,
+        "width": 219.453125,
+        "height": 63.796875
+      },
+      {
+        "id": "tisseuse",
+        "left": 755.453125,
+        "right": 974.921875,
+        "top": 839.75,
+        "bottom": 903.546875,
+        "width": 219.46875,
+        "height": 63.796875
+      },
+      {
+        "id": "cendres",
+        "left": 49.078125,
+        "right": 268.53125,
+        "top": 903.546875,
+        "bottom": 967.34375,
+        "width": 219.453125,
+        "height": 63.796875
+      },
+      {
+        "id": "voleur",
+        "left": 284.53125,
+        "right": 504,
+        "top": 903.546875,
+        "bottom": 967.34375,
+        "width": 219.46875,
+        "height": 63.796875
+      },
+      {
+        "id": "bergere",
+        "left": 520,
+        "right": 739.453125,
+        "top": 903.546875,
+        "bottom": 967.34375,
+        "width": 219.453125,
+        "height": 63.796875
+      },
+      {
+        "id": "colosse",
+        "left": 755.453125,
+        "right": 974.921875,
+        "top": 903.546875,
+        "bottom": 967.34375,
+        "width": 219.46875,
+        "height": 63.796875
+      },
+      {
+        "id": "accordeur",
+        "left": 49.078125,
+        "right": 268.53125,
+        "top": 967.34375,
+        "bottom": 1031.140625,
+        "width": 219.453125,
+        "height": 63.796875
+      },
+      {
+        "id": "neant",
+        "left": 284.53125,
+        "right": 504,
+        "top": 967.34375,
+        "bottom": 1031.140625,
+        "width": 219.46875,
+        "height": 63.796875
+      },
+      {
+        "id": "eclipse",
+        "left": 520,
+        "right": 739.453125,
+        "top": 967.34375,
+        "bottom": 1031.140625,
+        "width": 219.453125,
+        "height": 63.796875
+      },
+      {
+        "id": "1",
+        "left": 46.078125,
+        "right": 343.359375,
+        "top": 1110.140625,
+        "bottom": 1178.140625,
+        "width": 297.28125,
+        "height": 68
+      },
+      {
+        "id": "2",
+        "left": 363.359375,
+        "right": 660.640625,
+        "top": 1110.140625,
+        "bottom": 1178.140625,
+        "width": 297.28125,
+        "height": 68
+      },
+      {
+        "id": "3",
+        "left": 680.640625,
+        "right": 977.921875,
+        "top": 1110.140625,
+        "bottom": 1178.140625,
+        "width": 297.28125,
+        "height": 68
+      },
+      {
+        "id": "Autres fa\u00e7ons de jou",
+        "left": 46.078125,
+        "right": 343.359375,
+        "top": 1305.8125,
+        "bottom": 1353.8125,
+        "width": 297.28125,
+        "height": 48
+      },
+      {
+        "id": "playMode",
+        "left": 46.078125,
+        "right": 343.359375,
+        "top": 1398.609375,
+        "bottom": 1446.609375,
+        "width": 297.28125,
+        "height": 48
+      },
+      {
+        "id": "Profil et sauvegarde",
+        "left": 363.359375,
+        "right": 660.640625,
+        "top": 1305.8125,
+        "bottom": 1353.8125,
+        "width": 297.28125,
+        "height": 48
+      },
+      {
+        "id": "exportSave",
+        "left": 363.359375,
+        "right": 561.71875,
+        "top": 1601.390625,
+        "bottom": 1649.390625,
+        "width": 198.359375,
+        "height": 48
+      },
+      {
+        "id": "Son et confort",
+        "left": 680.640625,
+        "right": 977.921875,
+        "top": 1305.8125,
+        "bottom": 1353.8125,
+        "width": 297.28125,
+        "height": 48
+      },
+      {
+        "id": "quality",
+        "left": 680.640625,
+        "right": 977.921875,
+        "top": 1608.796875,
+        "bottom": 1652.796875,
+        "width": 297.28125,
+        "height": 44
+      },
+      {
+        "id": "presentation",
+        "left": 680.640625,
+        "right": 977.921875,
+        "top": 1698.59375,
+        "bottom": 1742.59375,
+        "width": 297.28125,
+        "height": 44
+      },
+      {
+        "id": "inputSettingsMenuButton",
+        "left": 680.640625,
+        "right": 809.28125,
+        "top": 1761.59375,
+        "bottom": 1809.59375,
+        "width": 128.640625,
+        "height": 48
+      },
+      {
+        "id": "Avant de partir",
+        "left": 680.640625,
+        "right": 977.921875,
+        "top": 1816.59375,
+        "bottom": 1864.59375,
+        "width": 297.28125,
+        "height": 48
+      }
+    ]
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "overflow": false,
+    "menuOverflow": false,
+    "stage": {
+      "left": 627.8125,
+      "right": 1304.53125,
+      "top": 236.40625,
+      "bottom": 666.484375,
+      "width": 676.71875,
+      "height": 430.078125
+    },
+    "targets": [
+      {
+        "id": "storyMenuOpen",
+        "left": 1022.71875,
+        "right": 1108.203125,
+        "top": 22,
+        "bottom": 66,
+        "width": 85.484375,
+        "height": 44
+      },
+      {
+        "id": "openingModesButtonV19",
+        "left": 1120.203125,
+        "right": 1164.203125,
+        "top": 22,
+        "bottom": 66,
+        "width": 44,
+        "height": 44
+      },
+      {
+        "id": "openingProfileButtonV19",
+        "left": 1176.203125,
+        "right": 1240.015625,
+        "top": 22,
+        "bottom": 66,
+        "width": 63.8125,
+        "height": 44
+      },
+      {
+        "id": "openingComfortButtonV19",
+        "left": 1252.015625,
+        "right": 1304.53125,
+        "top": 22,
+        "bottom": 66,
+        "width": 52.515625,
+        "height": 44
+      },
+      {
+        "id": "start",
+        "left": 61.46875,
+        "right": 265.625,
+        "top": 572.375,
+        "bottom": 622.5625,
+        "width": 204.15625,
+        "height": 50.1875
+      },
+      {
+        "id": "heroPreviewPlay",
+        "left": 627.8125,
+        "right": 784.625,
+        "top": 718.484375,
+        "bottom": 762.484375,
+        "width": 156.8125,
+        "height": 44
+      },
+      {
+        "id": "rempart",
+        "left": 64.46875,
+        "right": 361.734375,
+        "top": 850.375,
+        "bottom": 914.171875,
+        "width": 297.265625,
+        "height": 63.796875
+      },
+      {
+        "id": "voltigeur",
+        "left": 377.734375,
+        "right": 675,
+        "top": 850.375,
+        "bottom": 914.171875,
+        "width": 297.265625,
+        "height": 63.796875
+      },
+      {
+        "id": "lame",
+        "left": 691,
+        "right": 988.265625,
+        "top": 850.375,
+        "bottom": 914.171875,
+        "width": 297.265625,
+        "height": 63.796875
+      },
+      {
+        "id": "tisseuse",
+        "left": 1004.265625,
+        "right": 1301.53125,
+        "top": 850.375,
+        "bottom": 914.171875,
+        "width": 297.265625,
+        "height": 63.796875
+      },
+      {
+        "id": "cendres",
+        "left": 64.46875,
+        "right": 361.734375,
+        "top": 914.171875,
+        "bottom": 977.96875,
+        "width": 297.265625,
+        "height": 63.796875
+      },
+      {
+        "id": "voleur",
+        "left": 377.734375,
+        "right": 675,
+        "top": 914.171875,
+        "bottom": 977.96875,
+        "width": 297.265625,
+        "height": 63.796875
+      },
+      {
+        "id": "bergere",
+        "left": 691,
+        "right": 988.265625,
+        "top": 914.171875,
+        "bottom": 977.96875,
+        "width": 297.265625,
+        "height": 63.796875
+      },
+      {
+        "id": "colosse",
+        "left": 1004.265625,
+        "right": 1301.53125,
+        "top": 914.171875,
+        "bottom": 977.96875,
+        "width": 297.265625,
+        "height": 63.796875
+      },
+      {
+        "id": "accordeur",
+        "left": 64.46875,
+        "right": 361.734375,
+        "top": 977.96875,
+        "bottom": 1041.765625,
+        "width": 297.265625,
+        "height": 63.796875
+      },
+      {
+        "id": "neant",
+        "left": 377.734375,
+        "right": 675,
+        "top": 977.96875,
+        "bottom": 1041.765625,
+        "width": 297.265625,
+        "height": 63.796875
+      },
+      {
+        "id": "eclipse",
+        "left": 691,
+        "right": 988.265625,
+        "top": 977.96875,
+        "bottom": 1041.765625,
+        "width": 297.265625,
+        "height": 63.796875
+      },
+      {
+        "id": "1",
+        "left": 61.46875,
+        "right": 462.484375,
+        "top": 1120.765625,
+        "bottom": 1188.765625,
+        "width": 401.015625,
+        "height": 68
+      },
+      {
+        "id": "2",
+        "left": 482.484375,
+        "right": 883.5,
+        "top": 1120.765625,
+        "bottom": 1188.765625,
+        "width": 401.015625,
+        "height": 68
+      },
+      {
+        "id": "3",
+        "left": 903.5,
+        "right": 1304.53125,
+        "top": 1120.765625,
+        "bottom": 1188.765625,
+        "width": 401.03125,
+        "height": 68
+      },
+      {
+        "id": "Autres fa\u00e7ons de jou",
+        "left": 61.46875,
+        "right": 462.484375,
+        "top": 1294.046875,
+        "bottom": 1342.046875,
+        "width": 401.015625,
+        "height": 48
+      },
+      {
+        "id": "playMode",
+        "left": 61.46875,
+        "right": 462.484375,
+        "top": 1386.84375,
+        "bottom": 1434.84375,
+        "width": 401.015625,
+        "height": 48
+      },
+      {
+        "id": "Profil et sauvegarde",
+        "left": 482.484375,
+        "right": 883.5,
+        "top": 1294.046875,
+        "bottom": 1342.046875,
+        "width": 401.015625,
+        "height": 48
+      },
+      {
+        "id": "exportSave",
+        "left": 482.484375,
+        "right": 680.84375,
+        "top": 1548.03125,
+        "bottom": 1596.03125,
+        "width": 198.359375,
+        "height": 48
+      },
+      {
+        "id": "Son et confort",
+        "left": 903.5,
+        "right": 1304.53125,
+        "top": 1294.046875,
+        "bottom": 1342.046875,
+        "width": 401.03125,
+        "height": 48
+      },
+      {
+        "id": "quality",
+        "left": 903.5,
+        "right": 1304.53125,
+        "top": 1597.03125,
+        "bottom": 1641.03125,
+        "width": 401.03125,
+        "height": 44
+      },
+      {
+        "id": "presentation",
+        "left": 903.5,
+        "right": 1304.53125,
+        "top": 1686.828125,
+        "bottom": 1730.828125,
+        "width": 401.03125,
+        "height": 44
+      },
+      {
+        "id": "inputSettingsMenuButton",
+        "left": 903.5,
+        "right": 1032.140625,
+        "top": 1749.828125,
+        "bottom": 1797.828125,
+        "width": 128.640625,
+        "height": 48
+      },
+      {
+        "id": "Avant de partir",
+        "left": 903.5,
+        "right": 1304.53125,
+        "top": 1804.828125,
+        "bottom": 1852.828125,
+        "width": 401.03125,
+        "height": 48
+      }
+    ]
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "overflow": false,
+    "menuOverflow": false,
+    "stage": {
+      "left": 907.53125,
+      "right": 1608,
+      "top": 240,
+      "bottom": 800,
+      "width": 700.46875,
+      "height": 560
+    },
+    "targets": [
+      {
+        "id": "storyMenuOpen",
+        "left": 1326.1875,
+        "right": 1411.671875,
+        "top": 22,
+        "bottom": 66,
+        "width": 85.484375,
+        "height": 44
+      },
+      {
+        "id": "openingModesButtonV19",
+        "left": 1423.671875,
+        "right": 1467.671875,
+        "top": 22,
+        "bottom": 66,
+        "width": 44,
+        "height": 44
+      },
+      {
+        "id": "openingProfileButtonV19",
+        "left": 1479.671875,
+        "right": 1543.484375,
+        "top": 22,
+        "bottom": 66,
+        "width": 63.8125,
+        "height": 44
+      },
+      {
+        "id": "openingComfortButtonV19",
+        "left": 1555.484375,
+        "right": 1608,
+        "top": 22,
+        "bottom": 66,
+        "width": 52.515625,
+        "height": 44
+      },
+      {
+        "id": "start",
+        "left": 312,
+        "right": 516.15625,
+        "top": 640.765625,
+        "bottom": 690.953125,
+        "width": 204.15625,
+        "height": 50.1875
+      },
+      {
+        "id": "heroPreviewPlay",
+        "left": 907.53125,
+        "right": 1064.34375,
+        "top": 834,
+        "bottom": 878,
+        "width": 156.8125,
+        "height": 44
+      },
+      {
+        "id": "rempart",
+        "left": 315,
+        "right": 625.5,
+        "top": 965.890625,
+        "bottom": 1029.6875,
+        "width": 310.5,
+        "height": 63.796875
+      },
+      {
+        "id": "voltigeur",
+        "left": 641.5,
+        "right": 952,
+        "top": 965.890625,
+        "bottom": 1029.6875,
+        "width": 310.5,
+        "height": 63.796875
+      },
+      {
+        "id": "lame",
+        "left": 968,
+        "right": 1278.5,
+        "top": 965.890625,
+        "bottom": 1029.6875,
+        "width": 310.5,
+        "height": 63.796875
+      },
+      {
+        "id": "tisseuse",
+        "left": 1294.5,
+        "right": 1605,
+        "top": 965.890625,
+        "bottom": 1029.6875,
+        "width": 310.5,
+        "height": 63.796875
+      },
+      {
+        "id": "cendres",
+        "left": 315,
+        "right": 625.5,
+        "top": 1029.6875,
+        "bottom": 1093.484375,
+        "width": 310.5,
+        "height": 63.796875
+      },
+      {
+        "id": "voleur",
+        "left": 641.5,
+        "right": 952,
+        "top": 1029.6875,
+        "bottom": 1093.484375,
+        "width": 310.5,
+        "height": 63.796875
+      },
+      {
+        "id": "bergere",
+        "left": 968,
+        "right": 1278.5,
+        "top": 1029.6875,
+        "bottom": 1093.484375,
+        "width": 310.5,
+        "height": 63.796875
+      },
+      {
+        "id": "colosse",
+        "left": 1294.5,
+        "right": 1605,
+        "top": 1029.6875,
+        "bottom": 1093.484375,
+        "width": 310.5,
+        "height": 63.796875
+      },
+      {
+        "id": "accordeur",
+        "left": 315,
+        "right": 625.5,
+        "top": 1093.484375,
+        "bottom": 1157.28125,
+        "width": 310.5,
+        "height": 63.796875
+      },
+      {
+        "id": "neant",
+        "left": 641.5,
+        "right": 952,
+        "top": 1093.484375,
+        "bottom": 1157.28125,
+        "width": 310.5,
+        "height": 63.796875
+      },
+      {
+        "id": "eclipse",
+        "left": 968,
+        "right": 1278.5,
+        "top": 1093.484375,
+        "bottom": 1157.28125,
+        "width": 310.5,
+        "height": 63.796875
+      },
+      {
+        "id": "1",
+        "left": 312,
+        "right": 730.65625,
+        "top": 1236.28125,
+        "bottom": 1304.28125,
+        "width": 418.65625,
+        "height": 68
+      },
+      {
+        "id": "2",
+        "left": 750.65625,
+        "right": 1169.328125,
+        "top": 1236.28125,
+        "bottom": 1304.28125,
+        "width": 418.671875,
+        "height": 68
+      },
+      {
+        "id": "3",
+        "left": 1189.328125,
+        "right": 1607.984375,
+        "top": 1236.28125,
+        "bottom": 1304.28125,
+        "width": 418.65625,
+        "height": 68
+      },
+      {
+        "id": "Autres fa\u00e7ons de jou",
+        "left": 312,
+        "right": 730.65625,
+        "top": 1409.5625,
+        "bottom": 1457.5625,
+        "width": 418.65625,
+        "height": 48
+      },
+      {
+        "id": "playMode",
+        "left": 312,
+        "right": 730.65625,
+        "top": 1502.359375,
+        "bottom": 1550.359375,
+        "width": 418.65625,
+        "height": 48
+      },
+      {
+        "id": "Profil et sauvegarde",
+        "left": 750.65625,
+        "right": 1169.328125,
+        "top": 1409.5625,
+        "bottom": 1457.5625,
+        "width": 418.671875,
+        "height": 48
+      },
+      {
+        "id": "exportSave",
+        "left": 750.65625,
+        "right": 949.015625,
+        "top": 1663.546875,
+        "bottom": 1711.546875,
+        "width": 198.359375,
+        "height": 48
+      },
+      {
+        "id": "Son et confort",
+        "left": 1189.328125,
+        "right": 1607.984375,
+        "top": 1409.5625,
+        "bottom": 1457.5625,
+        "width": 418.65625,
+        "height": 48
+      },
+      {
+        "id": "quality",
+        "left": 1189.328125,
+        "right": 1607.984375,
+        "top": 1712.546875,
+        "bottom": 1756.546875,
+        "width": 418.65625,
+        "height": 44
+      },
+      {
+        "id": "presentation",
+        "left": 1189.328125,
+        "right": 1607.984375,
+        "top": 1802.34375,
+        "bottom": 1846.34375,
+        "width": 418.65625,
+        "height": 44
+      },
+      {
+        "id": "inputSettingsMenuButton",
+        "left": 1189.328125,
+        "right": 1317.96875,
+        "top": 1865.34375,
+        "bottom": 1913.34375,
+        "width": 128.640625,
+        "height": 48
+      },
+      {
+        "id": "Avant de partir",
+        "left": 1189.328125,
+        "right": 1607.984375,
+        "top": 1920.34375,
+        "bottom": 1968.34375,
+        "width": 418.65625,
+        "height": 48
+      }
+    ]
+  }
+]

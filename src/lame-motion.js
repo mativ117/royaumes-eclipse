@@ -53,6 +53,11 @@ function lameLocomotion(a,dt,speed,base,actor=p,heading=aim){
  motion.x=actor.x;motion.z=actor.z;motion.heading=heading;motion.speed=speed;motion.moving=moving;return {name,duration,restart,gait:cycle};
 }
 function lameDodgeClip(a,actor=p,heading=aim){
- if(!a.actions.dodge_left)return'dash';if(a.lameDodge&&actor.dashElapsed>=a.lameDodge.elapsed){a.lameDodge.elapsed=actor.dashElapsed;return a.lameDodge.clip;}
- const side=actor.dx*Math.cos(heading)-actor.dz*Math.sin(heading),candidate=Math.abs(side)>.45?(side<0?'dodge_left':'dodge_right'):'dash',clip=a.actions[candidate]?candidate:'dash';a.lameDodge={clip,elapsed:actor.dashElapsed};return clip;
+ if(a.lameDodge&&actor.dashElapsed>=a.lameDodge.elapsed){a.lameDodge.elapsed=actor.dashElapsed;return a.lameDodge.clip;}
+ // Match the full authored set atomically. The old dash/left/right remain
+ // available for older exports and archived scenes, without mixing sets.
+ const produced=['evade_forward','evade_back','evade_left','evade_right'].every(name=>a.actions[name]&&a.lowerActions?.[name]);
+ const side=actor.dx*Math.cos(heading)-actor.dz*Math.sin(heading),forward=-actor.dx*Math.sin(heading)-actor.dz*Math.cos(heading);
+ const candidate=produced?(Math.abs(side)>Math.abs(forward)?(side<0?'evade_left':'evade_right'):(forward<0?'evade_back':'evade_forward')):(Math.abs(side)>.45?(side<0?'dodge_left':'dodge_right'):'dash');
+ const clip=a.actions[candidate]?candidate:'dash';a.lameDodge={clip,elapsed:actor.dashElapsed};return clip;
 }

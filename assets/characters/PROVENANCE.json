@@ -1,5 +1,5 @@
 {
-  "author": "Original models authored for Les Royaumes de l\u2019\u00c9clipse",
+  "author": "Original models authored for Les Royaumes de l’Éclipse",
   "generator": "scripts/author_characters.py",
   "blender": "4.3.2",
   "third_party_art": false,
@@ -17,17 +17,17 @@
     "eclipse.glb"
   ],
   "sha256": {
-    "rempart.glb": "69c5196560435460f2bfd4c452e4040c562405c6c92fa52783d2f9a8da55c7a4",
-    "voltigeur.glb": "6563ebe508cc1add60acadc34aa13915d604a50a513366b44fdb8c53f41e4d4f",
-    "lame.glb": "200c30d20d5ef4735f27871ebcd8165d95a8bedbf98a7cb3d3c23b43a72312f6",
-    "tisseuse.glb": "e67b1a2ec703bb6f3e26e4f9228bb25f81a247d2a9802479917dc7ad901dbcb8",
-    "cendres.glb": "5961211bc512609909663c2613d7a6e21ecf82b23384e4d0dbba86c03066d13d",
-    "voleur.glb": "8f809d212c6aaddd4edda8140e6bec3c619730d9bc9645593544144c80bd0760",
-    "bergere.glb": "38b7c059b652c43aa63ab65123106e9495297027268a15471d0f971edec528e1",
-    "colosse.glb": "5dcd7a69c276a9675323d8bdcb54c795221c54ba2aa895db4d7210826c405588",
-    "accordeur.glb": "d5c1d418fe95a747176dc3654c25bbb6a43f0b5430c5f618b32e188126af7ed6",
-    "neant.glb": "c00c762940bf03218bcf6bc8aab41fb8efaa3ab46e0d37e7d1d51daeb8bdc425",
-    "eclipse.glb": "9b2810dba81da76cd2f080dbfaa0bfef896f0b11ced0e4cf4b6a023a467406ea"
+    "rempart.glb": "d2bc049aa9085d846acc2ea34fa7be4405435ce6094c73c5838b6a20688dfa08",
+    "voltigeur.glb": "cc19e5f7264a25c26c9cd1027b7255d3538c00be2dc028151de7b275348b0fc5",
+    "lame.glb": "d67219b03418dfd1c6af5e90c25cecc36645a4362b39c225267da9f07bf89f1d",
+    "tisseuse.glb": "42320a6e4e534416c90c2b5786c020e220d900dcd468bc3a0cdd96a531822100",
+    "cendres.glb": "bfd7b0a95c2a7b68f885761406aa15ebb62737ecc4ff4e2a21b69884888d8d76",
+    "voleur.glb": "af46e477914de4eca4102099946e2035951266cbf6f5cd0f030f366fffeb097b",
+    "bergere.glb": "b45014fa834ea52e15c780ec532f971eac44cc61856bff742a3f5605ea96c1b9",
+    "colosse.glb": "565affdd5ab520b3994233225c2cbfed9b73cf7b118438d2040ca8dfca16bf17",
+    "accordeur.glb": "ad975b622582217651cf19918b09147a8a8ba4230f16835b1883f105fb5844f0",
+    "neant.glb": "627f70f5305d5c81fc5cba22f3d3f077ef468287e508d2b32a94d3f4004b9004",
+    "eclipse.glb": "5d74e4374fff28f4be7bfea7bf6f9aad807e49de7b6e3e8adff2bd69fbab4147"
   },
   "clips": [
     "idle",
@@ -42,7 +42,11 @@
     "shield",
     "interact",
     "carry",
-    "hit"
+    "hit",
+    "evade_forward",
+    "evade_back",
+    "evade_left",
+    "evade_right"
   ],
   "per_character": {
     "lame": {
@@ -74,7 +78,11 @@
         "shield",
         "interact",
         "carry",
-        "hit"
+        "hit",
+        "evade_forward",
+        "evade_back",
+        "evade_left",
+        "evade_right"
       ],
       "adult_proportion": {
         "anatomical_head_height": 0.288,
@@ -84,7 +92,7 @@
       },
       "vertices": 43742,
       "polygons": 42556,
-      "sha256": "200c30d20d5ef4735f27871ebcd8165d95a8bedbf98a7cb3d3c23b43a72312f6",
+      "sha256": "d67219b03418dfd1c6af5e90c25cecc36645a4362b39c225267da9f07bf89f1d",
       "animation_generator": "scripts/retarget_lame_animations.py",
       "retargeted_clips": [
         "idle",
@@ -106,14 +114,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -125,7 +133,7 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.21429
                 ]
               ],
@@ -172,7 +180,33 @@
       "cloth_skinning": "front panels 85%+ pelvis; gravity-oriented and crouch-compressed cape joints, no cloth simulation",
       "base_geometry_uv_sha256": "a332df546c1f3e0d989a57cb28b33589fdd97dcc156c7d05695b4816fc4ec011",
       "art_scope": "Original geometry and materials; seven retargeted CC0 Quaternius animations, remaining actions authored in the base generator",
-      "original_geometry": true
+      "original_geometry": true,
+      "base_export_sha256": "200c30d20d5ef4735f27871ebcd8165d95a8bedbf98a7cb3d3c23b43a72312f6",
+      "bytes": 7118296,
+      "directional_dodge_production": {
+        "source": "assets/source/motion/DODGES-1.9.json",
+        "production": "assets/source/motion/PRODUCTION-1.9.json",
+        "generator": "scripts/author_dodges_v19.js",
+        "license": "Original project work; no external animation or generated media",
+        "clips": {
+          "forward": "evade_forward",
+          "back": "evade_back",
+          "left": "evade_left",
+          "right": "evade_right"
+        },
+        "artisticReview": "Pending real-game review at normal speed; CPU evidence is not an art verdict",
+        "family": "blade",
+        "baseBinarySha256": "16e6e28f520188429d583150212387e74c9cc8c6171f21e114ac2a8971faf715",
+        "artRigMaterialSha256": "70539d9ed030a611a8079d5a815d93ad2406785e997f96d59a57a39008436a9b",
+        "oldAnimationJsonSha256": "f35eb918b0ae6efde511638d28ffaecded89d12c04ad807a7c70a26219accb57"
+      },
+      "sampled_clips": [
+        "evade_forward",
+        "evade_back",
+        "evade_left",
+        "evade_right"
+      ],
+      "base_export_bytes": 7118296
     },
     "rempart": {
       "hero": "rempart",
@@ -180,8 +214,8 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/rempart.blend",
-      "sha256": "69c5196560435460f2bfd4c452e4040c562405c6c92fa52783d2f9a8da55c7a4",
-      "bytes": 2760540,
+      "sha256": "d2bc049aa9085d846acc2ea34fa7be4405435ce6094c73c5838b6a20688dfa08",
+      "bytes": 3036892,
       "motion_calibration": {
         "version": 1,
         "heroId": "rempart",
@@ -197,14 +231,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -216,7 +250,7 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.21429
                 ]
               ],
@@ -235,14 +269,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -254,14 +288,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -273,14 +307,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -344,7 +378,7 @@
         "turn_left",
         "turn_right"
       ],
-      "fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim.",
+      "fallback_scope": "Retained walk_back/strafe aliases and transition clips remain the previous fallbacks. Retained dash/dodge_left/dodge_right remain legacy clips. Gameplay now selects the four original sampled evade_* clips described in directional_dodge_production.",
       "animation_sources": "assets/animations/quaternius/PROVENANCE.json",
       "clips": [
         "attack1",
@@ -370,7 +404,11 @@
         "turn_left",
         "turn_right",
         "walk",
-        "walk_back"
+        "walk_back",
+        "evade_forward",
+        "evade_back",
+        "evade_left",
+        "evade_right"
       ],
       "sampled_clips": [
         "idle",
@@ -381,7 +419,11 @@
         "attack2",
         "attack3",
         "shot",
-        "power"
+        "power",
+        "evade_forward",
+        "evade_back",
+        "evade_left",
+        "evade_right"
       ],
       "derived_clips": [
         "walk_back",
@@ -401,7 +443,27 @@
         "hit",
         "dodge_left",
         "dodge_right"
-      ]
+      ],
+      "base_export_sha256": "69c5196560435460f2bfd4c452e4040c562405c6c92fa52783d2f9a8da55c7a4",
+      "base_export_bytes": 2760540,
+      "directional_dodge_production": {
+        "source": "assets/source/motion/DODGES-1.9.json",
+        "production": "assets/source/motion/PRODUCTION-1.9.json",
+        "generator": "scripts/author_dodges_v19.js",
+        "license": "Original project work; no external animation or generated media",
+        "clips": {
+          "forward": "evade_forward",
+          "back": "evade_back",
+          "left": "evade_left",
+          "right": "evade_right"
+        },
+        "artisticReview": "Pending real-game review at normal speed; CPU evidence is not an art verdict",
+        "family": "supported",
+        "baseBinarySha256": "335985b4a5304a97c964b61b50ead891da15a61bcedef5d4f178af5381f3f722",
+        "artRigMaterialSha256": "c8538f9b571b380a4a0a05d8745977ae4fdd688329ccdaa5f84b93119e553a4e",
+        "oldAnimationJsonSha256": "a3f204f738c2179acc8118f5702c6c9e271a7152a6c7121cd4cd8147d6255bab"
+      },
+      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim."
     },
     "voltigeur": {
       "hero": "voltigeur",
@@ -409,8 +471,8 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/voltigeur.blend",
-      "sha256": "6563ebe508cc1add60acadc34aa13915d604a50a513366b44fdb8c53f41e4d4f",
-      "bytes": 2630208,
+      "sha256": "cc19e5f7264a25c26c9cd1027b7255d3538c00be2dc028151de7b275348b0fc5",
+      "bytes": 2906536,
       "motion_calibration": {
         "version": 1,
         "heroId": "voltigeur",
@@ -426,14 +488,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -445,7 +507,7 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.21429
                 ]
               ],
@@ -464,14 +526,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -483,14 +545,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -502,14 +564,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -573,7 +635,7 @@
         "turn_left",
         "turn_right"
       ],
-      "fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim.",
+      "fallback_scope": "Retained walk_back/strafe aliases and transition clips remain the previous fallbacks. Retained dash/dodge_left/dodge_right remain legacy clips. Gameplay now selects the four original sampled evade_* clips described in directional_dodge_production.",
       "animation_sources": "assets/animations/quaternius/PROVENANCE.json",
       "clips": [
         "attack1",
@@ -599,7 +661,11 @@
         "turn_left",
         "turn_right",
         "walk",
-        "walk_back"
+        "walk_back",
+        "evade_forward",
+        "evade_back",
+        "evade_left",
+        "evade_right"
       ],
       "sampled_clips": [
         "idle",
@@ -610,7 +676,11 @@
         "attack2",
         "attack3",
         "shot",
-        "power"
+        "power",
+        "evade_forward",
+        "evade_back",
+        "evade_left",
+        "evade_right"
       ],
       "derived_clips": [
         "walk_back",
@@ -630,7 +700,27 @@
         "hit",
         "dodge_left",
         "dodge_right"
-      ]
+      ],
+      "base_export_sha256": "6563ebe508cc1add60acadc34aa13915d604a50a513366b44fdb8c53f41e4d4f",
+      "base_export_bytes": 2630208,
+      "directional_dodge_production": {
+        "source": "assets/source/motion/DODGES-1.9.json",
+        "production": "assets/source/motion/PRODUCTION-1.9.json",
+        "generator": "scripts/author_dodges_v19.js",
+        "license": "Original project work; no external animation or generated media",
+        "clips": {
+          "forward": "evade_forward",
+          "back": "evade_back",
+          "left": "evade_left",
+          "right": "evade_right"
+        },
+        "artisticReview": "Pending real-game review at normal speed; CPU evidence is not an art verdict",
+        "family": "blade",
+        "baseBinarySha256": "6e7febadbdad87aea98082667d0d18c1479ac18e8d8efd2daa2009f3f6f17e63",
+        "artRigMaterialSha256": "da716905f95f6a785255b1152d725ea81bca4b6e886a0b90a31f3adc77f108ed",
+        "oldAnimationJsonSha256": "2d336ae82737c30806af8b1d3965dd1314ea4149e260cbb21a2ff9e107165953"
+      },
+      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim."
     },
     "tisseuse": {
       "hero": "tisseuse",
@@ -638,8 +728,8 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/tisseuse.blend",
-      "sha256": "e67b1a2ec703bb6f3e26e4f9228bb25f81a247d2a9802479917dc7ad901dbcb8",
-      "bytes": 2584976,
+      "sha256": "42320a6e4e534416c90c2b5786c020e220d900dcd468bc3a0cdd96a531822100",
+      "bytes": 2861304,
       "motion_calibration": {
         "version": 1,
         "heroId": "tisseuse",
@@ -655,14 +745,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -674,7 +764,7 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.21429
                 ]
               ],
@@ -693,14 +783,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -712,14 +802,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -731,14 +821,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -802,7 +892,7 @@
         "turn_left",
         "turn_right"
       ],
-      "fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim.",
+      "fallback_scope": "Retained walk_back/strafe aliases and transition clips remain the previous fallbacks. Retained dash/dodge_left/dodge_right remain legacy clips. Gameplay now selects the four original sampled evade_* clips described in directional_dodge_production.",
       "animation_sources": "assets/animations/quaternius/PROVENANCE.json",
       "clips": [
         "attack1",
@@ -828,7 +918,11 @@
         "turn_left",
         "turn_right",
         "walk",
-        "walk_back"
+        "walk_back",
+        "evade_forward",
+        "evade_back",
+        "evade_left",
+        "evade_right"
       ],
       "sampled_clips": [
         "idle",
@@ -839,7 +933,11 @@
         "attack2",
         "attack3",
         "shot",
-        "power"
+        "power",
+        "evade_forward",
+        "evade_back",
+        "evade_left",
+        "evade_right"
       ],
       "derived_clips": [
         "walk_back",
@@ -859,7 +957,27 @@
         "hit",
         "dodge_left",
         "dodge_right"
-      ]
+      ],
+      "base_export_sha256": "e67b1a2ec703bb6f3e26e4f9228bb25f81a247d2a9802479917dc7ad901dbcb8",
+      "base_export_bytes": 2584976,
+      "directional_dodge_production": {
+        "source": "assets/source/motion/DODGES-1.9.json",
+        "production": "assets/source/motion/PRODUCTION-1.9.json",
+        "generator": "scripts/author_dodges_v19.js",
+        "license": "Original project work; no external animation or generated media",
+        "clips": {
+          "forward": "evade_forward",
+          "back": "evade_back",
+          "left": "evade_left",
+          "right": "evade_right"
+        },
+        "artisticReview": "Pending real-game review at normal speed; CPU evidence is not an art verdict",
+        "family": "ritual",
+        "baseBinarySha256": "14856d3323a1c960e2888d285063db2a9c56f62a8198ca2d991de617755e8a53",
+        "artRigMaterialSha256": "ea9ba11467f5df692ad6fcf35771a9fc17ffc56cf0df92f89617e4ba67274072",
+        "oldAnimationJsonSha256": "020dc9e68306edec48a00e487e905090d9c89a72bf7689fa9bd609246e7d539f"
+      },
+      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim."
     },
     "cendres": {
       "hero": "cendres",
@@ -867,8 +985,8 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/cendres.blend",
-      "sha256": "5961211bc512609909663c2613d7a6e21ecf82b23384e4d0dbba86c03066d13d",
-      "bytes": 2770624,
+      "sha256": "bfd7b0a95c2a7b68f885761406aa15ebb62737ecc4ff4e2a21b69884888d8d76",
+      "bytes": 3046972,
       "motion_calibration": {
         "version": 1,
         "heroId": "cendres",
@@ -884,14 +1002,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -903,7 +1021,7 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.21429
                 ]
               ],
@@ -922,14 +1040,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -941,14 +1059,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -960,14 +1078,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -1031,7 +1149,7 @@
         "turn_left",
         "turn_right"
       ],
-      "fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim.",
+      "fallback_scope": "Retained walk_back/strafe aliases and transition clips remain the previous fallbacks. Retained dash/dodge_left/dodge_right remain legacy clips. Gameplay now selects the four original sampled evade_* clips described in directional_dodge_production.",
       "animation_sources": "assets/animations/quaternius/PROVENANCE.json",
       "clips": [
         "attack1",
@@ -1057,7 +1175,11 @@
         "turn_left",
         "turn_right",
         "walk",
-        "walk_back"
+        "walk_back",
+        "evade_forward",
+        "evade_back",
+        "evade_left",
+        "evade_right"
       ],
       "sampled_clips": [
         "idle",
@@ -1068,7 +1190,11 @@
         "attack2",
         "attack3",
         "shot",
-        "power"
+        "power",
+        "evade_forward",
+        "evade_back",
+        "evade_left",
+        "evade_right"
       ],
       "derived_clips": [
         "walk_back",
@@ -1088,7 +1214,27 @@
         "hit",
         "dodge_left",
         "dodge_right"
-      ]
+      ],
+      "base_export_sha256": "5961211bc512609909663c2613d7a6e21ecf82b23384e4d0dbba86c03066d13d",
+      "base_export_bytes": 2770624,
+      "directional_dodge_production": {
+        "source": "assets/source/motion/DODGES-1.9.json",
+        "production": "assets/source/motion/PRODUCTION-1.9.json",
+        "generator": "scripts/author_dodges_v19.js",
+        "license": "Original project work; no external animation or generated media",
+        "clips": {
+          "forward": "evade_forward",
+          "back": "evade_back",
+          "left": "evade_left",
+          "right": "evade_right"
+        },
+        "artisticReview": "Pending real-game review at normal speed; CPU evidence is not an art verdict",
+        "family": "supported",
+        "baseBinarySha256": "9169e64f0306f8c63d750725509870c35611d8f19be59d644e997c727aebc12c",
+        "artRigMaterialSha256": "ed65016ee227b8c23a5c654f051091a5fe0a89feea603b8b92f46fb267213e95",
+        "oldAnimationJsonSha256": "a3f204f738c2179acc8118f5702c6c9e271a7152a6c7121cd4cd8147d6255bab"
+      },
+      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim."
     },
     "voleur": {
       "hero": "voleur",
@@ -1096,8 +1242,8 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/voleur.blend",
-      "sha256": "8f809d212c6aaddd4edda8140e6bec3c619730d9bc9645593544144c80bd0760",
-      "bytes": 2547988,
+      "sha256": "af46e477914de4eca4102099946e2035951266cbf6f5cd0f030f366fffeb097b",
+      "bytes": 2845400,
       "motion_calibration": {
         "version": 1,
         "heroId": "voleur",
@@ -1113,14 +1259,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -1132,7 +1278,7 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.21429
                 ]
               ],
@@ -1151,14 +1297,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -1170,14 +1316,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -1189,14 +1335,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -1216,7 +1362,7 @@
             "sourceClip": "Punch_Jab"
           },
           "attack2": {
-            "duration": 1.0,
+            "duration": 1,
             "hitAt": 0.2,
             "activeEnd": 0.266667,
             "travel": 0.1,
@@ -1260,7 +1406,7 @@
         "turn_left",
         "turn_right"
       ],
-      "fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim.",
+      "fallback_scope": "Retained walk_back/strafe aliases and transition clips remain the previous fallbacks. Retained dash/dodge_left/dodge_right remain legacy clips. Gameplay now selects the four original sampled evade_* clips described in directional_dodge_production.",
       "animation_sources": "assets/animations/quaternius/PROVENANCE.json",
       "clips": [
         "attack1",
@@ -1286,7 +1432,11 @@
         "turn_left",
         "turn_right",
         "walk",
-        "walk_back"
+        "walk_back",
+        "evade_forward",
+        "evade_back",
+        "evade_left",
+        "evade_right"
       ],
       "sampled_clips": [
         "idle",
@@ -1297,7 +1447,11 @@
         "attack2",
         "attack3",
         "shot",
-        "power"
+        "power",
+        "evade_forward",
+        "evade_back",
+        "evade_left",
+        "evade_right"
       ],
       "derived_clips": [
         "walk_back",
@@ -1317,7 +1471,27 @@
         "hit",
         "dodge_left",
         "dodge_right"
-      ]
+      ],
+      "base_export_sha256": "8f809d212c6aaddd4edda8140e6bec3c619730d9bc9645593544144c80bd0760",
+      "base_export_bytes": 2547988,
+      "directional_dodge_production": {
+        "source": "assets/source/motion/DODGES-1.9.json",
+        "production": "assets/source/motion/PRODUCTION-1.9.json",
+        "generator": "scripts/author_dodges_v19.js",
+        "license": "Original project work; no external animation or generated media",
+        "clips": {
+          "forward": "evade_forward",
+          "back": "evade_back",
+          "left": "evade_left",
+          "right": "evade_right"
+        },
+        "artisticReview": "Pending real-game review at normal speed; CPU evidence is not an art verdict",
+        "family": "lowSlip",
+        "baseBinarySha256": "50bf41cdea143aca53d94b4f1e588bca77643e8c21f83f02eb4664d14d1a90d4",
+        "artRigMaterialSha256": "ccf304db5f46404fd2d920086526a7e5b6ac7c0914169ad621f78cea3df05613",
+        "oldAnimationJsonSha256": "1b747c3d5ac38cf7918d31ba615264a90ee16f19e19fd6689211dbb60b6e1371"
+      },
+      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim."
     },
     "bergere": {
       "hero": "bergere",
@@ -1325,8 +1499,8 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/bergere.blend",
-      "sha256": "38b7c059b652c43aa63ab65123106e9495297027268a15471d0f971edec528e1",
-      "bytes": 2669148,
+      "sha256": "b45014fa834ea52e15c780ec532f971eac44cc61856bff742a3f5605ea96c1b9",
+      "bytes": 2945476,
       "motion_calibration": {
         "version": 1,
         "heroId": "bergere",
@@ -1342,14 +1516,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -1361,7 +1535,7 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.21429
                 ]
               ],
@@ -1380,14 +1554,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -1399,14 +1573,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -1418,14 +1592,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -1489,7 +1663,7 @@
         "turn_left",
         "turn_right"
       ],
-      "fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim.",
+      "fallback_scope": "Retained walk_back/strafe aliases and transition clips remain the previous fallbacks. Retained dash/dodge_left/dodge_right remain legacy clips. Gameplay now selects the four original sampled evade_* clips described in directional_dodge_production.",
       "animation_sources": "assets/animations/quaternius/PROVENANCE.json",
       "clips": [
         "attack1",
@@ -1515,7 +1689,11 @@
         "turn_left",
         "turn_right",
         "walk",
-        "walk_back"
+        "walk_back",
+        "evade_forward",
+        "evade_back",
+        "evade_left",
+        "evade_right"
       ],
       "sampled_clips": [
         "idle",
@@ -1526,7 +1704,11 @@
         "attack2",
         "attack3",
         "shot",
-        "power"
+        "power",
+        "evade_forward",
+        "evade_back",
+        "evade_left",
+        "evade_right"
       ],
       "derived_clips": [
         "walk_back",
@@ -1546,7 +1728,27 @@
         "hit",
         "dodge_left",
         "dodge_right"
-      ]
+      ],
+      "base_export_sha256": "38b7c059b652c43aa63ab65123106e9495297027268a15471d0f971edec528e1",
+      "base_export_bytes": 2669148,
+      "directional_dodge_production": {
+        "source": "assets/source/motion/DODGES-1.9.json",
+        "production": "assets/source/motion/PRODUCTION-1.9.json",
+        "generator": "scripts/author_dodges_v19.js",
+        "license": "Original project work; no external animation or generated media",
+        "clips": {
+          "forward": "evade_forward",
+          "back": "evade_back",
+          "left": "evade_left",
+          "right": "evade_right"
+        },
+        "artisticReview": "Pending real-game review at normal speed; CPU evidence is not an art verdict",
+        "family": "ritual",
+        "baseBinarySha256": "354999dcfecd84487f11bc35c8944e5613acd014b58f1328d13b495696cd1272",
+        "artRigMaterialSha256": "1cf0627e41fc0fc72f99ad49f03f8d5abc4a22007702eac522658f830dd602b6",
+        "oldAnimationJsonSha256": "75e7444e1cf6e9d9d82740c075eb144c5c5b20ef01d506dcbf6ef44c282b6467"
+      },
+      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim."
     },
     "colosse": {
       "hero": "colosse",
@@ -1554,8 +1756,8 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/colosse.blend",
-      "sha256": "5dcd7a69c276a9675323d8bdcb54c795221c54ba2aa895db4d7210826c405588",
-      "bytes": 2802324,
+      "sha256": "565affdd5ab520b3994233225c2cbfed9b73cf7b118438d2040ca8dfca16bf17",
+      "bytes": 3120284,
       "motion_calibration": {
         "version": 1,
         "heroId": "colosse",
@@ -1571,14 +1773,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -1590,7 +1792,7 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.21429
                 ]
               ],
@@ -1609,14 +1811,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -1628,14 +1830,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -1647,14 +1849,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -1718,7 +1920,7 @@
         "turn_left",
         "turn_right"
       ],
-      "fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim.",
+      "fallback_scope": "Retained walk_back/strafe aliases and transition clips remain the previous fallbacks. Retained dash/dodge_left/dodge_right remain legacy clips. Gameplay now selects the four original sampled evade_* clips described in directional_dodge_production.",
       "animation_sources": "assets/animations/quaternius/PROVENANCE.json",
       "clips": [
         "attack1",
@@ -1744,7 +1946,11 @@
         "turn_left",
         "turn_right",
         "walk",
-        "walk_back"
+        "walk_back",
+        "evade_forward",
+        "evade_back",
+        "evade_left",
+        "evade_right"
       ],
       "sampled_clips": [
         "idle",
@@ -1755,7 +1961,11 @@
         "attack2",
         "attack3",
         "shot",
-        "power"
+        "power",
+        "evade_forward",
+        "evade_back",
+        "evade_left",
+        "evade_right"
       ],
       "derived_clips": [
         "walk_back",
@@ -1775,7 +1985,27 @@
         "hit",
         "dodge_left",
         "dodge_right"
-      ]
+      ],
+      "base_export_sha256": "5dcd7a69c276a9675323d8bdcb54c795221c54ba2aa895db4d7210826c405588",
+      "base_export_bytes": 2802324,
+      "directional_dodge_production": {
+        "source": "assets/source/motion/DODGES-1.9.json",
+        "production": "assets/source/motion/PRODUCTION-1.9.json",
+        "generator": "scripts/author_dodges_v19.js",
+        "license": "Original project work; no external animation or generated media",
+        "clips": {
+          "forward": "evade_forward",
+          "back": "evade_back",
+          "left": "evade_left",
+          "right": "evade_right"
+        },
+        "artisticReview": "Pending real-game review at normal speed; CPU evidence is not an art verdict",
+        "family": "weight",
+        "baseBinarySha256": "cfda7f7e1daddb9b023800dbd4d03d3da6f97bb37b32176ec3613230e2de7a13",
+        "artRigMaterialSha256": "9bfd9498c2ff13b7b58b232fd67a44314187bd1d2c4aa4331c2594d95e0b4f64",
+        "oldAnimationJsonSha256": "a46d1a3a56445ce7e91e286210434bc0b8aa0f114471247d91eb89bb29584d42"
+      },
+      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim."
     },
     "accordeur": {
       "hero": "accordeur",
@@ -1783,8 +2013,8 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/accordeur.blend",
-      "sha256": "d5c1d418fe95a747176dc3654c25bbb6a43f0b5430c5f618b32e188126af7ed6",
-      "bytes": 2572300,
+      "sha256": "ad975b622582217651cf19918b09147a8a8ba4230f16835b1883f105fb5844f0",
+      "bytes": 2848632,
       "motion_calibration": {
         "version": 1,
         "heroId": "accordeur",
@@ -1800,14 +2030,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -1819,7 +2049,7 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.21429
                 ]
               ],
@@ -1838,14 +2068,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -1857,14 +2087,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -1876,14 +2106,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -1947,7 +2177,7 @@
         "turn_left",
         "turn_right"
       ],
-      "fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim.",
+      "fallback_scope": "Retained walk_back/strafe aliases and transition clips remain the previous fallbacks. Retained dash/dodge_left/dodge_right remain legacy clips. Gameplay now selects the four original sampled evade_* clips described in directional_dodge_production.",
       "animation_sources": "assets/animations/quaternius/PROVENANCE.json",
       "clips": [
         "attack1",
@@ -1973,7 +2203,11 @@
         "turn_left",
         "turn_right",
         "walk",
-        "walk_back"
+        "walk_back",
+        "evade_forward",
+        "evade_back",
+        "evade_left",
+        "evade_right"
       ],
       "sampled_clips": [
         "idle",
@@ -1984,7 +2218,11 @@
         "attack2",
         "attack3",
         "shot",
-        "power"
+        "power",
+        "evade_forward",
+        "evade_back",
+        "evade_left",
+        "evade_right"
       ],
       "derived_clips": [
         "walk_back",
@@ -2004,7 +2242,27 @@
         "hit",
         "dodge_left",
         "dodge_right"
-      ]
+      ],
+      "base_export_sha256": "d5c1d418fe95a747176dc3654c25bbb6a43f0b5430c5f618b32e188126af7ed6",
+      "base_export_bytes": 2572300,
+      "directional_dodge_production": {
+        "source": "assets/source/motion/DODGES-1.9.json",
+        "production": "assets/source/motion/PRODUCTION-1.9.json",
+        "generator": "scripts/author_dodges_v19.js",
+        "license": "Original project work; no external animation or generated media",
+        "clips": {
+          "forward": "evade_forward",
+          "back": "evade_back",
+          "left": "evade_left",
+          "right": "evade_right"
+        },
+        "artisticReview": "Pending real-game review at normal speed; CPU evidence is not an art verdict",
+        "family": "ritual",
+        "baseBinarySha256": "05d2bbdea2a7a51f5c26fbaadf970cfaf91e973cc497509b3fb569c350f8e6f0",
+        "artRigMaterialSha256": "c7875880caaebc615668c985043943a6409ec2653c95b8a795c0758d6d5f2cf2",
+        "oldAnimationJsonSha256": "fe36cf557f989166398837a1f888cf8e2bc33446e4885415b31b7de2b84f5aa2"
+      },
+      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim."
     },
     "neant": {
       "hero": "neant",
@@ -2012,8 +2270,8 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/neant.blend",
-      "sha256": "c00c762940bf03218bcf6bc8aab41fb8efaa3ab46e0d37e7d1d51daeb8bdc425",
-      "bytes": 2531156,
+      "sha256": "627f70f5305d5c81fc5cba22f3d3f077ef468287e508d2b32a94d3f4004b9004",
+      "bytes": 2807484,
       "motion_calibration": {
         "version": 1,
         "heroId": "neant",
@@ -2029,14 +2287,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -2048,7 +2306,7 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.21429
                 ]
               ],
@@ -2067,14 +2325,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -2086,14 +2344,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -2105,14 +2363,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -2176,7 +2434,7 @@
         "turn_left",
         "turn_right"
       ],
-      "fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim.",
+      "fallback_scope": "Retained walk_back/strafe aliases and transition clips remain the previous fallbacks. Retained dash/dodge_left/dodge_right remain legacy clips. Gameplay now selects the four original sampled evade_* clips described in directional_dodge_production.",
       "animation_sources": "assets/animations/quaternius/PROVENANCE.json",
       "clips": [
         "attack1",
@@ -2202,7 +2460,11 @@
         "turn_left",
         "turn_right",
         "walk",
-        "walk_back"
+        "walk_back",
+        "evade_forward",
+        "evade_back",
+        "evade_left",
+        "evade_right"
       ],
       "sampled_clips": [
         "idle",
@@ -2213,7 +2475,11 @@
         "attack2",
         "attack3",
         "shot",
-        "power"
+        "power",
+        "evade_forward",
+        "evade_back",
+        "evade_left",
+        "evade_right"
       ],
       "derived_clips": [
         "walk_back",
@@ -2233,7 +2499,27 @@
         "hit",
         "dodge_left",
         "dodge_right"
-      ]
+      ],
+      "base_export_sha256": "c00c762940bf03218bcf6bc8aab41fb8efaa3ab46e0d37e7d1d51daeb8bdc425",
+      "base_export_bytes": 2531156,
+      "directional_dodge_production": {
+        "source": "assets/source/motion/DODGES-1.9.json",
+        "production": "assets/source/motion/PRODUCTION-1.9.json",
+        "generator": "scripts/author_dodges_v19.js",
+        "license": "Original project work; no external animation or generated media",
+        "clips": {
+          "forward": "evade_forward",
+          "back": "evade_back",
+          "left": "evade_left",
+          "right": "evade_right"
+        },
+        "artisticReview": "Pending real-game review at normal speed; CPU evidence is not an art verdict",
+        "family": "glide",
+        "baseBinarySha256": "4a3790014df47a7f57093a54d7e8c70d29e8303912f4ff5ff67efbec07bb9baf",
+        "artRigMaterialSha256": "c587acaab6f91d86f8b7755fb6f7c629c6072b6d36b7c16a09077d5c4ce1ab24",
+        "oldAnimationJsonSha256": "81bccad750cf0b0c50e2c8a7eaf36d9ccb4b6bcc339c4e25b01bdcded9b0d706"
+      },
+      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim."
     },
     "eclipse": {
       "hero": "eclipse",
@@ -2241,8 +2527,8 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/eclipse.blend",
-      "sha256": "9b2810dba81da76cd2f080dbfaa0bfef896f0b11ced0e4cf4b6a023a467406ea",
-      "bytes": 2840576,
+      "sha256": "5d74e4374fff28f4be7bfea7bf6f9aad807e49de7b6e3e8adff2bd69fbab4147",
+      "bytes": 3116900,
       "motion_calibration": {
         "version": 1,
         "heroId": "eclipse",
@@ -2258,14 +2544,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -2277,7 +2563,7 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.21429
                 ]
               ],
@@ -2296,14 +2582,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -2315,14 +2601,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -2334,14 +2620,14 @@
             "contacts": {
               "L": [
                 [
-                  0.0,
+                  0,
                   0.425
                 ]
               ],
               "R": [
                 [
                   0.5,
-                  1.0
+                  1
                 ]
               ]
             },
@@ -2405,7 +2691,7 @@
         "turn_left",
         "turn_right"
       ],
-      "fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim.",
+      "fallback_scope": "Retained walk_back/strafe aliases and transition clips remain the previous fallbacks. Retained dash/dodge_left/dodge_right remain legacy clips. Gameplay now selects the four original sampled evade_* clips described in directional_dodge_production.",
       "animation_sources": "assets/animations/quaternius/PROVENANCE.json",
       "clips": [
         "attack1",
@@ -2431,7 +2717,11 @@
         "turn_left",
         "turn_right",
         "walk",
-        "walk_back"
+        "walk_back",
+        "evade_forward",
+        "evade_back",
+        "evade_left",
+        "evade_right"
       ],
       "sampled_clips": [
         "idle",
@@ -2442,7 +2732,11 @@
         "attack2",
         "attack3",
         "shot",
-        "power"
+        "power",
+        "evade_forward",
+        "evade_back",
+        "evade_left",
+        "evade_right"
       ],
       "derived_clips": [
         "walk_back",
@@ -2462,8 +2756,41 @@
         "hit",
         "dodge_left",
         "dodge_right"
-      ]
+      ],
+      "base_export_sha256": "9b2810dba81da76cd2f080dbfaa0bfef896f0b11ced0e4cf4b6a023a467406ea",
+      "base_export_bytes": 2840576,
+      "directional_dodge_production": {
+        "source": "assets/source/motion/DODGES-1.9.json",
+        "production": "assets/source/motion/PRODUCTION-1.9.json",
+        "generator": "scripts/author_dodges_v19.js",
+        "license": "Original project work; no external animation or generated media",
+        "clips": {
+          "forward": "evade_forward",
+          "back": "evade_back",
+          "left": "evade_left",
+          "right": "evade_right"
+        },
+        "artisticReview": "Pending real-game review at normal speed; CPU evidence is not an art verdict",
+        "family": "glide",
+        "baseBinarySha256": "731afa5169184615de8a0693058604c7427780d4c1da06e3c4e93a0d06e8ba21",
+        "artRigMaterialSha256": "9dee8a4c07e962b1f026c6b80123ae534a112bbbd846883fab52dc4c84e9a30d",
+        "oldAnimationJsonSha256": "340f160847a84e125c2d93835edc3f6466a330278fbf6d64ed0b7121183a1452"
+      },
+      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim."
     }
   },
-  "third_party_animation": true
+  "third_party_animation": true,
+  "directional_dodge_production": {
+    "source": "assets/source/motion/DODGES-1.9.json",
+    "production": "assets/source/motion/PRODUCTION-1.9.json",
+    "generator": "scripts/author_dodges_v19.js",
+    "license": "Original project work; no external animation or generated media",
+    "clips": {
+      "forward": "evade_forward",
+      "back": "evade_back",
+      "left": "evade_left",
+      "right": "evade_right"
+    },
+    "artisticReview": "Pending real-game review at normal speed; CPU evidence is not an art verdict"
+  }
 }

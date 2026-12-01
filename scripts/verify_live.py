@@ -1,9 +1,15 @@
 """Verify the public Pages build and current-project package against this checkout."""
 from pathlib import Path
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
 import hashlib
 import json
 import time
+import argparse
+
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--allow-legacy',action='store_true',help='Record a partial game/package proof when the lean publication manifest is absent; strict migration check remains the default')
+args=parser.parse_args()
 
 from package_release import release_path
 
@@ -45,14 +51,20 @@ assert len(manifest['models']) == 11, 'All ordinary and secret models must be pu
 # Verify current review pages plus actual media. r1-r4 remain dated historical
 # comparisons; their presence is never evidence of new 1.5 movement quality.
 media = sorted(f.relative_to(ROOT / 'docs').as_posix()
-               for f in (ROOT / 'docs/previews').glob('r8-*') if f.is_file())
+               for f in (ROOT / 'docs/previews').glob('r9-*') if f.is_file())
 review_files = ['gestes-et-creatures.html', 'atelier-lame.html', 'ambre-obsidienne.html',
                 'assets/concepts/lame-01.png']
 for name in review_files + media:
     assert get(base + 'docs/' + name + '?v=' + version) == (ROOT / 'docs' / name).read_bytes(), name
 
-publication=json.loads(get(base+'publication.json?v='+version))
-assert publication['version']==version and publication['bytes']<600_000_000
+publication=None
+try:
+    publication=json.loads(get(base+'publication.json?v='+version))
+except HTTPError as error:
+    if not args.allow_legacy or error.code!=404:
+        raise
+if publication is not None:
+    assert publication['version']==version and publication['bytes']<600_000_000
 for name in ['historique/royaumes-v1.7-rc1.html']:
     assert digest(get(base+name+'?v='+version))==digest((ROOT/name).read_bytes()),name
 archive = release_path(version)
@@ -71,9 +83,11 @@ proof = {
     'zip_bytes': len(package),
     'zip_sha256': digest(package),
     'verified_review_files': review_files,
-    'verified_1_8_media': media,
+    'verified_current_media': media,
     'real_device_lan_validation': False,
-    'public_artifact_bytes': publication['bytes'],
+    'public_artifact_bytes': publication['bytes'] if publication else None,
+    'publication_status': 'lean_publication_verified' if publication else 'pages_source_confirmation_pending',
+    'lean_publication_verified': publication is not None,
     'historical_html_preserved': True,
 }
 Path('/tmp/royaumes-live-proof.json').write_text(json.dumps(proof, indent=2) + '\n')

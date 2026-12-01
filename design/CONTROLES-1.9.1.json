@@ -17,13 +17,27 @@
       "command": "python tests/chapter_composition_v19.py",
       "status": "PASS",
       "scope": "null campaign, unchanged navigation, lifecycle"
+    },
+    {
+      "command": "Project ZIP byte manifest plus prior archive hashes",
+      "status": "PASS",
+      "scope": "92585582bytes,17 deduplicated exports; previous deliveries unchanged"
+    },
+    {
+      "command": "python scripts/verify_live.py",
+      "status": "PASS",
+      "scope": "Public HTML,17models,media,ZIP and GitHubActions manifest match checkout"
+    },
+    {
+      "command": "python tests/startup_render_loop_v191.py --public --scenario phone",
+      "status": "PASS",
+      "scope": "Real public nativeRAF, studio/worldpixels and controls; software Chromium"
     }
   ],
   "unchanged_assets": 17,
-  "pending": [
-    "Project package validation and public deployment readback"
-  ],
+  "pending": [],
   "limits": [
     "No physical Safari/iPhone test or hardware FPS claim"
-  ]
+  ],
+  "public_proof": "design/PUBLICATION-1.9.1.json"
 }

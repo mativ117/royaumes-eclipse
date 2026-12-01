@@ -21,3 +21,9 @@ Le contrôle CPU des décors vérifie aussi le menu sans campagne, les mêmes co
 [Preuves avant/après et boucle native](preuves/1.9.1/) · [Publication](PUBLICATION-1.9.1.json).
 
 Ces essais utilisent Chromium logiciel et des formats tactiles simulés. Ils ne constituent pas une mesure de performance ni une vérification d’un iPhone physique ou de Safari natif. Aucune parité AAA supplémentaire n’est revendiquée par ce correctif.
+
+## Clôture de publication
+
+La 1.9.1 est servie par GitHub Pages et son HTML, ses dix-sept modèles, ses médias et son ZIP correspondent aux octets locaux. Le manifeste allégé est présent et Source utilise bien GitHub Actions. Le test public avec RAF natif passe en format téléphone 390×844/DPR 3 Haute, aperçu et scène dessinés, temps/déplacement et pause/reprise vérifiés. Les trois formats locaux ont passé le même parcours.
+
+La première exécution a envoyé l’artefact avec succès, puis sa découverte immédiate côté déploiement a retourné zéro artefact ; les métadonnées sont devenues disponibles ensuite. Une seule relance normale du workflow a réussi. Le relevé conserve les deux identifiants. Le paquet gelé n’est pas réécrit par les rapports distants ajoutés après publication.

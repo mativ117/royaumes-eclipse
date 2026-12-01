@@ -1,14 +1,78 @@
 {
   "version": "1.9.1-rc1",
-  "status": "publication_pending",
-  "game_verified_remote": false,
+  "html_sha256": "5f045046891714c03b7e3b3474e2f335aee976269ba2d5ceca0774b6f58a6539",
+  "verified_models": 11,
+  "verified_creatures": 6,
+  "modes": [
+    "solo",
+    "duel",
+    "lan"
+  ],
+  "package_scope": "Current playable and editable project; full history stays in repository",
+  "package_file": "historique/livraisons-zip/royaumes-eclipse-1.9.1-rc1-projet.zip",
+  "zip_bytes": 92585582,
+  "zip_sha256": "546eb80e13aa684ee51db09b7f6a2543faf88470fb5b1117d0e17af8992e1085",
+  "verified_review_files": [
+    "gestes-et-creatures.html",
+    "atelier-lame.html",
+    "ambre-obsidienne.html",
+    "assets/concepts/lame-01.png"
+  ],
+  "verified_current_media": [
+    "previews/r191-desktop-after.png",
+    "previews/r191-phone-after.png",
+    "previews/r191-phone-before.png",
+    "previews/r191-phone-landscape-after.png",
+    "previews/r191-phone-preview-after.png",
+    "previews/r9-arrival-after.jpg",
+    "previews/r9-arrival-before.jpg",
+    "previews/r9-boss-cathedral-after.jpg",
+    "previews/r9-boss-cathedral-before.jpg",
+    "previews/r9-boss-convoy-after.jpg",
+    "previews/r9-boss-convoy-before.jpg",
+    "previews/r9-boss-garden-after.jpg",
+    "previews/r9-boss-garden-before.jpg",
+    "previews/r9-convoy-after.jpg",
+    "previews/r9-convoy-before.jpg",
+    "previews/r9-encounter-after.mp4",
+    "previews/r9-encounter-before.mp4",
+    "previews/r9-garden-after.jpg",
+    "previews/r9-garden-before.jpg",
+    "previews/r9-menu-after.jpg",
+    "previews/r9-menu-before.jpg",
+    "previews/r9-menu-phone-after.jpg"
+  ],
+  "real_device_lan_validation": false,
+  "public_artifact_bytes": 503217334,
+  "publication_status": "lean_publication_verified",
+  "lean_publication_verified": true,
+  "historical_html_preserved": true,
+  "status": "published_verified",
+  "verified_at_utc": "2026-12-01T09:03:35.522922+00:00",
+  "source_game_commit": "7a14c893950280580989d14bf14be6004a91bdcb",
+  "game_verified_remote": true,
+  "native_loop_public_verified": true,
+  "native_loop_scope": "Software Chromium, phone390x844 DPR3; preview and worldpixels, nativeRAF, time, movement and pause/resume. Not physical iPhone/Safari or hardwareFPS.",
   "pages_configuration": {
-    "checked_at_utc": "2026-12-01T08:48:31.333977+00:00",
     "build_type": "workflow",
     "source": {
       "branch": "main",
       "path": "/"
     }
   },
-  "scope": "Native RAF startup fix; previous1.9 archives remain immutable"
+  "lean_pages_migration_verified": true,
+  "workflow_runs": [
+    {
+      "id": 46611186712,
+      "status": "failure",
+      "reason": "Upload finalized but immediate deployment metadata lookup returned0artifacts; REST metadata later containedtheartifact"
+    },
+    {
+      "id": 46611920757,
+      "event": "workflow_dispatch",
+      "status": "success",
+      "reason": "Single normal retry after metadata propagation"
+    }
+  ],
+  "archive_note": "Project archive and HTML frozen at code commit; this remote proof is recorded afterward without rewriting older deliveries."
 }

@@ -1,5 +1,7 @@
 # Correctif courant · 1.9.1
 
+Publication et démarrage natif vérifiés le 1er décembre : aperçu, scène, temps, déplacement et pause/reprise sur le lien public. Le manifeste GitHub Actions est présent ; la migration de Source Pages est désormais vérifiée. [Relevé](PUBLICATION-1.9.1.json).
+
 L’écran vide au lancement est reproduit sur la boucle native et corrigé. Voir [cause, contrôles et limites](VALIDATION-1.9.1.md), [preuves](preuves/1.9.1/) et [publication](PUBLICATION-1.9.1.json). Les sources et archives 1.9 ci-dessous sont historiques et restent conservées. GitHub Pages utilise maintenant GitHub Actions.
 
 # Suivi de production · 1.9

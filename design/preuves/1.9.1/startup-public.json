@@ -1,0 +1,100 @@
+{
+  "version": "1.9.1-rc1",
+  "captured_at_utc": "2026-12-01T09:02:32.033707+00:00",
+  "source": "public",
+  "status": "PASS",
+  "scope": "Native game RAF, real menu/start/movement, software WebGL pixels; no physical Safari or device FPS claim",
+  "scenarios": [
+    {
+      "scenario": "phone",
+      "viewport": [
+        390,
+        844
+      ],
+      "device_scale_factor": 3,
+      "quality": "standard",
+      "html_sha256": "5f045046891714c03b7e3b3474e2f335aee976269ba2d5ceca0774b6f58a6539",
+      "menu_before": {
+        "last": 31820.4,
+        "campaignNull": true,
+        "contextLost": false
+      },
+      "menu_after": {
+        "last": 32270.4,
+        "campaignNull": true,
+        "contextLost": false
+      },
+      "game_start": {
+        "t": 0.39999999999999997,
+        "last": 47703.1,
+        "accumulator": 1.0408340855860843e-16
+      },
+      "preview": {
+        "pixels": [
+          [
+            39,
+            28,
+            22,
+            255
+          ],
+          [
+            13,
+            14,
+            11,
+            255
+          ],
+          [
+            18,
+            17,
+            22,
+            255
+          ]
+        ],
+        "model": true,
+        "calls": 15,
+        "lost": false
+      },
+      "game_after": {
+        "t": 0.7000000000000005,
+        "last": 55002.8,
+        "accumulator": 1.8735013540549517e-16,
+        "hitPause": 0,
+        "state": "playing",
+        "contextLost": false,
+        "passes": 3,
+        "sceneCalls": 290
+      },
+      "pixels": [
+        [
+          108,
+          77,
+          53,
+          255
+        ],
+        [
+          8,
+          10,
+          11,
+          255
+        ],
+        [
+          94,
+          62,
+          41,
+          255
+        ],
+        [
+          23,
+          17,
+          22,
+          255
+        ]
+      ],
+      "healthy": true,
+      "errors": [],
+      "missing": [],
+      "screenshot": "design/preuves/1.9.1/public/r191-phone-after.png",
+      "image_sha256": "e28ceb5523370b63b3f2b4317526bc974806601021faa7c490896589d69e341a"
+    }
+  ]
+}

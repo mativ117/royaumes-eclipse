@@ -1,7 +1,7 @@
 'use strict';
 // Load before input-settings.js so native dialogue buttons own Space/Enter.
 // All game state, chapter conditions, save schemas and hero-preview transport stay owned by their original modules.
-const openingExperienceV19={initialized:false,session:null,seen:new Set(),pending:[],current:null,line:0,muted:false,last:null,completed:false,menuKey:'',layoutKey:''};
+const openingExperienceV19={initialized:false,session:null,seen:new Set(),pending:[],current:null,line:0,muted:false,last:null,completed:false,menuKey:'',layoutKey:'',expanded:false,currentAge:0,origin:null,recent:null};
 function openingNativeKeyV19(event){
  const target=event.target,inside=target?.closest?.('#openingDialogueV19,#openingRecallV19');
  if(!inside||!openingExperienceV19.initialized||inside.closest('[hidden]')||typeof state!=='string'||state!=='playing')return;
@@ -27,7 +27,7 @@ function openingQueueV19(id,data,priority=1){
 function openingArrivalV19(level,resume=false){const c=openingChapterV19(level);return{title:c.numeral+' · '+c.place,voice:resume?'Le voyage reprend':c.voice,text:resume?c.resume:c.intro,reply:resume?c.first:c.reply};}
 function resetOpeningExperienceV19(reason='start'){
  const s=openingExperienceV19;if(!s.initialized)return;
- s.session=openingSnapshotV19();s.last=s.session;s.seen.clear();s.pending=[];s.current=null;s.line=0;s.muted=false;s.completed=false;
+ s.session=openingSnapshotV19();s.last=s.session;s.seen.clear();s.pending=[];s.current=null;s.line=0;s.muted=false;s.completed=false;s.expanded=false;s.currentAge=0;s.origin=null;s.recent=null;
  s.dialogue.hidden=true;s.recall.hidden=true;document.body.classList.remove('opening-speaking-v19');
  const ending=document.getElementById('openingEndingV19');if(ending)ending.hidden=true;
  if(!s.session||typeof battle!=='undefined'&&battle)return;
@@ -36,19 +36,31 @@ function resetOpeningExperienceV19(reason='start'){
 }
 function dismissOpeningBeatV19(){
  const s=openingExperienceV19;if(!s.initialized)return;
- const focus=s.dialogue.contains(document.activeElement);s.current=null;s.line=0;s.dialogue.hidden=true;document.body.classList.remove('opening-speaking-v19');
- s.recall.hidden=typeof state!=='string'||state!=='playing';if(focus&&!s.recall.hidden)s.recall.focus({preventScroll:true});
+ const focus=s.dialogue.contains(document.activeElement);if(s.current)s.recent={...s.current};s.current=null;s.line=0;s.expanded=false;s.currentAge=0;s.dialogue.hidden=true;document.body.classList.remove('opening-speaking-v19');
+ s.recall.hidden=typeof state!=='string'||state!=='playing';if(focus&&!s.recall.hidden){const target=s.recall.closest('[hidden]')?document.getElementById('interfaceToolsButtonV18'):s.recall;target?.focus({preventScroll:true});}
 }
-function skipOpeningNarrativeV19(){const s=openingExperienceV19;s.muted=true;s.pending=[];dismissOpeningBeatV19();s.recall.textContent='Écouter le lieu';}
+function skipOpeningNarrativeV19(){const s=openingExperienceV19;s.muted=true;s.pending=[];dismissOpeningBeatV19();s.recall.textContent='Paroles du lieu';}
+function openOpeningChronicleV110(beat){
+ if(!beat||typeof openChronicle!=='function')return false;
+ const s=openingExperienceV19;s.recent={...beat};dismissOpeningBeatV19();
+ if(typeof interfacePolishV18!=='undefined'&&interfacePolishV18.initialized)interfacePolishV18.closeTools(false);
+ document.getElementById('interfaceToolsButtonV18')?.focus({preventScroll:true});if(typeof interfacePolishV18!=='undefined'&&interfacePolishV18.initialized)interfacePolishV18.screenReturnTarget=s.recall;openChronicle();
+ const notes=document.getElementById('chronicleNotes');if(!notes)return true;
+ const entry=openingNodeV19('section','openingChronicleBeatV110');entry.append(openingNodeV19('h3','','',beat.title),openingNodeV19('p','','',beat.voice+' — '+beat.text));
+ if(beat.reply)entry.append(openingNodeV19('p','','','Votre héros — '+beat.reply));notes.prepend(entry);return true;
+}
 function recallOpeningNarrativeV19(){
  const s=openingExperienceV19;if(typeof state!=='string'||state!=='playing'||!s.session)return;
- s.muted=false;s.pending=[];s.current=openingArrivalV19(s.session.level,!!(s.last?.step||s.last?.boon));s.line=0;
+ if(innerHeight<=500&&openOpeningChronicleV110(s.current||s.recent||openingArrivalV19(s.session.level,!!(s.last?.step||s.last?.boon))))return;
+ s.muted=false;s.pending=[];s.current=s.current?{...s.current}:s.recent?{...s.recent}:openingArrivalV19(s.session.level,!!(s.last?.step||s.last?.boon));s.line=0;s.expanded=true;s.currentAge=0;
+ if(typeof interfacePolishV18!=='undefined'&&interfacePolishV18.initialized)interfacePolishV18.closeTools(false);
  if(typeof clearInputs==='function')clearInputs();renderOpeningBeatV19();s.next.focus({preventScroll:true});
 }
 function renderOpeningBeatV19(){
  const s=openingExperienceV19,b=s.current;if(!b)return;
  s.title.textContent=b.title;s.voice.textContent=s.line===0?b.voice:'Votre héros';s.text.textContent=s.line===0?b.text:b.reply;
- s.next.textContent=s.line===0&&b.reply?'Réponse →':'Poursuivre';s.next.setAttribute('aria-label',s.line===0&&b.reply?'Écouter la réponse du héros':'Fermer la parole et poursuivre');
+ s.dialogue.classList.toggle('opening-expanded-v110',s.expanded);
+ s.next.textContent=!s.expanded?'Lire':s.line===0&&b.reply?'Réponse →':'Poursuivre';s.next.setAttribute('aria-label',!s.expanded?'Lire les paroles complètes':s.line===0&&b.reply?'Écouter la réponse du héros':'Fermer la parole et poursuivre');s.skip.textContent=s.expanded?'Passer':'×';s.skip.setAttribute('aria-label','Passer les paroles');
  s.dialogue.hidden=false;s.recall.hidden=true;document.body.classList.add('opening-speaking-v19');
 }
 function openingThreatV19(){
@@ -64,8 +76,9 @@ function openingSafeLayoutV19(){
  const rect=s.dialogue.getBoundingClientRect(),hud=document.querySelector('#hud .plate'),controls=document.getElementById('mobile');
  const plate=hud?.getBoundingClientRect(),bottom=(controls&&getComputedStyle(controls).display!=='none')?Math.min(...[...controls.querySelectorAll('.pad')].filter(el=>!el.hidden).map(el=>el.getBoundingClientRect().top)):innerHeight-54;
  // A short phone display has no safe reading space during play. The place remains recallable in Récit.
- const blocked=plate&&rect.top<plate.bottom+8||rect.bottom>bottom-8;
- if(blocked){s.dialogue.hidden=true;document.body.classList.remove('opening-speaking-v19');s.recall.hidden=false;}
+ const centerRisk=!s.expanded&&rect.left<innerWidth*.7&&rect.right>innerWidth*.3&&rect.top<innerHeight*.78&&rect.bottom>innerHeight*.4;
+ const blocked=plate&&rect.top<plate.bottom+8||rect.bottom>bottom-8||centerRisk;
+ if(blocked){const focused=s.dialogue.contains(document.activeElement);s.dialogue.hidden=true;document.body.classList.remove('opening-speaking-v19');s.recall.hidden=false;if(focused)document.getElementById('interfaceToolsButtonV18')?.focus({preventScroll:true});}
 }
 function finishOpeningChapterV19(won=true){
  const s=openingExperienceV19;if(!s.initialized||!won||s.completed||typeof battle!=='undefined'&&battle)return;
@@ -100,8 +113,9 @@ function updateOpeningExperienceV19(dt=0){
  if(near.length){const enemy=near.find(e=>e.type==='archer')||near[0],b={...beats.encounter};if(enemy.type==='archer'){b.text='Un arc se tend. Sa ligne de tir traverse le passage.';b.reply='Je quitterai sa ligne avant de lui répondre.';}openingQueueV19('first-encounter',b,1);}
  s.last=now;
  const busy=openingPresentationBusyV19();
- if(s.current&&s.pending[0]?.priority>s.current.priority){s.current=null;s.line=0;}
- if(!s.current&&!s.muted&&s.pending.length&&!busy){s.current=s.pending.shift();s.line=0;renderOpeningBeatV19();}
+ if(s.current&&s.pending[0]?.priority>s.current.priority){s.current=null;s.line=0;s.expanded=false;s.currentAge=0;}
+ if(!s.current&&!s.muted&&s.pending.length&&!busy){s.current=s.pending.shift();s.line=0;s.expanded=false;s.currentAge=0;s.origin={x:p.x,z:p.z};renderOpeningBeatV19();}
+ if(s.current&&!s.expanded&&!busy&&!s.dialogue.contains(document.activeElement)){s.currentAge+=Math.max(0,Number(dt)||0);const moving=s.origin&&Math.hypot(p.x-s.origin.x,p.z-s.origin.z)>1.2;if(s.currentAge>=6||(moving&&s.currentAge>=1.8))dismissOpeningBeatV19();}
  if(s.current){s.dialogue.hidden=busy;s.recall.hidden=true;document.body.classList.toggle('opening-speaking-v19',!busy);if(!busy)openingSafeLayoutV19();}
  else{s.dialogue.hidden=true;s.recall.hidden=busy;document.body.classList.remove('opening-speaking-v19');}
  // The previous encounter text uses the same visual channel. Never stack it under this presentation.
@@ -162,6 +176,25 @@ function initOpeningExperienceV19(){
  @media(max-width:680px){body.opening-v19 #menu>.panel{padding:15px 20px 26px}.opening-mast-v19{align-items:flex-start}.opening-mark-v19{max-width:180px}.opening-mast-v19 nav{justify-content:flex-end;gap:2px 10px;max-width:180px}.opening-mast-v19 nav button{font-size:11px;min-height:44px}.opening-main-v19{display:flex;flex-direction:column;align-items:stretch;padding-top:27px;gap:30px}.opening-identity-v19>.eyebrow{font-size:10px}body.opening-v19 #menu h1{font-size:clamp(47px,11vw,70px);margin:17px 0}body.opening-v19 #menu #intro{font-size:15px;line-height:1.6}.opening-promise-v19{margin:19px 0}.opening-promise-v19 p{font-size:20px}.opening-actions-v19{margin-top:18px;gap:8px}.opening-actions-v19 #start{width:100%}.opening-actions-v19 .secondary{font-size:12px;flex:1 1 130px}.opening-hint-v19{font-size:11px!important}.opening-v19 .hero-preview-stage{height:340px!important}.opening-v19 .hero-preview h2{font-size:30px}.opening-v19 #heroPreviewKit{min-height:0}.opening-roster-v19{padding:17px 0}.opening-roster-v19>header{display:block}.opening-roster-v19 h2{font-size:23px;margin-bottom:4px}body.opening-v19 .heroChoices,body.opening-v19 .hero-selection .heroChoices{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;max-height:246px}.opening-v19 .heroChoices .heroCard strong{font-size:15px}.opening-chapters-v19{gap:10px;grid-template-columns:1fr}.opening-chapters-v19 button{min-height:64px}.opening-chapters-v19 button>span:first-child{min-width:35px}.opening-chapters-v19 strong{font-size:18px}.opening-chapter-context-v19{grid-template-columns:1fr;gap:18px}.opening-chapter-context-v19 h2{font-size:23px}.opening-footer-v19{display:block}.opening-footer-v19 p+p{margin-top:5px}#openingDialogueV19{bottom:244px;width:calc(100vw - 28px);padding:10px 13px 5px}#openingDialogueV19 h2{font-size:17px}#openingDialogueV19 p{font-size:13px;line-height:1.5}#openingDialogueV19 .opening-dialogue-actions-v19{gap:12px}#openingDialogueV19 button{font-size:11px}#openingRecallV19{bottom:244px;font-size:11px}}
  @media(pointer:coarse){#openingDialogueV19,#openingRecallV19{bottom:244px}}
  @media(max-height:500px){.opening-main-v19{align-items:start}body.opening-v19 #menu h1{font-size:48px}.opening-v19 .hero-preview-stage{height:280px!important}#openingDialogueV19{bottom:74px;width:min(390px,calc(100vw - 310px));padding:9px 13px 4px}#openingDialogueV19 h2{font-size:17px}#openingDialogueV19 p{font-size:12px;line-height:1.4}#openingRecallV19{bottom:70px}}
+
+ /* 1.10: automatic speech is a subtitle below the objective; explicit reading expands it. */
+ #openingDialogueV19{top:var(--notice-top-v18,112px);bottom:auto;left:var(--ui-edge-v18,12px);transform:none;width:min(480px,calc(100vw - 24px));display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:8px;padding:5px 8px 5px 10px;border-left-width:1px;box-shadow:none;background:linear-gradient(95deg,#151113e8,#181216d9)}
+ #openingDialogueV19 h2{display:none}
+ #openingDialogueV19>div[role=status]{min-width:0;line-height:12px}
+ #openingDialogueV19 .opening-speaker-v19{display:block;font:9px/12px system-ui;letter-spacing:.08em}
+ #openingDialogueV19 p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:12px/15px system-ui;margin:1px 0 0}
+ #openingDialogueV19 .opening-dialogue-actions-v19{display:flex;align-items:center;justify-content:flex-end;gap:0;grid-column:2;grid-row:1}
+ #openingDialogueV19 button{min-width:44px;width:44px;min-height:44px;padding:6px 0;font:11px/1.3 system-ui}
+ #openingDialogueV19 button:last-child{font-size:20px}
+ #openingDialogueV19.opening-expanded-v110{display:block;width:min(460px,calc(100vw - 24px));padding:9px 12px 4px}
+ #openingDialogueV19.opening-expanded-v110 h2{display:block;font:400 15px/18px Georgia,serif;margin:0 0 4px}
+ #openingDialogueV19.opening-expanded-v110 p{display:block;font:13px/18px system-ui;overflow:visible;margin:3px 0}
+ #openingDialogueV19.opening-expanded-v110 .opening-dialogue-actions-v19{justify-content:space-between;gap:12px}
+ #openingDialogueV19.opening-expanded-v110 button{width:auto;padding:6px 0;font-size:12px}
+ #openingRecallV19{top:var(--notice-top-v18,112px);bottom:auto;left:var(--ui-edge-v18,12px);transform:none}
+ #interfaceToolsV18 #openingRecallV19{position:static;transform:none;grid-column:1/-1;width:100%;margin:0;padding:9px 10px;min-height:44px;border-radius:4px;text-align:left;background:#26202b;border-color:#bc986744;font:12px/1.4 system-ui}
+ @media(max-width:680px){#openingDialogueV19{width:calc(100vw - 24px)}#openingDialogueV19 p{font-size:12px;line-height:15px}#openingDialogueV19.opening-expanded-v110 p{font-size:13px;line-height:18px}}
+ @media(max-height:500px){#openingDialogueV19{width:min(380px,calc(100vw - 24px));top:var(--notice-top-v18,92px);bottom:auto}#openingDialogueV19.opening-expanded-v110{width:min(380px,calc(100vw - 24px))}}
  @media(prefers-reduced-motion:reduce){body.opening-v19 #menu *{scroll-behavior:auto!important}}
  `;document.head.append(style);
  const oldChildren=[...panel.children],h1=panel.querySelector('h1'),intro=get('intro');
@@ -195,8 +228,8 @@ function initOpeningExperienceV19(){
  const storyButton=get('storyMenuOpen')||openingButtonV19('storyMenuOpen','La chronique',()=>{if(typeof openChronicle==='function')openChronicle();});storyButton.textContent='La chronique';nav.append(storyButton,openingButtonV19('openingModesButtonV19','Duels',()=>reveal('openingModesV19')),openingButtonV19('openingProfileButtonV19','Voyageur',()=>reveal('openingProfileV19')),openingButtonV19('openingComfortButtonV19','Confort',()=>reveal('openingComfortV19')));
  const dialogue=openingNodeV19('section','openingDialogueV19');dialogue.hidden=true;dialogue.setAttribute('aria-labelledby','openingDialogueTitleV19');s.dialogue=dialogue;
  s.title=openingNodeV19('h2','openingDialogueTitleV19');s.voice=openingNodeV19('span','','opening-speaker-v19');s.text=openingNodeV19('p');const live=openingNodeV19('div');live.setAttribute('role','status');live.setAttribute('aria-live','polite');live.setAttribute('aria-atomic','true');live.append(s.voice,s.text);
- const dialogueActions=openingNodeV19('div','','opening-dialogue-actions-v19');s.next=openingButtonV19('openingDialogueNextV19','Réponse →',()=>{if(!s.current)return;if(s.line===0&&s.current.reply){s.line=1;renderOpeningBeatV19();}else dismissOpeningBeatV19();});s.skip=openingButtonV19('openingDialogueSkipV19','Passer les paroles',skipOpeningNarrativeV19);dialogueActions.append(s.next,s.skip);dialogue.append(s.title,live,dialogueActions);document.body.append(dialogue);
- s.recall=openingButtonV19('openingRecallV19','Écouter le lieu',recallOpeningNarrativeV19);s.recall.hidden=true;s.recall.setAttribute('aria-label','Réécouter les paroles du lieu, sans interrompre le jeu');document.body.append(s.recall);
+ const dialogueActions=openingNodeV19('div','','opening-dialogue-actions-v19');s.next=openingButtonV19('openingDialogueNextV19','Réponse →',()=>{if(!s.current)return;if(!s.expanded){if(innerHeight<=500&&openOpeningChronicleV110(s.current))return;s.expanded=true;renderOpeningBeatV19();s.next.focus({preventScroll:true});return;}if(s.line===0&&s.current.reply){s.line=1;renderOpeningBeatV19();}else dismissOpeningBeatV19();});s.skip=openingButtonV19('openingDialogueSkipV19','Passer les paroles',skipOpeningNarrativeV19);dialogueActions.append(s.next,s.skip);dialogue.append(s.title,live,dialogueActions);document.body.append(dialogue);
+ s.recall=openingButtonV19('openingRecallV19','Paroles du lieu',recallOpeningNarrativeV19);s.recall.hidden=true;s.recall.setAttribute('aria-label','Relire les paroles complètes du lieu');(get('interfaceToolsV18')||document.body).append(s.recall);
  dialogue.addEventListener('pointerdown',event=>event.stopPropagation());dialogue.addEventListener('focusin',()=>{if(typeof clearInputs==='function')clearInputs();});
  gallery.addEventListener('click',()=>queueMicrotask(refreshOpeningMenuV19));
  const selectionObserver=new MutationObserver(()=>{s.menuKey='';refreshOpeningMenuV19();});selectionObserver.observe(gallery,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed','disabled']});s.selectionObserver=selectionObserver;

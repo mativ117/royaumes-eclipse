@@ -1,0 +1,114 @@
+{
+  "asset": "sentinel-v110.glb",
+  "name": "La Sentinelle du seuil",
+  "role": "sentinel",
+  "source": "assets/source/enemies-v110/sentinel-v110.blend",
+  "generator": "scripts/author_enemy_families_v110.py",
+  "sculpt_library": "scripts/author_boss_v19.py",
+  "license": "CC0-1.0",
+  "original_art": true,
+  "external_assets": [],
+  "vertices": 4492,
+  "polygons": 4030,
+  "joints": 24,
+  "clips": {
+    "idle": 2.4,
+    "move": 0.8,
+    "windup": 1.0,
+    "attack": 0.4,
+    "recover": 1.2,
+    "hit": 0.32,
+    "death": 1.25
+  },
+  "metadata": {
+    "version": 110,
+    "role": "sentinel",
+    "name": "La Sentinelle du seuil",
+    "front": "positiveZ",
+    "units": "model",
+    "clips": {
+      "idle": 2.4,
+      "move": 0.8,
+      "windup": 1.0,
+      "attack": 0.4,
+      "recover": 1.2,
+      "hit": 0.32,
+      "death": 1.25
+    },
+    "attack_contact_at": 0.2,
+    "attack_total": 0.4,
+    "move_cycle_distance": 2.2,
+    "source_fps": 30,
+    "material_groups": 2,
+    "health_height": 2.45,
+    "native_contact": "windup1 -> first physical charge step",
+    "atlas_encoding": "actual sRGB PNG, ORM and normal Non-Color",
+    "no_gameplay_override": true
+  },
+  "atlas": {
+    "color": {
+      "space": "sRGB",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "3e1f7a030a51980250da5950dec9b54b6963f2705c5d3b315dfdd644d75e9b9b",
+      "sample_0_0": [
+        244,
+        163,
+        66
+      ],
+      "sample_uv_origin": [
+        50,
+        52,
+        53
+      ]
+    },
+    "normal": {
+      "space": "Non-Color",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "935ccff717ba7bc26e161d0f77ec1894f2ee4e4d898bdd6edb984c024de960e0",
+      "sample_0_0": [
+        128,
+        129,
+        255
+      ],
+      "sample_uv_origin": [
+        128,
+        128,
+        255
+      ]
+    },
+    "orm": {
+      "space": "Non-Color",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "0c0fdbddeb1590fe955bb28f12782ebfbdef8cf55bdfe0980bdad63d82b98025",
+      "sample_0_0": [
+        255,
+        91,
+        135
+      ],
+      "sample_uv_origin": [
+        255,
+        153,
+        210
+      ]
+    }
+  },
+  "max_ik_reach_excess": 0,
+  "max_pose_root_reach_fit": 0.08312415645314375,
+  "material_groups": 2,
+  "glb_bytes": 758792,
+  "sha256": "628687afc5af705fe37ac94746dee4ad51e1e2621afef919fa9183a07078e1ce",
+  "limitations": [
+    "No cloth simulation or scanned/anatomically finished art",
+    "Native creature rules are retained",
+    "CPU joints/maps do not certify artistic quality or physical device performance"
+  ]
+}

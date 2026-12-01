@@ -1,0 +1,1315 @@
+{
+  "version": "1.10-rc1",
+  "source": "assets/source/motion/MOTION-1.10.json",
+  "characters": {
+    "rempart": {
+      "hero": "rempart",
+      "version": 110,
+      "source": "assets/source/motion/MOTION-1.10.json",
+      "sourceSha256": "e7699a2a744e58066899bca9872335729098e730708302c84824ce35dbdf2e3f",
+      "generator": "scripts/author_motion_v110.js",
+      "generatorSha256": "6a94f74f3c8ffd37b5b781040799ad00645d2cbd61b696013030c54a25b73e3f",
+      "family": "supported",
+      "clips": {
+        "forward": "evade_forward_v110",
+        "back": "evade_back_v110",
+        "left": "evade_left_v110",
+        "right": "evade_right_v110",
+        "power": "power_v110"
+      },
+      "sampleRate": 120,
+      "baseBinLength": 2525228,
+      "baseBufferLength": 2525228,
+      "baseAccessorCount": 2282,
+      "baseBufferViewCount": 2285,
+      "baseAnimationCount": 28,
+      "baseBinarySha256": "71d6b9caed597a243d09654d2f015b9b22ebe05c3d5fe368fa51be9e3a2c54e8",
+      "artRigMaterialSha256": "416e23323baf882412b5cf1a6b2defeaf7a18970ecd55265be9229a36c78b059",
+      "oldAnimationJsonSha256": "c436ac4e66528f879d26e30801d8ce91421718cb8c1633eff97741b081061b58",
+      "sha256": "4a0b7f8fed026f6f6d097a8b417e1a3399abdb5b29b8247184020c78bed01360",
+      "bytes": 3458308,
+      "runtime": {
+        "version": 110,
+        "heroId": "rempart",
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "dodge": {
+          "distance": 2.616822429906542,
+          "duration": 0.43,
+          "worldDistance": 2.8,
+          "profile": "step",
+          "clips": {
+            "forward": "evade_forward_v110",
+            "back": "evade_back_v110",
+            "left": "evade_left_v110",
+            "right": "evade_right_v110"
+          }
+        },
+        "power": {
+          "clip": "power_v110",
+          "duration": 0.86,
+          "fullBody": true,
+          "intent": "Bastion: rifle across the chest, shoulder and torso brace behind the forward shield; no evasive foot cycle.",
+          "nativeContact": "instant"
+        }
+      },
+      "dodges": {
+        "forward": {
+          "clip": "evade_forward_v110",
+          "samples": 53,
+          "duration": 0.43,
+          "worldDistance": 2.8,
+          "modelDistance": 2.616822429906542,
+          "family": "supported",
+          "lead": "L",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.1499695107174767,
+          "reachClamps": 0
+        },
+        "back": {
+          "clip": "evade_back_v110",
+          "samples": 53,
+          "duration": 0.43,
+          "worldDistance": 2.8,
+          "modelDistance": 2.616822429906542,
+          "family": "supported",
+          "lead": "R",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.1499695107174767,
+          "reachClamps": 0
+        },
+        "left": {
+          "clip": "evade_left_v110",
+          "samples": 53,
+          "duration": 0.43,
+          "worldDistance": 2.8,
+          "modelDistance": 2.616822429906542,
+          "family": "supported",
+          "lead": "L",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.1499695107174767,
+          "reachClamps": 0
+        },
+        "right": {
+          "clip": "evade_right_v110",
+          "samples": 53,
+          "duration": 0.43,
+          "worldDistance": 2.8,
+          "modelDistance": 2.616822429906542,
+          "family": "supported",
+          "lead": "R",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.1499695107174767,
+          "reachClamps": 0
+        }
+      },
+      "power": {
+        "clip": "power_v110",
+        "duration": 0.86,
+        "samples": 105,
+        "minSole": -1.3490415110006815e-7,
+        "endpointSoleGap": 1.3490415110006815e-7,
+        "maxForegripError": 1.7940626802729395e-7,
+        "reachClamps": 0,
+        "intent": "Bastion: rifle across the chest, shoulder and torso brace behind the forward shield; no evasive foot cycle."
+      }
+    },
+    "lame": {
+      "hero": "lame",
+      "version": 110,
+      "source": "assets/source/motion/MOTION-1.10.json",
+      "sourceSha256": "e7699a2a744e58066899bca9872335729098e730708302c84824ce35dbdf2e3f",
+      "generator": "scripts/author_motion_v110.js",
+      "generatorSha256": "6a94f74f3c8ffd37b5b781040799ad00645d2cbd61b696013030c54a25b73e3f",
+      "family": "blade",
+      "clips": {
+        "forward": "evade_forward_v110",
+        "back": "evade_back_v110",
+        "left": "evade_left_v110",
+        "right": "evade_right_v110",
+        "power": "power_v110"
+      },
+      "sampleRate": 120,
+      "baseBinLength": 6625320,
+      "baseBufferLength": 6625320,
+      "baseAccessorCount": 2202,
+      "baseBufferViewCount": 2205,
+      "baseAnimationCount": 27,
+      "baseBinarySha256": "2189203c2818e84fcb13fc1c31b8ad6624ab7f04717885ed1ee9a09b58f84d8c",
+      "artRigMaterialSha256": "e048f3d3953591d77ff07347fecadd7c1f1010d5630184f8194690a053166e9f",
+      "oldAnimationJsonSha256": "febb82d98103aa15f8f63a3de0a56ff0553ad663a9d2305f6e221282f78d758c",
+      "sha256": "96c65963fba73d67960c1431c7b22ef47fb1421750bbf19fecbdb05e508b19f8",
+      "bytes": 7529184,
+      "runtime": {
+        "version": 110,
+        "heroId": "lame",
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "dodge": {
+          "distance": 2.803738317757009,
+          "duration": 0.43,
+          "worldDistance": 3,
+          "profile": "step",
+          "clips": {
+            "forward": "evade_forward_v110",
+            "back": "evade_back_v110",
+            "left": "evade_left_v110",
+            "right": "evade_right_v110"
+          }
+        },
+        "power": {
+          "clip": "power_v110",
+          "duration": 0.78,
+          "fullBody": true,
+          "intent": "Traversée: a committed cross-body cut and shoulder follow-through after traversal, rather than a guarded evasive step.",
+          "nativeContact": "instant"
+        }
+      },
+      "dodges": {
+        "forward": {
+          "clip": "evade_forward_v110",
+          "samples": 53,
+          "duration": 0.43,
+          "worldDistance": 3,
+          "modelDistance": 2.803738317757009,
+          "family": "blade",
+          "lead": "L",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.1499771330381075,
+          "reachClamps": 0
+        },
+        "back": {
+          "clip": "evade_back_v110",
+          "samples": 53,
+          "duration": 0.43,
+          "worldDistance": 3,
+          "modelDistance": 2.803738317757009,
+          "family": "blade",
+          "lead": "R",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.1499771330381075,
+          "reachClamps": 0
+        },
+        "left": {
+          "clip": "evade_left_v110",
+          "samples": 53,
+          "duration": 0.43,
+          "worldDistance": 3,
+          "modelDistance": 2.803738317757009,
+          "family": "blade",
+          "lead": "L",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.1499771330381075,
+          "reachClamps": 0
+        },
+        "right": {
+          "clip": "evade_right_v110",
+          "samples": 53,
+          "duration": 0.43,
+          "worldDistance": 3,
+          "modelDistance": 2.803738317757009,
+          "family": "blade",
+          "lead": "R",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.1499771330381075,
+          "reachClamps": 0
+        }
+      },
+      "power": {
+        "clip": "power_v110",
+        "duration": 0.78,
+        "samples": 95,
+        "minSole": -9.42071413934098e-9,
+        "endpointSoleGap": 9.42071413934098e-9,
+        "maxForegripError": 0,
+        "reachClamps": 0,
+        "intent": "Traversée: a committed cross-body cut and shoulder follow-through after traversal, rather than a guarded evasive step."
+      }
+    },
+    "colosse": {
+      "hero": "colosse",
+      "version": 110,
+      "source": "assets/source/motion/MOTION-1.10.json",
+      "sourceSha256": "e7699a2a744e58066899bca9872335729098e730708302c84824ce35dbdf2e3f",
+      "generator": "scripts/author_motion_v110.js",
+      "generatorSha256": "6a94f74f3c8ffd37b5b781040799ad00645d2cbd61b696013030c54a25b73e3f",
+      "family": "weight",
+      "clips": {
+        "forward": "evade_forward_v110",
+        "back": "evade_back_v110",
+        "left": "evade_left_v110",
+        "right": "evade_right_v110",
+        "power": "power_v110"
+      },
+      "sampleRate": 120,
+      "baseBinLength": 2608288,
+      "baseBufferLength": 2608288,
+      "baseAccessorCount": 2281,
+      "baseBufferViewCount": 2284,
+      "baseAnimationCount": 28,
+      "baseBinarySha256": "e215399e52f9215417d678f573392a79b7a8a6622b8a1393d7a021539adb74e1",
+      "artRigMaterialSha256": "41245fa0ea50c4b46fe34b3e41b7643c89964ea8369ed1484146eb27ee33fc9a",
+      "oldAnimationJsonSha256": "86b1f41ec73ddeacc0292c842a633cf86078ffdda2af87a1fc4271cda2d1b6b9",
+      "sha256": "296783a70f46b034ae00ea90e7d7ac930a8410d2f7050c1c4fc29abe9fb55d9c",
+      "bytes": 3597980,
+      "runtime": {
+        "version": 110,
+        "heroId": "colosse",
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "dodge": {
+          "distance": 2.1551724137931036,
+          "duration": 0.5,
+          "worldDistance": 2.5,
+          "profile": "step",
+          "clips": {
+            "forward": "evade_forward_v110",
+            "back": "evade_back_v110",
+            "left": "evade_left_v110",
+            "right": "evade_right_v110"
+          }
+        },
+        "power": {
+          "clip": "power_v110",
+          "duration": 1.05,
+          "fullBody": true,
+          "intent": "Rempart de terre: two-hand hammer drive into a deep planted brace and heavy shoulder recovery; never a short dodge.",
+          "nativeContact": "instant"
+        }
+      },
+      "dodges": {
+        "forward": {
+          "clip": "evade_forward_v110",
+          "samples": 61,
+          "duration": 0.5,
+          "worldDistance": 2.5,
+          "modelDistance": 2.1551724137931036,
+          "family": "weight",
+          "lead": "L",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.19,
+          "reachClamps": 0
+        },
+        "back": {
+          "clip": "evade_back_v110",
+          "samples": 61,
+          "duration": 0.5,
+          "worldDistance": 2.5,
+          "modelDistance": 2.1551724137931036,
+          "family": "weight",
+          "lead": "R",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.19,
+          "reachClamps": 0
+        },
+        "left": {
+          "clip": "evade_left_v110",
+          "samples": 61,
+          "duration": 0.5,
+          "worldDistance": 2.5,
+          "modelDistance": 2.1551724137931036,
+          "family": "weight",
+          "lead": "L",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.19,
+          "reachClamps": 0
+        },
+        "right": {
+          "clip": "evade_right_v110",
+          "samples": 61,
+          "duration": 0.5,
+          "worldDistance": 2.5,
+          "modelDistance": 2.1551724137931036,
+          "family": "weight",
+          "lead": "R",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.19,
+          "reachClamps": 0
+        }
+      },
+      "power": {
+        "clip": "power_v110",
+        "duration": 1.05,
+        "samples": 127,
+        "minSole": -1.4057283803659004e-7,
+        "endpointSoleGap": 1.0262120899579008e-8,
+        "maxForegripError": 0,
+        "reachClamps": 0,
+        "intent": "Rempart de terre: two-hand hammer drive into a deep planted brace and heavy shoulder recovery; never a short dodge."
+      }
+    },
+    "neant": {
+      "hero": "neant",
+      "version": 110,
+      "source": "assets/source/motion/MOTION-1.10.json",
+      "sourceSha256": "e7699a2a744e58066899bca9872335729098e730708302c84824ce35dbdf2e3f",
+      "generator": "scripts/author_motion_v110.js",
+      "generatorSha256": "6a94f74f3c8ffd37b5b781040799ad00645d2cbd61b696013030c54a25b73e3f",
+      "family": "glide",
+      "clips": {
+        "forward": "evade_forward_v110",
+        "back": "evade_back_v110",
+        "left": "evade_left_v110",
+        "right": "evade_right_v110",
+        "power": "power_v110"
+      },
+      "sampleRate": 120,
+      "baseBinLength": 2296464,
+      "baseBufferLength": 2296464,
+      "baseAccessorCount": 2276,
+      "baseBufferViewCount": 2279,
+      "baseAnimationCount": 28,
+      "baseBinarySha256": "60b00064c8762a1874a4d186714dd574a58b748a7a2c6a00d1c0c623a134450e",
+      "artRigMaterialSha256": "01969370db588337b4e732dbfd368f591049823519d44abdf0871bca0a1be919",
+      "oldAnimationJsonSha256": "93c3f39c43a6039bbec22cec2289a4ac1f91fb75ab3148875b0b9884305e7273",
+      "sha256": "4745dc5dad9a4f65aee48df5ede59f9dd4f3c6f92a7c70fb198404581f06dd4b",
+      "bytes": 3255996,
+      "runtime": {
+        "version": 110,
+        "heroId": "neant",
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "dodge": {
+          "distance": 3.72093023255814,
+          "duration": 0.46,
+          "worldDistance": 3.2,
+          "profile": "step",
+          "clips": {
+            "forward": "evade_forward_v110",
+            "back": "evade_back_v110",
+            "left": "evade_left_v110",
+            "right": "evade_right_v110"
+          }
+        },
+        "power": {
+          "clip": "power_v110",
+          "duration": 0.95,
+          "fullBody": true,
+          "intent": "Ombre vive: the sickle draws inward while the free hand opens from the sternum; the torso unfolds into the apparition.",
+          "nativeContact": "instant"
+        }
+      },
+      "dodges": {
+        "forward": {
+          "clip": "evade_forward_v110",
+          "samples": 57,
+          "duration": 0.46,
+          "worldDistance": 3.2,
+          "modelDistance": 3.72093023255814,
+          "family": "glide",
+          "lead": "R",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.05494198990980321,
+          "reachClamps": 0
+        },
+        "back": {
+          "clip": "evade_back_v110",
+          "samples": 57,
+          "duration": 0.46,
+          "worldDistance": 3.2,
+          "modelDistance": 3.72093023255814,
+          "family": "glide",
+          "lead": "L",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.05494198990980321,
+          "reachClamps": 0
+        },
+        "left": {
+          "clip": "evade_left_v110",
+          "samples": 57,
+          "duration": 0.46,
+          "worldDistance": 3.2,
+          "modelDistance": 3.72093023255814,
+          "family": "glide",
+          "lead": "L",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.05494198990980321,
+          "reachClamps": 0
+        },
+        "right": {
+          "clip": "evade_right_v110",
+          "samples": 57,
+          "duration": 0.46,
+          "worldDistance": 3.2,
+          "modelDistance": 3.72093023255814,
+          "family": "glide",
+          "lead": "R",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.05494198990980321,
+          "reachClamps": 0
+        }
+      },
+      "power": {
+        "clip": "power_v110",
+        "duration": 0.95,
+        "samples": 115,
+        "minSole": -5.4247105668592255e-8,
+        "endpointSoleGap": 1.0262120899579008e-8,
+        "maxForegripError": 0,
+        "reachClamps": 0,
+        "intent": "Ombre vive: the sickle draws inward while the free hand opens from the sternum; the torso unfolds into the apparition."
+      }
+    },
+    "cendres": {
+      "hero": "cendres",
+      "version": 110,
+      "source": "assets/source/motion/MOTION-1.10.json",
+      "sourceSha256": "e7699a2a744e58066899bca9872335729098e730708302c84824ce35dbdf2e3f",
+      "generator": "scripts/author_motion_v110.js",
+      "generatorSha256": "6a94f74f3c8ffd37b5b781040799ad00645d2cbd61b696013030c54a25b73e3f",
+      "family": "supported",
+      "clips": {
+        "forward": "evade_forward_v110",
+        "back": "evade_back_v110",
+        "left": "evade_left_v110",
+        "right": "evade_right_v110",
+        "power": "power_v110"
+      },
+      "sampleRate": 120,
+      "baseBinLength": 2535296,
+      "baseBufferLength": 2535296,
+      "baseAccessorCount": 2282,
+      "baseBufferViewCount": 2285,
+      "baseAnimationCount": 28,
+      "baseBinarySha256": "f1aa185da851e268852fbb315a5607cebdf31756bb2d4e307d9cd7473c4f8435",
+      "artRigMaterialSha256": "1d6f8b304bd4876bc71879240726cbdf6ab6fc3ca3a06f56e39dcbfa767d5fd9",
+      "oldAnimationJsonSha256": "c436ac4e66528f879d26e30801d8ce91421718cb8c1633eff97741b081061b58",
+      "sha256": "5282a302d6b0a43edbac9cc6c5f8edeff8af4c3aa6c3780aa77522cf1d6e64a7",
+      "bytes": 3472552,
+      "runtime": {
+        "version": 110,
+        "heroId": "cendres",
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "dodge": {
+          "distance": 2.616822429906542,
+          "duration": 0.43,
+          "worldDistance": 2.8,
+          "profile": "step",
+          "clips": {
+            "forward": "evade_forward_v110",
+            "back": "evade_back_v110",
+            "left": "evade_left_v110",
+            "right": "evade_right_v110"
+          }
+        },
+        "power": {
+          "clip": "power_v110",
+          "duration": 0.9,
+          "fullBody": true,
+          "intent": "Fournaise: cannon loads down, thrusts and settles with a shoulder recoil; both palms keep their grip.",
+          "nativeContact": "instant"
+        }
+      },
+      "dodges": {
+        "forward": {
+          "clip": "evade_forward_v110",
+          "samples": 53,
+          "duration": 0.43,
+          "worldDistance": 2.8,
+          "modelDistance": 2.616822429906542,
+          "family": "supported",
+          "lead": "R",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.16496646178922436,
+          "reachClamps": 0
+        },
+        "back": {
+          "clip": "evade_back_v110",
+          "samples": 53,
+          "duration": 0.43,
+          "worldDistance": 2.8,
+          "modelDistance": 2.616822429906542,
+          "family": "supported",
+          "lead": "L",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.16496646178922436,
+          "reachClamps": 0
+        },
+        "left": {
+          "clip": "evade_left_v110",
+          "samples": 53,
+          "duration": 0.43,
+          "worldDistance": 2.8,
+          "modelDistance": 2.616822429906542,
+          "family": "supported",
+          "lead": "L",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.16496646178922436,
+          "reachClamps": 0
+        },
+        "right": {
+          "clip": "evade_right_v110",
+          "samples": 53,
+          "duration": 0.43,
+          "worldDistance": 2.8,
+          "modelDistance": 2.616822429906542,
+          "family": "supported",
+          "lead": "R",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.16496646178922436,
+          "reachClamps": 0
+        }
+      },
+      "power": {
+        "clip": "power_v110",
+        "duration": 0.9,
+        "samples": 109,
+        "minSole": -1.3490415110006815e-7,
+        "endpointSoleGap": 1.3490415110006815e-7,
+        "maxForegripError": 1.989396025970311e-7,
+        "reachClamps": 0,
+        "intent": "Fournaise: cannon loads down, thrusts and settles with a shoulder recoil; both palms keep their grip."
+      }
+    },
+    "voltigeur": {
+      "hero": "voltigeur",
+      "version": 110,
+      "source": "assets/source/motion/MOTION-1.10.json",
+      "sourceSha256": "e7699a2a744e58066899bca9872335729098e730708302c84824ce35dbdf2e3f",
+      "generator": "scripts/author_motion_v110.js",
+      "generatorSha256": "6a94f74f3c8ffd37b5b781040799ad00645d2cbd61b696013030c54a25b73e3f",
+      "family": "blade",
+      "clips": {
+        "forward": "evade_forward_v110",
+        "back": "evade_back_v110",
+        "left": "evade_left_v110",
+        "right": "evade_right_v110",
+        "power": "power_v110"
+      },
+      "sampleRate": 120,
+      "baseBinLength": 2395124,
+      "baseBufferLength": 2395124,
+      "baseAccessorCount": 2278,
+      "baseBufferViewCount": 2281,
+      "baseAnimationCount": 28,
+      "baseBinarySha256": "791bd75cd2e38790e1f80b2bcf06c1213adee550e1e23d179bcde4af036c0d8c",
+      "artRigMaterialSha256": "d03eb845eb9f3c0b396722ea9a34f50d996ba85c10b0a4d0ea7ea6fd21e1a4e9",
+      "oldAnimationJsonSha256": "0bbab93b15f64de99201e73b363b83cf9c78096c49a7fc535c43850296e005d8",
+      "sha256": "aacc1917e979effd038178d22788ba1bb73b078b3aa81ae86faecfa5a78d54b2",
+      "bytes": 3309072,
+      "runtime": {
+        "version": 110,
+        "heroId": "voltigeur",
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "dodge": {
+          "distance": 2.9906542056074765,
+          "duration": 0.42,
+          "worldDistance": 3.2,
+          "profile": "step",
+          "clips": {
+            "forward": "evade_forward_v110",
+            "back": "evade_back_v110",
+            "left": "evade_left_v110",
+            "right": "evade_right_v110"
+          }
+        },
+        "power": {
+          "clip": "power_v110",
+          "duration": 0.75,
+          "fullBody": true,
+          "intent": "Bond: blade and free arm open into an upward impulse, then tuck for landing; unlike the low lateral dodge.",
+          "nativeContact": "instant"
+        }
+      },
+      "dodges": {
+        "forward": {
+          "clip": "evade_forward_v110",
+          "samples": 52,
+          "duration": 0.42,
+          "worldDistance": 3.2,
+          "modelDistance": 2.9906542056074765,
+          "family": "blade",
+          "lead": "R",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.1348117239975575,
+          "reachClamps": 0
+        },
+        "back": {
+          "clip": "evade_back_v110",
+          "samples": 52,
+          "duration": 0.42,
+          "worldDistance": 3.2,
+          "modelDistance": 2.9906542056074765,
+          "family": "blade",
+          "lead": "L",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.1348117239975575,
+          "reachClamps": 0
+        },
+        "left": {
+          "clip": "evade_left_v110",
+          "samples": 52,
+          "duration": 0.42,
+          "worldDistance": 3.2,
+          "modelDistance": 2.9906542056074765,
+          "family": "blade",
+          "lead": "L",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.1348117239975575,
+          "reachClamps": 0
+        },
+        "right": {
+          "clip": "evade_right_v110",
+          "samples": 52,
+          "duration": 0.42,
+          "worldDistance": 3.2,
+          "modelDistance": 2.9906542056074765,
+          "family": "blade",
+          "lead": "R",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.1348117239975575,
+          "reachClamps": 0
+        }
+      },
+      "power": {
+        "clip": "power_v110",
+        "duration": 0.75,
+        "samples": 91,
+        "minSole": -1.06787230214761e-7,
+        "endpointSoleGap": 1.0262120899579008e-8,
+        "maxForegripError": 0,
+        "reachClamps": 0,
+        "intent": "Bond: blade and free arm open into an upward impulse, then tuck for landing; unlike the low lateral dodge."
+      }
+    },
+    "voleur": {
+      "hero": "voleur",
+      "version": 110,
+      "source": "assets/source/motion/MOTION-1.10.json",
+      "sourceSha256": "e7699a2a744e58066899bca9872335729098e730708302c84824ce35dbdf2e3f",
+      "generator": "scripts/author_motion_v110.js",
+      "generatorSha256": "6a94f74f3c8ffd37b5b781040799ad00645d2cbd61b696013030c54a25b73e3f",
+      "family": "lowSlip",
+      "clips": {
+        "forward": "evade_forward_v110",
+        "back": "evade_back_v110",
+        "left": "evade_left_v110",
+        "right": "evade_right_v110",
+        "power": "power_v110"
+      },
+      "sampleRate": 120,
+      "baseBinLength": 2296128,
+      "baseBufferLength": 2296128,
+      "baseAccessorCount": 2446,
+      "baseBufferViewCount": 2449,
+      "baseAnimationCount": 28,
+      "baseBinarySha256": "bcaa83ae3ded087238a90346b9d9ef1929a2ee7ba94e983da48d5f2921d5e0cf",
+      "artRigMaterialSha256": "9c9df74a8402885dc74cd84a4c77c6c76a7751de202b75a4e51f1b3c1efbcbc3",
+      "oldAnimationJsonSha256": "aeadc04ff0b03be2150133d21c80fd5871ac315c3db03f1ab12f5b5ac53fee52",
+      "sha256": "8377200c91658ddd9ecd43f0ff98d4356c9e5b9de8a9300d36264561b64d2d92",
+      "bytes": 3285424,
+      "runtime": {
+        "version": 110,
+        "heroId": "voleur",
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "dodge": {
+          "distance": 2.9906542056074765,
+          "duration": 0.42,
+          "worldDistance": 3.2,
+          "profile": "step",
+          "clips": {
+            "forward": "evade_forward_v110",
+            "back": "evade_back_v110",
+            "left": "evade_left_v110",
+            "right": "evade_right_v110"
+          }
+        },
+        "power": {
+          "clip": "power_v110",
+          "duration": 0.8,
+          "fullBody": true,
+          "intent": "Double: paired daggers fan out from the chest and close asymmetrically, directing the shadow rather than slipping below a strike.",
+          "nativeContact": "instant"
+        }
+      },
+      "dodges": {
+        "forward": {
+          "clip": "evade_forward_v110",
+          "samples": 52,
+          "duration": 0.42,
+          "worldDistance": 3.2,
+          "modelDistance": 2.9906542056074765,
+          "family": "lowSlip",
+          "lead": "R",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.20488125900964851,
+          "reachClamps": 0
+        },
+        "back": {
+          "clip": "evade_back_v110",
+          "samples": 52,
+          "duration": 0.42,
+          "worldDistance": 3.2,
+          "modelDistance": 2.9906542056074765,
+          "family": "lowSlip",
+          "lead": "L",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.20488125900964851,
+          "reachClamps": 0
+        },
+        "left": {
+          "clip": "evade_left_v110",
+          "samples": 52,
+          "duration": 0.42,
+          "worldDistance": 3.2,
+          "modelDistance": 2.9906542056074765,
+          "family": "lowSlip",
+          "lead": "L",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.20488125900964851,
+          "reachClamps": 0
+        },
+        "right": {
+          "clip": "evade_right_v110",
+          "samples": 52,
+          "duration": 0.42,
+          "worldDistance": 3.2,
+          "modelDistance": 2.9906542056074765,
+          "family": "lowSlip",
+          "lead": "R",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.20488125900964851,
+          "reachClamps": 0
+        }
+      },
+      "power": {
+        "clip": "power_v110",
+        "duration": 0.8,
+        "samples": 97,
+        "minSole": -4.3253181831320875e-8,
+        "endpointSoleGap": 1.0262120899579008e-8,
+        "maxForegripError": 0,
+        "reachClamps": 0,
+        "intent": "Double: paired daggers fan out from the chest and close asymmetrically, directing the shadow rather than slipping below a strike."
+      }
+    },
+    "eclipse": {
+      "hero": "eclipse",
+      "version": 110,
+      "source": "assets/source/motion/MOTION-1.10.json",
+      "sourceSha256": "e7699a2a744e58066899bca9872335729098e730708302c84824ce35dbdf2e3f",
+      "generator": "scripts/author_motion_v110.js",
+      "generatorSha256": "6a94f74f3c8ffd37b5b781040799ad00645d2cbd61b696013030c54a25b73e3f",
+      "family": "glide",
+      "clips": {
+        "forward": "evade_forward_v110",
+        "back": "evade_back_v110",
+        "left": "evade_left_v110",
+        "right": "evade_right_v110",
+        "power": "power_v110"
+      },
+      "sampleRate": 120,
+      "baseBinLength": 2604380,
+      "baseBufferLength": 2604380,
+      "baseAccessorCount": 2282,
+      "baseBufferViewCount": 2285,
+      "baseAnimationCount": 28,
+      "baseBinarySha256": "bf6c1cd91b55515bb73f9a6071704e5ace2eb3d34351902e445c412842c0e0fd",
+      "artRigMaterialSha256": "b0156cb3472e1dc2867715b21db8b20b1367e6a762cbd511c72857ed637c2e69",
+      "oldAnimationJsonSha256": "016ecbd7d2d145fa6786792ea61600e27c4e42683200adf8b95224825fcef7e0",
+      "sha256": "7d0bada8dfcfbc73adea526c81aa11f48fd8c375dc77ac42572d346e149c91dc",
+      "bytes": 3577884,
+      "runtime": {
+        "version": 110,
+        "heroId": "eclipse",
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "dodge": {
+          "distance": 2.803738317757009,
+          "duration": 0.46,
+          "worldDistance": 3,
+          "profile": "step",
+          "clips": {
+            "forward": "evade_forward_v110",
+            "back": "evade_back_v110",
+            "left": "evade_left_v110",
+            "right": "evade_right_v110"
+          }
+        },
+        "power": {
+          "clip": "power_v110",
+          "duration": 1.05,
+          "fullBody": true,
+          "intent": "Soleil noir: both arms rise into a wide sovereign release and fold slowly toward the dark sun.",
+          "nativeContact": "instant"
+        }
+      },
+      "dodges": {
+        "forward": {
+          "clip": "evade_forward_v110",
+          "samples": 57,
+          "duration": 0.46,
+          "worldDistance": 3,
+          "modelDistance": 2.803738317757009,
+          "family": "glide",
+          "lead": "L",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.06593038789176385,
+          "reachClamps": 0
+        },
+        "back": {
+          "clip": "evade_back_v110",
+          "samples": 57,
+          "duration": 0.46,
+          "worldDistance": 3,
+          "modelDistance": 2.803738317757009,
+          "family": "glide",
+          "lead": "R",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.06593038789176385,
+          "reachClamps": 0
+        },
+        "left": {
+          "clip": "evade_left_v110",
+          "samples": 57,
+          "duration": 0.46,
+          "worldDistance": 3,
+          "modelDistance": 2.803738317757009,
+          "family": "glide",
+          "lead": "L",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.06593038789176385,
+          "reachClamps": 0
+        },
+        "right": {
+          "clip": "evade_right_v110",
+          "samples": 57,
+          "duration": 0.46,
+          "worldDistance": 3,
+          "modelDistance": 2.803738317757009,
+          "family": "glide",
+          "lead": "R",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.06593038789176385,
+          "reachClamps": 0
+        }
+      },
+      "power": {
+        "clip": "power_v110",
+        "duration": 1.05,
+        "samples": 127,
+        "minSole": -3.713810643735105e-8,
+        "endpointSoleGap": 1.0262120899579008e-8,
+        "maxForegripError": 0,
+        "reachClamps": 0,
+        "intent": "Soleil noir: both arms rise into a wide sovereign release and fold slowly toward the dark sun."
+      }
+    },
+    "tisseuse": {
+      "hero": "tisseuse",
+      "version": 110,
+      "source": "assets/source/motion/MOTION-1.10.json",
+      "sourceSha256": "e7699a2a744e58066899bca9872335729098e730708302c84824ce35dbdf2e3f",
+      "generator": "scripts/author_motion_v110.js",
+      "generatorSha256": "6a94f74f3c8ffd37b5b781040799ad00645d2cbd61b696013030c54a25b73e3f",
+      "family": "ritual",
+      "clips": {
+        "forward": "evade_forward_v110",
+        "back": "evade_back_v110",
+        "left": "evade_left_v110",
+        "right": "evade_right_v110",
+        "power": "power_v110"
+      },
+      "sampleRate": 120,
+      "baseBinLength": 2349136,
+      "baseBufferLength": 2349136,
+      "baseAccessorCount": 2282,
+      "baseBufferViewCount": 2285,
+      "baseAnimationCount": 28,
+      "baseBinarySha256": "b3e6eb16e661004d878683cccc2794f43e284bfabca7620e20593b31192997e8",
+      "artRigMaterialSha256": "894370232d8389ec0e2ce330a6f9ffa367fa8d8363f085a31a6dc62b5c5de12a",
+      "oldAnimationJsonSha256": "e0bf7979c7bbff9021ec27e4ed1c61eb32fc49abc54005a7d4fb101b08e95c3e",
+      "sha256": "cf6feb8d880044112bb233e034c7cf30a881654b647bd0db8d9a9c29a8527d06",
+      "bytes": 3296216,
+      "runtime": {
+        "version": 110,
+        "heroId": "tisseuse",
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "dodge": {
+          "distance": 2.803738317757009,
+          "duration": 0.44,
+          "worldDistance": 3,
+          "profile": "step",
+          "clips": {
+            "forward": "evade_forward_v110",
+            "back": "evade_back_v110",
+            "left": "evade_left_v110",
+            "right": "evade_right_v110"
+          }
+        },
+        "power": {
+          "clip": "power_v110",
+          "duration": 0.94,
+          "fullBody": true,
+          "intent": "Failles: staff sweeps a vertical seam while the free hand pulls the opposite side open.",
+          "nativeContact": "instant"
+        }
+      },
+      "dodges": {
+        "forward": {
+          "clip": "evade_forward_v110",
+          "samples": 54,
+          "duration": 0.44,
+          "worldDistance": 3,
+          "modelDistance": 2.803738317757009,
+          "family": "ritual",
+          "lead": "L",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.16194149615761194,
+          "reachClamps": 0
+        },
+        "back": {
+          "clip": "evade_back_v110",
+          "samples": 54,
+          "duration": 0.44,
+          "worldDistance": 3,
+          "modelDistance": 2.803738317757009,
+          "family": "ritual",
+          "lead": "R",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.16194149615761194,
+          "reachClamps": 0
+        },
+        "left": {
+          "clip": "evade_left_v110",
+          "samples": 54,
+          "duration": 0.44,
+          "worldDistance": 3,
+          "modelDistance": 2.803738317757009,
+          "family": "ritual",
+          "lead": "L",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.16194149615761194,
+          "reachClamps": 0
+        },
+        "right": {
+          "clip": "evade_right_v110",
+          "samples": 54,
+          "duration": 0.44,
+          "worldDistance": 3,
+          "modelDistance": 2.803738317757009,
+          "family": "ritual",
+          "lead": "R",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.16194149615761194,
+          "reachClamps": 0
+        }
+      },
+      "power": {
+        "clip": "power_v110",
+        "duration": 0.94,
+        "samples": 114,
+        "minSole": 1.9582904711018534e-8,
+        "endpointSoleGap": 1.2377399177115889e-7,
+        "maxForegripError": 0,
+        "reachClamps": 0,
+        "intent": "Failles: staff sweeps a vertical seam while the free hand pulls the opposite side open."
+      }
+    },
+    "bergere": {
+      "hero": "bergere",
+      "version": 110,
+      "source": "assets/source/motion/MOTION-1.10.json",
+      "sourceSha256": "e7699a2a744e58066899bca9872335729098e730708302c84824ce35dbdf2e3f",
+      "generator": "scripts/author_motion_v110.js",
+      "generatorSha256": "6a94f74f3c8ffd37b5b781040799ad00645d2cbd61b696013030c54a25b73e3f",
+      "family": "ritual",
+      "clips": {
+        "forward": "evade_forward_v110",
+        "back": "evade_back_v110",
+        "left": "evade_left_v110",
+        "right": "evade_right_v110",
+        "power": "power_v110"
+      },
+      "sampleRate": 120,
+      "baseBinLength": 2434368,
+      "baseBufferLength": 2434368,
+      "baseAccessorCount": 2276,
+      "baseBufferViewCount": 2279,
+      "baseAnimationCount": 28,
+      "baseBinarySha256": "5b33abe6fe48f4cb8924a8115e600d5143ad0f8e2d969510ca1ecfb2fa8fc981",
+      "artRigMaterialSha256": "a31c69e3e4baea84fd75c06f57dc7099334165c943bf1eabb4517547cfbed2ec",
+      "oldAnimationJsonSha256": "2844da044d72bd05851231ae9617b8ed7fbe0423462cf7ee50385c093a2e97eb",
+      "sha256": "2b99e8494c07628e82ab51b5dd2a9719aa6481aee8c561f4928dafcc9e05d04d",
+      "bytes": 3387696,
+      "runtime": {
+        "version": 110,
+        "heroId": "bergere",
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "dodge": {
+          "distance": 2.803738317757009,
+          "duration": 0.44,
+          "worldDistance": 3,
+          "profile": "step",
+          "clips": {
+            "forward": "evade_forward_v110",
+            "back": "evade_back_v110",
+            "left": "evade_left_v110",
+            "right": "evade_right_v110"
+          }
+        },
+        "power": {
+          "clip": "power_v110",
+          "duration": 1,
+          "fullBody": true,
+          "intent": "Astre: sceptre guides a protective orbit while the free palm cradles and releases the star.",
+          "nativeContact": "instant"
+        }
+      },
+      "dodges": {
+        "forward": {
+          "clip": "evade_forward_v110",
+          "samples": 54,
+          "duration": 0.44,
+          "worldDistance": 3,
+          "modelDistance": 2.803738317757009,
+          "family": "ritual",
+          "lead": "R",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.19792849530374793,
+          "reachClamps": 0
+        },
+        "back": {
+          "clip": "evade_back_v110",
+          "samples": 54,
+          "duration": 0.44,
+          "worldDistance": 3,
+          "modelDistance": 2.803738317757009,
+          "family": "ritual",
+          "lead": "L",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.19792849530374793,
+          "reachClamps": 0
+        },
+        "left": {
+          "clip": "evade_left_v110",
+          "samples": 54,
+          "duration": 0.44,
+          "worldDistance": 3,
+          "modelDistance": 2.803738317757009,
+          "family": "ritual",
+          "lead": "L",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.19792849530374793,
+          "reachClamps": 0
+        },
+        "right": {
+          "clip": "evade_right_v110",
+          "samples": 54,
+          "duration": 0.44,
+          "worldDistance": 3,
+          "modelDistance": 2.803738317757009,
+          "family": "ritual",
+          "lead": "R",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.19792849530374793,
+          "reachClamps": 0
+        }
+      },
+      "power": {
+        "clip": "power_v110",
+        "duration": 1,
+        "samples": 121,
+        "minSole": 1.9384283941881186e-8,
+        "endpointSoleGap": 1.2377399177115889e-7,
+        "maxForegripError": 0,
+        "reachClamps": 0,
+        "intent": "Astre: sceptre guides a protective orbit while the free palm cradles and releases the star."
+      }
+    },
+    "accordeur": {
+      "hero": "accordeur",
+      "version": 110,
+      "source": "assets/source/motion/MOTION-1.10.json",
+      "sourceSha256": "e7699a2a744e58066899bca9872335729098e730708302c84824ce35dbdf2e3f",
+      "generator": "scripts/author_motion_v110.js",
+      "generatorSha256": "6a94f74f3c8ffd37b5b781040799ad00645d2cbd61b696013030c54a25b73e3f",
+      "family": "ritual",
+      "clips": {
+        "forward": "evade_forward_v110",
+        "back": "evade_back_v110",
+        "left": "evade_left_v110",
+        "right": "evade_right_v110",
+        "power": "power_v110"
+      },
+      "sampleRate": 120,
+      "baseBinLength": 2338904,
+      "baseBufferLength": 2338904,
+      "baseAccessorCount": 2270,
+      "baseBufferViewCount": 2273,
+      "baseAnimationCount": 28,
+      "baseBinarySha256": "b7c4c165a8457385896018ca7b533b631088f497929b7a6f40d3fa706de90e46",
+      "artRigMaterialSha256": "1540ba4d7f63a95e45b2e323202b076ec865fe76da185e27ff5865b77999552e",
+      "oldAnimationJsonSha256": "347d27a5c776ff780fd0aeb00a89315737a43c6d87042a46ffdb9343ead8dd65",
+      "sha256": "74583e19bb45f30813bbf00bbc309923ebacb8f2dc15a420db9c5a82106ab97d",
+      "bytes": 3315920,
+      "runtime": {
+        "version": 110,
+        "heroId": "accordeur",
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "dodge": {
+          "distance": 2.803738317757009,
+          "duration": 0.44,
+          "worldDistance": 3,
+          "profile": "step",
+          "clips": {
+            "forward": "evade_forward_v110",
+            "back": "evade_back_v110",
+            "left": "evade_left_v110",
+            "right": "evade_right_v110"
+          }
+        },
+        "power": {
+          "clip": "power_v110",
+          "duration": 1.2,
+          "fullBody": true,
+          "intent": "Résonance: tuning fork thrust and three weighted wrist/shoulder accents over a stable stance.",
+          "nativeContact": "instant"
+        }
+      },
+      "dodges": {
+        "forward": {
+          "clip": "evade_forward_v110",
+          "samples": 54,
+          "duration": 0.44,
+          "worldDistance": 3,
+          "modelDistance": 2.803738317757009,
+          "family": "ritual",
+          "lead": "L",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.17993499573067992,
+          "reachClamps": 0
+        },
+        "back": {
+          "clip": "evade_back_v110",
+          "samples": 54,
+          "duration": 0.44,
+          "worldDistance": 3,
+          "modelDistance": 2.803738317757009,
+          "family": "ritual",
+          "lead": "R",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.17993499573067992,
+          "reachClamps": 0
+        },
+        "left": {
+          "clip": "evade_left_v110",
+          "samples": 54,
+          "duration": 0.44,
+          "worldDistance": 3,
+          "modelDistance": 2.803738317757009,
+          "family": "ritual",
+          "lead": "L",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.17993499573067992,
+          "reachClamps": 0
+        },
+        "right": {
+          "clip": "evade_right_v110",
+          "samples": 54,
+          "duration": 0.44,
+          "worldDistance": 3,
+          "modelDistance": 2.803738317757009,
+          "family": "ritual",
+          "lead": "R",
+          "minSole": 0,
+          "endpointSoleGap": 0,
+          "maxForegripError": 0,
+          "maxPelvisDrop": 0.17993499573067992,
+          "reachClamps": 0
+        }
+      },
+      "power": {
+        "clip": "power_v110",
+        "duration": 1.2,
+        "samples": 145,
+        "minSole": 1.9604073874662786e-8,
+        "endpointSoleGap": 1.2377399177115889e-7,
+        "maxForegripError": 0,
+        "reachClamps": 0,
+        "intent": "Résonance: tuning fork thrust and three weighted wrist/shoulder accents over a stable stance."
+      }
+    }
+  }
+}

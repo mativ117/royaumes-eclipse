@@ -43,7 +43,7 @@ function solveAvatarLimb(limb,target,pole,weight,endOrientation=null){
 }
 function updateAvatarKinematics(a,dt,speed,actor=p,heroId=hero,heading=aim){
  a.root.updateWorldMatrix(true,true);const current=new THREE.Vector3(actor.x,0,actor.z),delta=a.lastPosition?current.clone().sub(a.lastPosition):new THREE.Vector3();a.lastPosition=current;
- heading=actor.attack?.aim??heading;const distance=delta.length(),special=actor.dashT>0||actor.leap>0;
+ heading=actor.attack?.aim??heading;const distance=delta.length(),special=actor.dashT>0||actor.leap>0||actor.powerVisualT>0&&a.motionCalibration?.productionV110&&a.lowerState===a.motionCalibration.power?.clip;
  // Forward-walk aliases cannot provide a planted source contact when the body
  // travels backwards or sideways. Keep their cadence, but place those feet
  // using the directional analytical support controller.
@@ -75,7 +75,7 @@ function updateAvatarKinematics(a,dt,speed,actor=p,heroId=hero,heading=aim){
  const armed=isRifleHero(heroId)&&!special&&!(actor===p&&campaign?.trials.forge.carrying)&&actor.shield<=0&&(a.motionCalibration||actor.attack&&!actor.attack.melee||a.aimHold>0);
  // The new dodge clips already bake both palms and the foregrip together.
  // A residual aiming correction must not overwrite that sampled support.
- if(actor.dashT>0&&a.actions.evade_forward)a.weaponWeight=0;else a.weaponWeight+=((armed?1:0)-a.weaponWeight)*(1-Math.exp(-dt*24));
+ if(actor.dashT>0&&(a.actions.evade_forward_v110||a.actions.evade_forward)||actor.powerVisualT>0&&a.motionCalibration?.productionV110)a.weaponWeight=0;else a.weaponWeight+=((armed?1:0)-a.weaponWeight)*(1-Math.exp(-dt*24));
  if(a.weaponWeight>.01){
   const firing=actor.attack&&!actor.attack.melee,phase=firing?actor.attack.elapsed:1,pulse=firing&&phase>=actor.attack.hitAt?Math.exp(-(phase-actor.attack.hitAt)*26):0;
   const yawAngle=actor.attack?.aim??heading,yaw=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),yawAngle),right=new THREE.Vector3(Math.cos(yawAngle),0,-Math.sin(yawAngle)),forward=new THREE.Vector3(-Math.sin(yawAngle),0,-Math.cos(yawAngle));

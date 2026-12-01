@@ -17,17 +17,17 @@
     "eclipse.glb"
   ],
   "sha256": {
-    "rempart.glb": "d2bc049aa9085d846acc2ea34fa7be4405435ce6094c73c5838b6a20688dfa08",
-    "voltigeur.glb": "cc19e5f7264a25c26c9cd1027b7255d3538c00be2dc028151de7b275348b0fc5",
-    "lame.glb": "d67219b03418dfd1c6af5e90c25cecc36645a4362b39c225267da9f07bf89f1d",
-    "tisseuse.glb": "42320a6e4e534416c90c2b5786c020e220d900dcd468bc3a0cdd96a531822100",
-    "cendres.glb": "bfd7b0a95c2a7b68f885761406aa15ebb62737ecc4ff4e2a21b69884888d8d76",
-    "voleur.glb": "af46e477914de4eca4102099946e2035951266cbf6f5cd0f030f366fffeb097b",
-    "bergere.glb": "b45014fa834ea52e15c780ec532f971eac44cc61856bff742a3f5605ea96c1b9",
-    "colosse.glb": "565affdd5ab520b3994233225c2cbfed9b73cf7b118438d2040ca8dfca16bf17",
-    "accordeur.glb": "ad975b622582217651cf19918b09147a8a8ba4230f16835b1883f105fb5844f0",
-    "neant.glb": "627f70f5305d5c81fc5cba22f3d3f077ef468287e508d2b32a94d3f4004b9004",
-    "eclipse.glb": "5d74e4374fff28f4be7bfea7bf6f9aad807e49de7b6e3e8adff2bd69fbab4147"
+    "rempart.glb": "4a0b7f8fed026f6f6d097a8b417e1a3399abdb5b29b8247184020c78bed01360",
+    "voltigeur.glb": "aacc1917e979effd038178d22788ba1bb73b078b3aa81ae86faecfa5a78d54b2",
+    "lame.glb": "96c65963fba73d67960c1431c7b22ef47fb1421750bbf19fecbdb05e508b19f8",
+    "tisseuse.glb": "cf6feb8d880044112bb233e034c7cf30a881654b647bd0db8d9a9c29a8527d06",
+    "cendres.glb": "5282a302d6b0a43edbac9cc6c5f8edeff8af4c3aa6c3780aa77522cf1d6e64a7",
+    "voleur.glb": "8377200c91658ddd9ecd43f0ff98d4356c9e5b9de8a9300d36264561b64d2d92",
+    "bergere.glb": "2b99e8494c07628e82ab51b5dd2a9719aa6481aee8c561f4928dafcc9e05d04d",
+    "colosse.glb": "296783a70f46b034ae00ea90e7d7ac930a8410d2f7050c1c4fc29abe9fb55d9c",
+    "accordeur.glb": "74583e19bb45f30813bbf00bbc309923ebacb8f2dc15a420db9c5a82106ab97d",
+    "neant.glb": "4745dc5dad9a4f65aee48df5ede59f9dd4f3c6f92a7c70fb198404581f06dd4b",
+    "eclipse.glb": "7d0bada8dfcfbc73adea526c81aa11f48fd8c375dc77ac42572d346e149c91dc"
   },
   "clips": [
     "idle",
@@ -46,7 +46,12 @@
     "evade_forward",
     "evade_back",
     "evade_left",
-    "evade_right"
+    "evade_right",
+    "evade_forward_v110",
+    "evade_back_v110",
+    "evade_left_v110",
+    "evade_right_v110",
+    "power_v110"
   ],
   "per_character": {
     "lame": {
@@ -82,7 +87,12 @@
         "evade_forward",
         "evade_back",
         "evade_left",
-        "evade_right"
+        "evade_right",
+        "evade_forward_v110",
+        "evade_back_v110",
+        "evade_left_v110",
+        "evade_right_v110",
+        "power_v110"
       ],
       "adult_proportion": {
         "anatomical_head_height": 0.288,
@@ -92,7 +102,7 @@
       },
       "vertices": 43742,
       "polygons": 42556,
-      "sha256": "d67219b03418dfd1c6af5e90c25cecc36645a4362b39c225267da9f07bf89f1d",
+      "sha256": "96c65963fba73d67960c1431c7b22ef47fb1421750bbf19fecbdb05e508b19f8",
       "animation_generator": "scripts/retarget_lame_animations.py",
       "retargeted_clips": [
         "idle",
@@ -182,7 +192,7 @@
       "art_scope": "Original geometry and materials; seven retargeted CC0 Quaternius animations, remaining actions authored in the base generator",
       "original_geometry": true,
       "base_export_sha256": "200c30d20d5ef4735f27871ebcd8165d95a8bedbf98a7cb3d3c23b43a72312f6",
-      "bytes": 7118296,
+      "bytes": 7529184,
       "directional_dodge_production": {
         "source": "assets/source/motion/DODGES-1.9.json",
         "production": "assets/source/motion/PRODUCTION-1.9.json",
@@ -204,9 +214,57 @@
         "evade_forward",
         "evade_back",
         "evade_left",
-        "evade_right"
+        "evade_right",
+        "evade_forward_v110",
+        "evade_back_v110",
+        "evade_left_v110",
+        "evade_right_v110",
+        "power_v110"
       ],
-      "base_export_bytes": 7118296
+      "base_export_bytes": 7118296,
+      "previous_motion_export_sha256": "d67219b03418dfd1c6af5e90c25cecc36645a4362b39c225267da9f07bf89f1d",
+      "motion_v110_production": {
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "production": "assets/source/motion/PRODUCTION-1.10.json",
+        "generator": "scripts/author_motion_v110.js",
+        "license": "Original project work; no external animation or generated media",
+        "clips": {
+          "forward": "evade_forward_v110",
+          "back": "evade_back_v110",
+          "left": "evade_left_v110",
+          "right": "evade_right_v110",
+          "power": "power_v110"
+        },
+        "artisticReview": "Real-game review required; CPU checks do not certify art quality",
+        "family": "blade",
+        "baseBinarySha256": "2189203c2818e84fcb13fc1c31b8ad6624ab7f04717885ed1ee9a09b58f84d8c",
+        "artRigMaterialSha256": "e048f3d3953591d77ff07347fecadd7c1f1010d5630184f8194690a053166e9f",
+        "oldAnimationJsonSha256": "febb82d98103aa15f8f63a3de0a56ff0553ad663a9d2305f6e221282f78d758c"
+      },
+      "effective_motion_v110": {
+        "version": 110,
+        "heroId": "lame",
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "dodge": {
+          "distance": 2.803738317757009,
+          "duration": 0.43,
+          "worldDistance": 3,
+          "profile": "step",
+          "clips": {
+            "forward": "evade_forward_v110",
+            "back": "evade_back_v110",
+            "left": "evade_left_v110",
+            "right": "evade_right_v110"
+          }
+        },
+        "power": {
+          "clip": "power_v110",
+          "duration": 0.78,
+          "fullBody": true,
+          "intent": "Traversée: a committed cross-body cut and shoulder follow-through after traversal, rather than a guarded evasive step.",
+          "nativeContact": "instant"
+        }
+      }
     },
     "rempart": {
       "hero": "rempart",
@@ -214,8 +272,8 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/rempart.blend",
-      "sha256": "d2bc049aa9085d846acc2ea34fa7be4405435ce6094c73c5838b6a20688dfa08",
-      "bytes": 3036892,
+      "sha256": "4a0b7f8fed026f6f6d097a8b417e1a3399abdb5b29b8247184020c78bed01360",
+      "bytes": 3458308,
       "motion_calibration": {
         "version": 1,
         "heroId": "rempart",
@@ -408,7 +466,12 @@
         "evade_forward",
         "evade_back",
         "evade_left",
-        "evade_right"
+        "evade_right",
+        "evade_forward_v110",
+        "evade_back_v110",
+        "evade_left_v110",
+        "evade_right_v110",
+        "power_v110"
       ],
       "sampled_clips": [
         "idle",
@@ -423,7 +486,12 @@
         "evade_forward",
         "evade_back",
         "evade_left",
-        "evade_right"
+        "evade_right",
+        "evade_forward_v110",
+        "evade_back_v110",
+        "evade_left_v110",
+        "evade_right_v110",
+        "power_v110"
       ],
       "derived_clips": [
         "walk_back",
@@ -463,7 +531,50 @@
         "artRigMaterialSha256": "c8538f9b571b380a4a0a05d8745977ae4fdd688329ccdaa5f84b93119e553a4e",
         "oldAnimationJsonSha256": "a3f204f738c2179acc8118f5702c6c9e271a7152a6c7121cd4cd8147d6255bab"
       },
-      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim."
+      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim.",
+      "previous_motion_export_sha256": "d2bc049aa9085d846acc2ea34fa7be4405435ce6094c73c5838b6a20688dfa08",
+      "motion_v110_production": {
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "production": "assets/source/motion/PRODUCTION-1.10.json",
+        "generator": "scripts/author_motion_v110.js",
+        "license": "Original project work; no external animation or generated media",
+        "clips": {
+          "forward": "evade_forward_v110",
+          "back": "evade_back_v110",
+          "left": "evade_left_v110",
+          "right": "evade_right_v110",
+          "power": "power_v110"
+        },
+        "artisticReview": "Real-game review required; CPU checks do not certify art quality",
+        "family": "supported",
+        "baseBinarySha256": "71d6b9caed597a243d09654d2f015b9b22ebe05c3d5fe368fa51be9e3a2c54e8",
+        "artRigMaterialSha256": "416e23323baf882412b5cf1a6b2defeaf7a18970ecd55265be9229a36c78b059",
+        "oldAnimationJsonSha256": "c436ac4e66528f879d26e30801d8ce91421718cb8c1633eff97741b081061b58"
+      },
+      "effective_motion_v110": {
+        "version": 110,
+        "heroId": "rempart",
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "dodge": {
+          "distance": 2.616822429906542,
+          "duration": 0.43,
+          "worldDistance": 2.8,
+          "profile": "step",
+          "clips": {
+            "forward": "evade_forward_v110",
+            "back": "evade_back_v110",
+            "left": "evade_left_v110",
+            "right": "evade_right_v110"
+          }
+        },
+        "power": {
+          "clip": "power_v110",
+          "duration": 0.86,
+          "fullBody": true,
+          "intent": "Bastion: rifle across the chest, shoulder and torso brace behind the forward shield; no evasive foot cycle.",
+          "nativeContact": "instant"
+        }
+      }
     },
     "voltigeur": {
       "hero": "voltigeur",
@@ -471,8 +582,8 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/voltigeur.blend",
-      "sha256": "cc19e5f7264a25c26c9cd1027b7255d3538c00be2dc028151de7b275348b0fc5",
-      "bytes": 2906536,
+      "sha256": "aacc1917e979effd038178d22788ba1bb73b078b3aa81ae86faecfa5a78d54b2",
+      "bytes": 3309072,
       "motion_calibration": {
         "version": 1,
         "heroId": "voltigeur",
@@ -665,7 +776,12 @@
         "evade_forward",
         "evade_back",
         "evade_left",
-        "evade_right"
+        "evade_right",
+        "evade_forward_v110",
+        "evade_back_v110",
+        "evade_left_v110",
+        "evade_right_v110",
+        "power_v110"
       ],
       "sampled_clips": [
         "idle",
@@ -680,7 +796,12 @@
         "evade_forward",
         "evade_back",
         "evade_left",
-        "evade_right"
+        "evade_right",
+        "evade_forward_v110",
+        "evade_back_v110",
+        "evade_left_v110",
+        "evade_right_v110",
+        "power_v110"
       ],
       "derived_clips": [
         "walk_back",
@@ -720,7 +841,50 @@
         "artRigMaterialSha256": "da716905f95f6a785255b1152d725ea81bca4b6e886a0b90a31f3adc77f108ed",
         "oldAnimationJsonSha256": "2d336ae82737c30806af8b1d3965dd1314ea4149e260cbb21a2ff9e107165953"
       },
-      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim."
+      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim.",
+      "previous_motion_export_sha256": "cc19e5f7264a25c26c9cd1027b7255d3538c00be2dc028151de7b275348b0fc5",
+      "motion_v110_production": {
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "production": "assets/source/motion/PRODUCTION-1.10.json",
+        "generator": "scripts/author_motion_v110.js",
+        "license": "Original project work; no external animation or generated media",
+        "clips": {
+          "forward": "evade_forward_v110",
+          "back": "evade_back_v110",
+          "left": "evade_left_v110",
+          "right": "evade_right_v110",
+          "power": "power_v110"
+        },
+        "artisticReview": "Real-game review required; CPU checks do not certify art quality",
+        "family": "blade",
+        "baseBinarySha256": "791bd75cd2e38790e1f80b2bcf06c1213adee550e1e23d179bcde4af036c0d8c",
+        "artRigMaterialSha256": "d03eb845eb9f3c0b396722ea9a34f50d996ba85c10b0a4d0ea7ea6fd21e1a4e9",
+        "oldAnimationJsonSha256": "0bbab93b15f64de99201e73b363b83cf9c78096c49a7fc535c43850296e005d8"
+      },
+      "effective_motion_v110": {
+        "version": 110,
+        "heroId": "voltigeur",
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "dodge": {
+          "distance": 2.9906542056074765,
+          "duration": 0.42,
+          "worldDistance": 3.2,
+          "profile": "step",
+          "clips": {
+            "forward": "evade_forward_v110",
+            "back": "evade_back_v110",
+            "left": "evade_left_v110",
+            "right": "evade_right_v110"
+          }
+        },
+        "power": {
+          "clip": "power_v110",
+          "duration": 0.75,
+          "fullBody": true,
+          "intent": "Bond: blade and free arm open into an upward impulse, then tuck for landing; unlike the low lateral dodge.",
+          "nativeContact": "instant"
+        }
+      }
     },
     "tisseuse": {
       "hero": "tisseuse",
@@ -728,8 +892,8 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/tisseuse.blend",
-      "sha256": "42320a6e4e534416c90c2b5786c020e220d900dcd468bc3a0cdd96a531822100",
-      "bytes": 2861304,
+      "sha256": "cf6feb8d880044112bb233e034c7cf30a881654b647bd0db8d9a9c29a8527d06",
+      "bytes": 3296216,
       "motion_calibration": {
         "version": 1,
         "heroId": "tisseuse",
@@ -922,7 +1086,12 @@
         "evade_forward",
         "evade_back",
         "evade_left",
-        "evade_right"
+        "evade_right",
+        "evade_forward_v110",
+        "evade_back_v110",
+        "evade_left_v110",
+        "evade_right_v110",
+        "power_v110"
       ],
       "sampled_clips": [
         "idle",
@@ -937,7 +1106,12 @@
         "evade_forward",
         "evade_back",
         "evade_left",
-        "evade_right"
+        "evade_right",
+        "evade_forward_v110",
+        "evade_back_v110",
+        "evade_left_v110",
+        "evade_right_v110",
+        "power_v110"
       ],
       "derived_clips": [
         "walk_back",
@@ -977,7 +1151,50 @@
         "artRigMaterialSha256": "ea9ba11467f5df692ad6fcf35771a9fc17ffc56cf0df92f89617e4ba67274072",
         "oldAnimationJsonSha256": "020dc9e68306edec48a00e487e905090d9c89a72bf7689fa9bd609246e7d539f"
       },
-      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim."
+      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim.",
+      "previous_motion_export_sha256": "42320a6e4e534416c90c2b5786c020e220d900dcd468bc3a0cdd96a531822100",
+      "motion_v110_production": {
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "production": "assets/source/motion/PRODUCTION-1.10.json",
+        "generator": "scripts/author_motion_v110.js",
+        "license": "Original project work; no external animation or generated media",
+        "clips": {
+          "forward": "evade_forward_v110",
+          "back": "evade_back_v110",
+          "left": "evade_left_v110",
+          "right": "evade_right_v110",
+          "power": "power_v110"
+        },
+        "artisticReview": "Real-game review required; CPU checks do not certify art quality",
+        "family": "ritual",
+        "baseBinarySha256": "b3e6eb16e661004d878683cccc2794f43e284bfabca7620e20593b31192997e8",
+        "artRigMaterialSha256": "894370232d8389ec0e2ce330a6f9ffa367fa8d8363f085a31a6dc62b5c5de12a",
+        "oldAnimationJsonSha256": "e0bf7979c7bbff9021ec27e4ed1c61eb32fc49abc54005a7d4fb101b08e95c3e"
+      },
+      "effective_motion_v110": {
+        "version": 110,
+        "heroId": "tisseuse",
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "dodge": {
+          "distance": 2.803738317757009,
+          "duration": 0.44,
+          "worldDistance": 3,
+          "profile": "step",
+          "clips": {
+            "forward": "evade_forward_v110",
+            "back": "evade_back_v110",
+            "left": "evade_left_v110",
+            "right": "evade_right_v110"
+          }
+        },
+        "power": {
+          "clip": "power_v110",
+          "duration": 0.94,
+          "fullBody": true,
+          "intent": "Failles: staff sweeps a vertical seam while the free hand pulls the opposite side open.",
+          "nativeContact": "instant"
+        }
+      }
     },
     "cendres": {
       "hero": "cendres",
@@ -985,8 +1202,8 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/cendres.blend",
-      "sha256": "bfd7b0a95c2a7b68f885761406aa15ebb62737ecc4ff4e2a21b69884888d8d76",
-      "bytes": 3046972,
+      "sha256": "5282a302d6b0a43edbac9cc6c5f8edeff8af4c3aa6c3780aa77522cf1d6e64a7",
+      "bytes": 3472552,
       "motion_calibration": {
         "version": 1,
         "heroId": "cendres",
@@ -1179,7 +1396,12 @@
         "evade_forward",
         "evade_back",
         "evade_left",
-        "evade_right"
+        "evade_right",
+        "evade_forward_v110",
+        "evade_back_v110",
+        "evade_left_v110",
+        "evade_right_v110",
+        "power_v110"
       ],
       "sampled_clips": [
         "idle",
@@ -1194,7 +1416,12 @@
         "evade_forward",
         "evade_back",
         "evade_left",
-        "evade_right"
+        "evade_right",
+        "evade_forward_v110",
+        "evade_back_v110",
+        "evade_left_v110",
+        "evade_right_v110",
+        "power_v110"
       ],
       "derived_clips": [
         "walk_back",
@@ -1234,7 +1461,50 @@
         "artRigMaterialSha256": "ed65016ee227b8c23a5c654f051091a5fe0a89feea603b8b92f46fb267213e95",
         "oldAnimationJsonSha256": "a3f204f738c2179acc8118f5702c6c9e271a7152a6c7121cd4cd8147d6255bab"
       },
-      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim."
+      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim.",
+      "previous_motion_export_sha256": "bfd7b0a95c2a7b68f885761406aa15ebb62737ecc4ff4e2a21b69884888d8d76",
+      "motion_v110_production": {
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "production": "assets/source/motion/PRODUCTION-1.10.json",
+        "generator": "scripts/author_motion_v110.js",
+        "license": "Original project work; no external animation or generated media",
+        "clips": {
+          "forward": "evade_forward_v110",
+          "back": "evade_back_v110",
+          "left": "evade_left_v110",
+          "right": "evade_right_v110",
+          "power": "power_v110"
+        },
+        "artisticReview": "Real-game review required; CPU checks do not certify art quality",
+        "family": "supported",
+        "baseBinarySha256": "f1aa185da851e268852fbb315a5607cebdf31756bb2d4e307d9cd7473c4f8435",
+        "artRigMaterialSha256": "1d6f8b304bd4876bc71879240726cbdf6ab6fc3ca3a06f56e39dcbfa767d5fd9",
+        "oldAnimationJsonSha256": "c436ac4e66528f879d26e30801d8ce91421718cb8c1633eff97741b081061b58"
+      },
+      "effective_motion_v110": {
+        "version": 110,
+        "heroId": "cendres",
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "dodge": {
+          "distance": 2.616822429906542,
+          "duration": 0.43,
+          "worldDistance": 2.8,
+          "profile": "step",
+          "clips": {
+            "forward": "evade_forward_v110",
+            "back": "evade_back_v110",
+            "left": "evade_left_v110",
+            "right": "evade_right_v110"
+          }
+        },
+        "power": {
+          "clip": "power_v110",
+          "duration": 0.9,
+          "fullBody": true,
+          "intent": "Fournaise: cannon loads down, thrusts and settles with a shoulder recoil; both palms keep their grip.",
+          "nativeContact": "instant"
+        }
+      }
     },
     "voleur": {
       "hero": "voleur",
@@ -1242,8 +1512,8 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/voleur.blend",
-      "sha256": "af46e477914de4eca4102099946e2035951266cbf6f5cd0f030f366fffeb097b",
-      "bytes": 2845400,
+      "sha256": "8377200c91658ddd9ecd43f0ff98d4356c9e5b9de8a9300d36264561b64d2d92",
+      "bytes": 3285424,
       "motion_calibration": {
         "version": 1,
         "heroId": "voleur",
@@ -1436,7 +1706,12 @@
         "evade_forward",
         "evade_back",
         "evade_left",
-        "evade_right"
+        "evade_right",
+        "evade_forward_v110",
+        "evade_back_v110",
+        "evade_left_v110",
+        "evade_right_v110",
+        "power_v110"
       ],
       "sampled_clips": [
         "idle",
@@ -1451,7 +1726,12 @@
         "evade_forward",
         "evade_back",
         "evade_left",
-        "evade_right"
+        "evade_right",
+        "evade_forward_v110",
+        "evade_back_v110",
+        "evade_left_v110",
+        "evade_right_v110",
+        "power_v110"
       ],
       "derived_clips": [
         "walk_back",
@@ -1491,7 +1771,50 @@
         "artRigMaterialSha256": "ccf304db5f46404fd2d920086526a7e5b6ac7c0914169ad621f78cea3df05613",
         "oldAnimationJsonSha256": "1b747c3d5ac38cf7918d31ba615264a90ee16f19e19fd6689211dbb60b6e1371"
       },
-      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim."
+      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim.",
+      "previous_motion_export_sha256": "af46e477914de4eca4102099946e2035951266cbf6f5cd0f030f366fffeb097b",
+      "motion_v110_production": {
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "production": "assets/source/motion/PRODUCTION-1.10.json",
+        "generator": "scripts/author_motion_v110.js",
+        "license": "Original project work; no external animation or generated media",
+        "clips": {
+          "forward": "evade_forward_v110",
+          "back": "evade_back_v110",
+          "left": "evade_left_v110",
+          "right": "evade_right_v110",
+          "power": "power_v110"
+        },
+        "artisticReview": "Real-game review required; CPU checks do not certify art quality",
+        "family": "lowSlip",
+        "baseBinarySha256": "bcaa83ae3ded087238a90346b9d9ef1929a2ee7ba94e983da48d5f2921d5e0cf",
+        "artRigMaterialSha256": "9c9df74a8402885dc74cd84a4c77c6c76a7751de202b75a4e51f1b3c1efbcbc3",
+        "oldAnimationJsonSha256": "aeadc04ff0b03be2150133d21c80fd5871ac315c3db03f1ab12f5b5ac53fee52"
+      },
+      "effective_motion_v110": {
+        "version": 110,
+        "heroId": "voleur",
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "dodge": {
+          "distance": 2.9906542056074765,
+          "duration": 0.42,
+          "worldDistance": 3.2,
+          "profile": "step",
+          "clips": {
+            "forward": "evade_forward_v110",
+            "back": "evade_back_v110",
+            "left": "evade_left_v110",
+            "right": "evade_right_v110"
+          }
+        },
+        "power": {
+          "clip": "power_v110",
+          "duration": 0.8,
+          "fullBody": true,
+          "intent": "Double: paired daggers fan out from the chest and close asymmetrically, directing the shadow rather than slipping below a strike.",
+          "nativeContact": "instant"
+        }
+      }
     },
     "bergere": {
       "hero": "bergere",
@@ -1499,8 +1822,8 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/bergere.blend",
-      "sha256": "b45014fa834ea52e15c780ec532f971eac44cc61856bff742a3f5605ea96c1b9",
-      "bytes": 2945476,
+      "sha256": "2b99e8494c07628e82ab51b5dd2a9719aa6481aee8c561f4928dafcc9e05d04d",
+      "bytes": 3387696,
       "motion_calibration": {
         "version": 1,
         "heroId": "bergere",
@@ -1693,7 +2016,12 @@
         "evade_forward",
         "evade_back",
         "evade_left",
-        "evade_right"
+        "evade_right",
+        "evade_forward_v110",
+        "evade_back_v110",
+        "evade_left_v110",
+        "evade_right_v110",
+        "power_v110"
       ],
       "sampled_clips": [
         "idle",
@@ -1708,7 +2036,12 @@
         "evade_forward",
         "evade_back",
         "evade_left",
-        "evade_right"
+        "evade_right",
+        "evade_forward_v110",
+        "evade_back_v110",
+        "evade_left_v110",
+        "evade_right_v110",
+        "power_v110"
       ],
       "derived_clips": [
         "walk_back",
@@ -1748,7 +2081,50 @@
         "artRigMaterialSha256": "1cf0627e41fc0fc72f99ad49f03f8d5abc4a22007702eac522658f830dd602b6",
         "oldAnimationJsonSha256": "75e7444e1cf6e9d9d82740c075eb144c5c5b20ef01d506dcbf6ef44c282b6467"
       },
-      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim."
+      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim.",
+      "previous_motion_export_sha256": "b45014fa834ea52e15c780ec532f971eac44cc61856bff742a3f5605ea96c1b9",
+      "motion_v110_production": {
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "production": "assets/source/motion/PRODUCTION-1.10.json",
+        "generator": "scripts/author_motion_v110.js",
+        "license": "Original project work; no external animation or generated media",
+        "clips": {
+          "forward": "evade_forward_v110",
+          "back": "evade_back_v110",
+          "left": "evade_left_v110",
+          "right": "evade_right_v110",
+          "power": "power_v110"
+        },
+        "artisticReview": "Real-game review required; CPU checks do not certify art quality",
+        "family": "ritual",
+        "baseBinarySha256": "5b33abe6fe48f4cb8924a8115e600d5143ad0f8e2d969510ca1ecfb2fa8fc981",
+        "artRigMaterialSha256": "a31c69e3e4baea84fd75c06f57dc7099334165c943bf1eabb4517547cfbed2ec",
+        "oldAnimationJsonSha256": "2844da044d72bd05851231ae9617b8ed7fbe0423462cf7ee50385c093a2e97eb"
+      },
+      "effective_motion_v110": {
+        "version": 110,
+        "heroId": "bergere",
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "dodge": {
+          "distance": 2.803738317757009,
+          "duration": 0.44,
+          "worldDistance": 3,
+          "profile": "step",
+          "clips": {
+            "forward": "evade_forward_v110",
+            "back": "evade_back_v110",
+            "left": "evade_left_v110",
+            "right": "evade_right_v110"
+          }
+        },
+        "power": {
+          "clip": "power_v110",
+          "duration": 1,
+          "fullBody": true,
+          "intent": "Astre: sceptre guides a protective orbit while the free palm cradles and releases the star.",
+          "nativeContact": "instant"
+        }
+      }
     },
     "colosse": {
       "hero": "colosse",
@@ -1756,8 +2132,8 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/colosse.blend",
-      "sha256": "565affdd5ab520b3994233225c2cbfed9b73cf7b118438d2040ca8dfca16bf17",
-      "bytes": 3120284,
+      "sha256": "296783a70f46b034ae00ea90e7d7ac930a8410d2f7050c1c4fc29abe9fb55d9c",
+      "bytes": 3597980,
       "motion_calibration": {
         "version": 1,
         "heroId": "colosse",
@@ -1950,7 +2326,12 @@
         "evade_forward",
         "evade_back",
         "evade_left",
-        "evade_right"
+        "evade_right",
+        "evade_forward_v110",
+        "evade_back_v110",
+        "evade_left_v110",
+        "evade_right_v110",
+        "power_v110"
       ],
       "sampled_clips": [
         "idle",
@@ -1965,7 +2346,12 @@
         "evade_forward",
         "evade_back",
         "evade_left",
-        "evade_right"
+        "evade_right",
+        "evade_forward_v110",
+        "evade_back_v110",
+        "evade_left_v110",
+        "evade_right_v110",
+        "power_v110"
       ],
       "derived_clips": [
         "walk_back",
@@ -2005,7 +2391,50 @@
         "artRigMaterialSha256": "9bfd9498c2ff13b7b58b232fd67a44314187bd1d2c4aa4331c2594d95e0b4f64",
         "oldAnimationJsonSha256": "a46d1a3a56445ce7e91e286210434bc0b8aa0f114471247d91eb89bb29584d42"
       },
-      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim."
+      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim.",
+      "previous_motion_export_sha256": "565affdd5ab520b3994233225c2cbfed9b73cf7b118438d2040ca8dfca16bf17",
+      "motion_v110_production": {
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "production": "assets/source/motion/PRODUCTION-1.10.json",
+        "generator": "scripts/author_motion_v110.js",
+        "license": "Original project work; no external animation or generated media",
+        "clips": {
+          "forward": "evade_forward_v110",
+          "back": "evade_back_v110",
+          "left": "evade_left_v110",
+          "right": "evade_right_v110",
+          "power": "power_v110"
+        },
+        "artisticReview": "Real-game review required; CPU checks do not certify art quality",
+        "family": "weight",
+        "baseBinarySha256": "e215399e52f9215417d678f573392a79b7a8a6622b8a1393d7a021539adb74e1",
+        "artRigMaterialSha256": "41245fa0ea50c4b46fe34b3e41b7643c89964ea8369ed1484146eb27ee33fc9a",
+        "oldAnimationJsonSha256": "86b1f41ec73ddeacc0292c842a633cf86078ffdda2af87a1fc4271cda2d1b6b9"
+      },
+      "effective_motion_v110": {
+        "version": 110,
+        "heroId": "colosse",
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "dodge": {
+          "distance": 2.1551724137931036,
+          "duration": 0.5,
+          "worldDistance": 2.5,
+          "profile": "step",
+          "clips": {
+            "forward": "evade_forward_v110",
+            "back": "evade_back_v110",
+            "left": "evade_left_v110",
+            "right": "evade_right_v110"
+          }
+        },
+        "power": {
+          "clip": "power_v110",
+          "duration": 1.05,
+          "fullBody": true,
+          "intent": "Rempart de terre: two-hand hammer drive into a deep planted brace and heavy shoulder recovery; never a short dodge.",
+          "nativeContact": "instant"
+        }
+      }
     },
     "accordeur": {
       "hero": "accordeur",
@@ -2013,8 +2442,8 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/accordeur.blend",
-      "sha256": "ad975b622582217651cf19918b09147a8a8ba4230f16835b1883f105fb5844f0",
-      "bytes": 2848632,
+      "sha256": "74583e19bb45f30813bbf00bbc309923ebacb8f2dc15a420db9c5a82106ab97d",
+      "bytes": 3315920,
       "motion_calibration": {
         "version": 1,
         "heroId": "accordeur",
@@ -2207,7 +2636,12 @@
         "evade_forward",
         "evade_back",
         "evade_left",
-        "evade_right"
+        "evade_right",
+        "evade_forward_v110",
+        "evade_back_v110",
+        "evade_left_v110",
+        "evade_right_v110",
+        "power_v110"
       ],
       "sampled_clips": [
         "idle",
@@ -2222,7 +2656,12 @@
         "evade_forward",
         "evade_back",
         "evade_left",
-        "evade_right"
+        "evade_right",
+        "evade_forward_v110",
+        "evade_back_v110",
+        "evade_left_v110",
+        "evade_right_v110",
+        "power_v110"
       ],
       "derived_clips": [
         "walk_back",
@@ -2262,7 +2701,50 @@
         "artRigMaterialSha256": "c7875880caaebc615668c985043943a6409ec2653c95b8a795c0758d6d5f2cf2",
         "oldAnimationJsonSha256": "fe36cf557f989166398837a1f888cf8e2bc33446e4885415b31b7de2b84f5aa2"
       },
-      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim."
+      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim.",
+      "previous_motion_export_sha256": "ad975b622582217651cf19918b09147a8a8ba4230f16835b1883f105fb5844f0",
+      "motion_v110_production": {
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "production": "assets/source/motion/PRODUCTION-1.10.json",
+        "generator": "scripts/author_motion_v110.js",
+        "license": "Original project work; no external animation or generated media",
+        "clips": {
+          "forward": "evade_forward_v110",
+          "back": "evade_back_v110",
+          "left": "evade_left_v110",
+          "right": "evade_right_v110",
+          "power": "power_v110"
+        },
+        "artisticReview": "Real-game review required; CPU checks do not certify art quality",
+        "family": "ritual",
+        "baseBinarySha256": "b7c4c165a8457385896018ca7b533b631088f497929b7a6f40d3fa706de90e46",
+        "artRigMaterialSha256": "1540ba4d7f63a95e45b2e323202b076ec865fe76da185e27ff5865b77999552e",
+        "oldAnimationJsonSha256": "347d27a5c776ff780fd0aeb00a89315737a43c6d87042a46ffdb9343ead8dd65"
+      },
+      "effective_motion_v110": {
+        "version": 110,
+        "heroId": "accordeur",
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "dodge": {
+          "distance": 2.803738317757009,
+          "duration": 0.44,
+          "worldDistance": 3,
+          "profile": "step",
+          "clips": {
+            "forward": "evade_forward_v110",
+            "back": "evade_back_v110",
+            "left": "evade_left_v110",
+            "right": "evade_right_v110"
+          }
+        },
+        "power": {
+          "clip": "power_v110",
+          "duration": 1.2,
+          "fullBody": true,
+          "intent": "Résonance: tuning fork thrust and three weighted wrist/shoulder accents over a stable stance.",
+          "nativeContact": "instant"
+        }
+      }
     },
     "neant": {
       "hero": "neant",
@@ -2270,8 +2752,8 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/neant.blend",
-      "sha256": "627f70f5305d5c81fc5cba22f3d3f077ef468287e508d2b32a94d3f4004b9004",
-      "bytes": 2807484,
+      "sha256": "4745dc5dad9a4f65aee48df5ede59f9dd4f3c6f92a7c70fb198404581f06dd4b",
+      "bytes": 3255996,
       "motion_calibration": {
         "version": 1,
         "heroId": "neant",
@@ -2464,7 +2946,12 @@
         "evade_forward",
         "evade_back",
         "evade_left",
-        "evade_right"
+        "evade_right",
+        "evade_forward_v110",
+        "evade_back_v110",
+        "evade_left_v110",
+        "evade_right_v110",
+        "power_v110"
       ],
       "sampled_clips": [
         "idle",
@@ -2479,7 +2966,12 @@
         "evade_forward",
         "evade_back",
         "evade_left",
-        "evade_right"
+        "evade_right",
+        "evade_forward_v110",
+        "evade_back_v110",
+        "evade_left_v110",
+        "evade_right_v110",
+        "power_v110"
       ],
       "derived_clips": [
         "walk_back",
@@ -2519,7 +3011,50 @@
         "artRigMaterialSha256": "c587acaab6f91d86f8b7755fb6f7c629c6072b6d36b7c16a09077d5c4ce1ab24",
         "oldAnimationJsonSha256": "81bccad750cf0b0c50e2c8a7eaf36d9ccb4b6bcc339c4e25b01bdcded9b0d706"
       },
-      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim."
+      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim.",
+      "previous_motion_export_sha256": "627f70f5305d5c81fc5cba22f3d3f077ef468287e508d2b32a94d3f4004b9004",
+      "motion_v110_production": {
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "production": "assets/source/motion/PRODUCTION-1.10.json",
+        "generator": "scripts/author_motion_v110.js",
+        "license": "Original project work; no external animation or generated media",
+        "clips": {
+          "forward": "evade_forward_v110",
+          "back": "evade_back_v110",
+          "left": "evade_left_v110",
+          "right": "evade_right_v110",
+          "power": "power_v110"
+        },
+        "artisticReview": "Real-game review required; CPU checks do not certify art quality",
+        "family": "glide",
+        "baseBinarySha256": "60b00064c8762a1874a4d186714dd574a58b748a7a2c6a00d1c0c623a134450e",
+        "artRigMaterialSha256": "01969370db588337b4e732dbfd368f591049823519d44abdf0871bca0a1be919",
+        "oldAnimationJsonSha256": "93c3f39c43a6039bbec22cec2289a4ac1f91fb75ab3148875b0b9884305e7273"
+      },
+      "effective_motion_v110": {
+        "version": 110,
+        "heroId": "neant",
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "dodge": {
+          "distance": 3.72093023255814,
+          "duration": 0.46,
+          "worldDistance": 3.2,
+          "profile": "step",
+          "clips": {
+            "forward": "evade_forward_v110",
+            "back": "evade_back_v110",
+            "left": "evade_left_v110",
+            "right": "evade_right_v110"
+          }
+        },
+        "power": {
+          "clip": "power_v110",
+          "duration": 0.95,
+          "fullBody": true,
+          "intent": "Ombre vive: the sickle draws inward while the free hand opens from the sternum; the torso unfolds into the apparition.",
+          "nativeContact": "instant"
+        }
+      }
     },
     "eclipse": {
       "hero": "eclipse",
@@ -2527,8 +3062,8 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/eclipse.blend",
-      "sha256": "5d74e4374fff28f4be7bfea7bf6f9aad807e49de7b6e3e8adff2bd69fbab4147",
-      "bytes": 3116900,
+      "sha256": "7d0bada8dfcfbc73adea526c81aa11f48fd8c375dc77ac42572d346e149c91dc",
+      "bytes": 3577884,
       "motion_calibration": {
         "version": 1,
         "heroId": "eclipse",
@@ -2721,7 +3256,12 @@
         "evade_forward",
         "evade_back",
         "evade_left",
-        "evade_right"
+        "evade_right",
+        "evade_forward_v110",
+        "evade_back_v110",
+        "evade_left_v110",
+        "evade_right_v110",
+        "power_v110"
       ],
       "sampled_clips": [
         "idle",
@@ -2736,7 +3276,12 @@
         "evade_forward",
         "evade_back",
         "evade_left",
-        "evade_right"
+        "evade_right",
+        "evade_forward_v110",
+        "evade_back_v110",
+        "evade_left_v110",
+        "evade_right_v110",
+        "power_v110"
       ],
       "derived_clips": [
         "walk_back",
@@ -2776,7 +3321,50 @@
         "artRigMaterialSha256": "9dee8a4c07e962b1f026c6b80123ae534a112bbbd846883fab52dc4c84e9a30d",
         "oldAnimationJsonSha256": "340f160847a84e125c2d93835edc3f6466a330278fbf6d64ed0b7121183a1452"
       },
-      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim."
+      "base_fallback_scope": "Backward/strafing clips use the source forward walk; transitions use short source guards. Dash, leap, shield, interact, carry and hit retain the original authored gestures; directional dodges copy dash. No purpose-built directional capture or dodge claim.",
+      "previous_motion_export_sha256": "5d74e4374fff28f4be7bfea7bf6f9aad807e49de7b6e3e8adff2bd69fbab4147",
+      "motion_v110_production": {
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "production": "assets/source/motion/PRODUCTION-1.10.json",
+        "generator": "scripts/author_motion_v110.js",
+        "license": "Original project work; no external animation or generated media",
+        "clips": {
+          "forward": "evade_forward_v110",
+          "back": "evade_back_v110",
+          "left": "evade_left_v110",
+          "right": "evade_right_v110",
+          "power": "power_v110"
+        },
+        "artisticReview": "Real-game review required; CPU checks do not certify art quality",
+        "family": "glide",
+        "baseBinarySha256": "bf6c1cd91b55515bb73f9a6071704e5ace2eb3d34351902e445c412842c0e0fd",
+        "artRigMaterialSha256": "b0156cb3472e1dc2867715b21db8b20b1367e6a762cbd511c72857ed637c2e69",
+        "oldAnimationJsonSha256": "016ecbd7d2d145fa6786792ea61600e27c4e42683200adf8b95224825fcef7e0"
+      },
+      "effective_motion_v110": {
+        "version": 110,
+        "heroId": "eclipse",
+        "source": "assets/source/motion/MOTION-1.10.json",
+        "dodge": {
+          "distance": 2.803738317757009,
+          "duration": 0.46,
+          "worldDistance": 3,
+          "profile": "step",
+          "clips": {
+            "forward": "evade_forward_v110",
+            "back": "evade_back_v110",
+            "left": "evade_left_v110",
+            "right": "evade_right_v110"
+          }
+        },
+        "power": {
+          "clip": "power_v110",
+          "duration": 1.05,
+          "fullBody": true,
+          "intent": "Soleil noir: both arms rise into a wide sovereign release and fold slowly toward the dark sun.",
+          "nativeContact": "instant"
+        }
+      }
     }
   },
   "third_party_animation": true,
@@ -2792,5 +3380,19 @@
       "right": "evade_right"
     },
     "artisticReview": "Pending real-game review at normal speed; CPU evidence is not an art verdict"
+  },
+  "motion_v110_production": {
+    "source": "assets/source/motion/MOTION-1.10.json",
+    "production": "assets/source/motion/PRODUCTION-1.10.json",
+    "generator": "scripts/author_motion_v110.js",
+    "license": "Original project work; no external animation or generated media",
+    "clips": {
+      "forward": "evade_forward_v110",
+      "back": "evade_back_v110",
+      "left": "evade_left_v110",
+      "right": "evade_right_v110",
+      "power": "power_v110"
+    },
+    "artisticReview": "Real-game review required; CPU checks do not certify art quality"
   }
 }

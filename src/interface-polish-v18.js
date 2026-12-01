@@ -102,6 +102,47 @@ function initInterfacePolishV18(){
   body.interface-v18 #hud .plate,body.interface-v18.immersive #hud .plate{width:calc(100vw - 150px);max-width:calc(100vw - 150px)}
   body.interface-v18 #hud #interfaceToolsV18{top:103px}
  }
+
+ /* 1.10: only vital information owns permanent world-space screen area. */
+ body.interface-v18 #hud{gap:10px}
+ body.interface-v18 #hud .plate,body.interface-v18.immersive #hud .plate{width:274px;max-width:calc(100vw - 310px);padding:8px 10px;border-radius:4px;background:linear-gradient(110deg,#14121cde,#14121bc9);box-shadow:none}
+ body.interface-v18 #chapter,body.interface-v18.immersive #chapter{font-size:9px;line-height:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #interfaceHealthV18{font-size:10px;line-height:12px}
+ body.interface-v18 #hp{height:3px;margin-top:5px}
+ body.interface-v18 #missionTracker,body.interface-v18.immersive #missionTracker{display:grid;grid-template-columns:13px minmax(0,1fr);margin-top:5px;gap:6px;min-height:29px}
+ body.interface-v18 #missionTracker>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 5px;align-content:start}
+ body.interface-v18 #trackedTitle,body.interface-v18.immersive #trackedTitle{font:400 14px/16px Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.interface-v18 #trackedAction,body.interface-v18.immersive #trackedAction{grid-column:1/-1;font:11px/14px system-ui;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.interface-v18 #trackedDistance,body.interface-v18.immersive #trackedDistance{grid-column:2;grid-row:1;font:10px/16px system-ui;margin:0;white-space:nowrap}
+ body.interface-v18 #guideArrow,body.interface-v18.immersive #guideArrow{font-size:17px;min-width:13px;line-height:20px}
+ body.interface-v18 #hud .plate>#cooldown,body.interface-v18.immersive #hud .plate>#cooldown{font:10px/13px system-ui;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.interface-v18 #hud #objective{display:none}
+ body.interface-v18.interface-session-v18 #hud #objective{display:block;font:11px/14px system-ui;margin-top:5px}
+ body.interface-v18 #hud .hudButtons button{min-width:44px;padding:8px 9px;font-size:11px}
+ body.interface-v18 #interfaceToolsV18{top:50px}
+ body.interface-v18 #interfaceToolsV18 #interfaceDetailsV18{grid-column:1/-1}
+ body.interface-v18 #interfaceToolsV18 #cooldown,body.interface-v18 #interfaceToolsV18 #classMeter{font:12px/1.5 system-ui;margin-top:7px}
+ #interfaceObjectiveFullV110{grid-column:1/-1;padding:8px 0;margin:0;border-bottom:1px solid #ac8a6038;font:12px/1.55 system-ui;color:#e1d4c2;white-space:pre-line;overflow-wrap:anywhere;max-width:none}
+ body.interface-v18 #notice{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-height:46px;font:11px/14px system-ui;padding:7px 9px;border-radius:4px;background:#19151fe8;max-width:320px;box-shadow:none}
+ body.interface-v18 #bossHUD{padding:7px 10px;font-size:10px}
+ @media(max-width:600px) and (min-height:501px){
+  body.interface-v18 #hud{gap:4px}
+  body.interface-v18 #hud .hudButtons{gap:5px}
+  body.interface-v18 #hud .hudButtons button{min-width:44px;min-height:44px;padding:7px 5px;font-size:11px}
+  body.interface-v18 #hud .plate,body.interface-v18.immersive #hud .plate{width:100%;max-width:none;padding:7px 9px}
+  body.interface-v18 #trackedTitle,body.interface-v18.immersive #trackedTitle{font-size:14px;line-height:16px}
+  body.interface-v18 #hud #interfaceToolsV18{top:49px}
+  body.interface-v18 #notice{max-width:calc(100vw - 24px)}
+ }
+ @media(max-height:500px){
+  body.interface-v18 #hud .plate,body.interface-v18.immersive #hud .plate{width:min(270px,40vw);max-width:40vw;padding:7px 9px}
+  body.interface-v18 #notice{max-width:min(310px,40vw);font:11px/14px system-ui;padding:7px 9px}
+  body.interface-v18 #hud .hudButtons button{min-width:44px;padding:7px 8px}
+ }
+ @media(max-width:600px) and (max-height:500px){
+  body.interface-v18 #hud .plate,body.interface-v18.immersive #hud .plate{width:calc(100vw - 138px);max-width:calc(100vw - 138px)}
+  body.interface-v18 #hud .hudButtons{gap:4px}
+ }
  @media(prefers-reduced-motion:reduce){body.interface-v18 #hud *{scroll-behavior:auto}}
  `;document.head.append(style);document.body.classList.add('interface-v18');
 
@@ -111,11 +152,12 @@ function initInterfacePolishV18(){
  byId('hp').setAttribute('role','progressbar');byId('hp').setAttribute('aria-label','Vitalité');byId('hp').setAttribute('aria-valuemin','0');
  const details=document.createElement('details');details.id='interfaceDetailsV18';
  const summary=document.createElement('summary');summary.textContent='Héros & voyage';details.append(summary);plate.append(details);ui.details=details;ui.detailsSummary=summary;
- for(const id of ['heroIdentity','pactStatus','secretStatus','runClock']){const node=byId(id);if(node)details.append(node);}
+ for(const id of ['cooldown','classMeter','heroIdentity','pactStatus','secretStatus','runClock']){const node=byId(id);if(node)details.append(node);}
 
  const toggle=document.createElement('button');toggle.id='interfaceToolsButtonV18';toggle.type='button';toggle.textContent='Outils';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','interfaceToolsV18');ui.toggle=toggle;
  const tools=document.createElement('div');tools.id='interfaceToolsV18';tools.setAttribute('role','group');tools.setAttribute('aria-label','Outils du voyage');ui.tools=tools;
  const toolsHeading=document.createElement('p');toolsHeading.id='interfaceToolsHeadingV18';toolsHeading.textContent='Récit, aide et confort';tools.append(toolsHeading);
+ const objectiveCopy=document.createElement('p');objectiveCopy.id='interfaceObjectiveFullV110';objectiveCopy.setAttribute('aria-label','Objectif et dernier message complets');tools.append(objectiveCopy);ui.objectiveCopy=objectiveCopy;
  const secondary=document.createElement('div');secondary.className='interface-secondary-v18';tools.append(secondary);
  for(const id of ['chronicleButton','helpButton','inputSettingsButton','sound']){const button=byId(id);if(button){button.type='button';secondary.append(button);}}
  // Reparent the original buttons; all IDs, handlers and remapped hints survive.
@@ -132,6 +174,8 @@ function initInterfacePolishV18(){
  };
  ui.openTools=()=>{
   if(toggle.hidden||!canUse())return false;
+  // announce() keeps its last full text after the transient notice expires.
+  objectiveCopy.textContent=[byId('trackedTitle')?.textContent,byId('trackedAction')?.textContent,byId('notice')?.textContent].filter(Boolean).join('\n');
   if(typeof clearInputs==='function')clearInputs();ui.open=true;tools.hidden=false;toggle.setAttribute('aria-expanded','true');
   (tools.querySelector('button:not(:disabled)')||summary).focus({preventScroll:true});return true;
  };
@@ -195,10 +239,10 @@ function initInterfacePolishV18(){
   const mode=byId('playMode')?.value||'solo';document.body.classList.toggle('interface-session-v18',mode!=='solo');
   const presentationMode=document.body.classList.contains('immersive')?'immersive':'detailed';
   if(ui.presentationMode!==presentationMode){ui.presentationMode=presentationMode;details.open=true;ui.closeTools(false);}
-  if(wide){if(secondary.parentNode!==toolbar)toolbar.insertBefore(secondary,toggle);}
-  else if(secondary.parentNode!==tools)tools.insertBefore(secondary,details.parentNode===tools?details:null);
-  const detailParent=presentationMode==='immersive'?tools:plate;if(details.parentNode!==detailParent)detailParent.append(details);
-  toggle.hidden=wide&&presentationMode==='detailed';toggle.textContent=wide?'Héros':'Outils';
+  if(secondary.parentNode!==tools)tools.insertBefore(secondary,details.parentNode===tools?details:null);
+  if(details.parentNode!==tools)tools.append(details);
+  const readinessParent=matchMedia('(pointer:coarse)').matches?details:plate,readiness=byId('cooldown');if(readiness&&readiness.parentNode!==readinessParent)readinessParent.append(readiness);
+  toggle.hidden=false;toggle.textContent='Outils';
   toolsHeading.textContent=wide?'Votre héros et le voyage':'Récit, aide et confort';
   if(toggle.hidden&&document.activeElement===toggle)toggle.blur();
   queueLayout();

@@ -1,5 +1,7 @@
 # Suivi de production · 1.9
 
+Livraison publiée et vérifiée le 1er décembre : [relevé distant](PUBLICATION-1.9.json). Les sources, le jeu et le ZIP sont accessibles. Seule la migration de Source Pages vers GitHub Actions reste ouverte pour la publication ; les écarts de qualité décrits ci-dessous restent à produire.
+
 La reprise courante est documentée dans [l’audit de production](AUDIT-PRODUCTION-1.9.md), la [bible commune](LORE-DIRECTION-1.9.md) et la [validation 1.9](VALIDATION-1.9.md). Trois boss produits, quatre esquives par héros, ouverture/récit et composition des trois chapitres remplacent les éléments concernés. Les critères AAA restent ouverts sur le jeu entier ; la validation technique et la revue artistique sont distinctes. Les états et preuves des anciennes livraisons ci-dessous sont historiques.
 
 # Clarification du 30 novembre 2026

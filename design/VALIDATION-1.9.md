@@ -31,3 +31,9 @@ Non acquis : revue humaine de l’expérience complète avec/sans son, durée de
 La [couverture par domaine](COUVERTURE-1.9.md) et l’[audit de production](AUDIT-PRODUCTION-1.9.md) gardent les écarts et le prochain chantier majeurs.
 
 Clôture du paquet : deux archives identiques reconstruites, octets du manifeste et intégrité des anciennes versions contrôlés. Le vrai HTML autonome charge les onze héros (secret inclus), les deux créatures distantes et les trois boss embarqués sans requête GLB. Le test de préparation publique passe. Les captures finales PC/téléphone et leurs empreintes sont conservées ; la vérification distante est publiée séparément dans `PUBLICATION-1.9.json`.
+
+## Publication vérifiée le 1er décembre
+
+Le commit de jeu `bd1a478` est publié. HTML, onze modèles de héros, six modèles de créatures/boss, dix-sept médias r9 et ZIP correspondent aux octets locaux. Le ZIP gelé fait 85 858 702 octets ; son SHA-256 est conservé dans `PUBLICATION-1.9.json`. Aventure publique, atelier 27 clips et duel/bot avec lobby LAN non appairé passent. Le contrôle de texte du smoke public vise désormais la nouvelle ouverture affichée. Les rapports distants et cet ajustement de QA suivent le paquet gelé, sans le réécrire.
+
+Les deux déploiements ont réussi, mais le legacy a ensuite supprimé le manifeste de l’artefact allégé. Le jeu reste vérifié ; la migration Pages vers **GitHub Actions** reste ouverte et nécessite le réglage administrateur décrit dans le relevé. Aucun fonctionnement LAN natif ni appareil physique n’est déclaré validé.

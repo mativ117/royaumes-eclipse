@@ -1,0 +1,32 @@
+{
+  "verified_at_utc": "2026-12-01T00:52:41.884540+00:00",
+  "checks": [
+    {
+      "name": "smoke_live",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "PASS: live root redirect, correct version, contextual story, remote Tisseuse model, chapter II, postprocessing, score scheduling and chronicle pause/resume.",
+      "initial_attempt": {
+        "status": "FAIL",
+        "exit_code": 1,
+        "output": "Traceback (most recent call last):\n  File \"/workspace/royaumes-eclipse-publication-final/scripts/smoke_live.py\", line 16, in <module>\n    assert 'soleil noir' in page.locator('#storyMenuText').text_content()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+      },
+      "rerun_evidence": "Observed successful output in execution session67176 after checking the new visible intro instead of historical story text"
+    },
+    {
+      "name": "smoke_lame_live",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 26.73,
+      "output": "PASS: public 3D studio, 27 clips, three attacks and dodge, link selects Lame, game starts and Commands opens/closes without missing requests or JS errors.\n"
+    },
+    {
+      "name": "smoke_sessions_live",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 9.85,
+      "output": "PASS LIVE: bot duel, actual Voleur model, four-second simulation, native power, menu cleanup and portrait unpaired LAN lobby. No external API, errors or missing resources. NOT a native RTC or physical-phone result.\n"
+    }
+  ],
+  "scope": "Software Chromium against real public Pages; no physical phones, native RTC, human balance or hardware FPS validation"
+}

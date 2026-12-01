@@ -1,16 +1,90 @@
 {
   "version": "1.9-rc1",
-  "status": "publication_pending",
-  "source_sha256": "390d66821f4eeedaa51c5e24d952a10deb30489c0b39565cf4e6adbd9f8672f2",
-  "game_verified_remote": false,
+  "html_sha256": "5d9b6080bfdb31c783d552771132d401ce7b307234cc6274514b514fccfef91e",
+  "verified_models": 11,
+  "verified_creatures": 6,
+  "modes": [
+    "solo",
+    "duel",
+    "lan"
+  ],
+  "package_scope": "Current playable and editable project; full history stays in repository",
+  "package_file": "historique/livraisons-zip/royaumes-eclipse-1.9-rc1-projet.zip",
+  "zip_bytes": 85858702,
+  "zip_sha256": "2d0f13fc3a213eef2bfc7caaa290b019f1d265ae38c082da08dc2b0afde54ff7",
+  "verified_review_files": [
+    "gestes-et-creatures.html",
+    "atelier-lame.html",
+    "ambre-obsidienne.html",
+    "assets/concepts/lame-01.png"
+  ],
+  "verified_current_media": [
+    "previews/r9-arrival-after.jpg",
+    "previews/r9-arrival-before.jpg",
+    "previews/r9-boss-cathedral-after.jpg",
+    "previews/r9-boss-cathedral-before.jpg",
+    "previews/r9-boss-convoy-after.jpg",
+    "previews/r9-boss-convoy-before.jpg",
+    "previews/r9-boss-garden-after.jpg",
+    "previews/r9-boss-garden-before.jpg",
+    "previews/r9-convoy-after.jpg",
+    "previews/r9-convoy-before.jpg",
+    "previews/r9-encounter-after.mp4",
+    "previews/r9-encounter-before.mp4",
+    "previews/r9-garden-after.jpg",
+    "previews/r9-garden-before.jpg",
+    "previews/r9-menu-after.jpg",
+    "previews/r9-menu-before.jpg",
+    "previews/r9-menu-phone-after.jpg"
+  ],
+  "real_device_lan_validation": false,
+  "public_artifact_bytes": null,
+  "publication_status": "pages_source_confirmation_pending",
+  "lean_publication_verified": false,
+  "historical_html_preserved": true,
+  "verified_at_utc": "2026-12-01T00:52:41.884540+00:00",
+  "status": "game_published_verified_pages_migration_pending",
+  "game_verified_remote": true,
+  "source_game_commit": "bd1a47810db23ef022cf4fcafc8a4550330cbefd",
+  "package_frozen_at_commit": "bd1a47810db23ef022cf4fcafc8a4550330cbefd",
   "lean_pages_migration_verified": false,
-  "last_pages_configuration": {
-    "checked": "2026-11-30",
+  "pages_configuration": {
     "build_type": "legacy",
     "source": {
       "branch": "main",
       "path": "/"
     }
   },
-  "configuration_note": "Previous Pages configuration update returned403 Resource not accessible by integration; source migration requires administrator setting GitHub Actions. This does not mark the game deployed."
+  "staged_public_bytes": 437803945,
+  "public_checks": [
+    {
+      "name": "smoke_live",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "name": "smoke_lame_live",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "name": "smoke_sessions_live",
+      "status": "PASS",
+      "exit_code": 0
+    }
+  ],
+  "workflow_runs": [
+    {
+      "id": 46547981838,
+      "name": "Publish game",
+      "conclusion": "success"
+    },
+    {
+      "id": 46547979387,
+      "name": "pages build and deployment",
+      "conclusion": "success"
+    }
+  ],
+  "configuration_note": "Both jobs succeeded; legacy overwrote the lean artifact manifest (404 after settling). All game/model/media/package byte checks and public smokes passed. Select Settings > Pages > Source > GitHub Actions to stop the concurrent legacy build; prior configuration API returned403 Resource not accessible by integration.",
+  "artifact_scope_note": "Frozen project ZIP was checked before deployment; this remote publication report and QA-only adjustments follow separately without rewriting the published archive."
 }

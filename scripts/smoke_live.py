@@ -13,7 +13,8 @@ with sync_playwright() as pw:
  page.on('pageerror',lambda e:errors.append(str(e)));page.on('response',lambda r:missing.append(r.url) if r.status>=400 else None)
  page.goto('https://mativ117.github.io/royaumes-eclipse/?v='+version);page.wait_for_function('typeof avatarRuntime!=="undefined"&&avatarRuntime.status==="ready"',polling=50)
  assert page.evaluate('ROYAUMES_VERSION')==version
- assert 'soleil noir' in page.locator('#storyMenuText').text_content()
+ assert 'soleil noir' in page.locator('#intro').text_content().lower()
+ assert page.locator('.opening-main-v19').count()==1
  page.click('[data-opening-chapter="2"]');page.click('[data-hero="tisseuse"]');page.wait_for_function('!!avatarRuntime.heroes.tisseuse&&!document.querySelector("#start").disabled',polling=50);page.click('#start')
  run=page.evaluate;assert run('state==="playing"&&journey.level===2&&hero==="tisseuse"')
  run('p.inv=999;for(let i=0;i<10;i++)update(1/60);updateSoundscape(.1);updateVisualWorld();renderPresentation()')

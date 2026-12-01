@@ -138,6 +138,30 @@
       "command": "python tests/pages_publication.py",
       "status": "PASS",
       "scope": "Public allowlist, hashes, historical URLs and no source/ZIP/symlink inclusion"
+    },
+    {
+      "suite": "smoke_live",
+      "command": "python scripts/smoke_live.py",
+      "status": "PASS",
+      "scope": "Real public Pages in software Chromium"
+    },
+    {
+      "suite": "smoke_lame_live",
+      "command": "python scripts/smoke_lame_live.py",
+      "status": "PASS",
+      "scope": "Real public Pages in software Chromium"
+    },
+    {
+      "suite": "smoke_sessions_live",
+      "command": "python scripts/smoke_sessions_live.py",
+      "status": "PASS",
+      "scope": "Real public Pages in software Chromium"
+    },
+    {
+      "suite": "verify_live",
+      "command": "python scripts/verify_live.py --allow-legacy",
+      "status": "PASS",
+      "scope": "Public game/models/media/ZIP match; lean publication migration remains unverified"
     }
   ],
   "test_harness_corrections": [
@@ -184,12 +208,16 @@
       "sha256": "fdc86545def44b206a5735db212d1c5af56432c4bf751799df3022f059083978"
     },
     {
+      "file": "design/preuves/1.9/public-smokes.json",
+      "sha256": "b40fef0912a7683476a410f9397b651e5f129a5305fe47bf6a2973cb35771f8c"
+    },
+    {
       "file": "design/preuves/1.9/studio-dom.json",
       "sha256": "0a5c8baf46fbec00dd89e35d4e095312c12fbf437be5121565a7c297972aae6e"
     }
   ],
   "pending": [
-    "Public deployment proof; lean Pages source migration is separate"
+    "Pages Source migration to GitHub Actions; current game already published and verified"
   ],
   "limitations": [
     "Native LAN/physical phones not verified",

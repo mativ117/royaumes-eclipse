@@ -1,0 +1,1042 @@
+{
+  "author": "Original key-pose choreography for Les Royaumes de l’Éclipse",
+  "license": "Original project work; no external animation or generated media",
+  "coordinates": "glTF model space: +Y up, +Z forward, +X left; gameplay owns horizontal root travel",
+  "sampleRate": 120,
+  "phases": [
+    0,
+    0.14,
+    0.36,
+    0.6,
+    0.78,
+    1
+  ],
+  "families": {
+    "supported": {
+      "intent": "Upright rifle shuffle: shoulder and right palm retain the guard, left hand stays on the foregrip; clear leading-foot catch.",
+      "drop": [
+        0,
+        0.055,
+        0.11,
+        0.15,
+        0.1,
+        0
+      ],
+      "lean": [
+        0,
+        -0.035,
+        0.105,
+        0.08,
+        -0.04,
+        0
+      ],
+      "twist": [
+        0,
+        -0.025,
+        0.06,
+        0.04,
+        -0.025,
+        0
+      ],
+      "leadSwing": [
+        0.055,
+        0.9
+      ],
+      "trailSwing": [
+        0.105,
+        0.965
+      ],
+      "footLift": 0.09350000000000001,
+      "stance": 0.025,
+      "float": 0,
+      "armTuck": 0
+    },
+    "blade": {
+      "intent": "Fencer's displacement: load the back leg, lead with the hip, keep the blade outside the torso and catch on a bent knee.",
+      "drop": [
+        0,
+        0.06,
+        0.12,
+        0.15,
+        0.085,
+        0
+      ],
+      "lean": [
+        0,
+        -0.055,
+        0.18,
+        0.12,
+        -0.06,
+        0
+      ],
+      "twist": [
+        0,
+        -0.07,
+        0.12,
+        0.07,
+        -0.04,
+        0
+      ],
+      "leadSwing": [
+        0.055,
+        0.9
+      ],
+      "trailSwing": [
+        0.105,
+        0.965
+      ],
+      "footLift": 0.12100000000000001,
+      "stance": 0.035,
+      "float": 0,
+      "armTuck": 0.07
+    },
+    "lowSlip": {
+      "intent": "Dagger slip: head and hips drop below the guard, elbows close around the blades, quick narrow catch and late rise.",
+      "drop": [
+        0,
+        0.09,
+        0.205,
+        0.19,
+        0.13,
+        0
+      ],
+      "lean": [
+        0,
+        -0.055,
+        0.32,
+        0.23,
+        -0.065,
+        0
+      ],
+      "twist": [
+        0,
+        -0.1,
+        0.23,
+        0.11,
+        -0.065,
+        0
+      ],
+      "leadSwing": [
+        0.055,
+        0.9
+      ],
+      "trailSwing": [
+        0.105,
+        0.965
+      ],
+      "footLift": 0.10450000000000001,
+      "stance": -0.015,
+      "float": 0,
+      "armTuck": 0.19
+    },
+    "weight": {
+      "intent": "Greatweapon brace: deeper early load, restrained chest acceleration, wide planted catch and a delayed shoulder settle.",
+      "drop": [
+        0,
+        0.105,
+        0.185,
+        0.19,
+        0.15,
+        0
+      ],
+      "lean": [
+        0,
+        -0.07,
+        0.13,
+        0.11,
+        -0.075,
+        0
+      ],
+      "twist": [
+        0,
+        -0.07,
+        0.105,
+        0.075,
+        -0.06,
+        0
+      ],
+      "leadSwing": [
+        0.075,
+        0.91
+      ],
+      "trailSwing": [
+        0.13,
+        0.975
+      ],
+      "footLift": 0.0825,
+      "stance": 0.065,
+      "float": 0,
+      "armTuck": 0.035
+    },
+    "glide": {
+      "intent": "Spectral glide: almost level shoulders, feet draw inward and float together, then open into a quiet directional catch.",
+      "drop": [
+        0,
+        0.02,
+        0.045,
+        0.055,
+        0.035,
+        0
+      ],
+      "lean": [
+        0,
+        -0.02,
+        0.065,
+        0.055,
+        -0.02,
+        0
+      ],
+      "twist": [
+        0,
+        -0.035,
+        0.16,
+        0.11,
+        -0.04,
+        0
+      ],
+      "leadSwing": [
+        0.055,
+        0.9
+      ],
+      "trailSwing": [
+        0.105,
+        0.965
+      ],
+      "footLift": 0.165,
+      "stance": -0.035,
+      "float": 0.055,
+      "armTuck": -0.08
+    },
+    "ritual": {
+      "intent": "Caster's protective step: free shoulder counterbalances the staff or focus, moderate hip load and measured return.",
+      "drop": [
+        0,
+        0.055,
+        0.14,
+        0.18,
+        0.13,
+        0
+      ],
+      "lean": [
+        0,
+        -0.035,
+        0.135,
+        0.09,
+        -0.045,
+        0
+      ],
+      "twist": [
+        0,
+        -0.065,
+        0.15,
+        0.09,
+        -0.045,
+        0
+      ],
+      "leadSwing": [
+        0.055,
+        0.9
+      ],
+      "trailSwing": [
+        0.105,
+        0.965
+      ],
+      "footLift": 0.10450000000000001,
+      "stance": 0.025,
+      "float": 0,
+      "armTuck": -0.045
+    }
+  },
+  "heroes": {
+    "lame": {
+      "family": "blade",
+      "dropScale": 1,
+      "leanScale": 1,
+      "twistScale": 1,
+      "liftScale": 1,
+      "lead": "L",
+      "worldDistance": 3,
+      "duration": 0.43,
+      "power": {
+        "duration": 0.78,
+        "chestPitch": [
+          0,
+          0.1,
+          0.17,
+          0.08,
+          0.02,
+          0
+        ],
+        "chestYaw": [
+          0,
+          0.68,
+          -0.58,
+          -0.34,
+          -0.09,
+          0
+        ],
+        "armRX": [
+          0,
+          -0.7,
+          0.45,
+          0.22,
+          0.07,
+          0
+        ],
+        "armRZ": [
+          0,
+          -0.18,
+          0.52,
+          0.3,
+          0.08,
+          0
+        ],
+        "armLX": [
+          0,
+          -0.22,
+          -0.48,
+          -0.22,
+          -0.06,
+          0
+        ],
+        "armLZ": [
+          0,
+          0.3,
+          -0.12,
+          -0.08,
+          -0.02,
+          0
+        ],
+        "drop": [
+          0,
+          0.1,
+          0.17,
+          0.12,
+          0.04,
+          0
+        ],
+        "intent": "Traversée: a committed cross-body cut and shoulder follow-through after traversal, rather than a guarded evasive step."
+      }
+    },
+    "rempart": {
+      "family": "supported",
+      "dropScale": 1,
+      "leanScale": 0.85,
+      "twistScale": 0.85,
+      "liftScale": 0.95,
+      "lead": "L",
+      "worldDistance": 2.8,
+      "duration": 0.43,
+      "power": {
+        "duration": 0.86,
+        "chestPitch": [
+          0,
+          0.15,
+          0.13,
+          0.09,
+          0.04,
+          0
+        ],
+        "chestYaw": [
+          0,
+          -0.25,
+          -0.22,
+          -0.13,
+          -0.04,
+          0
+        ],
+        "armRX": [
+          0,
+          -0.15,
+          -0.12,
+          -0.07,
+          -0.02,
+          0
+        ],
+        "armRZ": [
+          0,
+          0.28,
+          0.25,
+          0.16,
+          0.05,
+          0
+        ],
+        "armLX": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "armLZ": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "drop": [
+          0,
+          0.1,
+          0.1,
+          0.07,
+          0.025,
+          0
+        ],
+        "intent": "Bastion: rifle across the chest, shoulder and torso brace behind the forward shield; no evasive foot cycle.",
+        "handSupport": true
+      }
+    },
+    "cendres": {
+      "family": "supported",
+      "dropScale": 1.1,
+      "leanScale": 1.2,
+      "twistScale": 1.15,
+      "liftScale": 1.05,
+      "lead": "R",
+      "worldDistance": 2.8,
+      "duration": 0.43,
+      "power": {
+        "duration": 0.9,
+        "chestPitch": [
+          0,
+          0.27,
+          -0.11,
+          -0.06,
+          0.02,
+          0
+        ],
+        "chestYaw": [
+          0,
+          0.17,
+          0.1,
+          -0.04,
+          -0.02,
+          0
+        ],
+        "armRX": [
+          0,
+          -0.3,
+          -0.1,
+          0.08,
+          0.02,
+          0
+        ],
+        "armRZ": [
+          0,
+          0.1,
+          0.05,
+          -0.05,
+          -0.02,
+          0
+        ],
+        "armLX": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "armLZ": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "drop": [
+          0,
+          0.12,
+          0.08,
+          0.09,
+          0.04,
+          0
+        ],
+        "intent": "Fournaise: cannon loads down, thrusts and settles with a shoulder recoil; both palms keep their grip.",
+        "handSupport": true
+      }
+    },
+    "voltigeur": {
+      "family": "blade",
+      "dropScale": 0.9,
+      "leanScale": 1.25,
+      "twistScale": 1.2,
+      "liftScale": 1.25,
+      "lead": "R",
+      "worldDistance": 3.2,
+      "duration": 0.42,
+      "power": {
+        "duration": 0.75,
+        "chestPitch": [
+          0,
+          -0.18,
+          -0.22,
+          0.14,
+          0.08,
+          0
+        ],
+        "chestYaw": [
+          0,
+          -0.18,
+          0.12,
+          0.08,
+          0.02,
+          0
+        ],
+        "armRX": [
+          0,
+          -0.82,
+          -0.95,
+          -0.35,
+          -0.1,
+          0
+        ],
+        "armRZ": [
+          0,
+          -0.25,
+          -0.18,
+          0.12,
+          0.05,
+          0
+        ],
+        "armLX": [
+          0,
+          -0.7,
+          -0.82,
+          -0.2,
+          -0.06,
+          0
+        ],
+        "armLZ": [
+          0,
+          0.35,
+          0.3,
+          0.1,
+          0.025,
+          0
+        ],
+        "drop": [
+          0,
+          0.08,
+          0.03,
+          0.13,
+          0.04,
+          0
+        ],
+        "intent": "Bond: blade and free arm open into an upward impulse, then tuck for landing; unlike the low lateral dodge."
+      }
+    },
+    "voleur": {
+      "family": "lowSlip",
+      "dropScale": 1,
+      "leanScale": 1,
+      "twistScale": 1,
+      "liftScale": 1,
+      "lead": "R",
+      "worldDistance": 3.2,
+      "duration": 0.42,
+      "power": {
+        "duration": 0.8,
+        "chestPitch": [
+          0,
+          -0.08,
+          0.04,
+          0.07,
+          0.02,
+          0
+        ],
+        "chestYaw": [
+          0,
+          -0.45,
+          0.38,
+          0.2,
+          0.05,
+          0
+        ],
+        "armRX": [
+          0,
+          -0.28,
+          -0.35,
+          -0.15,
+          -0.04,
+          0
+        ],
+        "armRZ": [
+          0,
+          -0.72,
+          -0.58,
+          -0.3,
+          -0.08,
+          0
+        ],
+        "armLX": [
+          0,
+          -0.45,
+          -0.2,
+          -0.1,
+          -0.03,
+          0
+        ],
+        "armLZ": [
+          0,
+          0.65,
+          0.82,
+          0.35,
+          0.1,
+          0
+        ],
+        "drop": [
+          0,
+          0.045,
+          0.055,
+          0.06,
+          0.02,
+          0
+        ],
+        "intent": "Double: paired daggers fan out from the chest and close asymmetrically, directing the shadow rather than slipping below a strike."
+      }
+    },
+    "colosse": {
+      "family": "weight",
+      "dropScale": 1,
+      "leanScale": 1,
+      "twistScale": 1,
+      "liftScale": 1,
+      "lead": "L",
+      "worldDistance": 2.5,
+      "duration": 0.5,
+      "power": {
+        "duration": 1.05,
+        "chestPitch": [
+          0,
+          0.38,
+          0.45,
+          0.25,
+          0.1,
+          0
+        ],
+        "chestYaw": [
+          0,
+          -0.28,
+          0.1,
+          0.06,
+          0.02,
+          0
+        ],
+        "armRX": [
+          0,
+          -0.25,
+          0.78,
+          0.5,
+          0.18,
+          0
+        ],
+        "armRZ": [
+          0,
+          0.15,
+          0.08,
+          0.04,
+          0.02,
+          0
+        ],
+        "armLX": [
+          0,
+          -0.25,
+          0.6,
+          0.36,
+          0.12,
+          0
+        ],
+        "armLZ": [
+          0,
+          -0.1,
+          -0.14,
+          -0.07,
+          -0.02,
+          0
+        ],
+        "drop": [
+          0,
+          0.17,
+          0.28,
+          0.22,
+          0.1,
+          0
+        ],
+        "intent": "Rempart de terre: two-hand hammer drive into a deep planted brace and heavy shoulder recovery; never a short dodge.",
+        "handSupport": true,
+        "supportEnvelope": true
+      }
+    },
+    "neant": {
+      "family": "glide",
+      "dropScale": 1,
+      "leanScale": 0.8,
+      "twistScale": 1,
+      "liftScale": 1,
+      "lead": "R",
+      "worldDistance": 3.2,
+      "duration": 0.46,
+      "power": {
+        "duration": 0.95,
+        "chestPitch": [
+          0,
+          0.18,
+          -0.13,
+          -0.08,
+          -0.02,
+          0
+        ],
+        "chestYaw": [
+          0,
+          0.33,
+          -0.28,
+          -0.14,
+          -0.04,
+          0
+        ],
+        "armRX": [
+          0,
+          -0.18,
+          -0.38,
+          -0.2,
+          -0.05,
+          0
+        ],
+        "armRZ": [
+          0,
+          0.45,
+          0.22,
+          0.1,
+          0.03,
+          0
+        ],
+        "armLX": [
+          0,
+          -0.32,
+          -0.65,
+          -0.38,
+          -0.08,
+          0
+        ],
+        "armLZ": [
+          0,
+          0.2,
+          0.72,
+          0.38,
+          0.1,
+          0
+        ],
+        "drop": [
+          0,
+          0.08,
+          0.02,
+          0.05,
+          0.02,
+          0
+        ],
+        "intent": "Ombre vive: the sickle draws inward while the free hand opens from the sternum; the torso unfolds into the apparition."
+      }
+    },
+    "eclipse": {
+      "family": "glide",
+      "dropScale": 1.2,
+      "leanScale": 1.25,
+      "twistScale": 1.25,
+      "liftScale": 0.85,
+      "lead": "L",
+      "worldDistance": 3,
+      "duration": 0.46,
+      "power": {
+        "duration": 1.05,
+        "chestPitch": [
+          0,
+          -0.12,
+          -0.18,
+          -0.08,
+          -0.02,
+          0
+        ],
+        "chestYaw": [
+          0,
+          0.1,
+          0.14,
+          0.07,
+          0.02,
+          0
+        ],
+        "armRX": [
+          0,
+          -0.65,
+          -1.05,
+          -0.55,
+          -0.16,
+          0
+        ],
+        "armRZ": [
+          0,
+          -0.42,
+          -0.75,
+          -0.4,
+          -0.1,
+          0
+        ],
+        "armLX": [
+          0,
+          -0.65,
+          -1.05,
+          -0.55,
+          -0.16,
+          0
+        ],
+        "armLZ": [
+          0,
+          0.42,
+          0.75,
+          0.4,
+          0.1,
+          0
+        ],
+        "drop": [
+          0,
+          0.05,
+          0.04,
+          0.025,
+          0.01,
+          0
+        ],
+        "intent": "Soleil noir: both arms rise into a wide sovereign release and fold slowly toward the dark sun."
+      }
+    },
+    "tisseuse": {
+      "family": "ritual",
+      "dropScale": 0.9,
+      "leanScale": 0.9,
+      "twistScale": 1.2,
+      "liftScale": 1.05,
+      "lead": "L",
+      "worldDistance": 3,
+      "duration": 0.44,
+      "power": {
+        "duration": 0.94,
+        "chestPitch": [
+          0,
+          -0.06,
+          0.1,
+          0.06,
+          0.02,
+          0
+        ],
+        "chestYaw": [
+          0,
+          0.5,
+          -0.34,
+          -0.17,
+          -0.05,
+          0
+        ],
+        "armRX": [
+          0,
+          -0.85,
+          -0.35,
+          -0.2,
+          -0.05,
+          0
+        ],
+        "armRZ": [
+          0,
+          -0.15,
+          0.1,
+          0.06,
+          0.02,
+          0
+        ],
+        "armLX": [
+          0,
+          -0.1,
+          -0.65,
+          -0.35,
+          -0.08,
+          0
+        ],
+        "armLZ": [
+          0,
+          0.6,
+          0.38,
+          0.18,
+          0.04,
+          0
+        ],
+        "drop": [
+          0,
+          0.08,
+          0.09,
+          0.06,
+          0.02,
+          0
+        ],
+        "intent": "Failles: staff sweeps a vertical seam while the free hand pulls the opposite side open."
+      }
+    },
+    "bergere": {
+      "family": "ritual",
+      "dropScale": 1.1,
+      "leanScale": 0.8,
+      "twistScale": 0.8,
+      "liftScale": 0.9,
+      "lead": "R",
+      "worldDistance": 3,
+      "duration": 0.44,
+      "power": {
+        "duration": 1,
+        "chestPitch": [
+          0,
+          -0.1,
+          -0.05,
+          0.03,
+          0.01,
+          0
+        ],
+        "chestYaw": [
+          0,
+          -0.3,
+          0.26,
+          0.12,
+          0.03,
+          0
+        ],
+        "armRX": [
+          0,
+          -0.4,
+          -0.55,
+          -0.25,
+          -0.05,
+          0
+        ],
+        "armRZ": [
+          0,
+          -0.28,
+          -0.4,
+          -0.2,
+          -0.05,
+          0
+        ],
+        "armLX": [
+          0,
+          -0.65,
+          -0.45,
+          -0.2,
+          -0.05,
+          0
+        ],
+        "armLZ": [
+          0,
+          0.2,
+          0.55,
+          0.25,
+          0.06,
+          0
+        ],
+        "drop": [
+          0,
+          0.04,
+          0.055,
+          0.04,
+          0.015,
+          0
+        ],
+        "intent": "Astre: sceptre guides a protective orbit while the free palm cradles and releases the star."
+      }
+    },
+    "accordeur": {
+      "family": "ritual",
+      "dropScale": 1,
+      "leanScale": 1.15,
+      "twistScale": 1.05,
+      "liftScale": 1.15,
+      "lead": "L",
+      "worldDistance": 3,
+      "duration": 0.44,
+      "power": {
+        "duration": 1.2,
+        "chestPitch": [
+          0,
+          0.12,
+          0.04,
+          0.1,
+          0.03,
+          0
+        ],
+        "chestYaw": [
+          0,
+          0.16,
+          -0.16,
+          0.12,
+          -0.04,
+          0
+        ],
+        "armRX": [
+          0,
+          -0.55,
+          -0.22,
+          -0.45,
+          -0.08,
+          0
+        ],
+        "armRZ": [
+          0,
+          -0.1,
+          0.08,
+          -0.05,
+          0.02,
+          0
+        ],
+        "armLX": [
+          0,
+          -0.25,
+          -0.4,
+          -0.16,
+          -0.05,
+          0
+        ],
+        "armLZ": [
+          0,
+          0.45,
+          0.2,
+          0.35,
+          0.05,
+          0
+        ],
+        "drop": [
+          0,
+          0.06,
+          0.07,
+          0.065,
+          0.02,
+          0
+        ],
+        "intent": "Résonance: tuning fork thrust and three weighted wrist/shoulder accents over a stable stance."
+      }
+    }
+  },
+  "version": 110,
+  "clips": {
+    "forward": "evade_forward_v110",
+    "back": "evade_back_v110",
+    "left": "evade_left_v110",
+    "right": "evade_right_v110"
+  },
+  "powerClip": "power_v110",
+  "powerPhases": [
+    0,
+    0.08,
+    0.28,
+    0.52,
+    0.78,
+    1
+  ]
+}

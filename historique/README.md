@@ -42,3 +42,5 @@ Les archives ne sont pas publiées par GitHub Pages lorsque la source est /docs.
 
 - `royaumes-v1.9-rc1.html` : trois boss skinnés originaux, quatre esquives par héros, entrée/récit et composition des trois chapitres.
 - `livraisons-zip/royaumes-eclipse-1.9-rc1-projet.zip` : projet courant éditable, exports identiques stockés une fois et restaurés automatiquement ; anciennes livraisons séparées inchangées.
+
+- `royaumes-v1.9.1-rc1.html` et `livraisons-zip/royaumes-eclipse-1.9.1-rc1-projet.zip` : correctif de l’écran vide au démarrage, avec test de la boucle native. La livraison 1.9 reste inchangée.

@@ -51,7 +51,7 @@ assert len(manifest['models']) == 11, 'All ordinary and secret models must be pu
 # Verify current review pages plus actual media. r1-r4 remain dated historical
 # comparisons; their presence is never evidence of new 1.5 movement quality.
 media = sorted(f.relative_to(ROOT / 'docs').as_posix()
-               for f in (ROOT / 'docs/previews').glob('r9-*') if f.is_file())
+               for pattern in ['r9-*','r191-*'] for f in (ROOT / 'docs/previews').glob(pattern) if f.is_file())
 review_files = ['gestes-et-creatures.html', 'atelier-lame.html', 'ambre-obsidienne.html',
                 'assets/concepts/lame-01.png']
 for name in review_files + media:

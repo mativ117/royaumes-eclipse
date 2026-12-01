@@ -1,0 +1,73 @@
+{
+  "version": "1.9-rc1",
+  "captured_at_utc": "2026-12-01T08:38:06.749554+00:00",
+  "source": "local",
+  "scope": "Native game RAF, real menu/start/movement, software WebGL pixels; no physical Safari or device FPS claim",
+  "scenarios": [
+    {
+      "scenario": "phone",
+      "viewport": [
+        390,
+        844
+      ],
+      "device_scale_factor": 3,
+      "quality": "standard",
+      "html_sha256": "5d9b6080bfdb31c783d552771132d401ce7b307234cc6274514b514fccfef91e",
+      "menu_before": {
+        "last": 793.5,
+        "campaignNull": true,
+        "contextLost": false
+      },
+      "menu_after": {
+        "last": 793.5,
+        "campaignNull": true,
+        "contextLost": false
+      },
+      "game_start": {
+        "t": 0,
+        "last": 11759.099999999977
+      },
+      "game_after": {
+        "t": 0,
+        "last": 11759.099999999977,
+        "state": "playing",
+        "contextLost": false,
+        "passes": null,
+        "sceneCalls": null
+      },
+      "pixels": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "healthy": false,
+      "errors": [
+        "Cannot read properties of null (reading 'trialModels')"
+      ],
+      "missing": [],
+      "screenshot": "docs/previews/r191-phone-before.png",
+      "image_sha256": "1b33574e33db51f326c0ac0a267d836cf1ec6458f54d92029af1726761d997f2"
+    }
+  ]
+}

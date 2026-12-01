@@ -43,6 +43,7 @@ function checkScenery(owner,regions){
   }
  });assert(draws<=6,'Bounded composed scenery batches');assert(checked>1000);return{draws,checked};
 }
+const bootCampaign=campaign;campaign=null;updateChapterCompositionV19();assert(state().lamps===null,'Menu must update before a campaign exists');campaign=bootCampaign;
 const coverage=[checkScenery(state().base,baseRegions)];
 for(const level of[2,3]){
  world.regions=level===2?regions2:regions3;journey={level,root:new THREE.Group()};scene.add(journey.root);updateChapterCompositionV19();

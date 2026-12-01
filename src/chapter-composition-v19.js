@@ -145,6 +145,6 @@ function updateChapterCompositionV19(dt=0){
  initChapterCompositionV19();const state=chapterCompositionV19;if(!state)return;
  const chapter=typeof battle!=='undefined'&&battle?null:typeof journey!=='undefined'&&journey.level>1?journey:null;
  if(state.journey?.parent!==chapter?.root){disposeChapterCompositionOwnerV19(state.journey);state.journey=chapter?.root?buildChapterCompositionV19(chapter.root,chapter.level):null;}
- const models=typeof campaign==='undefined'?null:campaign.trialModels;
+ const models=typeof campaign==='undefined'?null:campaign?.trialModels??null;
  if(state.lamps?.modelArray!==models){disposeChapterCompositionOwnerV19(state.lamps);state.lamps=models?.length?buildChapterLampsV19(models):null;}
 }

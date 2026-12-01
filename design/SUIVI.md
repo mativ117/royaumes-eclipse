@@ -1,3 +1,7 @@
+# Correctif courant · 1.9.1
+
+L’écran vide au lancement est reproduit sur la boucle native et corrigé. Voir [cause, contrôles et limites](VALIDATION-1.9.1.md), [preuves](preuves/1.9.1/) et [publication](PUBLICATION-1.9.1.json). Les sources et archives 1.9 ci-dessous sont historiques et restent conservées. GitHub Pages utilise maintenant GitHub Actions.
+
 # Suivi de production · 1.9
 
 Livraison publiée et vérifiée le 1er décembre : [relevé distant](PUBLICATION-1.9.json). Les sources, le jeu et le ZIP sont accessibles. Seule la migration de Source Pages vers GitHub Actions reste ouverte pour la publication ; les écarts de qualité décrits ci-dessous restent à produire.

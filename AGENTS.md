@@ -8,6 +8,8 @@ Lire [l’exigence durable](design/EXIGENCE-QUALITE.md) et les [critères d’ac
 
 La reprise courante 1.9 est détaillée dans `design/AUDIT-PRODUCTION-1.9.md`, `design/COUVERTURE-1.9.md`, `design/VALIDATION-1.9.md` et `design/CONTROLES-1.9.json`. Les nouveaux exports de héros ajoutent quatre clips en préservant les octets de l’art, du rig et des anciennes pistes contre l’archive 1.8 ; conserver cette vérification lors des travaux suivants.
 
+Le correctif courant `1.9.1-rc1` traite le démarrage sans campagne et impose le contrôle de la boucle native ; lire `design/VALIDATION-1.9.1.md` et `design/preuves/1.9.1/`. La 1.9 publiée est une archive gelée : ne pas la reconstruire ni l’écraser pour les correctifs suivants.
+
 ## Reprise et continuité
 
 - Identifier la version dans `VERSION` et le périmètre dans `README.md`. Lire `design/SUIVI.md`, la matrice de prise en charge de la livraison courante et son relevé de validation pour distinguer implémentation, vérification et travail restant.
@@ -29,6 +31,7 @@ La reprise courante 1.9 est détaillée dans `design/AUDIT-PRODUCTION-1.9.md`, `
 - Chaque passe doit améliorer un défaut perceptible de cohérence, lisibilité, sensation ou jouabilité. Davantage de particules, de polygones ou de ressources ne suffit pas.
 - Conserver une source éditable, un export reproductible et la provenance/licence des ressources. Vérifier le résultat dans le jeu et l’atelier lorsqu’ils sont concernés.
 - Comparer avant/après à vitesse normale depuis la caméra réelle du jeu. Distinguer concepts générés, captures du moteur et mesures techniques ; ne pas substituer une illustration à une preuve du rendu.
+- Après toute modification du rendu ou de sa boucle, lancer un démarrage avec **requestAnimationFrame natif**, menu sans campagne → défilement/sélection → partie. Vérifier erreurs, progression du temps et pixels réellement rendus sur formats PC et téléphone. Les captures à boucle figée ne couvrent pas ce parcours.
 - Exécuter les régressions appropriées au changement. Les tests GPU sont séquentiels dans cet environnement. Un test réussi ne valide ni l’esthétique, ni le plaisir, ni la durée humaine d’un niveau.
 - Mesurer la cadence et les ressources sur un PC et un téléphone identifiés avant de revendiquer une performance matérielle. Un navigateur simulé ou WebGL logiciel ne prouve pas les performances d’un iPhone.
 - Mettre à jour le suivi avec les axes et contenus couverts, les preuves réelles, les limites et le prochain travail. Garder la cible de qualité sur l’ensemble du jeu, y compris les héros, familles ennemies et zones encore provisoires.

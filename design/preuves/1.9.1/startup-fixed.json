@@ -1,0 +1,282 @@
+{
+  "version": "1.9.1-rc1",
+  "captured_at_utc": "2026-12-01T08:50:36.431430+00:00",
+  "source": "local",
+  "status": "PASS",
+  "scope": "Native game RAF, real menu/start/movement, software WebGL pixels; no physical Safari or device FPS claim",
+  "scenarios": [
+    {
+      "scenario": "phone",
+      "viewport": [
+        390,
+        844
+      ],
+      "device_scale_factor": 3,
+      "quality": "standard",
+      "html_sha256": "5f045046891714c03b7e3b3474e2f335aee976269ba2d5ceca0774b6f58a6539",
+      "menu_before": {
+        "last": 30726.8,
+        "campaignNull": true,
+        "contextLost": false
+      },
+      "menu_after": {
+        "last": 31176.8,
+        "campaignNull": true,
+        "contextLost": false
+      },
+      "game_start": {
+        "t": 0.49999999999999994,
+        "last": 50076,
+        "accumulator": 1.3183898417423734e-16
+      },
+      "preview": {
+        "pixels": [
+          [
+            39,
+            28,
+            22,
+            255
+          ],
+          [
+            13,
+            14,
+            11,
+            255
+          ],
+          [
+            18,
+            17,
+            22,
+            255
+          ]
+        ],
+        "model": true,
+        "calls": 15,
+        "lost": false
+      },
+      "game_after": {
+        "t": 0.8000000000000008,
+        "last": 57509,
+        "accumulator": 2.1510571102112408e-16,
+        "hitPause": 0,
+        "state": "playing",
+        "contextLost": false,
+        "passes": 3,
+        "sceneCalls": 290
+      },
+      "pixels": [
+        [
+          108,
+          77,
+          54,
+          255
+        ],
+        [
+          8,
+          10,
+          12,
+          255
+        ],
+        [
+          94,
+          62,
+          41,
+          255
+        ],
+        [
+          23,
+          17,
+          23,
+          255
+        ]
+      ],
+      "healthy": true,
+      "errors": [],
+      "missing": [],
+      "screenshot": "docs/previews/r191-phone-after.png",
+      "image_sha256": "1adfa12fc6e7bdafdef8205ea3be3bc97259fd9627fe4bc4b1a3dca1d634957b"
+    },
+    {
+      "scenario": "desktop",
+      "viewport": [
+        1000,
+        700
+      ],
+      "device_scale_factor": 1,
+      "quality": "standard",
+      "html_sha256": "5f045046891714c03b7e3b3474e2f335aee976269ba2d5ceca0774b6f58a6539",
+      "menu_before": {
+        "last": 23377.8,
+        "campaignNull": true,
+        "contextLost": false
+      },
+      "menu_after": {
+        "last": 23827.8,
+        "campaignNull": true,
+        "contextLost": false
+      },
+      "game_start": {
+        "t": 0.39999999999999997,
+        "last": 42193.7,
+        "accumulator": 1.0408340855860843e-16
+      },
+      "preview": {
+        "pixels": [
+          [
+            37,
+            26,
+            20,
+            255
+          ],
+          [
+            24,
+            28,
+            20,
+            255
+          ],
+          [
+            18,
+            17,
+            22,
+            255
+          ]
+        ],
+        "model": true,
+        "calls": 15,
+        "lost": false
+      },
+      "game_after": {
+        "t": 0.7000000000000005,
+        "last": 50493.4,
+        "accumulator": 1.8735013540549517e-16,
+        "hitPause": 0,
+        "state": "playing",
+        "contextLost": false,
+        "passes": 3,
+        "sceneCalls": 546
+      },
+      "pixels": [
+        [
+          135,
+          87,
+          52,
+          255
+        ],
+        [
+          12,
+          16,
+          16,
+          255
+        ],
+        [
+          135,
+          95,
+          62,
+          255
+        ],
+        [
+          31,
+          23,
+          25,
+          255
+        ]
+      ],
+      "healthy": true,
+      "errors": [],
+      "missing": [],
+      "screenshot": "docs/previews/r191-desktop-after.png",
+      "image_sha256": "4ec74edb149f7395f9af7ff77e6acd42d4827ea75696de2b803c2d42dba4480a"
+    },
+    {
+      "scenario": "phone-landscape",
+      "viewport": [
+        844,
+        390
+      ],
+      "device_scale_factor": 3,
+      "quality": "light",
+      "html_sha256": "5f045046891714c03b7e3b3474e2f335aee976269ba2d5ceca0774b6f58a6539",
+      "menu_before": {
+        "last": 30264.6,
+        "campaignNull": true,
+        "contextLost": false
+      },
+      "menu_after": {
+        "last": 30714.5,
+        "campaignNull": true,
+        "contextLost": false
+      },
+      "game_start": {
+        "t": 0.39999999999999997,
+        "last": 46913.9,
+        "accumulator": 1.0408340855860843e-16
+      },
+      "preview": {
+        "pixels": [
+          [
+            36,
+            26,
+            20,
+            255
+          ],
+          [
+            16,
+            17,
+            12,
+            255
+          ],
+          [
+            18,
+            17,
+            22,
+            255
+          ]
+        ],
+        "model": true,
+        "calls": 15,
+        "lost": false
+      },
+      "game_after": {
+        "t": 0.7000000000000005,
+        "last": 52947,
+        "accumulator": 1.8735013540549517e-16,
+        "hitPause": 0,
+        "state": "playing",
+        "contextLost": false,
+        "passes": 0,
+        "sceneCalls": 292
+      },
+      "pixels": [
+        [
+          107,
+          71,
+          43,
+          255
+        ],
+        [
+          12,
+          16,
+          15,
+          255
+        ],
+        [
+          79,
+          38,
+          25,
+          255
+        ],
+        [
+          32,
+          26,
+          29,
+          255
+        ]
+      ],
+      "healthy": true,
+      "errors": [],
+      "missing": [],
+      "screenshot": "docs/previews/r191-phone-landscape-after.png",
+      "image_sha256": "d76c7f91aea28cf3db25081460c406842ec86e1234a29966d885ab96256e3e5c"
+    }
+  ]
+}

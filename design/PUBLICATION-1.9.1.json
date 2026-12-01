@@ -1,0 +1,14 @@
+{
+  "version": "1.9.1-rc1",
+  "status": "publication_pending",
+  "game_verified_remote": false,
+  "pages_configuration": {
+    "checked_at_utc": "2026-12-01T08:48:31.333977+00:00",
+    "build_type": "workflow",
+    "source": {
+      "branch": "main",
+      "path": "/"
+    }
+  },
+  "scope": "Native RAF startup fix; previous1.9 archives remain immutable"
+}

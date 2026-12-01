@@ -1,8 +1,8 @@
 [
   {
     "file": "historique/README.md",
-    "bytes": 5106,
-    "sha256": "81cb3b3cfddec2595937f61a6c47b195b2c0486129662ca6153ee31c4a83a2e2"
+    "bytes": 5306,
+    "sha256": "06a06faa981654ad7ab26d7d3464768e4f1ef178d39fbab79b4d86501356448d"
   },
   {
     "file": "historique/cathedrale-v0.10.html",
@@ -148,6 +148,11 @@
     "file": "historique/livraisons-zip/royaumes-eclipse-1.9-rc1-projet.zip",
     "bytes": 85858702,
     "sha256": "2d0f13fc3a213eef2bfc7caaa290b019f1d265ae38c082da08dc2b0afde54ff7"
+  },
+  {
+    "file": "historique/livraisons-zip/royaumes-eclipse-1.9.1-rc1-projet.zip",
+    "bytes": 92585582,
+    "sha256": "546eb80e13aa684ee51db09b7f6a2543faf88470fb5b1117d0e17af8992e1085"
   },
   {
     "file": "historique/livraisons-zip/royaumes-eclipse-3d-v0.10.zip",
@@ -323,6 +328,11 @@
     "file": "historique/royaumes-v1.9-rc1.html",
     "bytes": 58639260,
     "sha256": "0494c68777f648ef2437b8480b966636a650346a552ac1dba7016b0d3c6e5449"
+  },
+  {
+    "file": "historique/royaumes-v1.9.1-rc1.html",
+    "bytes": 58639362,
+    "sha256": "76a76fad17a37aa3c17b34337a0b8d12512f034c1e317e97c232361465fd05e7"
   },
   {
     "file": "historique/sources-v0.7/art.js",

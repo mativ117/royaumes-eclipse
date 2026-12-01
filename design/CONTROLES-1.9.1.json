@@ -1,0 +1,29 @@
+{
+  "version": "1.9.1-rc1",
+  "verified_at_utc": "2026-12-01T08:51:23.726241+00:00",
+  "source_sha256": "6c531c9ffc5dc635b8934d7597576b93677b5979e1c86b02bb1f78196174691e",
+  "checks": [
+    {
+      "command": "python tests/startup_render_loop_v191.py --baseline",
+      "status": "BASELINE_FAILURE_CONFIRMED",
+      "scope": "actual1.9 HTML, campaign=null stops native RAF before drawing"
+    },
+    {
+      "command": "python tests/startup_render_loop_v191.py",
+      "status": "PASS",
+      "scope": "nativeRAF three layouts, studio+worldpixels, movement/pause/resume; software Chromium"
+    },
+    {
+      "command": "python tests/chapter_composition_v19.py",
+      "status": "PASS",
+      "scope": "null campaign, unchanged navigation, lifecycle"
+    }
+  ],
+  "unchanged_assets": 17,
+  "pending": [
+    "Project package validation and public deployment readback"
+  ],
+  "limits": [
+    "No physical Safari/iPhone test or hardware FPS claim"
+  ]
+}

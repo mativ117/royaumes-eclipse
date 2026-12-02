@@ -1,0 +1,90 @@
+{
+  "reports": [
+    {
+      "role": "oracle",
+      "round": 0,
+      "hiddenLegacyMeshes": 9,
+      "deathDuration": 1.2666666507720947,
+      "ticks": 26
+    },
+    {
+      "role": "sentinel",
+      "round": 0,
+      "hiddenLegacyMeshes": 11,
+      "deathDuration": 1.2666666507720947,
+      "ticks": 26
+    },
+    {
+      "role": "porter",
+      "round": 0,
+      "hiddenLegacyMeshes": 9,
+      "deathDuration": 1.5,
+      "ticks": 30
+    },
+    {
+      "role": "oracle",
+      "round": 1,
+      "hiddenLegacyMeshes": 9,
+      "deathDuration": 1.2666666507720947,
+      "ticks": 26
+    },
+    {
+      "role": "sentinel",
+      "round": 1,
+      "hiddenLegacyMeshes": 11,
+      "deathDuration": 1.2666666507720947,
+      "ticks": 26
+    },
+    {
+      "role": "porter",
+      "round": 1,
+      "hiddenLegacyMeshes": 9,
+      "deathDuration": 1.5,
+      "ticks": 30
+    },
+    {
+      "role": "oracle",
+      "round": 2,
+      "hiddenLegacyMeshes": 9,
+      "deathDuration": 1.2666666507720947,
+      "ticks": 26
+    },
+    {
+      "role": "sentinel",
+      "round": 2,
+      "hiddenLegacyMeshes": 11,
+      "deathDuration": 1.2666666507720947,
+      "ticks": 26
+    },
+    {
+      "role": "porter",
+      "round": 2,
+      "hiddenLegacyMeshes": 9,
+      "deathDuration": 1.5,
+      "ticks": 30
+    }
+  ],
+  "wardenPoseDts": [
+    0.03333333333333333,
+    0.016666666666666666,
+    0.008333333333333333
+  ],
+  "templateDisposals": 0,
+  "built": 9,
+  "disposed": 9,
+  "scope": "actual native spawn/dress/refine/pose/update/damage/fall/cleanup; Node CPU, not rendering or art review",
+  "commit": "69d4e6146f5c5a8f5a257742736b9f6aa531ef6a",
+  "sha256": {
+    "src/game.js": "d5e114f889c88bc1d2eafb8236378d513fa6fd4ce4ebea06fe4a815f50f0fcff",
+    "src/campaign.js": "69f358ec4bc7f04e584b2e637d5666c0d10215391e3335a870217283f8ae1248",
+    "src/expedition.js": "292bbf0494fe6d726ceb3fdaeb9aeac044f745766c62eac131f53ebd5c562d7a",
+    "src/combat-motion.js": "fb1401ff6f4fd8739e6cc6de54f9a1c2a600f4bf9632e586b1674e203f2b2264",
+    "src/presentation.js": "0cd24a9188998d2c440083553204dc29bd20f59392d65b8195f6cef33829f624",
+    "src/enemy-families-v110.js": "6400f11f4cc9aa991da31c320cfa0e0371d9938e6d3a6b4c3fa6d8c9c4636a34",
+    "src/staging.js": "20c8f0feb6c5672f8a0015589c3947eb33e54760c34e068e5d8714ddf3f564e6",
+    "src/visual-world.js": "c0d09f206d944823c94e38bd3030dbf0372374b7ee123d40c8f869da97d4d9d0",
+    "assets/creatures/oracle-v110.glb": "574ba2ee86c177af7d6e479272cb91948ebff60336bfab5209d8133e8cc31823",
+    "assets/creatures/sentinel-v110.glb": "628687afc5af705fe37ac94746dee4ad51e1e2621afef919fa9183a07078e1ce",
+    "assets/creatures/porter-v110.glb": "060789b4a037e579ff5338d1b780b01375a66073ce522d7e3f81d9688739517e"
+  }
+}

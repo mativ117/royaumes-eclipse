@@ -1,0 +1,84 @@
+{
+  "date_utc": "2026-12-02T03:55:07.219245+00:00",
+  "commit": "69d4e6146f5c5a8f5a257742736b9f6aa531ef6a",
+  "scope": "Régression CPU et lecture des hooks réellement intégrés. Aucun renderer/GPU, build ou mesure sur appareil physique.",
+  "checks": [
+    {
+      "command": "python3 tests/enemy_families_assets_v110.py",
+      "status": "passed",
+      "coverage": "Trois exports, sept clips, atlas réels, sources et provenance",
+      "report": "assets-cpu.json"
+    },
+    {
+      "command": "python3 tests/enemy_families_runtime_v110.py",
+      "status": "passed",
+      "coverage": "Appuis réels, animation/contact natif, instances et libération",
+      "report": "runtime-cpu.json"
+    },
+    {
+      "command": "python3 tests/enemy_families_hooks_v110.py",
+      "status": "passed",
+      "coverage": "Neuf cycles natifs spawn/pose/dégâts/mort/libération, anciennes silhouettes masquées",
+      "report": "../familles-hooks-cpu.json"
+    },
+    {
+      "command": "python3 tests/boss_production_v19.py",
+      "status": "passed",
+      "coverage": "Trois boss, 27 cas natifs de contact à 30/60/120 Hz, rig, fade et libération",
+      "report": "boss-regression-cpu.json"
+    },
+    {
+      "command": "python3 tests/enemy_direction_v16.py",
+      "status": "passed",
+      "coverage": "Archer et Reflet, trajectoires, couvertures, collisions, appuis et libération",
+      "report": "ancienne-direction-cpu.json"
+    },
+    {
+      "command": "node tests/creature_reference_cpu_v110.js",
+      "status": "passed",
+      "coverage": "Quadrupède original, appuis, contacts, interruption et libération sans navigateur",
+      "report": "fauche-cendre-cpu.json"
+    }
+  ],
+  "syntax": {
+    "command": "node --check src/game.js && node --check src/combat-motion.js && node --check src/presentation.js && node --check src/campaign.js",
+    "status": "passed"
+  },
+  "original_creature_reference_test": {
+    "command": "python3 tests/creature_reference.py",
+    "status": "environment_blocked",
+    "reason": "Chromium fermé au démarrage par le sandbox (Crashpad setsockopt Operation not permitted, SIGTRAP), avant les assertions du jeu. GPU et rasterisation logicielle étaient désactivés.",
+    "replacement": "node tests/creature_reference_cpu_v110.js",
+    "replacement_status": "passed",
+    "fixture_limit": "Les références de texture sont ôtées de la copie en mémoire du GLB faute de décodeur HTML dans Node. Géométrie, skin et facteurs matériels restent réels ; SHA-256 du GLB original vérifié."
+  },
+  "integration_corrections_verified": [
+    {
+      "file": "src/game.js",
+      "correction": "La boucle transmet son véritable dt à poseEnemy."
+    },
+    {
+      "file": "src/combat-motion.js",
+      "correction": "Le dispatch vers Fauche-Cendre transmet dt au lieu de 1/60."
+    },
+    {
+      "file": "src/campaign.js",
+      "correction": "Oracle resynchronise le root visuel après le déplacement natif, y compris au-delà de 18 m."
+    },
+    {
+      "file": "src/game.js",
+      "correction": "Le chemin Porteur resynchronise le root après un déplacement externe, y compris au-delà de 18 m."
+    }
+  ],
+  "source_sha256": {
+    "src/game.js": "d5e114f889c88bc1d2eafb8236378d513fa6fd4ce4ebea06fe4a815f50f0fcff",
+    "src/campaign.js": "69f358ec4bc7f04e584b2e637d5666c0d10215391e3335a870217283f8ae1248",
+    "src/combat-motion.js": "fb1401ff6f4fd8739e6cc6de54f9a1c2a600f4bf9632e586b1674e203f2b2264",
+    "src/presentation.js": "0cd24a9188998d2c440083553204dc29bd20f59392d65b8195f6cef33829f624",
+    "src/enemy-families-v110.js": "6400f11f4cc9aa991da31c320cfa0e0371d9938e6d3a6b4c3fa6d8c9c4636a34",
+    "src/creature-reference.js": "62b5d700340dc29e09dc9a9bcb5492f92ad8ef482c1c31467ef9bf9159f7be32",
+    "src/boss-production-v19.js": "2a0a3cf510f5861f628045380981e56e834c7602c25075ff2b52cc19808d9fd4",
+    "src/enemy-direction-v16.js": "8f87bd6ce1c11ce0717620326d972bbc2dc90512b2ec6ddb7bb2954cd5b6c670"
+  },
+  "remaining": "Revue visuelle du jeu et des animations à vitesse normale, ombres/effets intégrés, essais humains et performances PC/téléphone physiques par le responsable de livraison. Les tests ne certifient pas une parité AAA."
+}

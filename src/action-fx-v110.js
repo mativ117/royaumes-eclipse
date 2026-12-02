@@ -60,8 +60,16 @@ function actionFxProjectileV110(b,oldX,oldZ,oldY=b?.y??1.35){
 }
 function syncClassFxV110(fx){const s=initActionFxV110();if(!s||!fx?.root)return false;let r=s.classes.get(fx);if(r){r.stamp=s.stamp;return true;}if(!['rift','burn','double','bergere','neant','eclipse','rhythm','incarnation','cover'].includes(fx.kind)||s.classes.size>=24)return false;r={fx,stamp:s.stamp,visible:fx.root.visible,pulses:0};s.classes.set(fx,r);if(fx.kind!=='cover')fx.root.visible=false;return true;}
 function actionFxDrawGuardV110(a){
- const actor=a.actor;if(!(actor.shield>0)||actor.downed)return;const h=actionFxHeadingV110(actor),base=actionFxHeightV110(actor),color=ACTION_PALETTE_V110.rempart,alpha=.46+Math.min(.24,a.block),width=.017+(a.block>0?.012:0);
- for(const side of[-1,1]){const x=.68*side;actionFxLocalLineV110(actor.x,actor.z,h,x,base+.5,.10,x*1.12,base+1.14,.18,width,color,alpha);actionFxLocalLineV110(actor.x,actor.z,h,x*1.12,base+1.14,.18,x*.88,base+1.85,.05,width,color,alpha);actionFxLocalLineV110(actor.x,actor.z,h,x*.88,base+1.85,.05,side*.30,base+1.92,.17,width,color,alpha*.75);for(const y of[.78,1.16,1.55])actionFxLocalLineV110(actor.x,actor.z,h,x*.90,base+y,-.26,x*1.10,base+y+.06,.23,.012,color,alpha*.6);}
+ const actor=a.actor;if(!(actor.shield>0)||actor.downed)return;const h=actionFxHeadingV110(actor),base=actionFxHeightV110(actor),edge=[.10,.72,.95],core=[.76,.97,1],pulse=Math.min(1,Math.max(0,a.block)/.24),width=.055+pulse*.018,alpha=.72+pulse*.14,batch=actionFxV110.lines,c=Math.cos(h),sn=Math.sin(h);
+ // Guard architecture is a constant-width rib, not a tapered projectile streak.
+ // Two nested strips share the existing batch: saturated edge + bright core.
+ const rib=(ax,ay,az,bx,by,bz,w,color,opacity)=>{
+  const first=batch.count*6;if(!actionFxLocalLineV110(actor.x,actor.z,h,ax,ay,az,bx,by,bz,w,color,opacity))return;
+  const ex=actor.x+c*bx+sn*bz,ey=by,ez=actor.z-sn*bx+c*bz;
+  for(let i=0;i<6;i++){const j=first+i;if(i===2||i===4||i===5)batch.positions.setXYZ(j,ex+(batch.positions.getX(j)-ex)*5,ey+(batch.positions.getY(j)-ey)*5,ez+(batch.positions.getZ(j)-ez)*5);batch.colors.setXYZW(j,color[0],color[1],color[2],opacity);}
+ };
+ const edgeRib=(ax,ay,az,bx,by,bz,weight=1)=>{rib(ax,ay,az,bx,by,bz,width*weight,edge,alpha);rib(ax,ay,az,bx,by,bz,width*.30*weight,core,.90+pulse*.08);};
+ for(const side of[-1,1]){const x=.68*side;edgeRib(x,base+.5,.10,x*1.12,base+1.14,.18);edgeRib(x*1.12,base+1.14,.18,x*.88,base+1.85,.05);edgeRib(x*.88,base+1.85,.05,side*.34,base+1.92,.17,.80);for(const y of[.78,1.16,1.55])edgeRib(x*.90,base+y,-.26,x*1.10,base+y+.06,.23,.55);}
 }
 function actionFxDrawClassV110(r){
  const s=actionFxV110,fx=r.fx,actor=fx.owner,id=actionFxHeroV110(actor),color=actionFxColorV110(id),opacity=Math.min(1,Math.max(0,fx.life??1))*.58,age=s.clock,h=actionFxHeadingV110(actor,fx.heading),origin=fx.root.position,x=Number.isFinite(fx.x)?fx.x:origin.x,z=Number.isFinite(fx.z)?fx.z:origin.z,limits=actionFxLimitsV110(),line=(ax,ay,az,bx,by,bz,w,c=color,a=opacity)=>actionFxStripV110(s.lines,ax,ay,az,bx,by,bz,w,c,a);

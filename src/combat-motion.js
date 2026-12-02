@@ -82,7 +82,7 @@ function poseHero(dt){
  if(p.stagger>0)player.body.rotation.z=Math.sin(p.stagger*55)*.1;updateRigAvatar(dt);
 }
 function poseEnemy(e,dt=1/60){if(typeof poseEnemyFamilyV110==='function'&&poseEnemyFamilyV110(e,dt))return;if(typeof poseBossProductionV19==='function'&&poseBossProductionV19(e,dt))return;if(typeof poseEnemyDirectionV16==='function'&&poseEnemyDirectionV16(e,dt))return;
- if(updateCreatureReference(e,1/60))return;
+ if(updateCreatureReference(e,dt))return;
  if(!e.rig)return;
  const moved=e.poseX===undefined?0:Math.hypot(e.x-e.poseX,e.z-e.poseZ),poseDt=Math.max(.001,t-(e.poseTime??t-1/60));e.poseX=e.x;e.poseZ=e.z;e.poseTime=t;e.gaitPhase=(e.gaitPhase||0)+moved/(['boss','porter'].includes(e.type)?1.8:1.3)*Math.PI*2;
  const walking=Math.min(1,moved/poseDt/2.5);for(let i=0;i<(e.rig.legs||[]).length;i++){const leg=e.rig.legs[i],wave=Math.sin(e.gaitPhase+i*Math.PI);leg.root.rotation.x=wave*.5*walking;leg.shin.rotation.x=Math.max(0,-wave)*.8*walking;}

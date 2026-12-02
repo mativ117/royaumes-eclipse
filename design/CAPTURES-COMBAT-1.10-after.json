@@ -1,0 +1,84 @@
+{
+  "version": "1.10-rc1",
+  "captured_at_utc": "2026-12-02T03:54:23Z",
+  "html_sha256": "a57eb8511f79b3cd64fac8364cc6f4c93b2d78b20beadde2408a4adf25e5bf91",
+  "scope": "Actual engine; fixed24Hz game-frame timestamps, normal-speed4s playback. Controlled HP400/player and500/enemies, not human balance/device FPS/listening proof.",
+  "viewport_combat": [
+    960,
+    540
+  ],
+  "viewport_UI": [
+    390,
+    844
+  ],
+  "full_frame_render_work": {
+    "calls": 172,
+    "triangles": 233415,
+    "pixelRatio": 1,
+    "quality": "standard"
+  },
+  "dodge_start": {
+    "x": 0,
+    "z": -55
+  },
+  "dodge_end": {
+    "x": 2.8,
+    "z": -55,
+    "duration": 0.43
+  },
+  "outcome": {
+    "state": "playing",
+    "t": 4.033333333333324,
+    "hp": 400,
+    "enemies": [
+      {
+        "type": "oracle",
+        "hp": 466
+      },
+      {
+        "type": "sentinel",
+        "hp": 500
+      },
+      {
+        "type": "porter",
+        "hp": 500
+      }
+    ],
+    "contacts": 1,
+    "blocks": 3
+  },
+  "outputs": [
+    {
+      "file": "docs/previews/r10-hud-after.jpg",
+      "sha256": "83829dd99d2b06313696782078ac6786a880476c4a3ec21367d7f7d0137441d7"
+    },
+    {
+      "file": "docs/previews/r10-story-after.jpg",
+      "sha256": "47d4a8d22441cc0f31857813209bbacbbe1d2d77fe0bfb67447aa1461c7188f5"
+    },
+    {
+      "file": "docs/previews/r10-families-after.jpg",
+      "sha256": "599dbc7fc2d581f34c4fe24a413e0e0770e27b66c5e1b39086128524c9498476"
+    },
+    {
+      "file": "docs/previews/r10-bastion-after.jpg",
+      "sha256": "0957c294ef275673aaf0b987108f1c8d992b7062a49ac7b5f2f130bebfecb2f2"
+    },
+    {
+      "file": "docs/previews/r10-dodge-after.jpg",
+      "sha256": "57f4b1bb9faefe66dda1e73bff029ff77fde22a3959c014caaff9d71f0f14b7b"
+    },
+    {
+      "file": "docs/previews/r10-shot-after.jpg",
+      "sha256": "cd4c6ca6f03585768c1b3bcd7111b77f6dccdf41771faca29f2714b520a3d3e4"
+    },
+    {
+      "file": "docs/previews/r10-combat-after.mp4",
+      "sha256": "3f22219b609292a73f22a0b25488e1f6d4840c8c16c7cc61c0e59b53e9fd2f4f",
+      "seconds": 4,
+      "playback_fps": 24,
+      "fixed_game_frame_ms": 41.666666666666664,
+      "audio": false
+    }
+  ]
+}

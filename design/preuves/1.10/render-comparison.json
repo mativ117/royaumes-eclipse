@@ -1,0 +1,41 @@
+{
+  "conditions": {
+    "seed": 1010,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    },
+    "device_scale_factor": 1,
+    "quality": "standard",
+    "hero": "rempart",
+    "sound": false,
+    "automatic_requestAnimationFrame": false,
+    "camera_only_settling_steps": 90,
+    "full_frame_warmups": 2,
+    "measured_full_frames": 18,
+    "frame_timestamp_delta_ms": 16.666666666666668,
+    "measurement": "renderer.info.autoReset=false; reset/read around each actual frame(last+1000/60), including reflection/shadows/presentation passes",
+    "isolated_scene_contexts": true
+  },
+  "results": [
+    {
+      "scene": "atrium_initial",
+      "calls_before": 660,
+      "calls_after": 444,
+      "calls_reduction_percent": 32.7,
+      "triangles_before": 422592,
+      "triangles_after": 315094.6666666667,
+      "triangles_reduction_percent": 25.4
+    },
+    {
+      "scene": "nef",
+      "calls_before": 211,
+      "calls_after": 171,
+      "calls_reduction_percent": 19.0,
+      "triangles_before": 298139,
+      "triangles_after": 212651,
+      "triangles_reduction_percent": 28.7
+    }
+  ],
+  "scope": "Software Chromium/SwiftShader rendered work; draw-call and triangle counts, not hardware GPU time, frame rate or real-device performance. Fixed timestamps are not measured FPS. Native RAF startup is validated separately."
+}

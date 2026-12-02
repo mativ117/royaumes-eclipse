@@ -10,6 +10,8 @@ La reprise courante 1.9 est détaillée dans `design/AUDIT-PRODUCTION-1.9.md`, `
 
 Le correctif courant `1.9.1-rc1` traite le démarrage sans campagne et impose le contrôle de la boucle native ; lire `design/VALIDATION-1.9.1.md` et `design/preuves/1.9.1/`. La 1.9 publiée est une archive gelée : ne pas la reconstruire ni l’écraser pour les correctifs suivants.
 
+La livraison courante `1.10-rc1` poursuit les esquives/pouvoirs des onze héros, trois familles ennemies, les effets, l’interface et le budget de rendu. Lire `design/VALIDATION-1.10.md`, `design/COUVERTURE-1.10.md` et `design/REPRISE-1.10.md`. Les 55 pistes additionnelles doivent conserver intégralement le cohort 1.9.1 ; vérifier avec `tests/motion_v110.py`. Le test historique `dodges_v19.py` décrit sa calibration 1.9. Garder les validations et ZIP précédents gelés.
+
 ## Reprise et continuité
 
 - Identifier la version dans `VERSION` et le périmètre dans `README.md`. Lire `design/SUIVI.md`, la matrice de prise en charge de la livraison courante et son relevé de validation pour distinguer implémentation, vérification et travail restant.

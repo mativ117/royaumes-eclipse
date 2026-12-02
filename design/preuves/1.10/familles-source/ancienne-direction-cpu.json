@@ -1,0 +1,75 @@
+{
+  "timing": [
+    {
+      "hz": 30,
+      "time": 1.2000000000000004,
+      "angle": 0
+    },
+    {
+      "hz": 60,
+      "time": 1.183333333333334,
+      "angle": 0
+    },
+    {
+      "hz": 120,
+      "time": 1.1749999999999983,
+      "angle": 0
+    }
+  ],
+  "charges": [
+    {
+      "hz": 30,
+      "distance": 4.400000000000001,
+      "hits": 1
+    },
+    {
+      "hz": 60,
+      "distance": 4.399999999999998,
+      "hits": 1
+    },
+    {
+      "hz": 120,
+      "distance": 4.399999999999998,
+      "hits": 1
+    }
+  ],
+  "footprint": {
+    "tailStoppedAt": 0.13333333333333333,
+    "maximumTurn": 0.7330382858376184
+  },
+  "models": [
+    {
+      "role": "archer",
+      "clips": [
+        "death",
+        "hit",
+        "idle",
+        "move",
+        "recover",
+        "release",
+        "windup"
+      ],
+      "skinnedMinimumY": -8.616649742378829e-05,
+      "stanceGroups": 5,
+      "maxStanceDrift": 3.7523336352458806e-08,
+      "isolatedBones": 23
+    },
+    {
+      "role": "shade",
+      "clips": [
+        "death",
+        "hit",
+        "idle",
+        "move",
+        "phase",
+        "recover",
+        "release",
+        "windup"
+      ],
+      "skinnedMinimumY": 0.5268870931992587,
+      "stanceGroups": 0,
+      "maxStanceDrift": null,
+      "isolatedBones": 18
+    }
+  ]
+}

@@ -32,3 +32,14 @@ Pour les captures à temps virtuel fixe : appeler `setRenderBudgetReviewV110(tru
 `python tests/render_budget_v110.py` contrôle les vrais calculs Three.js de frustum et la propriété des racines, avec un renderer CPU comptable : 120 frames produisent 46 rafraîchissements du miroir, 2 480 appels modélisés contre 3 960 sans programmation ; sur 20 frames lentes à pointeur grossier, 10 reflets. Cette réduction structurelle est une **simulation de comptage**, pas une mesure GPU, un FPS matériel ou une validation artistique. Les tests contrôlent aussi les coupes de caméra, redimensionnement, absence de mutation de gameplay, reprise de visibilité, décès/nettoyage, hystérésis DPR, exclusions et mode de revue.
 
 L’intégration dans le vrai moteur, les comptes de frame réels avant/après, la revue du reflet, la durée de session et les appareils physiques restent à vérifier par la clôture racine. Aucune parité AAA ni fluidité matérielle acquise n’est annoncée.
+
+## Mesure réelle du moteur — 2 décembre
+
+Dix-huit images complètes par scène, caméra préparée identiquement,960×540, DPR1, Standard, seed1010, horodatage1/60s contrôlé. Les compteurs incluent reflets, ombres et post-traitement. La version1.9.1 est comparée à la1.10 dans le même Chromium SwiftShader.
+
+| Scène | Appels moyens avant → après | Triangles moyens avant → après |
+|---|---:|---:|
+| Atrium |660 →444 (−32,7 %) |422592 →315095 (−25,4 %) |
+| Nef |211 →171 (−19,0 %) |298139 →212651 (−28,7 %) |
+
+Le reflet de l’Atrium reste dessiné périodiquement :341 à650 appels par image selon son rafraîchissement. Les nouveaux modèles peuvent coûter davantage par acteur proche ; la diminution totale vient de la cadence des reflets et du travail visuel évité hors champ. Les résultats restent propres aux scènes et réglages documentés. Aucune cadence matérielle n’en est déduite. Rapports : `RENDER-WORK-1.10-before.json`, `RENDER-WORK-1.10-after.json`, `preuves/1.10/render-comparison.json`.

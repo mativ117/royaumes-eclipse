@@ -1,0 +1,14 @@
+{
+  "scope": "Node-only equivalent of creature_reference.py mathematical/real-skin checks, only image references stripped; no GPU or browser launch",
+  "metrics": {
+    "finite": true,
+    "minY": 0.08499977874356507,
+    "maxY": 0.16998117655003434,
+    "stanceError": 1.1961698565264826e-7
+  },
+  "maxLungeY": 0.11974307078863242,
+  "minLungeY": -0.11,
+  "contacts": 2,
+  "geometryDisposed": 0,
+  "instancesDisposed": 2
+}

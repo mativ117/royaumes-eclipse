@@ -1,0 +1,12 @@
+{
+  "tested_version": "2.0-sequence-2",
+  "tested_source_commit": "cec37c9b53004d5c3b976432a13849729859c6af",
+  "audit_base_commit": "7e80719a28cc236e676e37ea1519155b671b0059",
+  "checked_at": "2026-12-02T23:20:35.155628+00:00",
+  "status": "UNCHANGED",
+  "manifest_sha256": "1495dbb6c777a0682eddd00d76aff39afd362721d0818cc642ef5cd17efcb214",
+  "all_manifest_files_identical": true,
+  "production_source_diff": false,
+  "agents_used": false,
+  "scope": "New diagnostics and reports only. No game build, gameplay edit, save migration or deployment."
+}

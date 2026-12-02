@@ -1,0 +1,100 @@
+{
+  "version": "2.0-sequence-2",
+  "scope": "Native CDP inputs on production UI with inert game callbacks, GPU disabled. Findings are not a human usability score.",
+  "cases": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "mobile": true,
+      "objective": {
+        "text": "Déliez le gardien de la passerelle. Sorel connaît ses faiblesses.",
+        "display": "block",
+        "width": 266,
+        "scrollWidth": 289,
+        "hidden": false
+      },
+      "two_thumb_drag_on_attack": {
+        "move": -0.6889400921658987,
+        "attack": true,
+        "look": 0
+      },
+      "third_finger_look": {
+        "move": -0.6889400921658987,
+        "attack": true,
+        "look": 24,
+        "mode": "playing"
+      },
+      "third_finger_target": "world",
+      "cancelled_attack_events": [
+        {
+          "type": "attack-start"
+        },
+        {
+          "type": "attack-release",
+          "heldSeconds": 0.015700000002980233
+        }
+      ]
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "mobile": true,
+      "objective": {
+        "text": "Déliez le gardien de la passerelle. Sorel connaît ses faiblesses.",
+        "display": "none",
+        "width": 0,
+        "scrollWidth": 0,
+        "hidden": false
+      },
+      "two_thumb_drag_on_attack": {
+        "move": -0.8032331212054714,
+        "attack": true,
+        "look": 0
+      },
+      "third_finger_look": {
+        "move": -0.8032331212054714,
+        "attack": true,
+        "look": 24,
+        "mode": "playing"
+      },
+      "third_finger_target": "world",
+      "cancelled_attack_events": [
+        {
+          "type": "attack-start"
+        },
+        {
+          "type": "attack-release",
+          "heldSeconds": 0.015700000002980233
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "mobile": false,
+      "objective": {
+        "text": "Déliez le gardien de la passerelle. Sorel connaît ses faiblesses.",
+        "display": "block",
+        "width": 274,
+        "scrollWidth": 289,
+        "hidden": false
+      },
+      "pointer_lock_after_canvas_click": false,
+      "accepted_dodge_binding": "KeyZ",
+      "remapped_Z": {
+        "move": -1,
+        "events": [
+          {
+            "type": "dodge"
+          }
+        ]
+      }
+    }
+  ]
+}

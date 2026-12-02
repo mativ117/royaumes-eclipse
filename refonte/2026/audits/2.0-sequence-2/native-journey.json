@@ -1,0 +1,785 @@
+{
+  "version": "2.0-sequence-2",
+  "url": "https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/?v=2.0-sequence-2",
+  "scope": "Native RAF, Light, 390x844/DPR2, software WebGL. Prescribed waypoints and normal native touchscreen controls only; no review hook, teleport, assigned HP, isolated enemies, human fun/duration or physical Safari claim.",
+  "observations": [
+    {
+      "test": "two-thumb-action-camera-and-cancel",
+      "input": {
+        "yaw": 0,
+        "moving": -0.6889400921658987,
+        "attack": true
+      },
+      "before_cancel": {
+        "clock": 1.9999999999999953,
+        "state": "playing",
+        "player": {
+          "id": "player",
+          "type": "lame",
+          "team": "player",
+          "position": {
+            "x": 1.3057518799541867e-06,
+            "y": 0.0019739627838135654,
+            "z": 12.682903289794922
+          },
+          "heading": 0,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 70,
+          "maxPosture": 70,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "charge",
+          "actionTime": 0.3999999999999986,
+          "actionDuration": 0.6,
+          "actionSerial": 1,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "guardian": {
+          "id": "guardian",
+          "type": "sentinel",
+          "team": "enemy",
+          "position": {
+            "x": 2.1571154320554342e-06,
+            "y": 3.0001001358032227,
+            "z": -29
+          },
+          "heading": 3.141592653589793,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 60,
+          "maxPosture": 60,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "idle",
+          "actionTime": 1.9999999999999953,
+          "actionDuration": 0,
+          "actionSerial": 0,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "stats": {
+          "contacts": 0,
+          "blocks": 0,
+          "parries": 0,
+          "misses": 0,
+          "deaths": 0
+        },
+        "camera": {
+          "yaw": 0,
+          "pitch": 0.25,
+          "position": [
+            1.373000209227947e-06,
+            4.528404607279175,
+            21.77995608092657
+          ]
+        },
+        "objective": "La porte a oublié Lise",
+        "detail": "Approchez Iria sous les voiles.",
+        "interaction": null
+      },
+      "after_cancel": {
+        "clock": 2.2999999999999945,
+        "state": "playing",
+        "player": {
+          "id": "player",
+          "type": "lame",
+          "team": "player",
+          "position": {
+            "x": 1.4167777635520906e-06,
+            "y": 0.002379512786865323,
+            "z": 12.318734169006348
+          },
+          "heading": 0,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 70,
+          "maxPosture": 70,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "attack3",
+          "actionTime": 0.36,
+          "actionDuration": 1.4,
+          "actionSerial": 2,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "guardian": {
+          "id": "guardian",
+          "type": "sentinel",
+          "team": "enemy",
+          "position": {
+            "x": 2.1571154320554342e-06,
+            "y": 3.0001001358032227,
+            "z": -29
+          },
+          "heading": 3.141592653589793,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 60,
+          "maxPosture": 60,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "idle",
+          "actionTime": 2.2999999999999945,
+          "actionDuration": 0,
+          "actionSerial": 0,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "stats": {
+          "contacts": 0,
+          "blocks": 0,
+          "parries": 0,
+          "misses": 0,
+          "deaths": 0
+        },
+        "camera": {
+          "yaw": 0,
+          "pitch": 0.25,
+          "position": [
+            1.39897365074751e-06,
+            4.528911346275266,
+            21.409860040289985
+          ]
+        },
+        "objective": "La porte a oublié Lise",
+        "detail": "Approchez Iria sous les voiles.",
+        "interaction": null
+      }
+    },
+    {
+      "test": "walk-to-Iria",
+      "prescribed_target": [
+        -3.2,
+        5.2
+      ],
+      "reason": "arrived",
+      "start": {
+        "clock": 3.6999999999999895,
+        "state": "playing",
+        "player": {
+          "id": "player",
+          "type": "lame",
+          "team": "player",
+          "position": {
+            "x": 1.4375807495525805e-06,
+            "y": 0.0032914638519287998,
+            "z": 11.737337112426758
+          },
+          "heading": 0,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 70,
+          "maxPosture": 70,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "idle",
+          "actionTime": 0.3583333333333336,
+          "actionDuration": 0,
+          "actionSerial": 3,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "weapon-sweep",
+          "telegraph": null
+        },
+        "guardian": {
+          "id": "guardian",
+          "type": "sentinel",
+          "team": "enemy",
+          "position": {
+            "x": 2.1571154320554342e-06,
+            "y": 3.0001001358032227,
+            "z": -29
+          },
+          "heading": 3.141592653589793,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 60,
+          "maxPosture": 60,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "idle",
+          "actionTime": 3.6999999999999895,
+          "actionDuration": 0,
+          "actionSerial": 0,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "stats": {
+          "contacts": 0,
+          "blocks": 0,
+          "parries": 0,
+          "misses": 1,
+          "deaths": 0
+        },
+        "camera": {
+          "yaw": 0,
+          "pitch": 0.25,
+          "position": [
+            1.4375806136482365e-06,
+            4.52992708868097,
+            20.73734037492289
+          ]
+        },
+        "objective": "La porte a oublié Lise",
+        "detail": "Approchez Iria sous les voiles.",
+        "interaction": null
+      },
+      "end": {
+        "clock": 7.400000000000158,
+        "state": "playing",
+        "player": {
+          "id": "player",
+          "type": "lame",
+          "team": "player",
+          "position": {
+            "x": -2.8586742877960205,
+            "y": 0.007888770103454679,
+            "z": 5.9369025230407715
+          },
+          "heading": 0.4552094219627346,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 70,
+          "maxPosture": 70,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "idle",
+          "actionTime": 4.058333333333325,
+          "actionDuration": 0,
+          "actionSerial": 3,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "weapon-sweep",
+          "telegraph": null
+        },
+        "guardian": {
+          "id": "guardian",
+          "type": "sentinel",
+          "team": "enemy",
+          "position": {
+            "x": 2.1571154320554342e-06,
+            "y": 3.0001001358032227,
+            "z": -29
+          },
+          "heading": 3.141592653589793,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 60,
+          "maxPosture": 60,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "idle",
+          "actionTime": 7.400000000000158,
+          "actionDuration": 0,
+          "actionSerial": 0,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "stats": {
+          "contacts": 0,
+          "blocks": 0,
+          "parries": 0,
+          "misses": 1,
+          "deaths": 0
+        },
+        "camera": {
+          "yaw": 0,
+          "pitch": 0.25,
+          "position": [
+            -2.858661693690412,
+            4.53452381781437,
+            14.936899779761351
+          ]
+        },
+        "objective": "La porte a oublié Lise",
+        "detail": "Approchez Iria sous les voiles.",
+        "interaction": "Écouter Iria"
+      }
+    },
+    {
+      "test": "talk-to-Iria",
+      "observed": {
+        "clock": 8.900000000000135,
+        "state": "playing",
+        "player": {
+          "id": "player",
+          "type": "lame",
+          "team": "player",
+          "position": {
+            "x": -2.8586742877960205,
+            "y": 0.007888770103454679,
+            "z": 5.9369025230407715
+          },
+          "heading": 0.4552094219627346,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 70,
+          "maxPosture": 70,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "idle",
+          "actionTime": 5.558333333333399,
+          "actionDuration": 0,
+          "actionSerial": 3,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "weapon-sweep",
+          "telegraph": null
+        },
+        "guardian": {
+          "id": "guardian",
+          "type": "sentinel",
+          "team": "enemy",
+          "position": {
+            "x": 2.1571154320554342e-06,
+            "y": 3.0001001358032227,
+            "z": -29
+          },
+          "heading": 3.141592653589793,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 60,
+          "maxPosture": 60,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "idle",
+          "actionTime": 8.900000000000135,
+          "actionDuration": 0,
+          "actionSerial": 0,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "stats": {
+          "contacts": 0,
+          "blocks": 0,
+          "parries": 0,
+          "misses": 1,
+          "deaths": 0
+        },
+        "camera": {
+          "yaw": 0,
+          "pitch": 0.25,
+          "position": [
+            -2.858674287792168,
+            4.5345244033939816,
+            14.936902523039933
+          ]
+        },
+        "objective": "Le nom retenu",
+        "detail": "Déliez le gardien de la passerelle. Sorel connaît ses faiblesses.",
+        "interaction": null
+      }
+    },
+    {
+      "test": "walk-up-the-ramp",
+      "prescribed_target": [
+        0,
+        -24.5
+      ],
+      "reason": "arrived",
+      "start": {
+        "clock": 9.900000000000079,
+        "state": "playing",
+        "player": {
+          "id": "player",
+          "type": "lame",
+          "team": "player",
+          "position": {
+            "x": -2.8586742877960205,
+            "y": 0.007888770103454679,
+            "z": 5.9369025230407715
+          },
+          "heading": 0.4552094219627346,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 70,
+          "maxPosture": 70,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "idle",
+          "actionTime": 6.558333333333449,
+          "actionDuration": 0,
+          "actionSerial": 3,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "weapon-sweep",
+          "telegraph": null
+        },
+        "guardian": {
+          "id": "guardian",
+          "type": "sentinel",
+          "team": "enemy",
+          "position": {
+            "x": 2.1571154320554342e-06,
+            "y": 3.0001001358032227,
+            "z": -29
+          },
+          "heading": 3.141592653589793,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 60,
+          "maxPosture": 60,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "idle",
+          "actionTime": 9.900000000000079,
+          "actionDuration": 0,
+          "actionSerial": 0,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "stats": {
+          "contacts": 0,
+          "blocks": 0,
+          "parries": 0,
+          "misses": 1,
+          "deaths": 0
+        },
+        "camera": {
+          "yaw": 0,
+          "pitch": 0.25,
+          "position": [
+            -2.8586742877960205,
+            4.534524403394161,
+            14.936902523040771
+          ]
+        },
+        "objective": "Le nom retenu",
+        "detail": "Déliez le gardien de la passerelle. Sorel connaît ses faiblesses.",
+        "interaction": null
+      },
+      "end": {
+        "clock": 20.199999999999495,
+        "state": "playing",
+        "player": {
+          "id": "player",
+          "type": "lame",
+          "team": "player",
+          "position": {
+            "x": 0.7901433110237122,
+            "y": 3.0113163948059083,
+            "z": -27.008180618286133
+          },
+          "heading": -0.020467263910793825,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 70,
+          "maxPosture": 70,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "idle",
+          "actionTime": 16.858333333333018,
+          "actionDuration": 0,
+          "actionSerial": 3,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "weapon-sweep",
+          "telegraph": null
+        },
+        "guardian": {
+          "id": "guardian",
+          "type": "sentinel",
+          "team": "enemy",
+          "position": {
+            "x": -0.6736176013946533,
+            "y": 3.011359691619873,
+            "z": -21.806781768798828
+          },
+          "heading": -3.102925998400276,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 60,
+          "maxPosture": 60,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "recover",
+          "actionTime": 0.40833333333333377,
+          "actionDuration": 1.65,
+          "actionSerial": 4,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "stats": {
+          "contacts": 0,
+          "blocks": 0,
+          "parries": 0,
+          "misses": 1,
+          "deaths": 0
+        },
+        "camera": {
+          "yaw": 0,
+          "pitch": 0.25,
+          "position": [
+            0.7901165021441943,
+            7.5379524983562485,
+            -18.006898339149814
+          ]
+        },
+        "objective": "Le nom retenu",
+        "detail": "Déliez le gardien de la passerelle. Sorel connaît ses faiblesses.",
+        "interaction": null
+      }
+    },
+    {
+      "test": "touch-attacks-after-guided-approach",
+      "before": {
+        "clock": 21.199999999999438,
+        "state": "playing",
+        "player": {
+          "id": "player",
+          "type": "lame",
+          "team": "player",
+          "position": {
+            "x": 0.7901433110237122,
+            "y": 3.0113163948059083,
+            "z": -27.008180618286133
+          },
+          "heading": -0.020467263910793825,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 70,
+          "maxPosture": 70,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "idle",
+          "actionTime": 17.85833333333296,
+          "actionDuration": 0,
+          "actionSerial": 3,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "weapon-sweep",
+          "telegraph": null
+        },
+        "guardian": {
+          "id": "guardian",
+          "type": "sentinel",
+          "team": "enemy",
+          "position": {
+            "x": -0.6736176013946533,
+            "y": 3.011359691619873,
+            "z": -21.806781768798828
+          },
+          "heading": -3.102925998400276,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 60,
+          "maxPosture": 60,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "recover",
+          "actionTime": 1.4083333333333308,
+          "actionDuration": 1.65,
+          "actionSerial": 4,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "stats": {
+          "contacts": 0,
+          "blocks": 0,
+          "parries": 0,
+          "misses": 1,
+          "deaths": 0
+        },
+        "camera": {
+          "yaw": 0,
+          "pitch": 0.25,
+          "position": [
+            0.790143309806591,
+            7.5379520281179655,
+            -18.00818056007075
+          ]
+        },
+        "objective": "Le nom retenu",
+        "detail": "Déliez le gardien de la passerelle. Sorel connaît ses faiblesses.",
+        "interaction": null
+      },
+      "after": {
+        "clock": 36.29999999999858,
+        "state": "playing",
+        "player": {
+          "id": "player",
+          "type": "lame",
+          "team": "player",
+          "position": {
+            "x": 0.8702282309532166,
+            "y": 3.011111831665039,
+            "z": -30.920339584350586
+          },
+          "heading": -0.020467263910793825,
+          "grounded": true,
+          "hp": 50,
+          "maxHp": 150,
+          "posture": 70,
+          "maxPosture": 70,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "attack1",
+          "actionTime": 0.7999999999999996,
+          "actionDuration": 0.933333,
+          "actionSerial": 30,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "weapon-sweep",
+          "telegraph": null
+        },
+        "guardian": {
+          "id": "guardian",
+          "type": "sentinel",
+          "team": "enemy",
+          "position": {
+            "x": 1.682395339012146,
+            "y": 3.011976718902588,
+            "z": -30.312715530395508
+          },
+          "heading": -0.1076980212159017,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 60,
+          "maxPosture": 60,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "recover",
+          "actionTime": 0.8583333333333327,
+          "actionDuration": 1.65,
+          "actionSerial": 23,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "stats": {
+          "contacts": 4,
+          "blocks": 0,
+          "parries": 0,
+          "misses": 7,
+          "deaths": 0
+        },
+        "camera": {
+          "yaw": 0,
+          "pitch": 0.25,
+          "position": [
+            0.8701802392233706,
+            7.537735617192725,
+            -21.91799518406005
+          ]
+        },
+        "objective": "Le nom retenu",
+        "detail": "Déliez le gardien de la passerelle. Sorel connaît ses faiblesses.",
+        "interaction": null
+      }
+    }
+  ],
+  "errors": []
+}

@@ -2,6 +2,9 @@
 
 **2.0-sequence-2 — séquence jouable de référence pour la refonte.**
 
+**Audit de prise en main après livraison :** [cas reproduits, limites et ordre de correction](audits/2.0-sequence-2/AUDIT.md). Les essais à deux pouces montrent des défauts qui ne sont pas couverts par la réussite technique à trois doigts. L’audit n’a modifié ni le jeu publié ni les sauvegardes ; les travaux suivants attendent le retour de l’utilisateur.
+
+
 Cette passe corrige la pause déclenchée par le joystick sur une perte de focus visible. Elle ajoute une zone neutre précise, les gestes simultanés vérifiés, des transitions de jambes stables, des enchaînements moins tardifs, des avertissements cohérents avec les attaques et des sons d’impact différenciés. La résolution s’ajuste progressivement en cas de rendu durablement lent ; aucune cadence sur matériel physique n’est encore revendiquée.
 
 

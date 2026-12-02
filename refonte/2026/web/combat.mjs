@@ -109,10 +109,10 @@ export function createCombat({isClear=()=>true,onEvent=()=>{},getWeaponPoints=nu
   const spec={...COMBAT_SPECS.attacks[combo]};if(heavy){spec.damage*=1.22;spec.posture*=1.18;}
   const action={id:++attackSerial,spec,heavy,hits:new Set(),heading:a.heading,missSent:false};setState(a,spec.clip,spec.duration,action);emit('attack-start',a,null,{kind:heavy?'heavy':'melee',clip:spec.clip,duration:spec.duration,hitAt:spec.hitAt,activeEnd:spec.activeEnd});return true;
  }
- function setGuard(active){
+ function setGuard(active,deliberate=true){
   if(!player)return false;const a=player;if(!active){a.guardHeld=false;if(a.state==='guard')idle(a);return true;}
   if(!canAct(a)||!canCancel(a))return false;
-  if(!a.guardHeld){a.guardStarted=time-a.lastParryAttempt>=.28?time:-Infinity;a.lastParryAttempt=time;}
+  if(!a.guardHeld){a.guardStarted=deliberate&&time-a.lastParryAttempt>=.28?time:-Infinity;if(deliberate)a.lastParryAttempt=time;}
   a.guardHeld=true;a.chargeStarted=null;if(a.state!=='guard')setState(a,'guard');return true;
  }
  function dodge(data={}){
@@ -152,9 +152,11 @@ export function createCombat({isClear=()=>true,onEvent=()=>{},getWeaponPoints=nu
    if(a.state==='attack'&&a.stateTime+1e-8>=spec.attack){setState(a,'recover',spec.recover);emit('recover',a,null,{duration:spec.recover});}return;
   }
   if(a.state==='recover'||a.state==='hit'){if(a.stateTime+1e-8>=a.stateDuration){idle(a);a.aiCooldown=.3;}return;}
-  const d=flatDistance(a.position,player.position),height=Math.abs(a.position.y-player.position.y),sees=d<spec.notice&&height<3.6&&clearLine(chest(a),chest(player),.18);
-  if(sees){a.seenAt=time;a.awareUntil=time+2.4;}if(time>a.awareUntil){if(a.state!=='idle')idle(a);return;}
-  const desired=facing(a,player),turn=wrap(desired-a.heading);a.heading+=clamp(turn,-dt*(a.type==='porter'?1.5:2.8),dt*(a.type==='porter'?1.5:2.8));
+  const liveDistance=flatDistance(a.position,player.position),height=Math.abs(a.position.y-player.position.y),sees=liveDistance<spec.notice&&height<3.6&&clearLine(chest(a),chest(player),.18);
+  if(sees){a.seenAt=time;a.awareUntil=time+2.4;a.lastSeenPosition={...player.position};}if(time>a.awareUntil||!a.lastSeenPosition){if(a.state!=='idle')idle(a);return;}
+  // Search toward the last observable location. Cover never reveals live motion.
+  const knownPosition=sees?player.position:a.lastSeenPosition,d=flatDistance(a.position,knownPosition);
+  const desired=Math.atan2(a.position.x-knownPosition.x,a.position.z-knownPosition.z),turn=wrap(desired-a.heading);a.heading+=clamp(turn,-dt*(a.type==='porter'?1.5:2.8),dt*(a.type==='porter'?1.5:2.8));
   if(sees&&d<spec.reach&&height<1.6&&a.aiCooldown<=0){beginEnemyAttack(a);return;}
   const stop=a.type==='oracle'?spec.reach*.68:spec.reach*.75;
   if(d>stop){const f=forward(desired),side=a.type==='sentinel'&&d<4?Math.sin(time*.6+a.id.length)*.18:0;moveIntent(a,V((f.x+Math.cos(desired)*side)*spec.speed,0,(f.z-Math.sin(desired)*side)*spec.speed),dt);if(a.state!=='move')setState(a,'move');}
@@ -185,7 +187,7 @@ export function createCombat({isClear=()=>true,onEvent=()=>{},getWeaponPoints=nu
  function step(dt,input={}){
   if(disposed||!Number.isFinite(dt)||dt<=0||dt>.25)return false;
   for(const a of actors.values()){a.desiredDelta=V();a.stepDuration=dt;a.overrideMovement=false;}
-  if(typeof input.guardHeld==='boolean'){if(input.guardHeld!==lastInputGuard||player?.guardHeld!==input.guardHeld)setGuard(input.guardHeld);lastInputGuard=input.guardHeld;}
+  if(typeof input.guardHeld==='boolean'){if(input.guardHeld!==lastInputGuard||player?.guardHeld!==input.guardHeld)setGuard(input.guardHeld,input.guardHeld&&!lastInputGuard);lastInputGuard=input.guardHeld;}
   let left=dt;while(left>1e-10){const slice=Math.min(left,1/120);time+=slice;playerStep(slice,input);for(const a of actors.values())if(a!==player){if(!a.alive||a.pacified)a.stateTime+=slice;else enemyStep(a,slice);}left-=slice;}
   return true;
  }

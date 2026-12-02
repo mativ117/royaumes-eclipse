@@ -1,0 +1,1 @@
+PASS audio CPU: gesture-gated context, local manifest/buffers, three synchronized loops, sixteen-voice cap, priority/ducking, resolution once, 3D listener, pause/mute/resume and complete idempotent disposal. No audio-device/listening/GPU claim.

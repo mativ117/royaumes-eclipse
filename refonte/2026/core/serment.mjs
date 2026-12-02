@@ -123,6 +123,12 @@ export function applySerment(state, command) {
       }
       return result(next);
     }
+    if (type === 'guardian-pose') {
+      record(command, ['type', 'position', 'at']); point(command.position); number(command.at, 0, MAX_TIME);
+      if (command.at !== state.time) return failure(state, 'contact-time-mismatch');
+      if (state.resolution !== null) return failure(state, 'already-resolved');
+      const next = copy(state); next.guardian.position = { ...command.position }; return result(next);
+    }
     if (!['posture-hit', 'damage', 'release'].includes(type)) reject('command-type');
     if (state.resolution !== null) return failure(state, 'already-resolved');
     if (type === 'release') {

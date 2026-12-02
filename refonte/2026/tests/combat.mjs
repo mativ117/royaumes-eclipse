@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createCombat, COMBAT_SPECS } from '../web/combat.mjs';
+import { createPhysics } from '../web/physics.mjs';
 
 const player={id:'player',position:{x:0,y:0,z:0},heading:0,health:120};
 function fixture(enemy={id:'oracle',type:'oracle',position:{x:0,y:0,z:-2}},options={}){
@@ -39,12 +40,20 @@ test('Dodge invulnerability is an explicit sub-window, not the entire animation'
  const late=oracleDodge(.12);assert(late.combat.getActor('player').hp<120);const contact=late.events.find(e=>e.type==='contact'&&e.target==='player');const dodge=late.events.find(e=>e.type==='dodge');assert(contact.time>dodge.invulnerableUntil);assert(contact.time<dodge.time+dodge.duration);
 });
 
-test('A held guard blocks, while a recent deliberate guard parries and opens posture',()=>{
- const sentinel={id:'guardian',type:'sentinel',position:{x:0,y:0,z:-2.6},heading:Math.PI};
- const held=fixture(sentinel);held.combat.command('guard',{active:true});until(held.combat,s=>s.stats.blocks>0);assert.equal(held.combat.getActor('player').hp,120);assert.equal(held.combat.snapshot().stats.parries,0);
- const timed=fixture(sentinel);for(let n=0;n<2;n++){timed.combat.command('guard',{active:false});until(timed.combat,s=>{const a=s.actors.find(a=>a.id==='guardian');return a.state==='attack'&&a.actionTime>=.12;});timed.combat.command('guard',{active:true});until(timed.combat,s=>s.stats.parries>n);}
- assert.equal(timed.combat.snapshot().stats.parries,2);assert.equal(timed.combat.getActor('guardian').state,'exposed');assert.equal(timed.combat.getActor('guardian').posture,0);assert.equal(timed.combat.getActor('player').hp,120);assert.equal(timed.events.filter(e=>e.type==='exposed').length,1);
- timed.combat.pacify('guardian');advance(timed.combat,5);assert.equal(timed.combat.getActor('guardian').state,'released');assert.equal(timed.combat.getActor('guardian').pacified,true);
+test('Real Rapier actor contact stops a charge: held guard blocks, timed guard parries',async()=>{
+ async function scenario(timed){
+  const physics=await createPhysics({colliders:[{id:'floor',position:[0,-.25,0],halfExtents:[15,.25,15]}]});
+  const sentinel={id:'guardian',type:'sentinel',position:{x:0,y:0,z:-2.6},heading:Math.PI};
+  const f=fixture(sentinel);for(const a of f.combat.snapshot().actors)physics.addActor({id:a.id,position:a.position,radius:a.id==='player'?.34:.46,height:1.9});
+  const tick=()=>{const dt=1/120;f.combat.step(dt);for(const a of f.combat.snapshot().actors){const m=f.combat.movement(a.id);physics.moveActor(a.id,m.velocity,dt);}physics.step(dt);for(const a of f.combat.snapshot().actors)f.combat.setActorPose(a.id,physics.getActor(a.id));};
+  const wait=predicate=>{for(let i=0;i<2400;i++){if(predicate(f.combat.snapshot()))return;tick();}assert.fail('Expected real-physics combat state not reached');};
+  try{
+   if(!timed){f.combat.command('guard',{active:true});wait(s=>s.stats.blocks>0);assert.equal(f.combat.getActor('player').hp,120);assert.equal(f.combat.snapshot().stats.parries,0);}
+   else{for(let n=0;n<2;n++){f.combat.command('guard',{active:false});wait(s=>{const a=s.actors.find(a=>a.id==='guardian');return a.state==='attack'&&a.actionTime>=.12;});f.combat.command('guard',{active:true});wait(s=>s.stats.parries>n);}assert.equal(f.combat.snapshot().stats.parries,2);assert.equal(f.combat.getActor('guardian').state,'exposed');assert.equal(f.combat.getActor('guardian').posture,0);assert.equal(f.combat.getActor('player').hp,120);assert.equal(f.events.filter(e=>e.type==='exposed').length,1);f.combat.pacify('guardian');for(let i=0;i<120;i++)tick();assert.equal(f.combat.getActor('guardian').state,'released');}
+   const a=f.combat.getActor('guardian'),b=f.combat.getActor('player');assert(Math.hypot(a.position.x-b.position.x,a.position.z-b.position.z)>=.79,'Capsules remain outside one another after impact');
+  }finally{physics.dispose();f.combat.dispose();}
+ }
+ await scenario(false);await scenario(true);
 });
 
 test('Sentinel frontal shield protects health and flanking rewards real placement',()=>{
@@ -57,7 +66,8 @@ test('Dead and pacified actors never attack; death time still advances for prese
 });
 
 test('Oracle and Porter have distinct tells, hazards and spatial reach; walls stop their damage',()=>{
- for(const type of['oracle','porter']){const{combat,events}=fixture({id:type,type,position:{x:0,y:0,z:type==='oracle'?-4:-3.5}});advance(combat,7,120,{move:false});const tell=events.find(e=>e.type==='windup');assert(tell);assert.equal(tell.kind,type);assert.equal(tell.radius,COMBAT_SPECS[type].hazardRadius);assert(events.some(e=>e.type==='hazard-impact'));assert(events.some(e=>e.type==='contact'&&e.target==='player'));}
+ for(const type of['oracle','porter']){const{combat,events}=fixture({id:type,type,position:{x:0,y:0,z:type==='oracle'?-4:-3.2}});advance(combat,7,120,{move:false});const tell=events.find(e=>e.type==='windup');assert(tell);assert.equal(tell.kind,type);assert.equal(tell.radius,COMBAT_SPECS[type].hazardRadius);assert(events.some(e=>e.type==='hazard-impact'));assert(events.some(e=>e.type==='contact'&&e.target==='player'));}
+ const beyond=fixture({id:'porter',type:'porter',position:{x:0,y:0,z:-3.5}});advance(beyond.combat,7,120,{move:false});assert.equal(beyond.combat.getActor('player').hp,120,'A visible preparation is not damage outside the actual radius');
  const{combat,events}=fixture({id:'oracle',type:'oracle',position:{x:0,y:0,z:-4}},{isClear:()=>false});advance(combat,8,120,{move:false});assert.equal(combat.getActor('player').hp,120);assert(!events.some(e=>e.type==='windup'));
 });
 
@@ -67,4 +77,17 @@ test('Boss enters a genuine second phase with two attack intents and delayed ech
 
 test('A power has a separate travel/impact path; public snapshots do not mutate rules',()=>{
  const{combat}=fixture(null);combat.command('power');advance(combat,.8);assert(Math.abs(combat.getActor('player').position.z+3.4)<1e-7);const copy=combat.snapshot();copy.player.hp=0;copy.actors[0].position.x=999;assert.equal(combat.getActor('player').hp,120);assert.equal(combat.getActor('player').position.x,0);assert.equal(combat.command('power'),false);assert.equal(combat.step(NaN),false);assert.equal(combat.step(1),false);combat.dispose();assert.equal(combat.command('attack'),false);
+});
+
+
+test('Occlusion freezes the remembered target position instead of tracking hidden movement',()=>{
+ function rememberedVelocity(hiddenX){let visible=true;const f=fixture({id:'guard',type:'sentinel',position:{x:0,y:0,z:-6}},{isClear:()=>visible});advance(f.combat,1/60,120,{move:false});visible=false;f.combat.setActorPose('player',{position:{x:hiddenX,y:0,z:0},heading:0});advance(f.combat,.3,120,{move:false});const velocity=f.combat.movement('guard').velocity;assert(!f.events.some(e=>e.type==='windup'));advance(f.combat,2.5,120,{move:false});assert.equal(f.combat.getActor('guard').state,'idle');return velocity;}
+ const left=rememberedVelocity(-10),right=rememberedVelocity(10);assert(Math.abs(left.x-right.x)<1e-8);assert(Math.abs(left.z-right.z)<1e-8);assert(Math.abs(left.x)<1e-8);assert(left.z>0);
+});
+
+test('Recovering a continuously held guard after dodge does not manufacture a parry press',()=>{
+ const{combat}=fixture({id:'oracle',type:'oracle',position:{x:0,y:0,z:-4}});combat.command('guard',{active:true});
+ for(let i=0;i<1200;i++){const a=combat.getActor('oracle');if(a.state==='windup'&&a.actionTime>=.95)break;advance(combat,1/120,120,{move:false,input:{guardHeld:true}});}
+ assert.equal(combat.getActor('oracle').state,'windup');assert.equal(combat.command('dodge',{x:1,z:0}),true);
+ advance(combat,.65,120,{move:false,input:{guardHeld:true}});assert.equal(combat.snapshot().stats.parries,0);assert(combat.snapshot().stats.blocks>=1);assert.equal(combat.getActor('player').hp,120);
 });

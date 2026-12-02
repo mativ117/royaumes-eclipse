@@ -10,7 +10,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from materialize_assets import materialize_assets, deduplicated_model_copies
-from package_release import project_files, write
+from package_release import project_files, write, legacy_proof_omissions
 
 
 def put(root, name, data):
@@ -42,6 +42,12 @@ with tempfile.TemporaryDirectory() as temp:
                  '.github/workflows/pages.yml', 'VERSION']:
         put(root, name, ('editable-source:' + name).encode())
     put(root, 'assets/source/ignored.blend1', b'backup')
+    legacy = ['docs/previews/r191-phone-after.png', 'design/preuves/1.9.1/public/startup.png']
+    retained = ['docs/previews/r110-phone-after.png', 'docs/previews/r10-hud-before.jpg',
+                'docs/previews/r191-archive.jpg', 'design/preuves/1.9.1/startup.json',
+                'design/preuves/1.10/startup.png', 'design/preuves/1.9/startup.png']
+    for name in legacy + retained:
+        put(root, name, ('proof:' + name).encode())
     put(root, 'historique/old.zip', b'archive preserved outside current ZIP')
     before = (root / 'historique/old.zip').read_bytes()
     assert materialize_assets(root) == [], 'Never rewrite existing exports'
@@ -56,6 +62,15 @@ with tempfile.TemporaryDirectory() as temp:
     assert 'assets/characters/lame-PROVENANCE.json' in names and 'assets/LICENSE.md' in names
     assert '.github/workflows/pages.yml' in names and 'scripts/materialize_assets.py' in names
     assert not any(name.startswith('historique/') or name.endswith('.blend1') for name in names)
+    assert all(name not in names and (root / name).is_file() for name in legacy)
+    assert all(name in names for name in retained), 'No other proof, current media or source can be externalized'
+    omissions = legacy_proof_omissions(root)
+    assert {row['file'] for row in omissions} == set(legacy)
+    for row in omissions:
+        original_proof = (root / row['file']).read_bytes()
+        assert row['bytes'] == len(original_proof) and row['sha256'] == sha(original_proof)
+        assert row['source_url'].endswith('/main/' + row['file'])
+        assert row['pages_url'] == 'https://mativ117.github.io/royaumes-eclipse/' + row['file']
     data = io.BytesIO()
     with zipfile.ZipFile(data, 'w') as archive:
         for path in files:

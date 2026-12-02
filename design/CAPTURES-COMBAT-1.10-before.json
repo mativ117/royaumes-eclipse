@@ -1,7 +1,8 @@
 {
   "version": "1.9.1-rc1",
-  "captured_at_utc": "2026-12-01T18:06:29Z",
+  "captured_at_utc": "2026-12-02T04:01:40Z",
   "html_sha256": "5f045046891714c03b7e3b3474e2f335aee976269ba2d5ceca0774b6f58a6539",
+  "reference_archive": "historique/livraisons-zip/royaumes-eclipse-1.9.1-rc1-projet.zip",
   "scope": "Actual engine; fixed24Hz game-frame timestamps, normal-speed4s playback. Controlled HP400/player and500/enemies, not human balance/device FPS/listening proof.",
   "viewport_combat": [
     960,
@@ -11,6 +12,9 @@
     390,
     844
   ],
+  "UI_touch_context": true,
+  "UI_camera_settle_steps": 90,
+  "UI_warmup_frames": 2,
   "full_frame_render_work": {
     "calls": 212,
     "triangles": 193047,
@@ -28,7 +32,7 @@
   },
   "outcome": {
     "state": "playing",
-    "t": 4.033333333333324,
+    "t": 3.9999999999999907,
     "hp": 400,
     "enemies": [
       {
@@ -50,31 +54,31 @@
   "outputs": [
     {
       "file": "docs/previews/r10-hud-before.jpg",
-      "sha256": "b68a09f31011e7b596d7dcecfd3a67e6dc3e339fa4610b096b62601d50f4a838"
+      "sha256": "7a9fe400002ede0a2e2574de7ce8f333cfbbea71ef4ccd95ba1b9cb8f1df7188"
     },
     {
       "file": "docs/previews/r10-story-before.jpg",
-      "sha256": "0facd0eb118ca7f8c3fa3fb3308ef455cd46604d768d36ca6355b8c6453bb32c"
+      "sha256": "937a21c834247274195ed85ca061849a574fedfc2d6951b29c13c3195a367ea4"
     },
     {
       "file": "docs/previews/r10-families-before.jpg",
-      "sha256": "7c221c2007f6b81f1dfb14b0cc7090ec9bc516b74c2aeec3aa94d4956f8d61ec"
+      "sha256": "08d006aeb67d45c8c19d41e7fc239614fafcbf37df4ac24b605f67139c0ec4eb"
     },
     {
       "file": "docs/previews/r10-bastion-before.jpg",
-      "sha256": "63996f55d3d90366351470bcf9d1e25ce55bb2580aaf68b0cfb8555f308daf56"
+      "sha256": "54e8acd0df620584a5f7fa29058c2d86a91ffc4a8273aabe917488050dc3a26f"
     },
     {
       "file": "docs/previews/r10-dodge-before.jpg",
-      "sha256": "7418b60f4a1a85b07abb10964c7fd139b834f49b8c165d183d1e960758572707"
+      "sha256": "b340ffb74f7bbadd0db40fba45eda3e4db6deddaa41f78c8275b693ed10c036f"
     },
     {
       "file": "docs/previews/r10-shot-before.jpg",
-      "sha256": "7f05f61757b6c1387a2b294ed3426150e907d2b1f8722336c38cf58ee636396d"
+      "sha256": "5f9f7007151eba4812254f8ae9b7ed0e684aeb502b3aa60a6d65a25b945ba83d"
     },
     {
       "file": "docs/previews/r10-combat-before.mp4",
-      "sha256": "8c34ad75bdc857ab3c51caff5c6efd5f857c59851e504f5987c455b5544c2387",
+      "sha256": "02fe9c1d85081540233cfac0a6dc92307d3cb329b12d4b636a1afaf873ec392d",
       "seconds": 4,
       "playback_fps": 24,
       "fixed_game_frame_ms": 41.666666666666664,

@@ -15,12 +15,35 @@ from html_security import secure_html
 from materialize_assets import materialize_assets, deduplicated_model_copies
 
 ROOT = Path(__file__).resolve().parents[1]
-MAX_PACKAGE_BYTES = 101_000_000  # Leave headroom below GitHub's hard 100 MiB limit.
+MAX_PACKAGE_BYTES = 104_000_000  # Below GitHub's hard 100 MiB / 104,857,600-byte limit.
 SOURCE_ARCHIVE = 'https://github.com/mativ117/royaumes-eclipse/archive/refs/heads/main.zip'
+RAW_SOURCE_BASE = 'https://raw.githubusercontent.com/mativ117/royaumes-eclipse/main/'
+PAGES_BASE = 'https://mativ117.github.io/royaumes-eclipse/'
 
 
 def release_path(version):
     return ROOT / 'historique/livraisons-zip' / f'royaumes-eclipse-{version}-projet.zip'
+
+
+def legacy_startup_proofs(root=None):
+    """Only redundant 1.9.1 startup PNGs; retain every repository file."""
+    root = ROOT if root is None else Path(root).resolve()
+    return sorted({f for f in (root / 'docs/previews').glob('r191-*.png') if f.is_file()}
+                  | {f for f in (root / 'design/preuves/1.9.1').rglob('*.png') if f.is_file()})
+
+
+def legacy_proof_omissions(root=None):
+    root = ROOT if root is None else Path(root).resolve()
+    rows = []
+    for path in legacy_startup_proofs(root):
+        relative = path.relative_to(root).as_posix()
+        data = path.read_bytes()
+        rows.append({'file': relative, 'bytes': len(data),
+                     'sha256': hashlib.sha256(data).hexdigest(),
+                     'reason': 'Historical 1.9.1 startup PNG retained in repository and Pages',
+                     'source_url': RAW_SOURCE_BASE + relative,
+                     'pages_url': PAGES_BASE + relative})
+    return rows
 
 
 def project_files(root=None):
@@ -36,6 +59,7 @@ def project_files(root=None):
             files.append(root / name)
     unique = sorted(set(files))
     omitted = {root / row['file'] for row in deduplicated_model_copies(root, unique)}
+    omitted.update(legacy_startup_proofs(root))
     return [f for f in unique if f not in omitted]
 
 
@@ -90,8 +114,9 @@ def package_release():
     files = project_files()
     manifest = {
         'version': version,
-        'scope': 'Current playable and editable project; historical snapshots and ZIPs excluded',
+        'scope': 'Current playable and editable project; historical snapshots, ZIPs and listed 1.9.1 startup PNGs stay in repository',
         'history': SOURCE_ARCHIVE,
+        'omissions': legacy_proof_omissions(ROOT),
         'launch': 'python -m http.server 8000 --directory docs',
         'asset_storage': {
             'layout': 'One identical GLB export under docs/assets; editable sources and provenance retained',
@@ -110,7 +135,7 @@ def package_release():
                 write(z, f.relative_to(ROOT).as_posix(), f.read_bytes())
             write(z, 'PAQUET.json', (json.dumps(manifest, indent=2, ensure_ascii=False) + '\n').encode())
         if temporary.stat().st_size > MAX_PACKAGE_BYTES:
-            raise RuntimeError('Project package exceeds 101 MB; no existing ZIP was overwritten. '
+            raise RuntimeError('Project package exceeds 104,000,000 bytes; no existing ZIP was overwritten. '
                                'Use GitHub generated source archive for the complete repository.')
         os.replace(temporary, output)
     finally:

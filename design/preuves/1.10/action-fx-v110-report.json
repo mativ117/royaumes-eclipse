@@ -1,0 +1,133 @@
+{
+  "scope": "Three CPU geometry/lifecycle only, no GPU visual art, device FPS or native phone claim",
+  "powers": [
+    {
+      "id": "rempart",
+      "lines": 32,
+      "dust": 0,
+      "geometry": "3eadf882021fd622a7f425e89aad4138c676fac9b53e6f35980f6858afa37b91"
+    },
+    {
+      "id": "voltigeur",
+      "lines": 2,
+      "dust": 2,
+      "geometry": "3be8dd5b4f598878afb8510e0e9cff7663d96ae43a1e1ff9ce2c6067d97cb0c5"
+    },
+    {
+      "id": "lame",
+      "lines": 3,
+      "dust": 0,
+      "geometry": "a201cc3a6a078e1cde13346cf6e36c5fb621c33982b8dd4acee0b994d3bc4b2c"
+    },
+    {
+      "id": "tisseuse",
+      "lines": 3,
+      "dust": 0,
+      "geometry": "041212d8749190949a37c0cb4e1412e97bc144c24a9c047181b331e02f277811"
+    },
+    {
+      "id": "cendres",
+      "lines": 6,
+      "dust": 0,
+      "geometry": "bb31e2a9c4920c043f7a73e3ba27fb36d9a608f4151ee03e6633e2436664333d"
+    },
+    {
+      "id": "voleur",
+      "lines": 3,
+      "dust": 0,
+      "geometry": "041212d8749190949a37c0cb4e1412e97bc144c24a9c047181b331e02f277811"
+    },
+    {
+      "id": "bergere",
+      "lines": 3,
+      "dust": 0,
+      "geometry": "041212d8749190949a37c0cb4e1412e97bc144c24a9c047181b331e02f277811"
+    },
+    {
+      "id": "colosse",
+      "lines": 2,
+      "dust": 0,
+      "geometry": "bc04bd5d6d20c91462156b8c9b4bc6a3b2df82c475f9520786b5d0389a7b607e"
+    },
+    {
+      "id": "accordeur",
+      "lines": 3,
+      "dust": 0,
+      "geometry": "041212d8749190949a37c0cb4e1412e97bc144c24a9c047181b331e02f277811"
+    },
+    {
+      "id": "neant",
+      "lines": 3,
+      "dust": 0,
+      "geometry": "041212d8749190949a37c0cb4e1412e97bc144c24a9c047181b331e02f277811"
+    },
+    {
+      "id": "eclipse",
+      "lines": 3,
+      "dust": 0,
+      "geometry": "041212d8749190949a37c0cb4e1412e97bc144c24a9c047181b331e02f277811"
+    }
+  ],
+  "classes": [
+    {
+      "kind": "rift",
+      "lines": 8,
+      "geometry": "c9b1cf52a9029abe3ea61a69dff6b57ef896f46fbd5c56f90df41089a90cc0d7"
+    },
+    {
+      "kind": "burn",
+      "lines": 13,
+      "geometry": "50b468e530fd2933952383d4f2458e4523db79e6e60e60fbcbc6bc6d97be6a9c"
+    },
+    {
+      "kind": "double",
+      "lines": 7,
+      "geometry": "2d8fb4b5aca08108ce28764a15a3c557fbdda4663b526e819e3555e8ed89ccb4"
+    },
+    {
+      "kind": "bergere",
+      "lines": 3,
+      "geometry": "9b6b75706b7338909f318bbf64c6a1af77362b9b099a752a6b588837532583bc"
+    },
+    {
+      "kind": "neant",
+      "lines": 3,
+      "geometry": "b07ebcf9dcdb96ce7405db14006bd616646453d905806171696a72b27e532b2d"
+    },
+    {
+      "kind": "eclipse",
+      "lines": 21,
+      "geometry": "fc67d07e7f4687c7a235955017b87fbed2e385a67d2836190e33a06cffd5749e"
+    },
+    {
+      "kind": "rhythm",
+      "lines": 10,
+      "geometry": "5edb301f4ff3d81d91d80ed5ec6105cc38d02d1c6078af1e95f4a87d20220388"
+    },
+    {
+      "kind": "incarnation",
+      "lines": 2,
+      "geometry": "a4dfa21fe0617811db5f98d4c138836fa0786da5af61a6c933802630f2b1a213"
+    },
+    {
+      "kind": "cover",
+      "lines": 5,
+      "geometry": "00ad76bb524c8f1d213ddaddc9ffe4c8d6cc871394da4007626fea9bb92be08b"
+    }
+  ],
+  "checks": [
+    "null menu + first event retained",
+    "open-front12rib dual-core guard + visual block response",
+    "directional foot dust below0.5units",
+    "friendly actual projectile and muzzle + enemy fallback + finite input",
+    "fixed buffers/pool, two draw calls, all quality budgets, expiry",
+    "idempotent restore/clear and exactly-owned buffer disposal"
+  ],
+  "stats": {
+    "emitted": 266,
+    "dropped": 2977,
+    "peakLines": 48,
+    "peakDust": 48,
+    "drawCalls": 1
+  }
+}

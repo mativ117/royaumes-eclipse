@@ -1,6 +1,6 @@
 """Current editable package, autonomous snapshot and untouched older archives."""
 from pathlib import Path
-import base64,hashlib,json,subprocess,zipfile
+import base64,hashlib,json,re,subprocess,zipfile
 from playwright.sync_api import sync_playwright
 import sys as _check_sys
 from pathlib import Path as _CheckPath
@@ -9,6 +9,8 @@ from browser_checks import install_csp_wait
 install_csp_wait()
 ROOT=Path(__file__).resolve().parents[1];version=(ROOT/'VERSION').read_text().strip()
 old=json.loads((ROOT/'historique/INVENTAIRE.json').read_text())
+omitted_paths=sorted(set((ROOT/'docs/previews').glob('r191-*.png'))|set((ROOT/'design/preuves/1.9.1').rglob('*.png')))
+omitted_before={f.relative_to(ROOT).as_posix():hashlib.sha256(f.read_bytes()).hexdigest() for f in omitted_paths if f.is_file()}
 for entry in old:
  if entry['file']=='historique/README.md' or f'v{version}' in entry['file'] or f'-{version}' in entry['file']:continue
  assert hashlib.sha256((ROOT/entry['file']).read_bytes()).hexdigest()==entry['sha256'],entry['file']
@@ -17,11 +19,18 @@ path=ROOT/f'historique/livraisons-zip/royaumes-eclipse-{version}-projet.zip';fir
 subprocess.run(['python',str(ROOT/'scripts/package_release.py')],check=True)
 assert hashlib.sha256(path.read_bytes()).hexdigest()==first,'Same checkout must yield identical ZIP bytes'
 with zipfile.ZipFile(path) as z:
- assert path.stat().st_size<=101_000_000,'Keep headroom below GitHub per-file limit'
+ assert path.stat().st_size<=104_000_000<104_857_600,'Keep headroom below GitHub 100 MiB per-file limit'
  assert not any(name.startswith('historique/') for name in z.namelist()),'History remains in repository, without archive nesting'
  assert not any(name.endswith(('.blend1','.blend2','.pyc')) for name in z.namelist()),'No editor backup/cache files'
  manifest=json.loads(z.read('PAQUET.json'));assert manifest['version']==version;assert len(manifest['asset_storage']['copies'])==20
  assert manifest['history']=='https://github.com/mativ117/royaumes-eclipse/archive/refs/heads/main.zip'
+ omissions=manifest['omissions'];assert {row['file'] for row in omissions}==set(omitted_before),'Only precisely scoped 1.9.1 startup PNGs are externalized'
+ for row in omissions:
+  name=row['file'];assert name not in z.namelist(),name
+  original=ROOT/name;assert original.is_file() and original.stat().st_size==row['bytes']
+  assert hashlib.sha256(original.read_bytes()).hexdigest()==row['sha256']==omitted_before[name],name
+  assert row['source_url']=='https://raw.githubusercontent.com/mativ117/royaumes-eclipse/main/'+name
+  assert row['pages_url']=='https://mativ117.github.io/royaumes-eclipse/'+name
  assert {row['file'] for row in manifest['files']}==set(z.namelist())-{'PAQUET.json'}
  for row in manifest['files']:assert hashlib.sha256(z.read(row['file'])).hexdigest()==row['sha256'],row['file']
  for group in ['characters','creatures']:
@@ -33,6 +42,13 @@ with zipfile.ZipFile(path) as z:
  for role in ['oracle','sentinel','porter']:
   for name in [f'assets/source/enemies-v110/{role}-v110.blend',f'assets/creatures/{role}-v110-PROVENANCE.json']:
    assert name in z.namelist(),name
+ for f in (ROOT/'design/preuves/1.10').rglob('*'):
+  if f.is_file():assert f.relative_to(ROOT).as_posix() in z.namelist(),f
+ for f in (ROOT/'assets/source').rglob('*.blend'):assert f.relative_to(ROOT).as_posix() in z.namelist(),f
+ for f in (ROOT/'assets').rglob('*'):
+  if f.is_file() and (f.name.endswith('-PROVENANCE.json') or 'LICENSE' in f.name.upper()):assert f.relative_to(ROOT).as_posix() in z.namelist(),f
+ for media in re.findall(r'(?:src|poster)="\./([^"?#]+)',(ROOT/'docs/gestes-et-creatures.html').read_text()):
+  assert 'docs/'+media in z.namelist(),('Review gallery media must remain playable offline',media)
 snapshot=(ROOT/f'historique/royaumes-v{version}.html').read_text()
 families,_=json.JSONDecoder().raw_decode(snapshot.split('const ROYAUMES_FAMILY_DATA=',1)[1])
 assert set(families)=={'oracle','sentinel','porter'}

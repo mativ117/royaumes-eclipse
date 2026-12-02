@@ -1,0 +1,1811 @@
+{
+  "scope": "DOM only; no renderer or device performance/art grade",
+  "layouts": [
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "plate": {
+        "x": 12,
+        "y": 60,
+        "right": 308,
+        "bottom": 133,
+        "width": 296,
+        "height": 73
+      },
+      "bar": {
+        "x": 12,
+        "y": 12,
+        "right": 308,
+        "bottom": 56,
+        "width": 296,
+        "height": 44
+      },
+      "hud": {
+        "x": 12,
+        "y": 12,
+        "right": 308,
+        "bottom": 133,
+        "width": 296,
+        "height": 121
+      },
+      "dialogue": {
+        "x": 12,
+        "y": 143,
+        "right": 308,
+        "bottom": 197,
+        "width": 296,
+        "height": 54
+      },
+      "targets": [
+        {
+          "id": "mapButton",
+          "x": 12,
+          "y": 12,
+          "right": 82.25,
+          "bottom": 56,
+          "width": 70.25,
+          "height": 44
+        },
+        {
+          "id": "guidePing",
+          "x": 87.25,
+          "y": 12,
+          "right": 157.5,
+          "bottom": 56,
+          "width": 70.25,
+          "height": 44
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "x": 162.5,
+          "y": 12,
+          "right": 232.75,
+          "bottom": 56,
+          "width": 70.25,
+          "height": 44
+        },
+        {
+          "id": "pause",
+          "x": 237.75,
+          "y": 12,
+          "right": 308,
+          "bottom": 56,
+          "width": 70.25,
+          "height": 44
+        }
+      ],
+      "controls": [
+        {
+          "x": 24,
+          "y": 432,
+          "right": 136,
+          "bottom": 544,
+          "width": 112,
+          "height": 112
+        },
+        {
+          "x": 205,
+          "y": 454,
+          "right": 295,
+          "bottom": 544,
+          "width": 90,
+          "height": 90
+        },
+        {
+          "x": 117,
+          "y": 464,
+          "right": 189,
+          "bottom": 536,
+          "width": 72,
+          "height": 72
+        },
+        {
+          "x": 203,
+          "y": 364,
+          "right": 275,
+          "bottom": 436,
+          "width": 72,
+          "height": 72
+        }
+      ],
+      "overflow": false,
+      "cooldownInTools": true,
+      "weaponInTools": true,
+      "recallInTools": true,
+      "presentation": "immersive",
+      "topPanelAreaPct": 19.05,
+      "subtitleAreaPct": 8.79,
+      "notice": {
+        "x": 12,
+        "y": 143,
+        "width": 296,
+        "height": 44
+      },
+      "drawer": {
+        "x": 12,
+        "y": 61,
+        "width": 296,
+        "height": 397.5625
+      }
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "plate": {
+        "x": 12,
+        "y": 60,
+        "right": 308,
+        "bottom": 133,
+        "width": 296,
+        "height": 73
+      },
+      "bar": {
+        "x": 12,
+        "y": 12,
+        "right": 308,
+        "bottom": 56,
+        "width": 296,
+        "height": 44
+      },
+      "hud": {
+        "x": 12,
+        "y": 12,
+        "right": 308,
+        "bottom": 133,
+        "width": 296,
+        "height": 121
+      },
+      "dialogue": {
+        "x": 12,
+        "y": 143,
+        "right": 308,
+        "bottom": 197,
+        "width": 296,
+        "height": 54
+      },
+      "targets": [
+        {
+          "id": "mapButton",
+          "x": 12,
+          "y": 12,
+          "right": 82.25,
+          "bottom": 56,
+          "width": 70.25,
+          "height": 44
+        },
+        {
+          "id": "guidePing",
+          "x": 87.25,
+          "y": 12,
+          "right": 157.5,
+          "bottom": 56,
+          "width": 70.25,
+          "height": 44
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "x": 162.5,
+          "y": 12,
+          "right": 232.75,
+          "bottom": 56,
+          "width": 70.25,
+          "height": 44
+        },
+        {
+          "id": "pause",
+          "x": 237.75,
+          "y": 12,
+          "right": 308,
+          "bottom": 56,
+          "width": 70.25,
+          "height": 44
+        }
+      ],
+      "controls": [
+        {
+          "x": 24,
+          "y": 432,
+          "right": 136,
+          "bottom": 544,
+          "width": 112,
+          "height": 112
+        },
+        {
+          "x": 205,
+          "y": 454,
+          "right": 295,
+          "bottom": 544,
+          "width": 90,
+          "height": 90
+        },
+        {
+          "x": 117,
+          "y": 464,
+          "right": 189,
+          "bottom": 536,
+          "width": 72,
+          "height": 72
+        },
+        {
+          "x": 203,
+          "y": 364,
+          "right": 275,
+          "bottom": 436,
+          "width": 72,
+          "height": 72
+        }
+      ],
+      "overflow": false,
+      "cooldownInTools": true,
+      "weaponInTools": true,
+      "recallInTools": true,
+      "presentation": "detailed",
+      "topPanelAreaPct": 19.05,
+      "subtitleAreaPct": 8.79,
+      "notice": {
+        "x": 12,
+        "y": 143,
+        "width": 296,
+        "height": 44
+      },
+      "drawer": {
+        "x": 12,
+        "y": 61,
+        "width": 296,
+        "height": 397.5625
+      }
+    },
+    {
+      "viewport": [
+        390,
+        700
+      ],
+      "plate": {
+        "x": 12,
+        "y": 60,
+        "right": 378,
+        "bottom": 133,
+        "width": 366,
+        "height": 73
+      },
+      "bar": {
+        "x": 12,
+        "y": 12,
+        "right": 378,
+        "bottom": 56,
+        "width": 366,
+        "height": 44
+      },
+      "hud": {
+        "x": 12,
+        "y": 12,
+        "right": 378,
+        "bottom": 133,
+        "width": 366,
+        "height": 121
+      },
+      "dialogue": {
+        "x": 12,
+        "y": 143,
+        "right": 378,
+        "bottom": 197,
+        "width": 366,
+        "height": 54
+      },
+      "targets": [
+        {
+          "id": "mapButton",
+          "x": 12,
+          "y": 12,
+          "right": 99.75,
+          "bottom": 56,
+          "width": 87.75,
+          "height": 44
+        },
+        {
+          "id": "guidePing",
+          "x": 104.75,
+          "y": 12,
+          "right": 192.5,
+          "bottom": 56,
+          "width": 87.75,
+          "height": 44
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "x": 197.5,
+          "y": 12,
+          "right": 285.25,
+          "bottom": 56,
+          "width": 87.75,
+          "height": 44
+        },
+        {
+          "id": "pause",
+          "x": 290.25,
+          "y": 12,
+          "right": 378,
+          "bottom": 56,
+          "width": 87.75,
+          "height": 44
+        }
+      ],
+      "controls": [
+        {
+          "x": 24,
+          "y": 564,
+          "right": 136,
+          "bottom": 676,
+          "width": 112,
+          "height": 112
+        },
+        {
+          "x": 275,
+          "y": 586,
+          "right": 365,
+          "bottom": 676,
+          "width": 90,
+          "height": 90
+        },
+        {
+          "x": 187,
+          "y": 596,
+          "right": 259,
+          "bottom": 668,
+          "width": 72,
+          "height": 72
+        },
+        {
+          "x": 273,
+          "y": 496,
+          "right": 345,
+          "bottom": 568,
+          "width": 72,
+          "height": 72
+        }
+      ],
+      "overflow": false,
+      "cooldownInTools": true,
+      "weaponInTools": true,
+      "recallInTools": true,
+      "presentation": "immersive",
+      "topPanelAreaPct": 15.69,
+      "subtitleAreaPct": 7.24,
+      "notice": {
+        "x": 12,
+        "y": 143,
+        "width": 366,
+        "height": 44
+      },
+      "drawer": {
+        "x": 58,
+        "y": 61,
+        "width": 320,
+        "height": 397.5625
+      }
+    },
+    {
+      "viewport": [
+        390,
+        700
+      ],
+      "plate": {
+        "x": 12,
+        "y": 60,
+        "right": 378,
+        "bottom": 133,
+        "width": 366,
+        "height": 73
+      },
+      "bar": {
+        "x": 12,
+        "y": 12,
+        "right": 378,
+        "bottom": 56,
+        "width": 366,
+        "height": 44
+      },
+      "hud": {
+        "x": 12,
+        "y": 12,
+        "right": 378,
+        "bottom": 133,
+        "width": 366,
+        "height": 121
+      },
+      "dialogue": {
+        "x": 12,
+        "y": 143,
+        "right": 378,
+        "bottom": 197,
+        "width": 366,
+        "height": 54
+      },
+      "targets": [
+        {
+          "id": "mapButton",
+          "x": 12,
+          "y": 12,
+          "right": 99.75,
+          "bottom": 56,
+          "width": 87.75,
+          "height": 44
+        },
+        {
+          "id": "guidePing",
+          "x": 104.75,
+          "y": 12,
+          "right": 192.5,
+          "bottom": 56,
+          "width": 87.75,
+          "height": 44
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "x": 197.5,
+          "y": 12,
+          "right": 285.25,
+          "bottom": 56,
+          "width": 87.75,
+          "height": 44
+        },
+        {
+          "id": "pause",
+          "x": 290.25,
+          "y": 12,
+          "right": 378,
+          "bottom": 56,
+          "width": 87.75,
+          "height": 44
+        }
+      ],
+      "controls": [
+        {
+          "x": 24,
+          "y": 564,
+          "right": 136,
+          "bottom": 676,
+          "width": 112,
+          "height": 112
+        },
+        {
+          "x": 275,
+          "y": 586,
+          "right": 365,
+          "bottom": 676,
+          "width": 90,
+          "height": 90
+        },
+        {
+          "x": 187,
+          "y": 596,
+          "right": 259,
+          "bottom": 668,
+          "width": 72,
+          "height": 72
+        },
+        {
+          "x": 273,
+          "y": 496,
+          "right": 345,
+          "bottom": 568,
+          "width": 72,
+          "height": 72
+        }
+      ],
+      "overflow": false,
+      "cooldownInTools": true,
+      "weaponInTools": true,
+      "recallInTools": true,
+      "presentation": "detailed",
+      "topPanelAreaPct": 15.69,
+      "subtitleAreaPct": 7.24,
+      "notice": {
+        "x": 12,
+        "y": 143,
+        "width": 366,
+        "height": 44
+      },
+      "drawer": {
+        "x": 58,
+        "y": 61,
+        "width": 320,
+        "height": 397.5625
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "plate": {
+        "x": 12,
+        "y": 60,
+        "right": 378,
+        "bottom": 133,
+        "width": 366,
+        "height": 73
+      },
+      "bar": {
+        "x": 12,
+        "y": 12,
+        "right": 378,
+        "bottom": 56,
+        "width": 366,
+        "height": 44
+      },
+      "hud": {
+        "x": 12,
+        "y": 12,
+        "right": 378,
+        "bottom": 133,
+        "width": 366,
+        "height": 121
+      },
+      "dialogue": {
+        "x": 12,
+        "y": 143,
+        "right": 378,
+        "bottom": 197,
+        "width": 366,
+        "height": 54
+      },
+      "targets": [
+        {
+          "id": "mapButton",
+          "x": 12,
+          "y": 12,
+          "right": 99.75,
+          "bottom": 56,
+          "width": 87.75,
+          "height": 44
+        },
+        {
+          "id": "guidePing",
+          "x": 104.75,
+          "y": 12,
+          "right": 192.5,
+          "bottom": 56,
+          "width": 87.75,
+          "height": 44
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "x": 197.5,
+          "y": 12,
+          "right": 285.25,
+          "bottom": 56,
+          "width": 87.75,
+          "height": 44
+        },
+        {
+          "id": "pause",
+          "x": 290.25,
+          "y": 12,
+          "right": 378,
+          "bottom": 56,
+          "width": 87.75,
+          "height": 44
+        }
+      ],
+      "controls": [
+        {
+          "x": 24,
+          "y": 708,
+          "right": 136,
+          "bottom": 820,
+          "width": 112,
+          "height": 112
+        },
+        {
+          "x": 275,
+          "y": 730,
+          "right": 365,
+          "bottom": 820,
+          "width": 90,
+          "height": 90
+        },
+        {
+          "x": 187,
+          "y": 740,
+          "right": 259,
+          "bottom": 812,
+          "width": 72,
+          "height": 72
+        },
+        {
+          "x": 273,
+          "y": 640,
+          "right": 345,
+          "bottom": 712,
+          "width": 72,
+          "height": 72
+        }
+      ],
+      "overflow": false,
+      "cooldownInTools": true,
+      "weaponInTools": true,
+      "recallInTools": true,
+      "presentation": "immersive",
+      "topPanelAreaPct": 13.01,
+      "subtitleAreaPct": 6.0,
+      "notice": {
+        "x": 12,
+        "y": 143,
+        "width": 366,
+        "height": 44
+      },
+      "drawer": {
+        "x": 58,
+        "y": 61,
+        "width": 320,
+        "height": 397.5625
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "plate": {
+        "x": 12,
+        "y": 60,
+        "right": 378,
+        "bottom": 133,
+        "width": 366,
+        "height": 73
+      },
+      "bar": {
+        "x": 12,
+        "y": 12,
+        "right": 378,
+        "bottom": 56,
+        "width": 366,
+        "height": 44
+      },
+      "hud": {
+        "x": 12,
+        "y": 12,
+        "right": 378,
+        "bottom": 133,
+        "width": 366,
+        "height": 121
+      },
+      "dialogue": {
+        "x": 12,
+        "y": 143,
+        "right": 378,
+        "bottom": 197,
+        "width": 366,
+        "height": 54
+      },
+      "targets": [
+        {
+          "id": "mapButton",
+          "x": 12,
+          "y": 12,
+          "right": 99.75,
+          "bottom": 56,
+          "width": 87.75,
+          "height": 44
+        },
+        {
+          "id": "guidePing",
+          "x": 104.75,
+          "y": 12,
+          "right": 192.5,
+          "bottom": 56,
+          "width": 87.75,
+          "height": 44
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "x": 197.5,
+          "y": 12,
+          "right": 285.25,
+          "bottom": 56,
+          "width": 87.75,
+          "height": 44
+        },
+        {
+          "id": "pause",
+          "x": 290.25,
+          "y": 12,
+          "right": 378,
+          "bottom": 56,
+          "width": 87.75,
+          "height": 44
+        }
+      ],
+      "controls": [
+        {
+          "x": 24,
+          "y": 708,
+          "right": 136,
+          "bottom": 820,
+          "width": 112,
+          "height": 112
+        },
+        {
+          "x": 275,
+          "y": 730,
+          "right": 365,
+          "bottom": 820,
+          "width": 90,
+          "height": 90
+        },
+        {
+          "x": 187,
+          "y": 740,
+          "right": 259,
+          "bottom": 812,
+          "width": 72,
+          "height": 72
+        },
+        {
+          "x": 273,
+          "y": 640,
+          "right": 345,
+          "bottom": 712,
+          "width": 72,
+          "height": 72
+        }
+      ],
+      "overflow": false,
+      "cooldownInTools": true,
+      "weaponInTools": true,
+      "recallInTools": true,
+      "presentation": "detailed",
+      "topPanelAreaPct": 13.01,
+      "subtitleAreaPct": 6.0,
+      "notice": {
+        "x": 12,
+        "y": 143,
+        "width": 366,
+        "height": 44
+      },
+      "drawer": {
+        "x": 58,
+        "y": 61,
+        "width": 320,
+        "height": 397.5625
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "plate": {
+        "x": 12,
+        "y": 12,
+        "right": 282,
+        "bottom": 85,
+        "width": 270,
+        "height": 73
+      },
+      "bar": {
+        "x": 616.1875,
+        "y": 12,
+        "right": 832,
+        "bottom": 56,
+        "width": 215.8125,
+        "height": 44
+      },
+      "hud": {
+        "x": 12,
+        "y": 12,
+        "right": 832,
+        "bottom": 85,
+        "width": 820,
+        "height": 73
+      },
+      "dialogue": {
+        "x": 12,
+        "y": 95,
+        "right": 392,
+        "bottom": 149,
+        "width": 380,
+        "height": 54
+      },
+      "targets": [
+        {
+          "id": "mapButton",
+          "x": 616.1875,
+          "y": 12,
+          "right": 662.03125,
+          "bottom": 56,
+          "width": 45.84375,
+          "height": 44
+        },
+        {
+          "id": "guidePing",
+          "x": 668.03125,
+          "y": 12,
+          "right": 722.578125,
+          "bottom": 56,
+          "width": 54.546875,
+          "height": 44
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "x": 728.578125,
+          "y": 12,
+          "right": 776.890625,
+          "bottom": 56,
+          "width": 48.3125,
+          "height": 44
+        },
+        {
+          "id": "pause",
+          "x": 782.890625,
+          "y": 12,
+          "right": 832,
+          "bottom": 56,
+          "width": 49.109375,
+          "height": 44
+        }
+      ],
+      "controls": [
+        {
+          "x": 20,
+          "y": 268,
+          "right": 118,
+          "bottom": 366,
+          "width": 98,
+          "height": 98
+        },
+        {
+          "x": 743,
+          "y": 290,
+          "right": 819,
+          "bottom": 366,
+          "width": 76,
+          "height": 76
+        },
+        {
+          "x": 668,
+          "y": 294,
+          "right": 732,
+          "bottom": 358,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 735,
+          "y": 214,
+          "right": 799,
+          "bottom": 278,
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "overflow": false,
+      "cooldownInTools": true,
+      "weaponInTools": true,
+      "recallInTools": true,
+      "presentation": "immersive",
+      "topPanelAreaPct": 8.87,
+      "subtitleAreaPct": 6.23,
+      "notice": {
+        "x": 12,
+        "y": 95,
+        "width": 310,
+        "height": 44
+      },
+      "drawer": {
+        "x": 512,
+        "y": 62,
+        "width": 320,
+        "height": 304
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "plate": {
+        "x": 12,
+        "y": 12,
+        "right": 282,
+        "bottom": 85,
+        "width": 270,
+        "height": 73
+      },
+      "bar": {
+        "x": 616.1875,
+        "y": 12,
+        "right": 832,
+        "bottom": 56,
+        "width": 215.8125,
+        "height": 44
+      },
+      "hud": {
+        "x": 12,
+        "y": 12,
+        "right": 832,
+        "bottom": 85,
+        "width": 820,
+        "height": 73
+      },
+      "dialogue": {
+        "x": 12,
+        "y": 95,
+        "right": 392,
+        "bottom": 149,
+        "width": 380,
+        "height": 54
+      },
+      "targets": [
+        {
+          "id": "mapButton",
+          "x": 616.1875,
+          "y": 12,
+          "right": 662.03125,
+          "bottom": 56,
+          "width": 45.84375,
+          "height": 44
+        },
+        {
+          "id": "guidePing",
+          "x": 668.03125,
+          "y": 12,
+          "right": 722.578125,
+          "bottom": 56,
+          "width": 54.546875,
+          "height": 44
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "x": 728.578125,
+          "y": 12,
+          "right": 776.890625,
+          "bottom": 56,
+          "width": 48.3125,
+          "height": 44
+        },
+        {
+          "id": "pause",
+          "x": 782.890625,
+          "y": 12,
+          "right": 832,
+          "bottom": 56,
+          "width": 49.109375,
+          "height": 44
+        }
+      ],
+      "controls": [
+        {
+          "x": 20,
+          "y": 268,
+          "right": 118,
+          "bottom": 366,
+          "width": 98,
+          "height": 98
+        },
+        {
+          "x": 743,
+          "y": 290,
+          "right": 819,
+          "bottom": 366,
+          "width": 76,
+          "height": 76
+        },
+        {
+          "x": 668,
+          "y": 294,
+          "right": 732,
+          "bottom": 358,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 735,
+          "y": 214,
+          "right": 799,
+          "bottom": 278,
+          "width": 64,
+          "height": 64
+        }
+      ],
+      "overflow": false,
+      "cooldownInTools": true,
+      "weaponInTools": true,
+      "recallInTools": true,
+      "presentation": "detailed",
+      "topPanelAreaPct": 8.87,
+      "subtitleAreaPct": 6.23,
+      "notice": {
+        "x": 12,
+        "y": 95,
+        "width": 310,
+        "height": 44
+      },
+      "drawer": {
+        "x": 512,
+        "y": 62,
+        "width": 320,
+        "height": 304
+      }
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "plate": {
+        "x": 12,
+        "y": 12,
+        "right": 286,
+        "bottom": 104,
+        "width": 274,
+        "height": 92
+      },
+      "bar": {
+        "x": 788.1875,
+        "y": 12,
+        "right": 1012,
+        "bottom": 56,
+        "width": 223.8125,
+        "height": 44
+      },
+      "hud": {
+        "x": 12,
+        "y": 12,
+        "right": 1012,
+        "bottom": 104,
+        "width": 1000,
+        "height": 92
+      },
+      "dialogue": {
+        "x": 12,
+        "y": 114,
+        "right": 492,
+        "bottom": 168,
+        "width": 480,
+        "height": 54
+      },
+      "targets": [
+        {
+          "id": "mapButton",
+          "x": 788.1875,
+          "y": 12,
+          "right": 836.03125,
+          "bottom": 56,
+          "width": 47.84375,
+          "height": 44
+        },
+        {
+          "id": "guidePing",
+          "x": 842.03125,
+          "y": 12,
+          "right": 898.578125,
+          "bottom": 56,
+          "width": 56.546875,
+          "height": 44
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "x": 904.578125,
+          "y": 12,
+          "right": 954.890625,
+          "bottom": 56,
+          "width": 50.3125,
+          "height": 44
+        },
+        {
+          "id": "pause",
+          "x": 960.890625,
+          "y": 12,
+          "right": 1012,
+          "bottom": 56,
+          "width": 51.109375,
+          "height": 44
+        }
+      ],
+      "controls": [
+        {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "overflow": false,
+      "cooldownInTools": false,
+      "weaponInTools": true,
+      "recallInTools": true,
+      "presentation": "immersive",
+      "topPanelAreaPct": 4.46,
+      "subtitleAreaPct": 3.3,
+      "notice": {
+        "x": 12,
+        "y": 114,
+        "width": 320,
+        "height": 44
+      },
+      "drawer": {
+        "x": 692,
+        "y": 62,
+        "width": 320,
+        "height": 358.5625
+      }
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "plate": {
+        "x": 12,
+        "y": 12,
+        "right": 286,
+        "bottom": 104,
+        "width": 274,
+        "height": 92
+      },
+      "bar": {
+        "x": 788.1875,
+        "y": 12,
+        "right": 1012,
+        "bottom": 56,
+        "width": 223.8125,
+        "height": 44
+      },
+      "hud": {
+        "x": 12,
+        "y": 12,
+        "right": 1012,
+        "bottom": 104,
+        "width": 1000,
+        "height": 92
+      },
+      "dialogue": {
+        "x": 12,
+        "y": 114,
+        "right": 492,
+        "bottom": 168,
+        "width": 480,
+        "height": 54
+      },
+      "targets": [
+        {
+          "id": "mapButton",
+          "x": 788.1875,
+          "y": 12,
+          "right": 836.03125,
+          "bottom": 56,
+          "width": 47.84375,
+          "height": 44
+        },
+        {
+          "id": "guidePing",
+          "x": 842.03125,
+          "y": 12,
+          "right": 898.578125,
+          "bottom": 56,
+          "width": 56.546875,
+          "height": 44
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "x": 904.578125,
+          "y": 12,
+          "right": 954.890625,
+          "bottom": 56,
+          "width": 50.3125,
+          "height": 44
+        },
+        {
+          "id": "pause",
+          "x": 960.890625,
+          "y": 12,
+          "right": 1012,
+          "bottom": 56,
+          "width": 51.109375,
+          "height": 44
+        }
+      ],
+      "controls": [
+        {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "overflow": false,
+      "cooldownInTools": false,
+      "weaponInTools": true,
+      "recallInTools": true,
+      "presentation": "detailed",
+      "topPanelAreaPct": 4.46,
+      "subtitleAreaPct": 3.3,
+      "notice": {
+        "x": 12,
+        "y": 114,
+        "width": 320,
+        "height": 44
+      },
+      "drawer": {
+        "x": 692,
+        "y": 62,
+        "width": 320,
+        "height": 358.5625
+      }
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "plate": {
+        "x": 12,
+        "y": 12,
+        "right": 286,
+        "bottom": 104,
+        "width": 274,
+        "height": 92
+      },
+      "bar": {
+        "x": 1079.828125,
+        "y": 12,
+        "right": 1354,
+        "bottom": 56,
+        "width": 274.171875,
+        "height": 44
+      },
+      "hud": {
+        "x": 12,
+        "y": 12,
+        "right": 1354,
+        "bottom": 104,
+        "width": 1342,
+        "height": 92
+      },
+      "dialogue": {
+        "x": 12,
+        "y": 114,
+        "right": 492,
+        "bottom": 168,
+        "width": 480,
+        "height": 54
+      },
+      "targets": [
+        {
+          "id": "mapButton",
+          "x": 1079.828125,
+          "y": 12,
+          "right": 1153.75,
+          "bottom": 56,
+          "width": 73.921875,
+          "height": 44
+        },
+        {
+          "id": "guidePing",
+          "x": 1159.75,
+          "y": 12,
+          "right": 1240.578125,
+          "bottom": 56,
+          "width": 80.828125,
+          "height": 44
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "x": 1246.578125,
+          "y": 12,
+          "right": 1296.890625,
+          "bottom": 56,
+          "width": 50.3125,
+          "height": 44
+        },
+        {
+          "id": "pause",
+          "x": 1302.890625,
+          "y": 12,
+          "right": 1354,
+          "bottom": 56,
+          "width": 51.109375,
+          "height": 44
+        }
+      ],
+      "controls": [
+        {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "overflow": false,
+      "cooldownInTools": false,
+      "weaponInTools": true,
+      "recallInTools": true,
+      "presentation": "immersive",
+      "topPanelAreaPct": 3.55,
+      "subtitleAreaPct": 2.47,
+      "notice": {
+        "x": 12,
+        "y": 114,
+        "width": 320,
+        "height": 44
+      },
+      "drawer": {
+        "x": 1034,
+        "y": 62,
+        "width": 320,
+        "height": 358.5625
+      }
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "plate": {
+        "x": 12,
+        "y": 12,
+        "right": 286,
+        "bottom": 104,
+        "width": 274,
+        "height": 92
+      },
+      "bar": {
+        "x": 1079.828125,
+        "y": 12,
+        "right": 1354,
+        "bottom": 56,
+        "width": 274.171875,
+        "height": 44
+      },
+      "hud": {
+        "x": 12,
+        "y": 12,
+        "right": 1354,
+        "bottom": 104,
+        "width": 1342,
+        "height": 92
+      },
+      "dialogue": {
+        "x": 12,
+        "y": 114,
+        "right": 492,
+        "bottom": 168,
+        "width": 480,
+        "height": 54
+      },
+      "targets": [
+        {
+          "id": "mapButton",
+          "x": 1079.828125,
+          "y": 12,
+          "right": 1153.75,
+          "bottom": 56,
+          "width": 73.921875,
+          "height": 44
+        },
+        {
+          "id": "guidePing",
+          "x": 1159.75,
+          "y": 12,
+          "right": 1240.578125,
+          "bottom": 56,
+          "width": 80.828125,
+          "height": 44
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "x": 1246.578125,
+          "y": 12,
+          "right": 1296.890625,
+          "bottom": 56,
+          "width": 50.3125,
+          "height": 44
+        },
+        {
+          "id": "pause",
+          "x": 1302.890625,
+          "y": 12,
+          "right": 1354,
+          "bottom": 56,
+          "width": 51.109375,
+          "height": 44
+        }
+      ],
+      "controls": [
+        {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "overflow": false,
+      "cooldownInTools": false,
+      "weaponInTools": true,
+      "recallInTools": true,
+      "presentation": "detailed",
+      "topPanelAreaPct": 3.55,
+      "subtitleAreaPct": 2.47,
+      "notice": {
+        "x": 12,
+        "y": 114,
+        "width": 320,
+        "height": 44
+      },
+      "drawer": {
+        "x": 1034,
+        "y": 62,
+        "width": 320,
+        "height": 358.5625
+      }
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "plate": {
+        "x": 12,
+        "y": 12,
+        "right": 286,
+        "bottom": 104,
+        "width": 274,
+        "height": 92
+      },
+      "bar": {
+        "x": 1633.828125,
+        "y": 12,
+        "right": 1908,
+        "bottom": 56,
+        "width": 274.171875,
+        "height": 44
+      },
+      "hud": {
+        "x": 12,
+        "y": 12,
+        "right": 1908,
+        "bottom": 104,
+        "width": 1896,
+        "height": 92
+      },
+      "dialogue": {
+        "x": 12,
+        "y": 114,
+        "right": 492,
+        "bottom": 168,
+        "width": 480,
+        "height": 54
+      },
+      "targets": [
+        {
+          "id": "mapButton",
+          "x": 1633.828125,
+          "y": 12,
+          "right": 1707.75,
+          "bottom": 56,
+          "width": 73.921875,
+          "height": 44
+        },
+        {
+          "id": "guidePing",
+          "x": 1713.75,
+          "y": 12,
+          "right": 1794.578125,
+          "bottom": 56,
+          "width": 80.828125,
+          "height": 44
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "x": 1800.578125,
+          "y": 12,
+          "right": 1850.890625,
+          "bottom": 56,
+          "width": 50.3125,
+          "height": 44
+        },
+        {
+          "id": "pause",
+          "x": 1856.890625,
+          "y": 12,
+          "right": 1908,
+          "bottom": 56,
+          "width": 51.109375,
+          "height": 44
+        }
+      ],
+      "controls": [
+        {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "overflow": false,
+      "cooldownInTools": false,
+      "weaponInTools": true,
+      "recallInTools": true,
+      "presentation": "immersive",
+      "topPanelAreaPct": 1.8,
+      "subtitleAreaPct": 1.25,
+      "notice": {
+        "x": 12,
+        "y": 114,
+        "width": 320,
+        "height": 44
+      },
+      "drawer": {
+        "x": 1588,
+        "y": 62,
+        "width": 320,
+        "height": 358.5625
+      }
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "plate": {
+        "x": 12,
+        "y": 12,
+        "right": 286,
+        "bottom": 104,
+        "width": 274,
+        "height": 92
+      },
+      "bar": {
+        "x": 1633.828125,
+        "y": 12,
+        "right": 1908,
+        "bottom": 56,
+        "width": 274.171875,
+        "height": 44
+      },
+      "hud": {
+        "x": 12,
+        "y": 12,
+        "right": 1908,
+        "bottom": 104,
+        "width": 1896,
+        "height": 92
+      },
+      "dialogue": {
+        "x": 12,
+        "y": 114,
+        "right": 492,
+        "bottom": 168,
+        "width": 480,
+        "height": 54
+      },
+      "targets": [
+        {
+          "id": "mapButton",
+          "x": 1633.828125,
+          "y": 12,
+          "right": 1707.75,
+          "bottom": 56,
+          "width": 73.921875,
+          "height": 44
+        },
+        {
+          "id": "guidePing",
+          "x": 1713.75,
+          "y": 12,
+          "right": 1794.578125,
+          "bottom": 56,
+          "width": 80.828125,
+          "height": 44
+        },
+        {
+          "id": "interfaceToolsButtonV18",
+          "x": 1800.578125,
+          "y": 12,
+          "right": 1850.890625,
+          "bottom": 56,
+          "width": 50.3125,
+          "height": 44
+        },
+        {
+          "id": "pause",
+          "x": 1856.890625,
+          "y": 12,
+          "right": 1908,
+          "bottom": 56,
+          "width": 51.109375,
+          "height": 44
+        }
+      ],
+      "controls": [
+        {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "overflow": false,
+      "cooldownInTools": false,
+      "weaponInTools": true,
+      "recallInTools": true,
+      "presentation": "detailed",
+      "topPanelAreaPct": 1.8,
+      "subtitleAreaPct": 1.25,
+      "notice": {
+        "x": 12,
+        "y": 114,
+        "width": 320,
+        "height": 44
+      },
+      "drawer": {
+        "x": 1588,
+        "y": 62,
+        "width": 320,
+        "height": 358.5625
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "version": "1.10-rc1",
+  "checked_at_utc": "2026-12-02T04:06:04.158052+00:00",
+  "status": "PASS",
+  "CPU": [
+    "motion_v110",
+    "action_fx_v110",
+    "render_budget_v110",
+    "enemy_families_assets_v110",
+    "enemy_families_runtime_v110",
+    "enemy_families_hooks_v110",
+    "boss_production_v19",
+    "enemy_direction_v16",
+    "creature_reference_cpu_v110",
+    "render_pipeline_v18",
+    "combat_control",
+    "doors_materials --integration",
+    "ground_layout",
+    "hero_validation",
+    "tactical_bot",
+    "lan_protocol"
+  ],
+  "DOM_GPU_disabled": [
+    "security_headers",
+    "compact_interface_v110",
+    "interface_quality_v18",
+    "opening_experience_v19"
+  ],
+  "GPU_software": [
+    "capture_combat_v110 before/archive1.9.1 and after",
+    "measure_render_work_v110 before and after",
+    "startup_render_loop_v191 local3formats",
+    "production_integration_v19",
+    "interaction_visibility",
+    "profiles",
+    "lan_game simulated_transport"
+  ],
+  "not_verified": [
+    "physical PC/iPhone FPS/input latency",
+    "native phone-to-phone LAN",
+    "human 10-15min chapter duration",
+    "AAA aesthetic/fun/audio parity"
+  ],
+  "scope": "Executed targeted checks. Native LAN is not inferred from in-memory transport. Software WebGL is not device performance. Historical and startup proofs have individual source hashes."
+}

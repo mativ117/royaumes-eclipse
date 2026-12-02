@@ -122,3 +122,10 @@ test('Held preparation belongs to the heavy windup and cannot cause an early or 
  advance(combat,.22,120,{move:false});assert.equal(combat.getActor('oracle').hp,100);advance(combat,.04,120,{move:false});assert(combat.getActor('oracle').hp<50);
  advance(combat,.3,120,{move:false});assert.equal(events.filter(e=>e.type==='contact'&&e.target==='oracle').length,1);
 });
+
+test('An instant release acquires the supplied heading before the real contact window',()=>{
+ const{combat}=fixture({id:'oracle',type:'oracle',position:{x:2,y:0,z:0}});combat.command('attack-start');assert(combat.command('attack-release',{heading:-Math.PI/2}));assert.equal(combat.getActor('player').heading,-Math.PI/2);advance(combat,.4,120,{move:false});assert.equal(combat.getActor('oracle').hp,76);
+});
+test('Cancelling held preparation never becomes a light or heavy attack later',()=>{
+ const{combat,events}=fixture(null);combat.command('attack-start');advance(combat,.6);assert(combat.command('cancel-charge'));assert.equal(combat.command('attack-release'),false);advance(combat,2);assert.equal(combat.getActor('player').state,'idle');assert(!events.some(e=>e.type==='attack-start'));
+});

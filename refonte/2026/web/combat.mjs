@@ -101,9 +101,10 @@ export function createCombat({isClear=()=>true,onEvent=()=>{},getWeaponPoints=nu
   }
   if(newTime>=spec.activeEnd&&!action.hits.size&&!action.missSent){action.missSent=true;stats.misses++;emit('miss',a,null,{kind:action.heavy?'heavy':'melee'});}
  }
- function beginAttack(heavy=false,preparedTime=0){
+ function beginAttack(heavy=false,preparedTime=0,aimHeading=null){
   const a=player;if(!canAct(a))return false;
-  if(!canCancel(a)){if(a.state.startsWith('attack')&&a.action.spec.cancelAt-a.stateTime<=.25){a.queuedAttack={heavy,preparedTime,until:time+.26};return true;}return false;}
+  if(!canCancel(a)){if(a.state.startsWith('attack')&&a.action.spec.cancelAt-a.stateTime<=.25){a.queuedAttack={heavy,preparedTime,heading:aimHeading,until:time+.26};return true;}return false;}
+  if(Number.isFinite(aimHeading))a.heading=aimHeading;
   a.chargeStarted=null;a.guardHeld=false;a.queuedAttack=false;a.queuedDodge=null;
   const combo=heavy?2:time<a.comboUntil?(a.combo+1)%3:0;a.combo=combo;a.comboUntil=time+2.2;
   const spec={...COMBAT_SPECS.attacks[combo]};if(heavy){spec.damage*=1.22;spec.posture*=1.18;}
@@ -189,7 +190,7 @@ export function createCombat({isClear=()=>true,onEvent=()=>{},getWeaponPoints=nu
    const end=spec.activeEnd+.12,delta=spec.travel*(smooth(a.stateTime/end)-smooth(old/end)),f=forward(a.action.heading);a.desiredDelta.x+=f.x*delta;a.desiredDelta.z+=f.z*delta;
    strikePlayer(a,old,a.stateTime);
    if(a.queuedDodge){const queued=a.queuedDodge;if(time>queued.until)a.queuedDodge=null;else if(a.stateTime>=spec.activeEnd){a.queuedDodge=null;dodge(queued);return;}}
-   if(a.queuedAttack){const queued=a.queuedAttack;if(time>queued.until)a.queuedAttack=false;else if(a.stateTime>=spec.cancelAt){a.queuedAttack=false;beginAttack(queued.heavy,queued.preparedTime);return;}}
+   if(a.queuedAttack){const queued=a.queuedAttack;if(time>queued.until)a.queuedAttack=false;else if(a.stateTime>=spec.cancelAt){a.queuedAttack=false;beginAttack(queued.heavy,queued.preparedTime,queued.heading);return;}}
    if(a.stateTime+1e-8>=a.stateDuration){const queue=a.queuedAttack;a.queuedAttack=false;idle(a);if(queue)beginAttack(queue.heavy);}return;
   }
   a.moveScale=a.guardHeld?.48:a.state==='charge'?.4:1;
@@ -204,13 +205,13 @@ export function createCombat({isClear=()=>true,onEvent=()=>{},getWeaponPoints=nu
  }
  function command(type,data={}){
   if(disposed||typeof type!=='string')return false;
-  if(type==='attack')return beginAttack(!!data.heavy);
-  if(type==='heavy')return beginAttack(true);
+  if(type==='attack')return beginAttack(!!data.heavy,0,data.heading);
+  if(type==='heavy')return beginAttack(true,0,data.heading);
   if(type==='dodge')return dodge(data);
   if(type==='power')return power();
   if(type==='guard')return setGuard(data.active!==false);
   if(type==='attack-start'){if(!canAct(player))return false;if(!canCancel(player)){if(!player.state.startsWith('attack')||player.action.spec.cancelAt-player.stateTime>.25)return false;player.chargeStarted=time;return true;}player.chargeStarted=time;setState(player,'charge',.6);return true;}
-  if(type==='attack-release'){if(!player||player.chargeStarted===null)return false;const held=time-player.chargeStarted,heavy=held>=.40;player.chargeStarted=null;return beginAttack(heavy,heavy?.36:0);}
+  if(type==='attack-release'){if(!player||player.chargeStarted===null)return false;const held=time-player.chargeStarted,heavy=held>=.40;player.chargeStarted=null;return beginAttack(heavy,heavy?.36:0,data.heading);}
   if(type==='cancel-charge'){if(player)player.chargeStarted=null;if(player?.state==='charge')idle(player);return true;}
   return false;
  }

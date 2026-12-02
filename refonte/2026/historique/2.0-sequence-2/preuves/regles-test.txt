@@ -1,0 +1,11 @@
+PASS Only the confirmed contact at current game time can expose the serment
+PASS Release requires an open window and real 3D proximity, including elevation
+PASS A moving guardian uses the confirmed current pose without changing the open window
+PASS The contact window is inclusive at opening and exclusive at expiry
+PASS Expiry and outcomes agree across 30/60/120 Hz and one long time step
+PASS Release changes the guardian, person and bridge atomically exactly once
+PASS Lethal damage without release breaks the tie once, even during exposure
+PASS Both resolutions leave an accessible route; their consequences remain distinct
+PASS Malformed commands and state are rejected without mutation or getter execution
+PASS Successful commands neither freeze nor rewrite caller-owned mutable data
+PASS 10 meaningful rule groups. No renderer, network, movement animation or AAA assessment.

@@ -1,0 +1,18 @@
+{
+  "version": "2.0-sequence-2",
+  "status": "PASS",
+  "deterministic": true,
+  "native_tested_runtime_unchanged": {
+    "app.mjs": "fca9983eb69e3805dee0e2540f21351736aa2e21d816f7bdb0df059eb55454f5",
+    "ui.mjs": "cb08a8f376b609a00b7f72605825a7bb72cdbc48f5f8fc672c68883c84a4acf8",
+    "actors.mjs": "e78b18adfad332632cd9d85511311665f8a8cb2eedb7b5dc10d61df87e42ce71",
+    "combat.mjs": "212ffa1b703ec3dafcd7f747a504073b1c60d6202491af7000b64edb1b96c285",
+    "audio.mjs": "791f414f8d49f0efb202512f30b07be53fe979abd19bb8d2e30bd85a12a11bf0",
+    "fx.mjs": "fcf4956b899343e48bc68db9ff7272e87844f5143d8c629a5af978503ca73073",
+    "world.mjs": "bf0f2d0d87b6e31b8f8d205a146bf66b18c6334a9108e06a87260fdbd1c0289b",
+    "presentation.mjs": "02e0f1c70a5d22012fa9e824b8d9ad95cfea0152a1b72776510384ecf102a9ff",
+    "style.css": "6084285d692f7c9cbb4f73e70c9eedd54ff3c9dc93a0b0279aa006d1fa36b869",
+    "index.html": "63becd247bde55f803af34851d87e4d793a50b94e5529f766fb3db42669a38e8"
+  },
+  "manifest_sha256": "1495dbb6c777a0682eddd00d76aff39afd362721d0818cc642ef5cd17efcb214"
+}

@@ -25,7 +25,7 @@ export const COMBAT_SPECS=Object.freeze({
  ]),
  sentinel:Object.freeze({health:150,posture:60,height:2,radius:.46,speed:2.35,notice:18,reach:2.0,windup:1.05,attack:.55,hitAt:.2,activeEnd:.39,recover:1.65,damage:25,postureDamage:28,chargeSpeed:9.2,initialCooldown:.8}),
  oracle:Object.freeze({health:100,posture:55,height:2.2,radius:.4,speed:1.75,notice:19,reach:12,windup:1.25,attack:.42,hitAt:.2,activeEnd:.2,recover:2.1,damage:22,postureDamage:18,hazardRadius:2.2,initialCooldown:1.25}),
- boss:Object.freeze({health:340,posture:100,height:3.6,radius:.9,speed:1.75,notice:22,reach:6,windup:1.4,attack:.9,hitAt:.4,activeEnd:.43,recover:2.1,damage:34,postureDamage:38,hazardRadius:4.5,initialCooldown:1}),
+ boss:Object.freeze({health:340,posture:100,height:3.6,radius:.9,speed:0,notice:22,reach:6,windup:1.4,attack:.9,hitAt:.4,activeEnd:.43,recover:2.1,damage:34,postureDamage:38,hazardRadius:4.5,initialCooldown:1}),
  porter:Object.freeze({health:260,posture:95,height:2.7,radius:.8,speed:1.25,notice:18,reach:4.1,windup:1.4,attack:.62,hitAt:.24,activeEnd:.28,recover:2.15,damage:37,postureDamage:44,hazardRadius:3.15,initialCooldown:1.6}),
 });
 function validateDefinition(value){
@@ -158,6 +158,8 @@ export function createCombat({isClear=()=>true,onEvent=()=>{},getWeaponPoints=nu
   const knownPosition=sees?player.position:a.lastSeenPosition,d=flatDistance(a.position,knownPosition);
   const desired=Math.atan2(a.position.x-knownPosition.x,a.position.z-knownPosition.z),turn=wrap(desired-a.heading);a.heading+=clamp(turn,-dt*(a.type==='porter'?1.5:2.8),dt*(a.type==='porter'?1.5:2.8));
   if(sees&&d<spec.reach&&height<1.6&&a.aiCooldown<=0){beginEnemyAttack(a);return;}
+  // The Carillonneur is bound to the bell. Its source has no gait clip.
+  if(spec.speed===0){if(a.state!=='idle')idle(a);return;}
   const stop=a.type==='oracle'?spec.reach*.68:spec.reach*.75;
   if(d>stop){const f=forward(desired),side=a.type==='sentinel'&&d<4?Math.sin(time*.6+a.id.length)*.18:0;moveIntent(a,V((f.x+Math.cos(desired)*side)*spec.speed,0,(f.z-Math.sin(desired)*side)*spec.speed),dt);if(a.state!=='move')setState(a,'move');}
   else if(a.type==='oracle'&&d<4.2){const f=forward(desired);moveIntent(a,V(-f.x*spec.speed*.5,0,-f.z*spec.speed*.5),dt);if(a.state!=='move')setState(a,'move');}

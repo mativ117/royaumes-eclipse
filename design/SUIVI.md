@@ -1,3 +1,11 @@
+# Chantier courant · Le Passage des noms · 2.0-sequence-1
+
+Une séquence jouable indépendante remplace les anciennes fondations pour ce premier lieu : modules ES indépendants, Rapier 0.21.0 local, relief parcourable, contacts de lame et parades, serment lié à la route, accompagnement d'Iria et conclusion au Carillon. La Lame et les acteurs réemploient les sources approuvées de la 1.10. [Périmètre et commandes](../refonte/2026/README.md) · [Validation et écarts](../refonte/2026/VALIDATION.md) · [Direction complète](../refonte/2026/REFONTE.md).
+
+Les contrôles locaux couvrent la boucle native sur PC/téléphone/paysage, la physique de la rampe et des escaliers, les deux routes et une intégration jusqu'à la conclusion. Cette dernière place les acteurs et isole les ennemis : elle ne mesure ni durée ni difficulté humaine. Le relevé de publication séparé sera ajouté après vérification distante. La campagne et les ZIP 1.10 ci-dessous restent gelés ; aucune parité AAA, refonte achevée de tous les héros/chapitres ou performance sur appareil physique n'est déclarée.
+
+La marge interne de l'artefact Pages passe de 600 à 650 millions d'octets pour accueillir cette route indépendante en plus des 594 Mo historiques. Cela ne modifie ni les archives ni une limite externe de GitHub. Les ZIP et les sources éditables restent dans GitHub, hors de l'artefact public.
+
 # Livraison courante · 1.10
 
 **Publiée et vérifiée le 2 décembre** : [relevé distant](PUBLICATION-1.10.json), démarrage natif sur le lien public et conservation des archives confirmés.

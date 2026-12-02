@@ -40,6 +40,20 @@ test('Release requires an open window and real 3D proximity, including elevation
   assert.equal(result.state.phase, 'released'); assert.equal(result.events.length, 1);
 });
 
+test('A moving guardian uses the confirmed current pose without changing the open window', () => {
+  const start = expose(), nextPosition = { x: 8, y: 3, z: -6 };
+  rejectUnchanged(start, { type: 'guardian-pose', position: nextPosition, at: .1 }, 'contact-time-mismatch');
+  const moved = apply(start, { type: 'guardian-pose', position: nextPosition, at: 0 }).state;
+  assert.equal(moved.exposedUntil, start.exposedUntil);
+  assert.equal(moved.guardian.health, start.guardian.health);
+  assert.notStrictEqual(moved.guardian.position, nextPosition);
+  assert.equal(Object.isFrozen(nextPosition), false);
+  rejectUnchanged(moved, { type: 'release', actor: position }, 'out-of-range');
+  const released = apply(moved, { type: 'release', actor: nextPosition }).state;
+  rejectUnchanged(released, { type: 'guardian-pose', position, at: 0 }, 'already-resolved');
+  rejectUnchanged(start, { type: 'guardian-pose', position: { x: NaN, y: 3, z: -6 }, at: 0 });
+});
+
 test('The contact window is inclusive at opening and exclusive at expiry', () => {
   const opened = expose();
   assert.equal(apply(opened, { type: 'release', actor: position }).state.resolution, 'released');

@@ -1,5 +1,10 @@
 # Consignes du projet — Les Royaumes de l’Éclipse
 
+## Chantier courant : Le Passage des noms
+
+Lire **[refonte/2026/AGENTS.md](refonte/2026/AGENTS.md)**, sa version indépendante `refonte/2026/VERSION`, son README et sa validation avant de poursuivre la refonte. Ses sources sont dans `refonte/2026/web`, sa sortie dans `docs/passage-des-noms`, sa fabrication dans `refonte/2026/scripts/build.py`. Le `VERSION` racine reste celui de la campagne 1.10 gelée. Ne pas lancer les anciens `scripts/build.py` ou `scripts/package_release.py` pour fabriquer cette nouvelle route, ni modifier les exports/ZIP/HTML 1.10. La séquence n'a pas encore porté les trois chapitres, onze héros, bot ou LAN : ils restent dans la 1.10. Ne pas confondre l'intégration de cette référence avec l'achèvement de leur refonte.
+
+
 ## Exigence globale confirmée
 
 **Clarification de l’utilisateur du 30 novembre 2026 : « on doit pas être proche d’un triple A, on doit être au même niveau sur tous les aspects ».** La cible est donc la parité de qualité avec les meilleurs jeux AAA pour **le jeu entier**, dans notre univers. Elle concerne tous les héros, ennemis, mouvements, combats, niveaux, décors, lumières et ombres, récit, mise en scène, musiques, effets sonores, interface, physique et performances PC/téléphone. Elle ne se limite pas à la Lame ou à une séquence de démonstration. Cette exigence ne prouve pas qu’elle est atteinte et ne garantit pas une équivalence automatique.

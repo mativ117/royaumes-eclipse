@@ -91,3 +91,5 @@ test('Recovering a continuously held guard after dodge does not manufacture a pa
  assert.equal(combat.getActor('oracle').state,'windup');assert.equal(combat.command('dodge',{x:1,z:0}),true);
  advance(combat,.65,120,{move:false,input:{guardHeld:true}});assert.equal(combat.snapshot().stats.parries,0);assert(combat.snapshot().stats.blocks>=1);assert.equal(combat.getActor('player').hp,120);
 });
+
+test('The bell keeper stays physically anchored rather than sliding without a gait',()=>{const{combat}=fixture({id:'carillonneur',type:'boss',position:{x:0,y:0,z:-12}});advance(combat,4);assert.deepEqual(combat.getActor('carillonneur').position,{x:0,y:0,z:-12});assert.equal(combat.getActor('carillonneur').state,'idle');});

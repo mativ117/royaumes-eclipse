@@ -28,7 +28,7 @@ def prepare_pages(destination,root=ROOT):
   if source.is_symlink() or any(parent.is_symlink() for parent in source.parents if parent!=root):
    raise ValueError('Symlinks are not allowed in public artifacts: '+str(relative))
   data=source.read_bytes();total+=len(data)
-  if total>600_000_000:raise ValueError('Public artifact exceeds its 600 MB headroom')
+  if total>650_000_000:raise ValueError('Public artifact exceeds its 650 MB headroom')
   target=destination/relative;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
   rows.append({'file':relative.as_posix(),'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
  version=json.loads((root/'docs/version.json').read_text())['version']

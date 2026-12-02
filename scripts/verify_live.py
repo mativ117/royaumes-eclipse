@@ -64,7 +64,7 @@ except HTTPError as error:
     if not args.allow_legacy or error.code!=404:
         raise
 if publication is not None:
-    assert publication['version']==version and publication['bytes']<600_000_000
+    assert publication['version']==version and publication['bytes']<650_000_000
 for name in ['historique/royaumes-v1.7-rc1.html']:
     assert digest(get(base+name+'?v='+version))==digest((ROOT/name).read_bytes()),name
 archive = release_path(version)

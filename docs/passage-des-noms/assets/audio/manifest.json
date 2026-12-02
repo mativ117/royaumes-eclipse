@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 1,
+  "title": "Les noms dans la pierre",
+  "license": "CC0-1.0",
+  "source": "score.json + ../../scripts/author_audio.py",
+  "production": "Offline original additive/modal and filtered-noise synthesis. No recorded orchestra, actor performance, borrowed melody or external sample.",
+  "loopSeconds": 48,
+  "stems": {
+    "exploration": {
+      "duration": 48.0,
+      "channels": 2,
+      "peak": 0.25125672762689555,
+      "rms": 0.05026797186934193,
+      "seam_step": 0.001156038093288664,
+      "files": [
+        {
+          "file": "exploration.ogg",
+          "bytes": 178771,
+          "sha256": "e421bf9686068752b4ff18ead818d0b2f5a0ce3bd254b02441a11d0ada71e042",
+          "mime": "audio/ogg"
+        },
+        {
+          "file": "exploration.mp3",
+          "bytes": 336548,
+          "sha256": "e249898fb0debee9ed7c79f2a6424b37927532c406a6f570ddfda6bf7eb718f7",
+          "mime": "audio/mpeg"
+        }
+      ]
+    },
+    "tension": {
+      "duration": 48.0,
+      "channels": 2,
+      "peak": 0.06766992572061412,
+      "rms": 0.017651774783537116,
+      "seam_step": 0.0,
+      "files": [
+        {
+          "file": "tension.ogg",
+          "bytes": 129086,
+          "sha256": "89ebd25d258224736e61459bc51e84a961d4ed8bf687a098b056ffcff66a33d4",
+          "mime": "audio/ogg"
+        },
+        {
+          "file": "tension.mp3",
+          "bytes": 336548,
+          "sha256": "1101403fa0e8ffaf6feb6f5619f039680173c70badb09feeba70ed01bc64a0aa",
+          "mime": "audio/mpeg"
+        }
+      ]
+    },
+    "percussion": {
+      "duration": 48.0,
+      "channels": 2,
+      "peak": 0.16018195968194995,
+      "rms": 0.010625712224829876,
+      "seam_step": 0.0,
+      "files": [
+        {
+          "file": "percussion.ogg",
+          "bytes": 35739,
+          "sha256": "45deae63b708bdd5e68de3a4866e62dd8d98c69e8513122d2d20e5f43c11d02b",
+          "mime": "audio/ogg"
+        },
+        {
+          "file": "percussion.mp3",
+          "bytes": 336548,
+          "sha256": "7cd10cc1594858ec818eb2818b7b7e3fc96da56a629df04e4337ee8949a20eb8",
+          "mime": "audio/mpeg"
+        }
+      ]
+    }
+  },
+  "effects": {
+    "step-stone-1": {
+      "duration": 0.26,
+      "channels": 1,
+      "peak": 0.7936161207485903,
+      "rms": 0.09940008672188386,
+      "seam_step": null,
+      "files": [
+        {
+          "file": "step-stone-1.mp3",
+          "bytes": 2708,
+          "sha256": "734df8420fd19b419c41197a1a34b4552544cf75eeacca874a7f4f0119f72232",
+          "mime": "audio/mpeg"
+        }
+      ]
+    },
+    "step-stone-2": {
+      "duration": 0.26,
+      "channels": 1,
+      "peak": 0.7920574024221095,
+      "rms": 0.09311020480580545,
+      "seam_step": null,
+      "files": [
+        {
+          "file": "step-stone-2.mp3",
+          "bytes": 2708,
+          "sha256": "5060fc0267e96e3f8159484b7308affb088b0822b4ab295da2c8e2d8a78db537",
+          "mime": "audio/mpeg"
+        }
+      ]
+    },
+    "step-wood-1": {
+      "duration": 0.28996,
+      "channels": 1,
+      "peak": 0.82,
+      "rms": 0.08524284152353698,
+      "seam_step": null,
+      "files": [
+        {
+          "file": "step-wood-1.mp3",
+          "bytes": 3092,
+          "sha256": "a339c2e81d7aab9bd345546522284fe4899c841306f2839544042e9972b03c56",
+          "mime": "audio/mpeg"
+        }
+      ]
+    },
+    "step-wood-2": {
+      "duration": 0.28996,
+      "channels": 1,
+      "peak": 0.82,
+      "rms": 0.09328917695390579,
+      "seam_step": null,
+      "files": [
+        {
+          "file": "step-wood-2.mp3",
+          "bytes": 3092,
+          "sha256": "2e4e91c6b14175a09844c9c94a9ec48130c9c8e4777725f1e50d76226a6b0d81",
+          "mime": "audio/mpeg"
+        }
+      ]
+    },
+    "miss-1": {
+      "duration": 0.44,
+      "channels": 1,
+      "peak": 0.82,
+      "rms": 0.11497627223360021,
+      "seam_step": null,
+      "files": [
+        {
+          "file": "miss-1.mp3",
+          "bytes": 4244,
+          "sha256": "ad1974867fbb992dfe0498c0a053c7b36bb3eeb535388e311794ded92efd71f7",
+          "mime": "audio/mpeg"
+        }
+      ]
+    },
+    "miss-2": {
+      "duration": 0.44,
+      "channels": 1,
+      "peak": 0.82,
+      "rms": 0.153404070868425,
+      "seam_step": null,
+      "files": [
+        {
+          "file": "miss-2.mp3",
+          "bytes": 4244,
+          "sha256": "e1d673697c771e09eeb396fb458fe9d2a5ed11922ef9e9cad49c63441d764b7a",
+          "mime": "audio/mpeg"
+        }
+      ]
+    },
+    "metal-hit-1": {
+      "duration": 0.55,
+      "channels": 1,
+      "peak": 0.82,
+      "rms": 0.05501172742950067,
+      "seam_step": null,
+      "files": [
+        {
+          "file": "metal-hit-1.mp3",
+          "bytes": 5012,
+          "sha256": "00aa89c63c1ac64d9ffe37ebde36fe598f244f1964b7907d69710533d9cb400d",
+          "mime": "audio/mpeg"
+        }
+      ]
+    },
+    "metal-hit-2": {
+      "duration": 0.55,
+      "channels": 1,
+      "peak": 0.7982798001073892,
+      "rms": 0.055946890843634516,
+      "seam_step": null,
+      "files": [
+        {
+          "file": "metal-hit-2.mp3",
+          "bytes": 5012,
+          "sha256": "e1279b9453d7ea8b42e8c083db771519ab0715ce97076cdc5ac24d42ca05d071",
+          "mime": "audio/mpeg"
+        }
+      ]
+    },
+    "stone-hit-1": {
+      "duration": 0.48,
+      "channels": 1,
+      "peak": 0.82,
+      "rms": 0.07295085112368214,
+      "seam_step": null,
+      "files": [
+        {
+          "file": "stone-hit-1.mp3",
+          "bytes": 4436,
+          "sha256": "47a8c62da73ec1857c6c08a4df8ebc568b639393f025c3e7ce70dd92ee3fa0f1",
+          "mime": "audio/mpeg"
+        }
+      ]
+    },
+    "stone-hit-2": {
+      "duration": 0.48,
+      "channels": 1,
+      "peak": 0.82,
+      "rms": 0.08946360453654754,
+      "seam_step": null,
+      "files": [
+        {
+          "file": "stone-hit-2.mp3",
+          "bytes": 4436,
+          "sha256": "853f5a5812474891c49833fa9919929c0984c9470d200845ae5354fc150128a7",
+          "mime": "audio/mpeg"
+        }
+      ]
+    },
+    "block-1": {
+      "duration": 0.5,
+      "channels": 1,
+      "peak": 0.7694178548687263,
+      "rms": 0.06406500615069154,
+      "seam_step": null,
+      "files": [
+        {
+          "file": "block-1.mp3",
+          "bytes": 4628,
+          "sha256": "4ed49991ab51687024d1af0fa4e7ea2187aa75a979aecc0ec4ca6d67841ef912",
+          "mime": "audio/mpeg"
+        }
+      ]
+    },
+    "block-2": {
+      "duration": 0.5,
+      "channels": 1,
+      "peak": 0.6710686037218032,
+      "rms": 0.06260250381439486,
+      "seam_step": null,
+      "files": [
+        {
+          "file": "block-2.mp3",
+          "bytes": 4628,
+          "sha256": "929c9d7ef61c268226947b89380c0ef95544e2604c6a923400e5f3cab8a2f85b",
+          "mime": "audio/mpeg"
+        }
+      ]
+    },
+    "dodge-1": {
+      "duration": 0.65,
+      "channels": 1,
+      "peak": 0.6912306443750688,
+      "rms": 0.11551558531143254,
+      "seam_step": null,
+      "files": [
+        {
+          "file": "dodge-1.mp3",
+          "bytes": 5972,
+          "sha256": "49d2308f8f78cece925aba824ef0b423997187e3b1ba736ed4ed4ee9e48671ce",
+          "mime": "audio/mpeg"
+        }
+      ]
+    },
+    "dodge-2": {
+      "duration": 0.65,
+      "channels": 1,
+      "peak": 0.5960982068062405,
+      "rms": 0.11490365555896924,
+      "seam_step": null,
+      "files": [
+        {
+          "file": "dodge-2.mp3",
+          "bytes": 5972,
+          "sha256": "44d5154605b06969800d8daa9bf48f6b7bed30b9207444a4c3c5fd7ee92888bd",
+          "mime": "audio/mpeg"
+        }
+      ]
+    },
+    "hurt-1": {
+      "duration": 0.65,
+      "channels": 1,
+      "peak": 0.5352221251536782,
+      "rms": 0.1053293733434019,
+      "seam_step": null,
+      "files": [
+        {
+          "file": "hurt-1.mp3",
+          "bytes": 5972,
+          "sha256": "a481a18b134596ee5771fee1de4269e8c512edfd655fb51ec70d4d26d148a9dd",
+          "mime": "audio/mpeg"
+        }
+      ]
+    },
+    "power-1": {
+      "duration": 1.1,
+      "channels": 1,
+      "peak": 0.7282217805276373,
+      "rms": 0.12945882858160768,
+      "seam_step": null,
+      "files": [
+        {
+          "file": "power-1.mp3",
+          "bytes": 9428,
+          "sha256": "e2cc793d608fb5456f430d3f5fabdaacc925f5d845fb7b37a58448a4f50b85f7",
+          "mime": "audio/mpeg"
+        }
+      ]
+    },
+    "warning-1": {
+      "duration": 1.12,
+      "channels": 1,
+      "peak": 0.26932239932943774,
+      "rms": 0.05425824243854338,
+      "seam_step": null,
+      "files": [
+        {
+          "file": "warning-1.mp3",
+          "bytes": 9620,
+          "sha256": "586668488f83598551961ae9d158343309d64b663b6da3a1615f6f59e7100930",
+          "mime": "audio/mpeg"
+        }
+      ]
+    },
+    "release-1": {
+      "duration": 3.7,
+      "channels": 1,
+      "peak": 0.3443828626230775,
+      "rms": 0.07036756768691277,
+      "seam_step": null,
+      "files": [
+        {
+          "file": "release-1.mp3",
+          "bytes": 30356,
+          "sha256": "6cb0c50ee592f113060967bf49fbc85765d0ac9aef028a9700270828dab1354c",
+          "mime": "audio/mpeg"
+        }
+      ]
+    },
+    "broken-1": {
+      "duration": 1.7,
+      "channels": 1,
+      "peak": 0.7476368940701659,
+      "rms": 0.07316264263426088,
+      "seam_step": null,
+      "files": [
+        {
+          "file": "broken-1.mp3",
+          "bytes": 14228,
+          "sha256": "1c4f7b801d28f06ecb4f5be979ec93444d9adba9e555eada18454d0aaf233e3f",
+          "mime": "audio/mpeg"
+        }
+      ]
+    },
+    "interact-1": {
+      "duration": 0.65,
+      "channels": 1,
+      "peak": 0.20128021680858474,
+      "rms": 0.08156028634589223,
+      "seam_step": null,
+      "files": [
+        {
+          "file": "interact-1.mp3",
+          "bytes": 5972,
+          "sha256": "685ac1bbe695241742823852485b5c8228b00a6ac9369773b0b5955dda4a1ea9",
+          "mime": "audio/mpeg"
+        }
+      ]
+    },
+    "victory-1": {
+      "duration": 6.2,
+      "channels": 1,
+      "peak": 0.3228814022815897,
+      "rms": 0.06176993169314978,
+      "seam_step": null,
+      "files": [
+        {
+          "file": "victory-1.mp3",
+          "bytes": 50324,
+          "sha256": "dee9812dc9c4841addfc15ab0ef49cb030abe4bea7d4008120e89538a6071228",
+          "mime": "audio/mpeg"
+        }
+      ]
+    }
+  },
+  "totalBytes": 1539324
+}

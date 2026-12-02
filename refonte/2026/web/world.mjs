@@ -94,7 +94,7 @@ export function createPassageDefinition() {
     navPaths: {
       approach: [{x:-3.2,y:0,z:5.2},{x:0,y:0,z:0},{x:0,y:0,z:-8.5},{x:0,y:.5,z:-12},{x:0,y:1.5,z:-16},{x:0,y:2.5,z:-20},{x:0,y:3,z:-23},{x:3,y:3,z:-25.4}],
       bridge: [{x:0,y:3,z:-33.1},{x:1.8,y:3,z:-33.1},{x:1.8,y:3,z:-35.2},{x:0,y:3,z:-39},{x:0,y:3,z:-44},{x:0,y:3,z:-50},{x:2,y:3,z:-54.4},{x:0,y:3,z:-62}],
-      detour: [{x:-8,y:3,z:-33},{x:-15.5,y:3,z:-34},{x:-17,y:3,z:-36},{x:-17,y:3,z:-42},{x:-17,y:3,z:-49},{x:-12,y:3,z:-51},{x:-6,y:3,z:-53},{x:2,y:3,z:-54.4},{x:0,y:3,z:-62}],
+      detour: [{x:-8,y:3,z:-33},{x:-15.5,y:3,z:-34},{x:-16.1,y:3,z:-36},{x:-16.1,y:3,z:-42},{x:-16.1,y:3,z:-49},{x:-12,y:3,z:-51},{x:-6,y:3,z:-53},{x:2,y:3,z:-54.4},{x:0,y:3,z:-62}],
     },
     routes: {
       main: ['spawn', 'rampStart', 'rampEnd', 'upperEntry', 'bridgeStart', 'bridgeEnd', 'arena', 'exit'],
@@ -277,7 +277,7 @@ export function buildPassageWorld(THREE, scene, options = {}) {
       if (disposed) return; dt = Math.min(.1, Math.max(0, Number.isFinite(dt) ? dt : 0)); time += dt; clothTime += dt;
       const player = context.player || (Number.isFinite(context.x) ? context : null);
       if (player) { key.position.set(player.x + 18, player.y + 28, player.z + 12); key.target.position.set(player.x, player.y + 1, player.z); }
-      if (quality !== 'light' && clothTime > 1 / 20) { clothTime = 0; for (const cloth of cloths) { const p = cloth.mesh.geometry.attributes.position, base = cloth.base; for (let i = 0; i < p.count; i++) { const v = 1 - (i % 9) / 8, fall = (i / 9) / 36; p.setZ(i, base[i * 3 + 2] + Math.sin(time * .75 + cloth.phase + fall * 4) * fall * .20 + Math.sin(time * 1.15 + v * 6) * fall * .06); } p.needsUpdate = true; cloth.mesh.geometry.computeVertexNormals(); } }
+      if (!context.reducedMotion && quality !== 'light' && clothTime > 1 / 20) { clothTime = 0; for (const cloth of cloths) { const p = cloth.mesh.geometry.attributes.position, base = cloth.base; for (let i = 0; i < p.count; i++) { const v = 1 - (i % 9) / 8, fall = (i / 9) / 36; p.setZ(i, base[i * 3 + 2] + Math.sin(time * .75 + cloth.phase + fall * 4) * fall * .20 + Math.sin(time * 1.15 + v * 6) * fall * .06); } p.needsUpdate = true; cloth.mesh.geometry.computeVertexNormals(); } }
       sermentLight.intensity = bridgePhase === 'released' ? 9 : bridgePhase === 'broken' ? 2.5 : 6.5 + Math.sin(time * .8) * .4;
       bellLight.intensity = exitOpen ? 11 : 7;
     },

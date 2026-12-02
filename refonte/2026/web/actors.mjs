@@ -242,13 +242,17 @@ class PassageActor {
         if (state === 'guard') explicitTime = Math.min(this.clips.get(upper)?.duration * .4 || .3, actionTime);
       }
     } else {
-      if (state === 'released' || state === 'pacified') upper = lower = 'idle';
+      if (state === 'exposed') { upper = lower = this.clips.has('recover') ? 'recover' : 'hit'; }
+      else if (state === 'released' || state === 'pacified') upper = lower = this.clips.has('recover') ? 'recover' : 'idle';
       else upper = lower = this.clips.has(state) ? state : gait;
       fullBody = true; if (!['move', 'idle'].includes(upper)) explicitTime = onceTime(upper);
+      if (['exposed','released','pacified'].includes(state)) explicitTime = (this.clips.get(upper)?.duration || .6) * .48;
       if (this.split && speed > .12 && ['attack', 'charge'].includes(state)) { upper = 'attack'; lower = 'move'; fullBody = false; explicitTime = onceTime('attack'); }
     }
     const cycleDistance = this.hero ? finite(this.motion?.gaits?.[gait]?.cycleDistance, gait === 'run' ? 1.5 : 1.2) * this.scale : finite(this.family?.move_cycle_distance, 1.8) * this.scale;
     this.phase = (this.phase + speed * dt / Math.max(.2, cycleDistance)) % 1;
+    const supported = name => this.clips.has(name) ? name : this.clips.has('idle') ? 'idle' : this.clips.keys().next().value;
+    upper = supported(upper); lower = supported(lower);
     const sampleTime = name => {
       if (explicitTime !== null && (name === upper || fullBody && name === lower)) return explicitTime;
       if (GAITS.includes(name) || name === 'move') return ((this.phase + finite(this.motion?.gaits?.[name]?.phaseOrigin)) % 1) * this.clips.get(name).duration;

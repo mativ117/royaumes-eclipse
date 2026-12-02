@@ -1,5 +1,10 @@
 # Les Royaumes de l’Éclipse
 
+**Nouvelle séquence de refonte : [Le Passage des noms](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/?v=2.0-sequence-1).** Une nouvelle géographie en relief, une caméra rapprochée, la Lame, Iria, un combat fondé sur les contacts et deux conséquences physiques : délier un gardien conserve la passerelle ; le tuer impose le détour. [Captures réelles et audio](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/fabrication.html) · [Sources, commandes et construction](refonte/2026/README.md) · [Validation et écarts](refonte/2026/VALIDATION.md).
+
+Cette séquence indépendante établit les nouvelles fondations. La campagne 1.10 ci-dessous reste accessible et gelée avec ses personnages, modes et sauvegardes. Les trois chapitres et onze héros ne sont pas encore portés dans cette refonte ; l’objectif AAA reste entier.
+
+
 **Candidate 1.10-rc1 — Esquives, pouvoirs, créatures et interface.** Jeu d’action fantastique 3D pour navigateur sur PC et téléphone. Trois chapitres d’aventure, dix héros disponibles dès le départ et un onzième personnage secret. [Contrôles et limites de cette livraison](design/VALIDATION-1.10.md) · [État de publication](https://github.com/mativ117/royaumes-eclipse/blob/main/design/PUBLICATION-1.10.json).
 
 **[Jouer](https://mativ117.github.io/royaumes-eclipse/?v=1.10-rc1)** · [Projet courant éditable](https://github.com/mativ117/royaumes-eclipse/raw/refs/heads/main/historique/livraisons-zip/royaumes-eclipse-1.10-rc1-projet.zip) · [Toutes les sources et archives](https://github.com/mativ117/royaumes-eclipse/archive/refs/heads/main.zip) · [Suivi](design/SUIVI.md) · [Audit profond](design/AUDIT-PROFOND-1.5.md)

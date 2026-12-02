@@ -82,7 +82,7 @@ assert(heights.at(-1) > heights[0]);
 await library.ensure('oracle'); await library.ensure('porter'); await library.ensure('carillonneur');
 for (const role of ['oracle', 'porter', 'carillonneur']) {
   const actor = library.spawn(role); scene.add(actor.root);
-  for (const state of ['idle', 'move', 'windup', 'attack', 'recover', 'hit', 'death', 'released']) { actor.update(.02, { state, actionTime: .22, actionDuration: .7, grounded: true }); finitePose(actor); }
+  for (const state of ['idle', 'move', 'windup', 'attack', 'recover', 'hit', 'death', 'released']) { actor.update(.02, { state, actualVelocity:{x:0,y:0,z:-2}, actionTime: .22, actionDuration: .7, grounded: true }); finitePose(actor); assert(actor.clips.has(actor.animation.upper), 'missing clips must use an existing pose'); }
 }
 assert.equal(requests.length, 6);
 assert.throws(() => library.spawn('__proto__')); assert.throws(() => library.spawn('constructor'));

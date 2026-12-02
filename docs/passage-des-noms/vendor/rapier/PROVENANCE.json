@@ -1,0 +1,31 @@
+{
+  "name": "@dimforge/rapier3d-compat",
+  "version": "0.21.0",
+  "license": "Apache-2.0",
+  "source": "https://registry.npmjs.org/@dimforge/rapier3d-compat/-/rapier3d-compat-0.21.0.tgz",
+  "registry_integrity": "sha512-tCl1HPGwOhn5aCQbgqWbOH+Nx/5fnr3IPAnzQuR7zIhC/raqi2yxC6LhvZqjdI2El5hQgY5RDAwDrAjAi2FdPA==",
+  "archive_sha256": "e036e2e958b8d314b5731cbae256d3c4e42198cda8a56bf3b25fce983ded05b4",
+  "upstream": "https://github.com/dimforge/rapier.js",
+  "files": {
+    "LICENSE": {
+      "sha256": "4c05555705e3efde601fb1252ae48f1d63992af8a8fb8947745b7fa834e8f519",
+      "bytes": 11343
+    },
+    "rapier.mjs": {
+      "sha256": "02dc6a4e2fffc013bab08fbb44fa68f501d8303615e9afe4c7d89ad4eedda0d0",
+      "bytes": 4340292
+    },
+    "package.json": {
+      "sha256": "5abcda69edc27faac2516ab958bf3bb8b1f912ee1e47df4d2b9aea67535a20b3",
+      "bytes": 814
+    }
+  },
+  "scope": "Unmodified official compat ES module, embedded WASM; selected upstream licence/package metadata. No runtime network needed.",
+  "integration": {
+    "source": "refonte/2026/web/physics.mjs",
+    "controller": "Capsule FEET XYZ, Y up, actual Rapier corrected movement; gravity/snap/autostep, explicit world colliders; no rendering visibility coupling",
+    "tests": "node refonte/2026/tests/physique.mjs",
+    "proof": "refonte/2026/preuves/physics-cpu.json",
+    "limitations": "Static world colliders and manually driven capsule actors; no dynamic-body or moving-platform production claim. Browser/CSP/native-RAF validation owned by integration."
+  }
+}

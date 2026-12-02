@@ -1,0 +1,84 @@
+{
+  "version": "1.9.1-rc1",
+  "captured_at_utc": "2026-12-01T18:06:29Z",
+  "html_sha256": "5f045046891714c03b7e3b3474e2f335aee976269ba2d5ceca0774b6f58a6539",
+  "scope": "Actual engine; fixed24Hz game-frame timestamps, normal-speed4s playback. Controlled HP400/player and500/enemies, not human balance/device FPS/listening proof.",
+  "viewport_combat": [
+    960,
+    540
+  ],
+  "viewport_UI": [
+    390,
+    844
+  ],
+  "full_frame_render_work": {
+    "calls": 212,
+    "triangles": 193047,
+    "pixelRatio": 1,
+    "quality": "standard"
+  },
+  "dodge_start": {
+    "x": 0,
+    "z": -55
+  },
+  "dodge_end": {
+    "x": 1.4980000000000002,
+    "z": -55,
+    "duration": 0.4
+  },
+  "outcome": {
+    "state": "playing",
+    "t": 4.033333333333324,
+    "hp": 400,
+    "enemies": [
+      {
+        "type": "oracle",
+        "hp": 466
+      },
+      {
+        "type": "sentinel",
+        "hp": 500
+      },
+      {
+        "type": "porter",
+        "hp": 500
+      }
+    ],
+    "contacts": 1,
+    "blocks": 4
+  },
+  "outputs": [
+    {
+      "file": "docs/previews/r10-hud-before.jpg",
+      "sha256": "b68a09f31011e7b596d7dcecfd3a67e6dc3e339fa4610b096b62601d50f4a838"
+    },
+    {
+      "file": "docs/previews/r10-story-before.jpg",
+      "sha256": "0facd0eb118ca7f8c3fa3fb3308ef455cd46604d768d36ca6355b8c6453bb32c"
+    },
+    {
+      "file": "docs/previews/r10-families-before.jpg",
+      "sha256": "7c221c2007f6b81f1dfb14b0cc7090ec9bc516b74c2aeec3aa94d4956f8d61ec"
+    },
+    {
+      "file": "docs/previews/r10-bastion-before.jpg",
+      "sha256": "63996f55d3d90366351470bcf9d1e25ce55bb2580aaf68b0cfb8555f308daf56"
+    },
+    {
+      "file": "docs/previews/r10-dodge-before.jpg",
+      "sha256": "7418b60f4a1a85b07abb10964c7fd139b834f49b8c165d183d1e960758572707"
+    },
+    {
+      "file": "docs/previews/r10-shot-before.jpg",
+      "sha256": "7f05f61757b6c1387a2b294ed3426150e907d2b1f8722336c38cf58ee636396d"
+    },
+    {
+      "file": "docs/previews/r10-combat-before.mp4",
+      "sha256": "8c34ad75bdc857ab3c51caff5c6efd5f857c59851e504f5987c455b5544c2387",
+      "seconds": 4,
+      "playback_fps": 24,
+      "fixed_game_frame_ms": 41.666666666666664,
+      "audio": false
+    }
+  ]
+}

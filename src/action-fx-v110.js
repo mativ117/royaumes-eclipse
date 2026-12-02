@@ -9,6 +9,7 @@ function actionFxBatchV110(capacity,name){
  const geometry=new THREE.BufferGeometry(),positions=new THREE.BufferAttribute(new Float32Array(capacity*18),3),colors=new THREE.BufferAttribute(new Float32Array(capacity*24),4);positions.setUsage(THREE.DynamicDrawUsage);colors.setUsage(THREE.DynamicDrawUsage);geometry.setAttribute('position',positions);geometry.setAttribute('color',colors);geometry.setDrawRange(0,0);
  const material=new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:1,depthWrite:false,depthTest:true,side:THREE.DoubleSide,fog:true,toneMapped:true});material.forceSinglePass=true;const mesh=new THREE.Mesh(geometry,material);mesh.name=name;mesh.frustumCulled=false;mesh.renderOrder=2;actionFxV110.root.add(mesh);return{geometry,material,positions,colors,mesh,capacity,count:0};
 }
+function actionFxActiveV110(){return !!actionFxV110.root;}
 function initActionFxV110(){
  if(actionFxV110.root)return actionFxV110;if(typeof scene==='undefined'||!scene||typeof THREE==='undefined')return null;
  const s=actionFxV110;s.root=new THREE.Group();s.root.name='ActionFxV110 — physical gestures and powers';scene.add(s.root);s.lines=actionFxBatchV110(384,'Thin action strokes');s.dust=actionFxBatchV110(80,'Grounded foot dust');for(let i=0;i<176;i++)s.particles.push({life:0,max:1,color:[0,0,0]});return s;

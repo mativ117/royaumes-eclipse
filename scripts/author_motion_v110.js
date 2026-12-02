@@ -34,7 +34,8 @@ async function author(id){
  const mixer=new THREE.AnimationMixer(root),guard=mixer.clipAction(gltf.animations.find(c=>c.name==='guard'));guard.play();mixer.update(0);root.updateMatrixWorld(true);
  const baseline=bones.map(b=>({b,p:b.position.clone(),q:b.quaternion.clone(),s:b.scale.clone()})),feet={},boot=soles(root),pelvis=root.getObjectByName('pelvis'),spine=root.getObjectByName('spine'),chest=root.getObjectByName('chest');
  for(const side of ['L','R']){const leg=limb(root,'thigh'+side,'shin'+side,'foot'+side),target=leg.end.getWorldPosition(V()),orientation=leg.end.getWorldQuaternion(Q());target.y+=floor-minSole(boot[side]);feet[side]={leg,target,orientation};}
- const rifle=calibration.profile==='rifle',leftArm=limb(root,'upper_armL','forearmL','handL'),leftPalm=root.getObjectByName('handL').getWorldQuaternion(Q()),foregrip=root.getObjectByName('foregrip');
+ const rifle=calibration.profile==='rifle',leftArm=limb(root,'upper_armL','forearmL','handL'),leftPalm=root.getObjectByName('handL').getWorldQuaternion(Q()),foregrip=root.getObjectByName('foregrip'),gripToPalm=foregrip?foregrip.getWorldQuaternion(Q()).invert().multiply(leftPalm):Q();
+ const supportPalm=()=>foregrip.getWorldQuaternion(Q()).multiply(gripToPalm);
  const chunks=[bin];let byteLength=bin.length;const append=(values,size,type)=>{const flat=values.flat(),bytes=Buffer.alloc(flat.length*4);flat.forEach((v,i)=>bytes.writeFloatLE(v,i*4));const offset=byteLength;chunks.push(bytes);byteLength+=bytes.length;const view=doc.bufferViews.push({buffer:0,byteOffset:offset,byteLength:bytes.length})-1,item={bufferView:view,componentType:5126,count:values.length,type};if(size===1){item.min=[Math.min(...flat)];item.max=[Math.max(...flat)];}return doc.accessors.push(item)-1;};
  const samples=Math.ceil(duration*source.sampleRate),times=Array.from({length:samples+1},(_,i)=>[duration*i/samples]),input=append(times,1,'SCALAR'),reports={};
  for(const [direction,name]of Object.entries(source.clips)){
@@ -62,7 +63,7 @@ async function author(id){
     for(let pass=0;pass<2;pass++){const height=minSole(boot[side]),needed=floor+lift*.15-height;if(needed<=.00005)break;target.y+=needed;solveAvatarLimb(leg,target,pole,1,toe);root.updateMatrixWorld(true);}
     const height=minSole(boot[side])-floor;min=Math.min(min,height);if(u===0||u===1)maxGap=Math.max(maxGap,Math.abs(height));
    }
-   if(rifle&&foregrip){const target=foregrip.getWorldPosition(V());solveAvatarLimb(leftArm,target,V(1,0,0),1,leftPalm);root.updateMatrixWorld(true);maxGrip=Math.max(maxGrip,leftArm.end.getWorldPosition(V()).distanceTo(foregrip.getWorldPosition(V())));}
+   if(rifle&&foregrip){const target=foregrip.getWorldPosition(V());solveAvatarLimb(leftArm,target,V(1,0,0),1,supportPalm());root.updateMatrixWorld(true);maxGrip=Math.max(maxGrip,leftArm.end.getWorldPosition(V()).distanceTo(foregrip.getWorldPosition(V())));}
    maxDrop=Math.max(maxDrop,drop);
    for(const b of bones){const track=tracks.get(b.name),q=b.quaternion.toArray(),previous=track.q.at(-1);if(previous&&q.reduce((sum,v,k)=>sum+v*previous[k],0)<0)for(let k=0;k<4;k++)q[k]*=-1;assert([...b.position.toArray(),...q,...b.scale.toArray()].every(Number.isFinite),'Nonfinite authored pose '+id+' '+name+' '+b.name);track.p.push(b.position.toArray());track.q.push(q);track.s.push(b.scale.toArray());}
   }
@@ -84,7 +85,7 @@ async function author(id){
    for(let pass=0;pass<2;pass++){const needed=floor-minSole(boot[side]);if(needed<=.00005)break;target.y+=needed;solveAvatarLimb(leg,target,V(0,0,1),1,orientation);root.updateMatrixWorld(true);}
    const h=minSole(boot[side])-floor;powerMin=Math.min(powerMin,h);if(u===0||u===1)powerGap=Math.max(powerGap,Math.abs(h));
   }
-  if(power.handSupport&&foregrip){const support=power.supportEnvelope?Math.sin(Math.PI*u):1,target=foregrip.getWorldPosition(V());if(leftArm.upper.getWorldPosition(V()).distanceTo(target)>leftArm.length1+leftArm.length2-.002)powerReach++;solveAvatarLimb(leftArm,target,V(1,0,0),support,leftPalm);root.updateMatrixWorld(true);if(!power.supportEnvelope)powerGrip=Math.max(powerGrip,leftArm.end.getWorldPosition(V()).distanceTo(foregrip.getWorldPosition(V())));}
+  if(power.handSupport&&foregrip){const support=power.supportEnvelope?Math.sin(Math.PI*u):1,target=foregrip.getWorldPosition(V());if(leftArm.upper.getWorldPosition(V()).distanceTo(target)>leftArm.length1+leftArm.length2-.002)powerReach++;solveAvatarLimb(leftArm,target,V(1,0,0),support,supportPalm());root.updateMatrixWorld(true);if(!power.supportEnvelope)powerGrip=Math.max(powerGrip,leftArm.end.getWorldPosition(V()).distanceTo(foregrip.getWorldPosition(V())));}
   for(const b of bones){const track=powerTracks.get(b.name),q=b.quaternion.toArray(),previous=track.q.at(-1);if(previous&&q.reduce((sum,v,k)=>sum+v*previous[k],0)<0)for(let k=0;k<4;k++)q[k]*=-1;assert([...b.position.toArray(),...q,...b.scale.toArray()].every(Number.isFinite),'Nonfinite power '+id);track.p.push(b.position.toArray());track.q.push(q);track.s.push(b.scale.toArray());}
  }
  const animation={name:source.powerClip,samplers:[],channels:[],extras:{authoringSource:sourcePath,version:110,intent:power.intent,rootMotion:'stationary; native ability owns displacement and contacts',nativeContact:'instant trigger, followed by sustain and recovery',notDerivedFromDodge:true}};

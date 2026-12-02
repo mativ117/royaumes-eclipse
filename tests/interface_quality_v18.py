@@ -39,8 +39,8 @@ with sync_playwright() as pw:
  page.set_content(html);run=page.evaluate
  assert run('interfacePolishV18.initialized&&interfacePolishV18.wide')
  assert page.locator('#interfaceStyleV18').count()==1
- assert page.locator('#interfaceToolsButtonV18').text_content()=='Héros'
- page.click('#interfaceToolsButtonV18');assert run('interfacePolishV18.open&&document.activeElement===interfacePolishV18.detailsSummary');page.keyboard.press('Escape');assert run('!interfacePolishV18.open&&document.activeElement.id==="interfaceToolsButtonV18"')
+ assert page.locator('#interfaceToolsButtonV18').text_content()=='Outils'
+ page.click('#interfaceToolsButtonV18');assert run('interfacePolishV18.open&&document.activeElement.id==="chronicleButton"');page.keyboard.press('Escape');assert run('!interfacePolishV18.open&&document.activeElement.id==="interfaceToolsButtonV18"')
  assert run('$("#interfaceHealthV18").textContent==="150/150 PV"&&$("#hp").getAttribute("aria-valuenow")==="150"')
  assert run('$("#interfaceDetailsV18").parentNode.id==="interfaceToolsV18"')
  page.select_option('#presentation','detailed',force=True);assert run('$("#interfaceDetailsV18").open')
@@ -67,15 +67,16 @@ with sync_playwright() as pw:
  run('inputBindings.map={code:"KeyK",label:"K"};refreshInputHints()');page.wait_for_timeout(20)
  assert run('$("#mapButton").dataset.shortcutV18==="K"')
  page.keyboard.press('k');assert run('state==="map"');page.keyboard.press('Escape');assert run('state==="playing"')
- # No hidden drawer trigger is focused after the desktop breakpoint.
+ # Outils remains available on wide PC; a breakpoint change closes the drawer.
  page.click('#interfaceToolsButtonV18');page.set_viewport_size({'width':1366,'height':768});page.wait_for_timeout(60)
- assert run('!interfacePolishV18.open&&interfacePolishV18.wide&&$("#interfaceToolsButtonV18").textContent==="Héros"')
+ assert run('!interfacePolishV18.open&&interfacePolishV18.wide&&$("#interfaceToolsButtonV18").textContent==="Outils"&&!$("#interfaceToolsButtonV18").hidden')
  # Detailed disclosure choice is stable on resize.
  page.select_option('#presentation','detailed',force=True);run('$("#interfaceDetailsV18").open=false');page.set_viewport_size({'width':1400,'height':800});page.wait_for_timeout(40)
- assert run('$("#interfaceDetailsV18").parentNode.classList.contains("plate")&&!$("#interfaceDetailsV18").open')
+ assert run('$("#interfaceDetailsV18").parentNode.id==="interfaceToolsV18"&&!$("#interfaceDetailsV18").open')
  # State changes always dismiss the tools, including menu and map.
  page.set_viewport_size({'width':1024,'height':768});page.wait_for_timeout(40);page.click('#interfaceToolsButtonV18');run('state="menu";$("#menu").hidden=false');page.wait_for_timeout(20);assert run('!interfacePolishV18.open');run('state="playing";$("#menu").hidden=true')
- # Both presentations: preserve objective, vital stats, touch targets and bounds.
+ # Both presentations: concise objective/vitality remain visible; full context,
+ # weapon and hero details stay accessible in Outils rather than covering play.
  layouts=[]
  for mobile in [False,True]:
   ctx=b.new_context(is_mobile=mobile,has_touch=mobile)
@@ -84,24 +85,28 @@ with sync_playwright() as pw:
    pg.set_viewport_size({'width':width,'height':height})
    for presentation in ['immersive','detailed']:
     pg.select_option('#presentation',presentation,force=True);pg.wait_for_timeout(35)
-    data=pg.evaluate('''()=>{const R=s=>{const r=document.querySelector(s).getBoundingClientRect();return{x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width,height:r.height}};return{width:innerWidth,height:innerHeight,mobile:matchMedia('(pointer:coarse)').matches,plate:R('.plate'),bar:R('.hudButtons'),boss:R('#bossHUD'),overflow:document.documentElement.scrollWidth>innerWidth,actions:['mapButton','guidePing','interfaceToolsButtonV18','pause'].map(id=>{const el=document.getElementById(id);return{id,hidden:el.hidden,rect:R('#'+id)}}),essentials:['trackedTitle','trackedAction','cooldown','classMeter'].map(id=>({id,display:getComputedStyle(document.getElementById(id)).display})),hp:document.getElementById('interfaceHealthV18').textContent};}''')
+    data=pg.evaluate('''()=>{const R=s=>{const r=document.querySelector(s).getBoundingClientRect();return{x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width,height:r.height}},visible=el=>!el.closest('[hidden]')&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden';return{width:innerWidth,height:innerHeight,mobile:matchMedia('(pointer:coarse)').matches,plate:R('.plate'),bar:R('.hudButtons'),boss:R('#bossHUD'),overflow:document.documentElement.scrollWidth>innerWidth,actions:['mapButton','guidePing','interfaceToolsButtonV18','pause'].map(id=>{const el=document.getElementById(id);return{id,hidden:!visible(el),rect:R('#'+id)}}),essentials:['trackedTitle','trackedAction','interfaceHealthV18'].map(id=>({id,visible:visible(document.getElementById(id))})),cooldownInTools:document.getElementById('interfaceToolsV18').contains(document.getElementById('cooldown')),weaponInTools:document.getElementById('interfaceToolsV18').contains(document.getElementById('classMeter')),hp:document.getElementById('interfaceHealthV18').textContent};}''')
     data['presentation']=presentation;layouts.append(data)
     assert not data['overflow'],data
     for action in data['actions']:
-     if not action['hidden']:assert action['rect']['height']>=44 and action['rect']['width']>=44,(data,action)
-    assert all(e['display']!='none' for e in data['essentials']),data
+     assert not action['hidden'] and action['rect']['height']>=44 and action['rect']['width']>=44,(data,action)
+    assert all(e['visible'] for e in data['essentials']),data
+    assert data['cooldownInTools']==mobile and data['weaponInTools'] and data['hp']=='150/150 PV',data
     assert data['bar']['right']<=data['width'] and data['bar']['x']>=0,data
     assert data['plate']['right']<=data['width'] and data['plate']['x']>=0,data
     if width>600:assert data['plate']['right']+4<=data['bar']['x'],data
     else:assert data['bar']['bottom']<=data['plate']['y'],data
+    if mobile and width<=600 and height>500:assert max(data['plate']['bottom'],data['bar']['bottom'])-min(data['plate']['y'],data['bar']['y'])<=125,data
    if pg.locator('#interfaceToolsButtonV18').is_visible():
     pg.click('#interfaceToolsButtonV18');r=pg.locator('#interfaceToolsV18').bounding_box();assert r['x']>=0 and r['x']+r['width']<=width,r
-    assert pg.locator('#interfaceToolsV18 button').count()==(0 if pg.evaluate('interfacePolishV18.wide') else 4)
+    assert pg.locator('#interfaceToolsV18 button').count()==4
+    assert pg.locator('#classMeter').is_visible() and pg.locator('#cooldown').is_visible()
+    assert 'Retrouver les signes de la fresque' in pg.locator('#interfaceObjectiveFullV110').text_content()
     for btn in pg.locator('#interfaceToolsV18 button').all():
      r=btn.bounding_box();assert r['height']>=44 and r['width']>=44,r
     pg.keyboard.press('Escape')
   ctx.close()
  assert not errors,errors
  Path('/tmp/interface-v18-dom-results.json').write_text(json.dumps(layouts,indent=2))
- print('PASS: real template/input/focus/chronicle; idempotence, native keyboard, remap, dismiss, modal focus, 24 viewport/presentation/pointer layouts, 44px targets, essential HUD, no horizontal overflow; GPU disabled.')
+ print('PASS: real template/input/focus/chronicle; idempotence, native keyboard, remap, dismiss, modal focus, 24 viewport/presentation/pointer layouts, 44px targets, compact objective/vitality HUD and full details in Outils, no horizontal overflow; GPU disabled.')
  b.close()

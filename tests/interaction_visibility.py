@@ -37,7 +37,8 @@ try:
   # Notice avoids the character's central view and touch buttons in both layouts.
   for width,height in [(390,844),(844,390)]:
    page.set_viewport_size({'width':width,'height':height});run('resetHeroAt(16,-5.3);update(1/60);trialInteract({type:"fresco"});updateNoticeLayout()')
-   rect=page.locator('#notice').bounding_box();assert rect and rect['y']>100 and rect['y']+rect['height']<height-150,(width,rect)
+   rect=page.locator('#notice').bounding_box();hud=page.locator('#hud').bounding_box();assert rect and hud and rect['y']>=hud['y']+hud['height'] and rect['y']+rect['height']<height-150,(width,rect,hud)
+   assert run('''()=>{const r=document.querySelector('#notice').getBoundingClientRect();return ['#joystick','#dash','#power','#fire'].every(id=>{const e=document.querySelector(id);if(!e||!e.offsetWidth)return true;const b=e.getBoundingClientRect();return r.right<=b.left||r.left>=b.right||r.bottom<=b.top||r.top>=b.bottom;});}''')
    assert run('document.documentElement.scrollWidth<=innerWidth')
    run('camera.position.set(p.x,innerWidth<innerHeight?9.2:6.7,p.z+(innerWidth<innerHeight?12.8:10.8));camera.lookAt(p.x,1.8,p.z-4);updateRigAvatar(.1);scene.updateMatrixWorld(true);updateSanctuary(.3);updateVisualWorld();renderPresentation()')
    page.screenshot(path=f'/tmp/royaumes-interaction-{width}.png')

@@ -1,0 +1,45 @@
+{
+  "nature": "Rendus des sources Blender par Cycles CPU. Ne sont pas des captures du jeu et ne valident pas sa fluidité.",
+  "blender": "4.3.2",
+  "render": "Cycles CPU, 16 samples, no denoiser, AgX",
+  "camera": {
+    "position": [
+      4,
+      -7,
+      4.7
+    ],
+    "type": "orthographic",
+    "resolution": [
+      560,
+      650
+    ]
+  },
+  "scale": {
+    "oracle": 1,
+    "sentinel": 1,
+    "porter": 1.6
+  },
+  "sources": [
+    {
+      "role": "oracle",
+      "glb_sha256": "574ba2ee86c177af7d6e479272cb91948ebff60336bfab5209d8133e8cc31823",
+      "blend": "assets/source/enemies-v110/oracle-v110.blend",
+      "blend_sha256": "50f336ac5c7307fb37b8a647ffa74eede7a1cd4877090dd07c3dd90e20710da8",
+      "image": "oracle-review.png"
+    },
+    {
+      "role": "sentinel",
+      "glb_sha256": "628687afc5af705fe37ac94746dee4ad51e1e2621afef919fa9183a07078e1ce",
+      "blend": "assets/source/enemies-v110/sentinel-v110.blend",
+      "blend_sha256": "f98421b3121d6fd2b5adc4ad936d49e1e41684801d0c5b6f5b1dafe523a0c367",
+      "image": "sentinel-review.png"
+    },
+    {
+      "role": "porter",
+      "glb_sha256": "060789b4a037e579ff5338d1b780b01375a66073ce522d7e3f81d9688739517e",
+      "blend": "assets/source/enemies-v110/porter-v110.blend",
+      "blend_sha256": "258b3538acfbc145c19d91604f663a51de0580d6756e0c7d1de10e06b35c82de",
+      "image": "porter-review.png"
+    }
+  ]
+}

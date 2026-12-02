@@ -42,7 +42,7 @@ function shootRifle(a){
  // spawn a shot on the far side without crossing the same collision boundary.
  const muzzleWall=projectileBlockedAlong(p.x,p.z,x,z,.1);if(muzzleWall){effect(muzzleWall.x,muzzleWall.z,.6,'#ffc17b',.2);return;}
  const projectileMaterial=a.charge?cyan:hero==='rempart'?gold:classProjectileMaterial(hero);const o=mesh(sphereGeo,projectileMaterial,x,y,z,a.charge?.14:.065,a.charge?.14:.065,a.charge?.7:.4);o.rotation.y=a.aim;
- bullets.push({mesh:o,x,z,y,dx,dz,t:1.8,enemy:false,heroId:hero,owner:p,arcStart:isRifleHero()?null:y,damage:(hero==='cendres'?30:hero==='accordeur'?32:34)+a.charge*20});
+ bullets.push({mesh:o,x,z,y,dx,dz,t:1.8,enemy:false,heroId:hero,owner:p,arcStart:isRifleHero()?null:y,damage:(hero==='cendres'?30:hero==='accordeur'?32:34)+a.charge*20});if(typeof actionFxLaunchV110==='function')actionFxLaunchV110(bullets[bullets.length-1],p);
 }
 function strikeMelee(a){
  if(usesBladeContacts(a)){p.swing=.25;return;}
@@ -81,7 +81,7 @@ function poseHero(dt){
  if(!a&&p.leap<=0&&p.dashT<=0&&campaign.worldUse&&t-campaign.worldUse.started<.55){const reach=Math.sin((t-campaign.worldUse.started)/.55*Math.PI);player.arms[1].rotation.x=reach*1.3;player.body.rotation.y=-reach*.12;}
  if(p.stagger>0)player.body.rotation.z=Math.sin(p.stagger*55)*.1;updateRigAvatar(dt);
 }
-function poseEnemy(e,dt=1/60){if(typeof poseBossProductionV19==='function'&&poseBossProductionV19(e,dt))return;if(typeof poseEnemyDirectionV16==='function'&&poseEnemyDirectionV16(e,dt))return;
+function poseEnemy(e,dt=1/60){if(typeof poseEnemyFamilyV110==='function'&&poseEnemyFamilyV110(e,dt))return;if(typeof poseBossProductionV19==='function'&&poseBossProductionV19(e,dt))return;if(typeof poseEnemyDirectionV16==='function'&&poseEnemyDirectionV16(e,dt))return;
  if(updateCreatureReference(e,1/60))return;
  if(!e.rig)return;
  const moved=e.poseX===undefined?0:Math.hypot(e.x-e.poseX,e.z-e.poseZ),poseDt=Math.max(.001,t-(e.poseTime??t-1/60));e.poseX=e.x;e.poseZ=e.z;e.poseTime=t;e.gaitPhase=(e.gaitPhase||0)+moved/(['boss','porter'].includes(e.type)?1.8:1.3)*Math.PI*2;

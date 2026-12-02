@@ -72,6 +72,10 @@ def package_release():
     marker='const ROYAUMES_BOSS_DATA='
     start=snapshot.index(marker);end=snapshot.index(';\n',start)+1
     snapshot=snapshot[:start]+marker+json.dumps(bosses,separators=(',',':'))+';'+snapshot[end:]
+    families={role:base64.b64encode((ROOT/'assets/creatures'/name).read_bytes()).decode() for role,name in [('oracle','oracle-v110.glb'),('sentinel','sentinel-v110.glb'),('porter','porter-v110.glb')]}
+    marker='const ROYAUMES_FAMILY_DATA='
+    start=snapshot.index(marker);end=snapshot.index(';\n',start)+1
+    snapshot=snapshot[:start]+marker+json.dumps(families,separators=(',',':'))+';'+snapshot[end:]
     icon = base64.b64encode((ROOT / 'docs/favicon.svg').read_bytes()).decode()
     snapshot = snapshot.replace('href="./favicon.svg"',
                                 'href="data:image/svg+xml;base64,' + icon + '"')
@@ -120,7 +124,8 @@ def package_release():
     ]
     (history / 'INVENTAIRE.json').write_text(json.dumps(inventory, indent=2, ensure_ascii=False) + '\n')
     print(f'Packaged {output.relative_to(ROOT)} ({output.stat().st_size:,} bytes); '
-          f'{len(models)} embedded historical models. Full repository/history: {SOURCE_ARCHIVE}')
+          f'{len(models)} heroes, {len(enemies)} enemy roles, {len(bosses)} bosses and '
+          f'{len(families)} creature families embedded. Full repository/history: {SOURCE_ARCHIVE}')
 
 
 if __name__ == '__main__':

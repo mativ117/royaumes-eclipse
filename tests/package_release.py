@@ -1,6 +1,6 @@
 """Current editable package, autonomous snapshot and untouched older archives."""
 from pathlib import Path
-import hashlib,json,subprocess,zipfile
+import base64,hashlib,json,subprocess,zipfile
 from playwright.sync_api import sync_playwright
 import sys as _check_sys
 from pathlib import Path as _CheckPath
@@ -20,15 +20,29 @@ with zipfile.ZipFile(path) as z:
  assert path.stat().st_size<=101_000_000,'Keep headroom below GitHub per-file limit'
  assert not any(name.startswith('historique/') for name in z.namelist()),'History remains in repository, without archive nesting'
  assert not any(name.endswith(('.blend1','.blend2','.pyc')) for name in z.namelist()),'No editor backup/cache files'
- manifest=json.loads(z.read('PAQUET.json'));assert manifest['version']==version;assert len(manifest['asset_storage']['copies'])==17
+ manifest=json.loads(z.read('PAQUET.json'));assert manifest['version']==version;assert len(manifest['asset_storage']['copies'])==20
  assert manifest['history']=='https://github.com/mativ117/royaumes-eclipse/archive/refs/heads/main.zip'
  assert {row['file'] for row in manifest['files']}==set(z.namelist())-{'PAQUET.json'}
  for row in manifest['files']:assert hashlib.sha256(z.read(row['file'])).hexdigest()==row['sha256'],row['file']
- for model in (ROOT/'assets/characters').glob('*.glb'):assert z.read('docs/assets/characters/'+model.name)==model.read_bytes()
+ for group in ['characters','creatures']:
+  for model in (ROOT/'assets'/group).glob('*.glb'):assert z.read('docs/assets/'+group+'/'+model.name)==model.read_bytes()
  if (ROOT/'assets/source/lame-reference.blend').exists():
   for name in ['assets/source/lame-reference.blend','src/input-settings.js','src/character-review.html','design/personnages/lame-eclipse/recherche-01.png']:assert name in z.namelist(),name
- for name in ['src/local-party.js','src/journey.js','src/lan-peer.js','src/tactical-bot.js','assets/source/roster/rempart.blend','.github/workflows/pages.yml','scripts/prepare_pages.py','scripts/materialize_assets.py','assets/source/bosses/boss-veilleur-v19.blend']:
+ for name in ['src/local-party.js','src/journey.js','src/lan-peer.js','src/tactical-bot.js','src/action-fx-v110.js','src/enemy-families-v110.js','src/render-budget-v110.js','assets/source/roster/rempart.blend','.github/workflows/pages.yml','scripts/prepare_pages.py','scripts/materialize_assets.py','assets/source/bosses/boss-veilleur-v19.blend']:
   assert name in z.namelist(),name
+ for role in ['oracle','sentinel','porter']:
+  for name in [f'assets/source/enemies-v110/{role}-v110.blend',f'assets/creatures/{role}-v110-PROVENANCE.json']:
+   assert name in z.namelist(),name
+snapshot=(ROOT/f'historique/royaumes-v{version}.html').read_text()
+families,_=json.JSONDecoder().raw_decode(snapshot.split('const ROYAUMES_FAMILY_DATA=',1)[1])
+assert set(families)=={'oracle','sentinel','porter'}
+for role,encoded in families.items():assert base64.b64decode(encoded,validate=True)==(ROOT/f'assets/creatures/{role}-v110.glb').read_bytes(),role
 with sync_playwright() as pw:
- b=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox','--enable-unsafe-swiftshader']);p=b.new_page();errors=[];requests=[];p.on('pageerror',lambda e:errors.append(str(e)));p.on('request',lambda r:requests.append(r.url));p.set_content('<script>requestAnimationFrame=()=>0</script>'+(ROOT/f'historique/royaumes-v{version}.html').read_text());p.wait_for_function('avatarRuntime.status==="ready"',polling=50);p.evaluate('ensureHeroModel("eclipse")');assert p.evaluate('Object.keys(ROYAUMES_CHARACTER_DATA).length')==11;assert p.evaluate('Object.keys(ROYAUMES_ENEMY_DIRECTION_DATA).length===2&&enemyDirectionV16.status==="ready"');assert p.evaluate('Object.keys(ROYAUMES_BOSS_DATA).length===3&&bossProductionV19.status==="ready"');assert not [r for r in requests if '.glb' in r],requests;assert not errors,errors;b.close()
+ b=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox','--enable-unsafe-swiftshader']);p=b.new_page();errors=[];requests=[];p.on('pageerror',lambda e:errors.append(str(e)));p.on('request',lambda r:requests.append(r.url));p.set_content('<script>requestAnimationFrame=()=>0</script>'+snapshot);p.wait_for_function('avatarRuntime.status==="ready"',polling=50);p.evaluate('ensureHeroModel("eclipse")')
+ assert p.evaluate('Object.keys(ROYAUMES_CHARACTER_DATA).length')==11
+ assert p.evaluate('Object.keys(ROYAUMES_ENEMY_DIRECTION_DATA).length===2&&enemyDirectionV16.status==="ready"')
+ assert p.evaluate('Object.keys(ROYAUMES_BOSS_DATA).length===3&&bossProductionV19.status==="ready"')
+ assert p.evaluate('Object.keys(ROYAUMES_FAMILY_DATA).length===3&&enemyFamiliesV110.status==="ready"&&Object.keys(enemyFamiliesV110.templates).sort().join(",")==="oracle,porter,sentinel"')
+ assert p.evaluate('typeof initActionFxV110==="function"&&typeof initRenderBudgetV110==="function"')
+ assert not [r for r in requests if '.glb' in r],requests;assert not errors,errors;b.close()
 print('PASS: old archives unchanged; deterministic current-project ZIP includes editable sources, all models and a checked manifest below GitHub size limit; history stays in repository; standalone loads secret model without model requests.')

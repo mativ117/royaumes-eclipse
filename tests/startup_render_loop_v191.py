@@ -16,10 +16,10 @@ parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--basel
 class Quiet(SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'docs')));Thread(target=server.serve_forever,daemon=True).start()
-version=(ROOT/'VERSION').read_text().strip();rows=[];complete=False
+version=(ROOT/'VERSION').read_text().strip();proof_version='1.9.1' if args.baseline else version.split('-')[0];proof_prefix='r'+proof_version.replace('.','');rows=[];complete=False
 scenarios=[('phone',390,844,3,'standard')] if args.baseline else [('phone',390,844,3,'standard'),('desktop',1000,700,1,'standard'),('phone-landscape',844,390,3,'light')]
 if args.scenario:scenarios=[s for s in scenarios if s[0]==args.scenario]
-artifacts=ROOT/('design/preuves/1.9.1/public' if args.public else 'docs/previews');artifacts.mkdir(parents=True,exist_ok=True)
+artifacts=ROOT/(f'design/preuves/{proof_version}/public' if args.public else 'docs/previews');artifacts.mkdir(parents=True,exist_ok=True)
 try:
  with sync_playwright() as pw:
   browser=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--enable-unsafe-swiftshader'])
@@ -39,7 +39,7 @@ try:
     preview=page.locator('.hero-preview-frame').element_handle().content_frame();preview.wait_for_function('window.reviewReady&&reviewActive&&last>0',polling=50,timeout=60000)
     preview_pixels=preview.evaluate("()=>new Promise(resolve=>requestAnimationFrame(()=>{const gl=renderer.getContext(),samples=[];for(const [x,y]of[[.25,.25],[.5,.5],[.7,.65]]){const a=new Uint8Array(4);gl.readPixels(Math.floor(gl.drawingBufferWidth*x),Math.floor(gl.drawingBufferHeight*y),1,1,gl.RGBA,gl.UNSIGNED_BYTE,a);samples.push([...a]);}resolve({pixels:samples,model:!!model,calls:renderer.info.render.calls,lost:gl.isContextLost()});}));")
     assert preview_pixels['model'] and preview_pixels['calls']>0 and not preview_pixels['lost'] and any(max(p[:3])>22 and p[3]>0 for p in preview_pixels['pixels']),preview_pixels
-    if name=='phone':page.screenshot(path=str(artifacts/'r191-phone-preview-after.png'))
+    if name=='phone':page.screenshot(path=str(artifacts/f'{proof_prefix}-phone-preview-after.png'))
    print(name,'preview checked',flush=True)
    # Scrolling away from the studio is a real menu action. It lets the world
    # loop run while campaign is still null, independent of IO loading order.
@@ -53,7 +53,7 @@ try:
    game=page.evaluate('({t,last,accumulator,hitPause,state,contextLost:renderer.getContext().isContextLost(),passes:presentation.stats.postPasses??null,sceneCalls:presentation.stats.sceneCalls??null})')
    pixels=page.evaluate('''()=>new Promise(resolve=>requestAnimationFrame(()=>{const gl=renderer.getContext(),samples=[];for(const [x,y]of[[.15,.25],[.5,.4],[.85,.65],[.5,.8]]){const a=new Uint8Array(4);gl.readPixels(Math.floor(gl.drawingBufferWidth*x),Math.floor(gl.drawingBufferHeight*y),1,1,gl.RGBA,gl.UNSIGNED_BYTE,a);samples.push([...a]);}resolve(samples);}));''')
    nonblank=any(max(pixel[:3])>22 and pixel[3]>0 for pixel in pixels)
-   output=artifacts/f'r191-{name}-{"before" if args.baseline else "after"}.png'
+   output=artifacts/f'{proof_prefix}-{name}-{"before" if args.baseline else "after"}.png'
    page.screenshot(path=str(output));healthy=menu['last']>before['last'] and game['t']>started['t']+.03 and (game['sceneCalls']or 0)>0 and nonblank and not game['contextLost'] and not errors
    row={'scenario':name,'viewport':[width,height],'device_scale_factor':dpr,'quality':quality,'html_sha256':hashlib.sha256(html).hexdigest(),'menu_before':before,'menu_after':menu,'game_start':started,'preview':preview_pixels,'game_after':game,'pixels':pixels,'healthy':healthy,'errors':errors,'missing':missing,'screenshot':output.relative_to(ROOT).as_posix(),'image_sha256':hashlib.sha256(output.read_bytes()).hexdigest()};rows.append(row);print(name,'healthy',healthy,'errors',errors,flush=True)
    if args.baseline:assert not healthy and any('trialModels' in e for e in errors),row
@@ -68,5 +68,5 @@ try:
 finally:
  server.shutdown();server.server_close()
  report={'version':'1.9-rc1' if args.baseline else version,'captured_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source':'public' if args.public else 'local','status':('BASELINE_EXPECTED_FAILURE_CONFIRMED' if args.baseline else 'PASS') if complete else 'FAIL','scope':'Native game RAF, real menu/start/movement, software WebGL pixels; no physical Safari or device FPS claim','scenarios':rows}
- folder=ROOT/'design/preuves/1.9.1';folder.mkdir(parents=True,exist_ok=True);(folder/('startup-baseline.json' if args.baseline else 'startup-public.json' if args.public else 'startup-fixed.json')).write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+ folder=ROOT/f'design/preuves/{proof_version}';folder.mkdir(parents=True,exist_ok=True);(folder/('startup-baseline.json' if args.baseline else 'startup-public.json' if args.public else 'startup-fixed.json')).write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
 print('CONFIRMED old startup failure' if args.baseline else 'PASS native RAF startup and real rendered world in all tested layouts')

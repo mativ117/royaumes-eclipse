@@ -30,7 +30,7 @@ try:
   # rotates a planted rig through the floor. Existing displacement is retained.
   for name,dx,dz in [('evade_forward',0,-1),('evade_back',0,1),('evade_left',-1,0),('evade_right',1,0)]:
    row=run(f'''()=>{{resetHeroAt(0,23);aim=0;p.inv=999;p.dash=0;p.stagger=0;joy.x={dx};joy.y={dz};dash();for(let i=0;i<3;i++)update(1/120);return{{clip:avatarRuntime.current.state,lower:avatarRuntime.current.lowerState,tilt:player.root.rotation.x,inv:p.inv,x:p.x,z:p.z}};}}''')
-   assert row['clip']==row['lower']==name,row
+   assert row['clip']==row['lower']==name+'_v110',row
    assert abs(row['tilt'])<1e-7 and row['inv']>0,row
    report['inputs'].append(row);run('clearInputs();joy.x=joy.y=0;for(let i=0;i<80;i++)update(1/120)')
   for level,role in [(1,'bell'),(2,'root'),(3,'abyss')]:

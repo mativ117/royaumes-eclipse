@@ -156,7 +156,7 @@ function partyStrike(actor){
   actor.root.updateWorldMatrix(true,true);const origin=actor.avatar.muzzle?.getWorldPosition(new THREE.Vector3())||new THREE.Vector3(actor.x,1.35,actor.z);origin.x+=dx*.08;origin.z+=dz*.08;
   if(actor.heroId==='cendres')actor.heat=Math.min(100,(actor.heat||0)+12);
   const muzzleWall=projectileBlockedAlong(actor.x,actor.z,origin.x,origin.z,.1);if(muzzleWall){effect(muzzleWall.x,muzzleWall.z,.6,'#ffc17b',.2);return;}
-  const o=mesh(sphereGeo,classProjectileMaterial(actor.heroId),origin.x,origin.y,origin.z,.065,.065,.4);o.rotation.y=attack.aim;bullets.push({mesh:o,x:origin.x,y:origin.y,z:origin.z,dx,dz,t:1.8,enemy:false,partyShot:true,heroId:actor.heroId,owner:actor,arcStart:isRifleHero(actor.heroId)?null:origin.y,damage:(actor.heroId==='cendres'?30:actor.heroId==='accordeur'?32:34)+(attack.charge||0)*20});
+  const o=mesh(sphereGeo,classProjectileMaterial(actor.heroId),origin.x,origin.y,origin.z,.065,.065,.4);o.rotation.y=attack.aim;bullets.push({mesh:o,x:origin.x,y:origin.y,z:origin.z,dx,dz,t:1.8,enemy:false,partyShot:true,heroId:actor.heroId,owner:actor,arcStart:isRifleHero(actor.heroId)?null:origin.y,damage:(actor.heroId==='cendres'?30:actor.heroId==='accordeur'?32:34)+(attack.charge||0)*20});if(typeof actionFxLaunchV110==='function')actionFxLaunchV110(bullets[bullets.length-1],actor);
  }
  actor.recoil=1;
 }
@@ -177,11 +177,11 @@ function poseDuelActor(actor,dt){
  else if(actor.leap>0){playAvatarAction(a,'leap',.06,false,.75);lower='leap';lowerDuration=.75;}
  else if(actor.dashT>0){const name=a.motionCalibration?lameDodgeClip(a,actor,heading):'dash',duration=actor.dashDuration||DODGE_DURATION;playAvatarAction(a,name,.06,false,duration);lower=name;lowerDuration=duration;}
  else if(actor.attack){const name=actor.attack.melee?'attack'+actor.attack.combo:'shot',fresh=a.lastAttack!==actor.attack&&(actor.attack.id===undefined||a.lastAttack?.id!==actor.attack.id);if(fresh){playAvatarAction(a,name,.035,true,actor.attack.duration);a.lastAttack=actor.attack;}if(!actor.attack.melee)a.aimHold=.24;else if(a.motionCalibration?motionAttackCommitted(a,actor):gait==='idle'){lower=name;lowerRestart=fresh;lowerDuration=actor.attack.duration;}}
- else if(actor.powerVisualT>0&&a.actions.power){const fresh=a.lastPowerVisualSerial!==actor.powerVisualSerial;playAvatarAction(a,'power',.08,fresh,a.motionCalibration?.power?.duration||.55);a.lastPowerVisualSerial=actor.powerVisualSerial;if(a.motionCalibration?.power?.fullBody&&speed<.18){lower='power';lowerRestart=fresh;lowerDuration=a.motionCalibration.power.duration;}}
+ else if(actor.powerVisualT>0&&a.actions[motionPowerClip(a)]){const fresh=a.lastPowerVisualSerial!==actor.powerVisualSerial;playAvatarAction(a,motionPowerClip(a),.08,fresh,a.motionCalibration?.power?.duration||.55);a.lastPowerVisualSerial=actor.powerVisualSerial;if(a.motionCalibration?.power?.fullBody&&speed<.18){lower=motionPowerClip(a);lowerRestart=fresh;lowerDuration=a.motionCalibration.power.duration;}}
  else if(actor.shield>0)playAvatarAction(a,'shield',.12);
  else if(!(isRifleHero(actor.heroId)&&a.aimHold>0)){playAvatarAction(a,locomotion.name,.12,!!locomotion.restart,locomotion.duration);if(LOCOMOTION_CLIPS.includes(locomotion.name))a.action.setEffectiveTimeScale(a.motionCalibration?motionPlaybackRate(a,locomotion.name,speed):Math.max(.25,speed*a.action.getClip().duration/(locomotion.name==='run'?1.5:1.2)));}
  playLowerAction(a,lower,.1,lowerRestart,lowerDuration);if(LOCOMOTION_CLIPS.includes(lower))a.lowerAction.setEffectiveTimeScale(a.motionCalibration?motionPlaybackRate(a,lower,speed):Math.max(.2,speed*a.lowerAction.getClip().duration/(lower==='run'?1.5:1.2)));
- blendMotionGait(a,false,speed);blendMotionGait(a,true,speed);a.mixer.update(dt);updateHeroMorph(a,actor,actor.heroId,dt);updateBodyDynamics(a,actor,dt);updateAvatarKinematics(a,dt,speed,actor,actor.heroId,heading);actor.shieldShell.visible=actor.shield>0&&!actor.downed;updateDuelBladeTrail(actor);
+ blendMotionGait(a,false,speed);blendMotionGait(a,true,speed);a.mixer.update(dt);updateHeroMorph(a,actor,actor.heroId,dt);updateBodyDynamics(a,actor,dt);updateAvatarKinematics(a,dt,speed,actor,actor.heroId,heading);actor.shieldShell.visible=actor.shield>0&&!actor.downed&&!actionFxActiveV110();updateDuelBladeTrail(actor);
  actor.marker.material.opacity=actor.downed?.22:.75;syncDuelProxy(actor);
 }
 function updateDuelBladeTrail(actor){
@@ -195,7 +195,7 @@ function updateDuelBladeTrail(actor){
  g.setDrawRange(0,count);g.attributes.position.needsUpdate=true;actor.trailMesh.visible=count>0&&!actor.downed;
 }
 function syncDuelProxy(actor){if(!actor.proxy)return;Object.assign(actor.proxy,{x:actor.x,z:actor.z,hp:actor.hp,max:actor.max,dead:!!actor.downed});if(!actor.downed&&!enemies.includes(actor.proxy))enemies.push(actor.proxy);}
-function duelPowerPose(actor){const spec=actor.avatar?.motionCalibration?.power;if(spec&&actor.avatar.actions.power){actor.powerVisualT=spec.duration;actor.powerVisualSerial=(actor.powerVisualSerial||0)+1;}}
+function duelPowerPose(actor){const spec=actor.avatar?.motionCalibration?.power;if(spec&&actor.avatar.actions[motionPowerClip(actor.avatar)]){actor.powerVisualT=spec.duration;actor.powerVisualSerial=(actor.powerVisualSerial||0)+1;if(typeof emitActionFxV110==='function')emitActionFxV110('power',actor,{id:actor.heroId});}}
 function resolveDuelBodyContacts(dt=1/60){
  const actor=localParty[0];if(!actor||actor.downed||p.downed||actor.dashT>0||p.dashT>0||actor.leap>0||p.leap>0)return;
  const dx=actor.x-p.x,dz=actor.z-p.z,d=Math.hypot(dx,dz),radius=.92;if(d>=radius)return;
@@ -206,7 +206,7 @@ function resolveDuelBodyContacts(dt=1/60){
 function updateLocalParty(dt){
  if(!battle||battle.kind==='lan-guest'||battle.ended||partyLoading)return;
  for(const actor of localParty){
-  const wasLeaping=actor.leap>0;for(const key of ['shot','dash','dashT','power','shield','inv','stagger','leap','absorbLock','comboWindow','powerVisualT'])actor[key]=Math.max(0,(actor[key]||0)-dt);actor.recoil=Math.max(0,(actor.recoil||0)-dt*7);if(wasLeaping&&actor.leap===0)classBurst(actor,4.6,95,HERO_DEFS.voltigeur.color);
+  const wasLeaping=actor.leap>0;for(const key of ['shot','dash','dashT','power','shield','inv','stagger','leap','absorbLock','comboWindow','powerVisualT'])actor[key]=Math.max(0,(actor[key]||0)-dt);actor.recoil=Math.max(0,(actor.recoil||0)-dt*7);if(wasLeaping&&actor.leap===0){if(actionFxActiveV110())emitActionFxV110('land',actor);classBurst(actor,4.6,95,HERO_DEFS.voltigeur.color);}
   if(actor.downed){poseDuelActor(actor,dt);continue;}
   const input=partyInput(actor,dt),n=Math.hypot(input.x||0,input.z||0),strength=n>.12?Math.min(1,(n-.12)/.88):0,x=n>0?(input.x||0)/n*strength:0,z=n>0?(input.z||0)/n*strength:0;
   if(Math.hypot(input.ax||0,input.az||0)>.2)actor.aim=Math.atan2(-input.ax,-input.az);if(typeof steerAttackPreparation==='function')steerAttackPreparation(actor,actor.aim,dt,actor.avatar);

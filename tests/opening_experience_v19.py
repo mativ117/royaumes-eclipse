@@ -65,16 +65,26 @@ with sync_playwright() as pw:
   layouts.append(data)
  page.set_viewport_size({'width':1366,'height':900});run('$("#chapterSelect").value="1";start();updateOpeningExperienceV19(0)')
  assert run('state==="playing"&&openingExperienceV19.current.id==="arrival"&&!$("#openingDialogueV19").hidden')
- original=run('JSON.stringify(p)');run('for(let i=0;i<1000;i++)updateOpeningExperienceV19(.1)');assert run('openingExperienceV19.current.id==="arrival"&&JSON.stringify(p)=== '+json.dumps(original)), 'No forced time advance or hero control changes'
- page.focus('#openingDialogueNextV19');page.keyboard.press('Space');assert run('openingExperienceV19.line===1&&dodgeCalls===0&&attackCalls===0')
+ assert run('!openingExperienceV19.expanded&&$("#openingDialogueNextV19").textContent==="Lire"&&$("#openingDialogueV19").getBoundingClientRect().height<=56')
+ original=run('JSON.stringify(p)');run('for(let i=0;i<40;i++)updateOpeningExperienceV19(.1)');assert run('openingExperienceV19.current.id==="arrival"&&JSON.stringify(p)=== '+json.dumps(original)), 'Narrative playback must not move or damage the hero'
+ # Native Space opens the complete reading before it advances the hero reply.
+ page.focus('#openingDialogueNextV19');page.keyboard.press('Space');assert run('openingExperienceV19.expanded&&openingExperienceV19.line===0&&dodgeCalls===0&&attackCalls===0')
+ assert page.locator('#openingDialogueV19 p').text_content()==run('openingExperienceV19.current.text')
+ run('for(let i=0;i<1000;i++)updateOpeningExperienceV19(.1)');assert run('openingExperienceV19.current.id==="arrival"&&JSON.stringify(p)=== '+json.dumps(original)), 'Voluntary reading has no timer and cannot advance simulation'
+ page.keyboard.press('Space');assert run('openingExperienceV19.line===1&&dodgeCalls===0&&attackCalls===0')
  page.keyboard.press('Space');assert run('openingExperienceV19.current===null&&dodgeCalls===0')
+ # Automatic subtitles retire, while their complete latest text remains in Outils.
+ run('resetOpeningExperienceV19();updateOpeningExperienceV19(0);for(let i=0;i<61;i++)updateOpeningExperienceV19(.1)');assert run('openingExperienceV19.current===null&&openingExperienceV19.recent.id==="arrival"&&JSON.stringify(p)=== '+json.dumps(original))
+ assert run('$("#interfaceToolsV18").contains($("#openingRecallV19"))')
+ page.click('#interfaceToolsButtonV18');page.click('#openingRecallV19');assert run('!interfacePolishV18.open&&openingExperienceV19.expanded&&openingExperienceV19.current.id==="arrival"&&state==="playing"')
+ page.keyboard.press('Escape');assert run('state==="playing"&&openingExperienceV19.current===null&&document.activeElement.id==="interfaceToolsButtonV18"')
  run('boon="vigor";updateOpeningExperienceV19(0)');assert run('openingExperienceV19.current.id==="oath"')
  run('$("#notice").hidden=false;updateOpeningExperienceV19(0)');assert page.locator('#openingDialogueV19').is_hidden()
  run('$("#notice").hidden=true;enemies=[{x:0,z:24,type:"archer",mode:"windup"}];updateOpeningExperienceV19(0)');assert page.locator('#openingDialogueV19').is_hidden()
  run('enemies[0].mode="idle";updateOpeningExperienceV19(0)');assert page.locator('#openingDialogueV19').is_visible()
  page.click('#openingDialogueSkipV19');assert run('openingExperienceV19.muted&&openingExperienceV19.current===null')
  run('campaign.trials.escort.done=true;updateOpeningExperienceV19(0)');assert page.locator('#openingDialogueV19').is_hidden()
- page.click('#openingRecallV19');assert run('!openingExperienceV19.muted&&openingExperienceV19.current!==null&&state==="playing"')
+ page.click('#interfaceToolsButtonV18');page.click('#openingRecallV19');assert run('!openingExperienceV19.muted&&openingExperienceV19.expanded&&openingExperienceV19.current.id==="oath"&&state==="playing"')
  page.keyboard.press('Escape');assert run('state==="playing"&&openingExperienceV19.current===null')
  # Restoring the same actor with a new trial object must reset the entire narrative lifecycle.
  run('campaign.trials={escort:{done:true},bells:{done:false}};updateOpeningExperienceV19(0)');assert run('!openingExperienceV19.muted&&openingExperienceV19.seen.has("arrival")&&!openingExperienceV19.seen.has("escort")')
@@ -110,5 +120,5 @@ with sync_playwright() as pw:
  assert not errors,errors
  Path('/tmp/opening-v19-dom-layouts.json').write_text(json.dumps(layouts,indent=2))
  page.evaluate('state="menu";$("#menu").hidden=false;$("#hud").hidden=true;$("#menu").scrollTop=0');page.screenshot(path='/tmp/opening-v19-menu-dom.png')
- print('PASS: preserved controls and hero-preview selection/secret gate; native keyboard without dodge; 7 menu + 5 compact studio layouts, 44px actions; true progression across 3 chapters, priority, skip/recall, resume/retry lifecycle; GPU disabled.')
+ print('PASS: preserved controls and hero-preview selection/secret gate; compact Lire/Reply with native keyboard without dodge, voluntary reading without timer, automatic retirement and full reread in Outils; 7 menu + 5 compact studio layouts, 44px actions; true progression across 3 chapters, priority, skip/recall, resume/retry lifecycle; GPU disabled.')
  browser.close()

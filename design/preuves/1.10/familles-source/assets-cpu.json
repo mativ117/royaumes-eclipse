@@ -1,0 +1,155 @@
+{
+  "models": [
+    {
+      "role": "oracle",
+      "glbBytes": 781760,
+      "sourceBytes": 655068,
+      "joints": 27,
+      "materialGroups": 2,
+      "atlasTilesRGB": [
+        [
+          52,
+          54,
+          55
+        ],
+        [
+          152,
+          110,
+          62
+        ],
+        [
+          192,
+          188,
+          172
+        ],
+        [
+          48,
+          42,
+          55
+        ],
+        [
+          245,
+          164,
+          66
+        ],
+        [
+          76,
+          68,
+          49
+        ],
+        [
+          74,
+          57,
+          47
+        ],
+        [
+          46,
+          49,
+          52
+        ]
+      ],
+      "sha256": "574ba2ee86c177af7d6e479272cb91948ebff60336bfab5209d8133e8cc31823"
+    },
+    {
+      "role": "sentinel",
+      "glbBytes": 758792,
+      "sourceBytes": 653719,
+      "joints": 24,
+      "materialGroups": 2,
+      "atlasTilesRGB": [
+        [
+          52,
+          54,
+          55
+        ],
+        [
+          152,
+          110,
+          62
+        ],
+        [
+          182,
+          177,
+          158
+        ],
+        [
+          49,
+          45,
+          52
+        ],
+        [
+          245,
+          164,
+          66
+        ],
+        [
+          76,
+          68,
+          49
+        ],
+        [
+          74,
+          57,
+          47
+        ],
+        [
+          46,
+          49,
+          52
+        ]
+      ],
+      "sha256": "628687afc5af705fe37ac94746dee4ad51e1e2621afef919fa9183a07078e1ce"
+    },
+    {
+      "role": "porter",
+      "glbBytes": 799364,
+      "sourceBytes": 830670,
+      "joints": 25,
+      "materialGroups": 2,
+      "atlasTilesRGB": [
+        [
+          52,
+          54,
+          55
+        ],
+        [
+          152,
+          110,
+          62
+        ],
+        [
+          182,
+          177,
+          158
+        ],
+        [
+          49,
+          45,
+          52
+        ],
+        [
+          245,
+          164,
+          66
+        ],
+        [
+          76,
+          68,
+          49
+        ],
+        [
+          74,
+          57,
+          47
+        ],
+        [
+          46,
+          49,
+          52
+        ]
+      ],
+      "sha256": "060789b4a037e579ff5338d1b780b01375a66073ce522d7e3f81d9688739517e"
+    }
+  ],
+  "scope": "Actual exports, editable source existence, maps, skin contract and provenance; no GPU or aesthetic certification"
+}

@@ -2,6 +2,7 @@
  * Runtime owns audio resources only; combat/quests remain the simulation's job.
  */
 const MAX_VOICES = 16;
+const RESOLUTIONS = new Set([null, 'released', 'broken', 'victory']);
 const STEM_LEVEL = Object.freeze({ exploration: .32, tension: .19, percussion: .25 });
 const EVENTS = Object.freeze({
   step: ['step-stone-1', 'step-stone-2'],
@@ -18,6 +19,53 @@ const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 function vector(value) {
   const data = Array.isArray(value) ? value : value && [value.x, value.y, value.z];
   return data?.length >= 3 && data.slice(0, 3).every(finite) ? data.slice(0, 3) : null;
+}
+// One confirmed event -> one sampled voice. Profiles never schedule a second
+// impact: an attack/miss remains a cloth/air gesture, contact owns the impact.
+function soundProfile(key, options, variation) {
+  const heavy = options.kind === 'heavy';
+  const projectile = options.kind === 'projectile' || options.kind === 'shot';
+  let rate = 1, gain = key.startsWith('step') ? .6 : key === 'warning' ? .8 : .9, filter = null;
+  if (key === 'attack') {
+    rate = heavy ? .74 : 1.08; gain = heavy ? 1.02 : .76;
+    filter = { type: 'lowpass', frequency: heavy ? 4100 : 7600, q: .55 };
+  } else if (key === 'miss') {
+    rate = heavy ? .85 : 1.2; gain = heavy ? .68 : .48;
+    filter = { type: 'bandpass', frequency: heavy ? 1400 : 2700, q: .48 };
+  } else if (key === 'hit' || key === 'stone-hit') {
+    rate = heavy ? .81 : projectile ? 1.15 : 1.02; gain = heavy ? 1.04 : projectile ? .78 : .84;
+    filter = { type: 'lowpass', frequency: heavy ? 3900 : projectile ? 8500 : 6500, q: .65 };
+    if (options.material === 'wood') { rate *= .87; filter.frequency = 1750; }
+    else if (options.material === 'stone') { rate *= .92; filter.frequency = heavy ? 3100 : 4900; }
+  } else if (key === 'block') {
+    rate = .8; gain = .7; filter = { type: 'lowpass', frequency: 1850, q: .6 };
+  } else if (key === 'parry') {
+    rate = 1.24; gain = 1.02; filter = { type: 'highpass', frequency: 620, q: .68 };
+  } else if (key === 'power') {
+    rate = .87; gain = .86; filter = { type: 'lowpass', frequency: 5100, q: .6 };
+  } else if (key === 'warning') {
+    const roles = { sentinel: .92, oracle: 1.28, porter: .68, carillonneur: .78, boss: .78 };
+    rate = Object.hasOwn(roles, options.sourceRole) ? roles[options.sourceRole] : 1;
+    filter = { type: 'lowpass', frequency: options.sourceRole === 'oracle' ? 7700 : options.sourceRole === 'porter' ? 2800 : 5600, q: .7 };
+  } else if (key === 'hurt') {
+    rate = options.sourceRole === 'porter' ? .86 : projectile ? 1.08 : 1;
+    filter = { type: 'lowpass', frequency: projectile ? 5900 : 3900, q: .6 };
+  }
+  if (key.startsWith('step') || key === 'attack' || key === 'miss' || key === 'hit' || key === 'stone-hit') rate *= .985 + (variation % 3) * .015;
+  // New callers should supply damage separately; tolerate the first adapter's
+  // intensity=HP convention without turning every hit into maximum volume.
+  const damage = finite(options.damage) ? options.damage : finite(options.intensity) && options.intensity > 1.5 ? options.intensity : null;
+  const strength = damage !== null ? clamp(Math.sqrt(Math.max(0, damage) / 40), .45, 1.35) : clamp(finite(options.intensity) ? options.intensity : 1, .05, 1.5);
+  return { rate: clamp(rate, .6, 1.5), gain: Math.min(1.45, gain * strength), filter };
+}
+function changedVector(value, previous, normalize = false) {
+  if (!value || typeof value !== 'object') return null;
+  let x = Array.isArray(value) ? value[0] : value.x, y = Array.isArray(value) ? value[1] : value.y, z = Array.isArray(value) ? value[2] : value.z;
+  if (!finite(x) || !finite(y) || !finite(z)) return null;
+  if (normalize) { const n = Math.hypot(x, y, z); if (n < 1e-8) return null; x /= n; y /= n; z /= n; }
+  const epsilon = normalize ? 1e-5 : 1e-3;
+  if (previous && Math.abs(x - previous[0]) < epsilon && Math.abs(y - previous[1]) < epsilon && Math.abs(z - previous[2]) < epsilon) return null;
+  return [x, y, z];
 }
 function validFile(file) { return typeof file === 'string' && /^[a-z0-9][a-z0-9.-]+\.(ogg|mp3)$/i.test(file); }
 function setParam(parameter, value, now, ramp = .025) {
@@ -39,13 +87,13 @@ export async function createPassageAudio({ baseURL = './assets/audio/', onProgre
   let context = null, master = null, music = null, sfx = null, compressor = null, duck = null;
   let disposed = false, unlocking = null, volume = .7, muted = false, musicEpoch = 0;
   let state = { combat: false, tension: 0, resolution: null, paused: true };
-  let lastResolution = null, sequence = 0;
+  let lastResolution = null, sequence = 0, lastListenerPosition = null, lastListenerForward = null, duckUntil = 0, duckDepth = 1;
   const buffers = new Map(), stems = new Map(), voices = new Set(), targets = new Map(), lastPlay = new Map(), variants = new Map();
-  const stats = { loaded: 0, failed: [], played: 0, dropped: 0, peakVoices: 0, activeVoices: 0, disposed: false, state: 'locked', formats: {} };
+  const stats = { loaded: 0, failed: [], played: 0, dropped: 0, peakVoices: 0, activeVoices: 0, disposed: false, state: 'locked', formats: {}, listenerUpdates: 0, mixUpdates: 0, activeFilters: 0, peakFilters: 0 };
 
   function updateMix() {
     if (!context || disposed) return;
-    const now = context.currentTime;
+    const now = context.currentTime; stats.mixUpdates++;
     const gains = {
       exploration: STEM_LEVEL.exploration * (state.combat ? .72 : 1),
       tension: STEM_LEVEL.tension * clamp(Math.max(state.combat ? .65 : 0, Number(state.tension) || 0), 0, 1),
@@ -64,9 +112,28 @@ export async function createPassageAudio({ baseURL = './assets/audio/', onProgre
   function dropVoice(voice) {
     if (!voices.has(voice)) return;
     voices.delete(voice);
+    if (voice.filtered) stats.activeFilters--;
     try { voice.source.stop(); } catch { /* A natural ending may have won the race. */ }
     for (const node of voice.nodes) try { node.disconnect(); } catch { /* Own nodes only. */ }
     stats.activeVoices = voices.size;
+  }
+  function updateListener(next) {
+    if (!context) return;
+    const listener = context.listener, position = changedVector(next.listenerPosition, lastListenerPosition), forward = changedVector(next.listenerForward, lastListenerForward, true);
+    if (position) {
+      if (listener.positionX) { listener.positionX.value = position[0]; listener.positionY.value = position[1]; listener.positionZ.value = position[2]; } else listener.setPosition(...position);
+      lastListenerPosition = position; stats.listenerUpdates++;
+    }
+    if (forward) {
+      if (listener.forwardX) { listener.forwardX.value = forward[0]; listener.forwardY.value = forward[1]; listener.forwardZ.value = forward[2]; listener.upX.value = 0; listener.upY.value = 1; listener.upZ.value = 0; } else listener.setOrientation(...forward, 0, 1, 0);
+      lastListenerForward = forward; stats.listenerUpdates++;
+    }
+  }
+  function duckMusic(depth, seconds) {
+    const now = context.currentTime;
+    if (now >= duckUntil) duckDepth = 1;
+    duckDepth = Math.min(duckDepth, depth); duckUntil = Math.max(duckUntil, now + seconds);
+    duck.gain.cancelScheduledValues(now); duck.gain.setTargetAtTime(duckDepth, now, .018); duck.gain.setTargetAtTime(1, duckUntil, .22);
   }
   function startStems() {
     if (disposed || !context || stems.size) return;
@@ -105,6 +172,7 @@ export async function createPassageAudio({ baseURL = './assets/audio/', onProgre
       master = context.createGain(); compressor = context.createDynamicsCompressor(); music = context.createGain(); sfx = context.createGain(); duck = context.createGain();
       compressor.threshold.value = -12; compressor.knee.value = 9; compressor.ratio.value = 3; compressor.attack.value = .008; compressor.release.value = .18;
       master.gain.value = muted ? 0 : volume; duck.gain.value = 1; music.connect(duck); duck.connect(compressor); sfx.connect(compressor); compressor.connect(master); master.connect(context.destination);
+      updateListener(state);
       const resumed = context.resume();
       unlocking = (async () => {
         await resumed;
@@ -120,17 +188,20 @@ export async function createPassageAudio({ baseURL = './assets/audio/', onProgre
   }
   function play(event, options = {}) {
     if (disposed || !context || context.state !== 'running' || state.paused || muted || volume <= 0) return false;
-    let key = ({ footstep: 'step', impact: 'hit', guard: 'block', evade: 'dodge', 'serment-released': 'release', 'serment-broken': 'broken' })[event] || event;
+    if (typeof event !== 'string' || !options || typeof options !== 'object') return false;
+    const aliases = { footstep: 'step', impact: 'hit', contact: 'hit', guard: 'block', evade: 'dodge', 'serment-released': 'release', 'serment-broken': 'broken' };
+    let key = Object.hasOwn(aliases, event) ? aliases[event] : event;
     if (key === 'step' && options.material === 'wood') key = 'step-wood';
-    if ((key === 'hit' || key === 'contact') && options.material === 'stone') key = 'stone-hit';
-    const choices = EVENTS[key]; if (!choices) return false;
+    if (key === 'hit' && (options.material === 'stone' || options.material === 'wood')) key = 'stone-hit';
+    const choices = Object.hasOwn(EVENTS, key) ? EVENTS[key] : null; if (!choices || options.intensity === 0) return false;
+    if (['hit', 'stone-hit', 'hurt'].includes(key) && Object.hasOwn(options, 'damage') && (!finite(options.damage) || options.damage <= 0)) return false;
     const now = context.currentTime, interval = key.startsWith('step') ? .075 : key === 'warning' ? .22 : .018;
-    const actorKey = typeof options.actorId === 'string' ? options.actorId : '';
+    const actorKey = typeof options.actorId === 'string' ? options.actorId.slice(0, 80) : typeof options.sourceRole === 'string' ? options.sourceRole.slice(0, 40) : '';
     const stamp = key + ':' + actorKey;
     if (now - (lastPlay.get(stamp) ?? -Infinity) < interval) return false;
     const index = variants.get(key) || 0, id = choices[index % choices.length], buffer = buffers.get(id);
     if (!buffer) return false;
-    const priority = ['warning', 'hurt', 'release', 'broken', 'victory'].includes(key) ? 3 : key.startsWith('step') ? 0 : key === 'interact' ? 2 : 1;
+    const priority = ['warning', 'hurt', 'release', 'broken', 'victory'].includes(key) ? 3 : key.startsWith('step') ? 0 : key === 'interact' || key === 'parry' ? 2 : 1;
     if (voices.size >= MAX_VOICES) {
       const replace = [...voices].sort((a, b) => a.priority - b.priority || a.serial - b.serial)[0];
       if (replace.priority > priority) { stats.dropped++; return false; }
@@ -138,41 +209,45 @@ export async function createPassageAudio({ baseURL = './assets/audio/', onProgre
     }
     lastPlay.set(stamp, now); variants.set(key, index + 1);
     const source = context.createBufferSource(), gain = context.createGain(), nodes = [source, gain];
-    source.buffer = buffer; source.playbackRate.value = key.startsWith('step') || key === 'miss' ? .98 + (index % 3) * .02 : 1;
-    gain.gain.value = clamp(finite(options.intensity) ? options.intensity : 1, .05, 1.5) * (key.startsWith('step') ? .6 : key === 'warning' ? .8 : .9);
-    source.connect(gain);
+    const profile = soundProfile(key, options, index);
+    source.buffer = buffer; source.playbackRate.value = profile.rate; gain.gain.value = profile.gain;
+    let filtered = false;
+    if (profile.filter && typeof context.createBiquadFilter === 'function') {
+      const filter = context.createBiquadFilter(); filter.type = profile.filter.type; filter.frequency.value = profile.filter.frequency; filter.Q.value = profile.filter.q;
+      source.connect(filter); filter.connect(gain); nodes.push(filter); filtered = true;
+    } else source.connect(gain);
     const position = vector(options.position);
     if (position) {
       const panner = context.createPanner(); panner.panningModel = 'equalpower'; panner.distanceModel = 'inverse'; panner.refDistance = 2.6; panner.maxDistance = 45; panner.rolloffFactor = 1.25;
       if (panner.positionX) { panner.positionX.value = position[0]; panner.positionY.value = position[1]; panner.positionZ.value = position[2]; } else panner.setPosition(...position);
       gain.connect(panner); panner.connect(sfx); nodes.push(panner);
     } else gain.connect(sfx);
-    const voice = { source, nodes, priority, serial: sequence++ }; voices.add(voice);
+    const voice = { source, nodes, priority, filtered, serial: sequence++ }; voices.add(voice);
+    if (filtered) { stats.activeFilters++; stats.peakFilters = Math.max(stats.peakFilters, stats.activeFilters); }
     source.onended = () => dropVoice(voice); source.start(now);
     stats.played++; stats.activeVoices = voices.size; stats.peakVoices = Math.max(stats.peakVoices, voices.size);
-    if (priority >= 3) { duck.gain.cancelScheduledValues(now); duck.gain.setTargetAtTime(.46, now, .018); duck.gain.setTargetAtTime(1, now + .38, .22); }
+    if (priority >= 3) duckMusic(.46, .38); else if (key === 'parry') duckMusic(.65, .14);
     return true;
   }
   function setState(next = {}) {
-    if (disposed) return;
+    if (disposed || !next || typeof next !== 'object') return;
     const previousPaused = state.paused;
-    state = { ...state, ...next, combat: next.combat === undefined ? state.combat : !!next.combat, paused: next.paused === undefined ? state.paused : !!next.paused };
+    const combat = next.combat === undefined ? state.combat : !!next.combat;
+    const tension = finite(next.tension) ? clamp(next.tension, 0, 1) : state.tension;
+    const paused = next.paused === undefined ? state.paused : !!next.paused;
+    const resolution = Object.hasOwn(next, 'resolution') && RESOLUTIONS.has(next.resolution) ? next.resolution : state.resolution;
+    const mixChanged = combat !== state.combat || tension !== state.tension || resolution !== state.resolution;
+    state.combat = combat; state.tension = tension; state.paused = paused; state.resolution = resolution;
+    if (next.listenerPosition !== undefined) state.listenerPosition = next.listenerPosition;
+    if (next.listenerForward !== undefined) state.listenerForward = next.listenerForward;
     if (context) {
-      const position = vector(next.listenerPosition), forward = vector(next.listenerForward), listener = context.listener;
-      if (position) {
-        if (listener.positionX) { listener.positionX.value = position[0]; listener.positionY.value = position[1]; listener.positionZ.value = position[2]; } else listener.setPosition(...position);
-      }
-      if (forward) {
-        const length = Math.hypot(...forward) || 1, f = forward.map(v => v / length);
-        if (listener.forwardX) { listener.forwardX.value = f[0]; listener.forwardY.value = f[1]; listener.forwardZ.value = f[2]; listener.upX.value = 0; listener.upY.value = 1; listener.upZ.value = 0; } else listener.setOrientation(...f, 0, 1, 0);
-      }
-      updateMix();
-      if (state.paused && !previousPaused) { for (const voice of [...voices]) dropVoice(voice); context.suspend().catch(() => {}); }
-      else if (!state.paused && previousPaused && unlocking) context.resume().catch(() => {});
+      updateListener(next);
+      if (mixChanged) updateMix();
+      if (paused && !previousPaused) { for (const voice of [...voices]) dropVoice(voice); context.suspend().catch(() => {}); }
+      else if (!paused && previousPaused && unlocking) context.resume().catch(() => {});
     }
-    const resolution = state.resolution;
     if (!resolution) lastResolution = null;
-    if (resolution && resolution !== lastResolution) { lastResolution = resolution; play(resolution === 'released' ? 'release' : resolution === 'broken' ? 'broken' : resolution === 'victory' ? 'victory' : 'interact'); }
+    if (resolution && resolution !== lastResolution) { lastResolution = resolution; play(resolution === 'released' ? 'release' : resolution === 'broken' ? 'broken' : 'victory'); }
   }
   function setVolume(value) { if (finite(value)) volume = clamp(value, 0, 1); updateMix(); }
   function setMuted(value) { muted = !!value; updateMix(); }

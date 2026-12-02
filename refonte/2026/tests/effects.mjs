@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {createEffects} from '../web/fx.mjs';
+const require=createRequire(import.meta.url),T=require('../../../vendor/three.min.js');
+const scene=new T.Scene(),fx=createEffects(T,scene);
+fx.telegraph('guardian',{x:0,y:3,z:0},.7,1,{kind:'sentinel',heading:Math.PI/2});
+scene.updateMatrixWorld(true);
+let arrow;scene.traverse(o=>{if(o.geometry?.type==='ShapeGeometry')arrow=o;});assert(arrow);
+const tip=new T.Vector3(0,3.2,0).applyMatrix4(arrow.matrixWorld);assert(Math.abs(tip.x+3.2)<1e-6&&Math.abs(tip.z)<1e-6,'A directional tell must point along the true heading');
+let freed=0;arrow.geometry.addEventListener('dispose',()=>freed++);
+fx.telegraph('guardian',{x:1,y:3,z:2},2,1);assert.equal(freed,1);assert.equal(fx.stats.telegraphs,1,'A repeated owner replaces its previous tell');
+assert(fx.cancel('guardian'));assert(!fx.cancel('guardian'));assert.equal(fx.stats.telegraphs,0,'A parried threat can disappear immediately');
+fx.telegraph('oracle',{x:3,y:0,z:2},2,.3);fx.update(.5);assert.equal(fx.stats.telegraphs,0);
+for(let i=0;i<30;i++)fx.burst({x:0,y:1,z:0},'parry');fx.update(.01);assert.equal(fx.stats.particles,96);fx.update(1);assert.equal(fx.stats.particles,0);
+fx.dispose();assert.equal(scene.children.length,0);
+console.log('PASS effect ownership: true heading, replaced/cancelled/expired threats, fixed 96-particle capacity and disposal. No GPU or artistic certification.');

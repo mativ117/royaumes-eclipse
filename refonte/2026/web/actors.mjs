@@ -196,23 +196,25 @@ class PassageActor {
     if (!layer.actions.has(name)) name = layer.actions.has('idle') ? 'idle' : layer.actions.keys().next().value;
     if (layer.name !== name || restart) { layer.previous = layer.name !== name ? layer.name : ''; layer.previousTime = layer.time; layer.name = name; layer.elapsed = 0; }
     layer.elapsed += dt; layer.time = Math.max(0, finite(time));
-    const weight = clamp(layer.elapsed / layer.transition, 0, 1);
+    const blend=clamp(layer.elapsed/layer.transition,0,1),weight=blend*blend*(3-2*blend);
     for (const [id, action] of layer.actions) {
       const clip = action.getClip(), selected = id === layer.name, previous = id === layer.previous && layer.previous !== layer.name;
       action.enabled = selected || previous;
       action.setEffectiveWeight(selected ? layer.previous ? weight : 1 : previous ? 1 - weight : 0);
-      action.time = selected ? ONCE.test(name) ? Math.min(layer.time, clip.duration - .000001) : layer.time % clip.duration : previous ? Math.min(layer.previousTime, clip.duration - .000001) : 0;
+      action.time = selected ? ONCE.test(name) ? Math.min(layer.time, clip.duration - .000001) : layer.time % clip.duration : previous ? (GAITS.includes(id)||id==='move') ? ((this.phase+finite(this.motion?.gaits?.[id]?.phaseOrigin))%1)*clip.duration : Math.min(layer.previousTime,clip.duration-.000001) : 0;
     }
   }
   _gait(speed, velocity, heading) {
     if (!this.hero) return speed > .08 ? 'move' : 'idle';
-    if (speed < .12) return this.clips.has('guard') ? 'guard' : 'idle';
-    const forward = (-Math.sin(heading) * velocity.x - Math.cos(heading) * velocity.z) / speed;
-    const right = (Math.cos(heading) * velocity.x - Math.sin(heading) * velocity.z) / speed;
-    if (forward < -.5 && this.clips.has('walk_back')) return 'walk_back';
-    if (Math.abs(right) > .72) return right > 0 ? 'strafe_right' : 'strafe_left';
-    return speed > 1.8 ? 'run' : 'walk';
+    const last=this.lastGait||'guard';
+    if (speed < (this.lastMoving?.08:.14)) return this.lastGait=this.clips.has('guard')?'guard':'idle';
+    const forward=(-Math.sin(heading)*velocity.x-Math.cos(heading)*velocity.z)/speed;
+    const right=(Math.cos(heading)*velocity.x-Math.sin(heading)*velocity.z)/speed;
+    if (forward < (last==='walk_back'?-.35:-.55)&&this.clips.has('walk_back')) return this.lastGait='walk_back';
+    if(Math.abs(right)>(last.startsWith('strafe_')?.64:.78))return this.lastGait=right>0?'strafe_right':'strafe_left';
+    return this.lastGait=speed>(last==='run'?1.6:1.95)?'run':'walk';
   }
+
   update(dt, snapshot = {}) {
     if (this.disposed) return false;
     if (dt && typeof dt === 'object') { snapshot = dt; dt = snapshot.dt; }
@@ -231,7 +233,7 @@ class PassageActor {
     const actionTime = Math.max(0, finite(snapshot.actionTime, this.actionClock)), actionDuration = finite(snapshot.actionDuration);
     const onceTime = name => actionDuration > 0 ? actionTime / actionDuration * (this.clips.get(name)?.duration || actionDuration) : actionTime;
     if (this.hero) {
-      if (/^attack[123]$/.test(state)) {
+      if(state==='charge'){upper='attack3';lower=moving?gait:upper;fullBody=!moving;explicitTime=.10+Math.min(1,actionTime/.4)*.24;} else if (/^attack[123]$/.test(state)) {
         upper = state; const spec = this.motion?.attacks?.[state]; fullBody = snapshot.fullBody === true || !moving || actionTime < finite(snapshot.committedUntil, finite(spec?.activeEnd, .35) + .08); lower = fullBody ? state : gait; explicitTime = onceTime(state);
       } else if (state === 'dodge' || state === 'evade') {
         const direction = ['forward', 'back', 'left', 'right'].includes(snapshot.dodgeDirection) ? snapshot.dodgeDirection : 'forward';

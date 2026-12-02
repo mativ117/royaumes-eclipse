@@ -1,3 +1,4 @@
+import {shadowAnchor} from './presentation.mjs?v=2.0-sequence-2';
 /**
  * Passage des noms — original authored scene, independent of game rules.
  * Box collider data and rendered support volumes share the same source records.
@@ -243,12 +244,12 @@ export function buildPassageWorld(THREE, scene, options = {}) {
   };
   makeVeil(-1, 10.5, 12, 18.3, 5.5); makeVeil(1, -22.7, 13, 23, 8); makeVeil(-1, -58.8, 16, 27, 8.2);
 
-  const skyGeometry = new THREE.SphereGeometry(220, 32, 16); geometries.add(skyGeometry);
+  const skyGeometry = new THREE.SphereGeometry(140, 32, 16); geometries.add(skyGeometry);
   const skyMaterial = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: {}, vertexShader: 'varying vec3 vDirection;void main(){vDirection=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}', fragmentShader: 'varying vec3 vDirection;void main(){float h=normalize(vDirection).y;vec3 lo=vec3(.29,.18,.13),hi=vec3(.035,.045,.075);float t=smoothstep(-.05,.72,h);gl_FragColor=vec4(mix(lo,hi,t),1.0);}' }); materials.add(skyMaterial);
   const sky = new THREE.Mesh(skyGeometry, skyMaterial); sky.name = 'composed twilight sky'; sky.renderOrder = -10; root.add(sky);
-  const sunMaterial = new THREE.MeshBasicMaterial({ color: '#e0b56d', toneMapped: false, depthWrite: false }); materials.add(sunMaterial);
-  const sunGeo = new THREE.CircleGeometry(17, 80); geometries.add(sunGeo); const sun = new THREE.Mesh(sunGeo, sunMaterial); sun.position.set(-20, 31, -130); root.add(sun);
-  const eclipseMaterial = new THREE.MeshBasicMaterial({ color: '#14171c', toneMapped: false, depthWrite: false }); materials.add(eclipseMaterial); const eclipseGeo = new THREE.CircleGeometry(15.9, 80); geometries.add(eclipseGeo); const eclipse = new THREE.Mesh(eclipseGeo, eclipseMaterial); eclipse.position.set(-17.8, 32.5, -129.7); root.add(eclipse);
+  const sunMaterial = new THREE.MeshBasicMaterial({ color: '#e4a247', fog:false, toneMapped: false, depthWrite: false }); materials.add(sunMaterial);
+  const sunGeo = new THREE.CircleGeometry(12, 80); geometries.add(sunGeo); const sun = new THREE.Mesh(sunGeo, sunMaterial); sun.position.set(0, 14, -93); root.add(sun);
+  const eclipseMaterial = new THREE.MeshBasicMaterial({ color: '#131218', fog:false, toneMapped: false, depthWrite: false }); materials.add(eclipseMaterial); const eclipseGeo = new THREE.CircleGeometry(10.8, 80); geometries.add(eclipseGeo); const eclipse = new THREE.Mesh(eclipseGeo, eclipseMaterial); eclipse.position.set(1.7, 15.2, -92.9); root.add(eclipse);
 
   const hemisphere = new THREE.HemisphereLight('#bbc7d8', '#39303b', 1.8); hemisphere.name = 'sky / stone fill'; root.add(hemisphere);
   const key = new THREE.DirectionalLight('#ffe3b4', 2.8); key.position.set(18, 30, 4); key.target.position.set(0, 1, -24); key.castShadow = true; root.add(key, key.target); key.shadow.mapSize.set(quality === 'light' ? 1024 : 2048, quality === 'light' ? 1024 : 2048); Object.assign(key.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: .5, far: 85 }); key.shadow.bias = -.00012; key.shadow.normalBias = .025; key.shadow.radius = 2;
@@ -272,11 +273,11 @@ export function buildPassageWorld(THREE, scene, options = {}) {
       return changes;
     },
     setExitOpen(open = true) { exitOpen = !!open; exitRoot.visible = !exitOpen; const item = spec.colliders.find(c => c.id === 'exit-gate'); item.enabled = !exitOpen; return [{ id: 'exit-gate', enabled: !exitOpen }]; },
-    setQuality(next) { quality = next === 'light' ? 'light' : 'standard'; for (const t of textures) { t.anisotropy = quality === 'light' ? 2 : 4; t.needsUpdate = true; } key.shadow.mapSize.set(quality === 'light' ? 1024 : 2048, quality === 'light' ? 1024 : 2048); if (key.shadow.map) { key.shadow.map.dispose(); key.shadow.map = null; } key.shadow.needsUpdate = true; },
+    setQuality(next) { const choice=next === 'light' ? 'light' : 'standard';if(choice===quality)return;quality=choice; for (const t of textures) { t.anisotropy = quality === 'light' ? 2 : 4; t.needsUpdate = true; } key.shadow.mapSize.set(quality === 'light' ? 1024 : 2048, quality === 'light' ? 1024 : 2048); if (key.shadow.map) { key.shadow.map.dispose(); key.shadow.map = null; } key.shadow.needsUpdate = true; },
     update(dt, context = {}) {
       if (disposed) return; dt = Math.min(.1, Math.max(0, Number.isFinite(dt) ? dt : 0)); time += dt; clothTime += dt;
       const player = context.player || (Number.isFinite(context.x) ? context : null);
-      if (player) { key.position.set(player.x + 18, player.y + 28, player.z + 12); key.target.position.set(player.x, player.y + 1, player.z); }
+      if (player) { const anchor=shadowAnchor(player,key.shadow.mapSize.x);key.position.set(anchor.x+18,anchor.y+27,anchor.z+12);key.target.position.set(anchor.x,anchor.y,anchor.z);sky.position.set(player.x,player.y,player.z); }
       if (!context.reducedMotion && quality !== 'light' && clothTime > 1 / 20) { clothTime = 0; for (const cloth of cloths) { const p = cloth.mesh.geometry.attributes.position, base = cloth.base; for (let i = 0; i < p.count; i++) { const v = 1 - (i % 9) / 8, fall = (i / 9) / 36; p.setZ(i, base[i * 3 + 2] + Math.sin(time * .75 + cloth.phase + fall * 4) * fall * .20 + Math.sin(time * 1.15 + v * 6) * fall * .06); } p.needsUpdate = true; cloth.mesh.geometry.computeVertexNormals(); } }
       sermentLight.intensity = bridgePhase === 'released' ? 9 : bridgePhase === 'broken' ? 2.5 : 6.5 + Math.sin(time * .8) * .4;
       bellLight.intensity = exitOpen ? 11 : 7;

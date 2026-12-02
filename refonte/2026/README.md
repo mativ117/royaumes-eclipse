@@ -1,6 +1,6 @@
 # Le Passage des noms
 
-**2.0-sequence-1 — séquence jouable de référence pour la refonte.**
+**2.0-sequence-2 — séquence jouable de référence pour la refonte.**
 
 [Ouvrir le Passage des noms](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/) · [Direction de production](REFONTE.md) · [Sources Web](web/) · [Validation](VALIDATION.md) · [Publication vérifiée](PUBLICATION.json) · [Captures et audio](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/fabrication.html)
 

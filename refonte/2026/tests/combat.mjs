@@ -93,3 +93,32 @@ test('Recovering a continuously held guard after dodge does not manufacture a pa
 });
 
 test('The bell keeper stays physically anchored rather than sliding without a gait',()=>{const{combat}=fixture({id:'carillonneur',type:'boss',position:{x:0,y:0,z:-12}});advance(combat,4);assert.deepEqual(combat.getActor('carillonneur').position,{x:0,y:0,z:-12});assert.equal(combat.getActor('carillonneur').state,'idle');});
+
+
+test('A tactile tap in the last recovery buffer chains at the legal cancel time, not the clip end',()=>{
+ const{combat,events}=fixture(null);combat.command('attack');advance(combat,.39,120,{move:false});
+ assert.equal(combat.command('attack-start'),true);advance(combat,.025,120,{move:false});assert.equal(combat.command('attack-release'),true);
+ assert.equal(combat.getActor('player').state,'attack1');advance(combat,.16,120,{move:false});assert.equal(combat.getActor('player').state,'attack2');
+ const actions=events.filter(e=>e.type==='attack-start');assert.equal(actions.length,2);assert(actions[1].time>=COMBAT_SPECS.attacks[0].cancelAt&&actions[1].time<.57);
+ const early=fixture(null);early.combat.command('attack');advance(early.combat,.05,120,{move:false});assert.equal(early.combat.command('attack-start'),false);advance(early.combat,1.3,120,{move:false});assert.equal(early.combat.getActor('player').state,'idle');assert.equal(early.events.filter(e=>e.type==='attack-start').length,1);
+});
+
+test('A dodge press in the short contact buffer waits for contact completion and retains direction',()=>{
+ const{combat,events}=fixture(null);combat.command('attack');advance(combat,.25,120,{move:false});assert.equal(combat.command('dodge',{x:1,z:0}),true);
+ assert.equal(combat.getActor('player').state,'attack1');assert.equal(events.filter(e=>e.type==='dodge').length,0);
+ advance(combat,.10,120,{move:false});assert.equal(combat.getActor('player').state,'dodge');const e=events.find(e=>e.type==='dodge');assert(e.time>=COMBAT_SPECS.attacks[0].activeEnd);assert.equal(e.direction.x,1);assert.equal(e.direction.z,0);
+});
+
+test('Group windups are spaced and only one melee family commits at a time',()=>{
+ const{combat,events}=fixture(null);combat.reset({player:{...player,health:10000},enemies:[{id:'one',type:'sentinel',position:{x:0,y:0,z:-1.6}},{id:'two',type:'sentinel',position:{x:1.2,y:0,z:0}},{id:'oracle',type:'oracle',position:{x:-4,y:0,z:0}}]});
+ for(let i=0;i<120*8;i++){advance(combat,1/120,120,{move:false});const threats=combat.snapshot().actors.filter(a=>a.team==='enemy'&&['windup','attack'].includes(a.state));assert(threats.length<=2);assert(threats.filter(a=>a.type!=='oracle').length<=1);}
+ const tells=events.filter(e=>e.type==='windup');assert(tells.length>=4);for(let i=1;i<tells.length;i++)assert(tells[i].time-tells[i-1].time>=.28-1e-8);assert(tells.some(e=>e.source==='one'));assert(tells.some(e=>e.source==='two'));assert(tells.some(e=>e.source==='oracle'));
+});
+
+
+test('Held preparation belongs to the heavy windup and cannot cause an early or duplicate hit',()=>{
+ const{combat,events}=fixture();assert(combat.command('attack-start'));advance(combat,.45,120,{move:false});assert.equal(combat.getActor('oracle').hp,100);
+ assert(combat.command('attack-release'));assert.equal(combat.getActor('player').state,'attack3');assert(combat.getActor('player').actionTime>.3);
+ advance(combat,.22,120,{move:false});assert.equal(combat.getActor('oracle').hp,100);advance(combat,.04,120,{move:false});assert(combat.getActor('oracle').hp<50);
+ advance(combat,.3,120,{move:false});assert.equal(events.filter(e=>e.type==='contact'&&e.target==='oracle').length,1);
+});

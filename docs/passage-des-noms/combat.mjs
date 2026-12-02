@@ -35,12 +35,12 @@ function validateDefinition(value){
 function makeActor(value,player=false){
  validateDefinition(value);const type=player?'lame':['sentinel','oracle','porter','boss'].includes(value.type)?value.type:'sentinel',spec=player?COMBAT_SPECS.player:COMBAT_SPECS[type];
  const maximum=clamp(finite(value.maxHp??value.health??value.hp,spec.health),1,10000),posture=clamp(finite(value.maxPosture??value.posture,spec.posture),1,10000);
- return{id:value.id,type,team:player?'player':'enemy',position:clonePoint(value.position||value),heading:finite(value.heading),radius:spec.radius,height:spec.height,grounded:true,hp:maximum,maxHp:maximum,posture,maxPosture:posture,alive:true,pacified:false,active:value.active!==false,enabled:value.active!==false,state:'idle',stateTime:0,stateDuration:0,actionSerial:0,action:null,lastHitAt:-Infinity,lastDamageAt:-Infinity,lastParryAttempt:-Infinity,guardStarted:-Infinity,guardHeld:false,guardStrain:0,dodgeReady:0,powerReady:0,dodgeDirection:'forward',combo:0,comboUntil:0,queuedAttack:false,chargeStarted:null,spec,aiCooldown:spec.initialCooldown||0,awareUntil:-Infinity,seenAt:-Infinity,blockedMoveTime:0,lastPosition:clonePoint(value.position||value),desiredDelta:V(),stepDuration:0,moveScale:1,exposedUntil:0,lastWeapon:null,contactMode:'analytic'};
+ return{id:value.id,type,team:player?'player':'enemy',position:clonePoint(value.position||value),heading:finite(value.heading),radius:spec.radius,height:spec.height,grounded:true,hp:maximum,maxHp:maximum,posture,maxPosture:posture,alive:true,pacified:false,active:value.active!==false,enabled:value.active!==false,state:'idle',stateTime:0,stateDuration:0,actionSerial:0,action:null,lastHitAt:-Infinity,lastDamageAt:-Infinity,lastParryAttempt:-Infinity,guardStarted:-Infinity,guardHeld:false,guardStrain:0,dodgeReady:0,powerReady:0,dodgeDirection:'forward',combo:0,comboUntil:0,queuedAttack:false,queuedDodge:null,chargeStarted:null,spec,aiCooldown:spec.initialCooldown||0,awareUntil:-Infinity,seenAt:-Infinity,blockedMoveTime:0,lastPosition:clonePoint(value.position||value),desiredDelta:V(),stepDuration:0,moveScale:1,exposedUntil:0,lastWeapon:null,contactMode:'analytic'};
 }
-function snapshotActor(a,time){return{id:a.id,type:a.type,team:a.team,position:{...a.position},heading:a.heading,grounded:a.grounded,hp:a.hp,maxHp:a.maxHp,posture:a.posture,maxPosture:a.maxPosture,alive:a.alive,pacified:a.pacified,active:a.active,state:a.state,actionTime:a.stateTime,actionDuration:a.stateDuration,actionSerial:a.actionSerial,dodgeDirection:a.dodgeDirection,guardHeld:a.guardHeld,exposedUntil:a.exposedUntil,dodgeCooldown:Math.max(0,a.dodgeReady-time),powerCooldown:Math.max(0,a.powerReady-time),contactMode:a.contactMode,telegraph:a.action?.targetPoint?{point:{...a.action.targetPoint},radius:(a.action?.spec||a.spec).hazardRadius||.7,pattern:a.action?.spec?.pattern||a.type,remaining:Math.max(0,a.state==='windup'?a.stateDuration-a.stateTime+(a.action?.spec||a.spec).hitAt:(a.action?.spec||a.spec).hitAt-a.stateTime)}:null};}
+function snapshotActor(a,time){return{id:a.id,type:a.type,team:a.team,position:{...a.position},heading:a.heading,grounded:a.grounded,hp:a.hp,maxHp:a.maxHp,posture:a.posture,maxPosture:a.maxPosture,alive:a.alive,pacified:a.pacified,active:a.active,state:a.state,actionTime:a.state==='charge'&&a.chargeStarted!==null?time-a.chargeStarted:a.stateTime,actionDuration:a.stateDuration,actionSerial:a.actionSerial,dodgeDirection:a.dodgeDirection,guardHeld:a.guardHeld,exposedUntil:a.exposedUntil,dodgeCooldown:Math.max(0,a.dodgeReady-time),powerCooldown:Math.max(0,a.powerReady-time),contactMode:a.contactMode,telegraph:a.action?.targetPoint?{point:{...a.action.targetPoint},radius:(a.action?.spec||a.spec).hazardRadius||.7,pattern:a.action?.spec?.pattern||a.type,remaining:Math.max(0,a.state==='windup'?a.stateDuration-a.stateTime+(a.action?.spec||a.spec).hitAt:(a.action?.spec||a.spec).hitAt-a.stateTime)}:null};}
 
 export function createCombat({isClear=()=>true,onEvent=()=>{},getWeaponPoints=null,random=()=>.5}={}){
- let time=0,player=null,actors=new Map(),eventSerial=0,attackSerial=0,disposed=false,lastInputGuard=false;
+ let time=0,player=null,actors=new Map(),eventSerial=0,attackSerial=0,disposed=false,lastInputGuard=false,lastEnemyCommit=-Infinity;
  const history=[],stats={contacts:0,blocks:0,parries:0,misses:0,deaths:0};
  function emit(type,source,target,extra={}){const e={id:++eventSerial,type,time,source:typeof source==='string'?source:source?.id??null,target:typeof target==='string'?target:target?.id??null,position:target?.position?chest(target):source?.position?chest(source):null,...extra};history.push(e);if(history.length>80)history.shift();onEvent(e);return e;}
  function resolve(id){return typeof id==='string'?actors.get(id):id;}
@@ -67,7 +67,7 @@ export function createCombat({isClear=()=>true,onEvent=()=>{},getWeaponPoints=nu
   emit('contact',source,target,{damage:actual,posture,blocked:false,kind,contactMode});
   if(target.hp===0){target.alive=false;target.guardHeld=false;setState(target,'death',1.4);stats.deaths++;emit('death',source,target,{kind});return{hit:true,damage:actual,dead:true};}
   postureHit(target,posture,source,kind);
-  if(target===player){if(!isInvulnerable(target))setState(target,'hit',.23);target.chargeStarted=null;}
+  if(target===player){if(!isInvulnerable(target))setState(target,'hit',.23);target.chargeStarted=null;target.queuedAttack=false;target.queuedDodge=null;}
   else if(target.state!=='exposed'&&(kind==='power'||kind==='heavy')){setState(target,'recover',Math.max(.5,target.spec.recover*.5));}
   return{hit:true,damage:actual};
  }
@@ -101,13 +101,13 @@ export function createCombat({isClear=()=>true,onEvent=()=>{},getWeaponPoints=nu
   }
   if(newTime>=spec.activeEnd&&!action.hits.size&&!action.missSent){action.missSent=true;stats.misses++;emit('miss',a,null,{kind:action.heavy?'heavy':'melee'});}
  }
- function beginAttack(heavy=false){
+ function beginAttack(heavy=false,preparedTime=0){
   const a=player;if(!canAct(a))return false;
-  if(!canCancel(a)){if(a.state.startsWith('attack')&&a.stateTime>=a.stateDuration*.38){a.queuedAttack={heavy};return true;}return false;}
-  a.chargeStarted=null;a.guardHeld=false;
+  if(!canCancel(a)){if(a.state.startsWith('attack')&&a.action.spec.cancelAt-a.stateTime<=.25){a.queuedAttack={heavy,preparedTime,until:time+.26};return true;}return false;}
+  a.chargeStarted=null;a.guardHeld=false;a.queuedAttack=false;a.queuedDodge=null;
   const combo=heavy?2:time<a.comboUntil?(a.combo+1)%3:0;a.combo=combo;a.comboUntil=time+2.2;
   const spec={...COMBAT_SPECS.attacks[combo]};if(heavy){spec.damage*=1.22;spec.posture*=1.18;}
-  const action={id:++attackSerial,spec,heavy,hits:new Set(),heading:a.heading,missSent:false};setState(a,spec.clip,spec.duration,action);emit('attack-start',a,null,{kind:heavy?'heavy':'melee',clip:spec.clip,duration:spec.duration,hitAt:spec.hitAt,activeEnd:spec.activeEnd});return true;
+  const action={id:++attackSerial,spec,heavy,hits:new Set(),heading:a.heading,missSent:false};setState(a,spec.clip,spec.duration,action);a.stateTime=clamp(preparedTime,0,spec.hitAt-.08);emit('attack-start',a,null,{kind:heavy?'heavy':'melee',clip:spec.clip,duration:spec.duration,hitAt:spec.hitAt,activeEnd:spec.activeEnd});return true;
  }
  function setGuard(active,deliberate=true){
   if(!player)return false;const a=player;if(!active){a.guardHeld=false;if(a.state==='guard')idle(a);return true;}
@@ -117,18 +117,25 @@ export function createCombat({isClear=()=>true,onEvent=()=>{},getWeaponPoints=nu
  }
  function dodge(data={}){
   const a=player;if(!canAct(a)||time<a.dodgeReady||a.state==='dodge'||a.state==='power'||a.state==='hit'&&a.stateTime<.1)return false;
-  if(a.state.startsWith('attack')&&a.stateTime>=a.action.spec.hitAt-.025&&a.stateTime<a.action.spec.activeEnd)return false;
+  if(a.state.startsWith('attack')&&a.stateTime>=a.action.spec.hitAt-.025&&a.stateTime<a.action.spec.activeEnd){if(a.action.spec.activeEnd-a.stateTime<=.16){a.queuedDodge={x:finite(data.x??data.direction?.x),z:finite(data.z??data.direction?.z),until:time+.18};return true;}return false;}
   let x=finite(data.x??data.direction?.x),z=finite(data.z??data.direction?.z),n=Math.hypot(x,z);if(n<.01){const f=forward(a.heading);x=f.x;z=f.z;n=1;}
   const dir=V(x/n,0,z/n),f=forward(a.heading),right=V(Math.cos(a.heading),0,-Math.sin(a.heading));
   const along=dir.x*f.x+dir.z*f.z,lateral=dir.x*right.x+dir.z*right.z;a.dodgeDirection=Math.abs(along)>=Math.abs(lateral)?along>=0?'forward':'back':lateral>0?'right':'left';
-  a.dodgeReady=time+COMBAT_SPECS.player.dodgeCooldown;a.guardHeld=false;a.chargeStarted=null;a.queuedAttack=false;setState(a,'dodge',COMBAT_SPECS.player.dodgeDuration,{direction:dir,id:++attackSerial});emit('dodge',a,null,{direction:{...dir},duration:a.stateDuration,invulnerableFrom:time+.045,invulnerableUntil:time+.285});return true;
+  a.dodgeReady=time+COMBAT_SPECS.player.dodgeCooldown;a.guardHeld=false;a.chargeStarted=null;a.queuedAttack=false;a.queuedDodge=null;setState(a,'dodge',COMBAT_SPECS.player.dodgeDuration,{direction:dir,id:++attackSerial});emit('dodge',a,null,{direction:{...dir},duration:a.stateDuration,invulnerableFrom:time+.045,invulnerableUntil:time+.285});return true;
  }
  function power(){const a=player;if(!canAct(a)||time<a.powerReady||!canCancel(a))return false;a.powerReady=time+COMBAT_SPECS.player.powerCooldown;a.guardHeld=false;a.chargeStarted=null;setState(a,'power',COMBAT_SPECS.player.powerDuration,{id:++attackSerial,direction:forward(a.heading),hits:new Set(),origin:{...a.position}});emit('power',a,null,{duration:a.stateDuration});return true;}
  function beginEnemyAttack(a){
-  let spec=a.spec;const heading=facing(a,player),targetPoint={...player.position};a.heading=heading;
+  lastEnemyCommit=time;let spec=a.spec;const heading=facing(a,player),targetPoint={...player.position};a.heading=heading;
   if(a.type==='boss'){const phase=a.hp<=a.maxHp*.5?2:1;if(phase!==a.bossPhase){a.bossPhase=phase;emit('boss-phase',a,null,{phase});}a.attackCount=(a.attackCount||0)+1;const pattern=flatDistance(a.position,player.position)<3.15&&a.attackCount%2?'swing':'bell-wave';spec={...spec,windup:spec.windup*(phase===2?.84:1),hazardRadius:pattern==='swing'?2.9:4.5,pattern,phase};}
   const action={id:++attackSerial,heading,targetPoint,hits:new Set(),spec,echoDone:false};setState(a,'windup',spec.windup,action);
   emit('windup',a,player,{duration:spec.windup,hitAt:spec.windup+spec.hitAt,point:targetPoint,radius:spec.hazardRadius||.7,kind:a.type,pattern:spec.pattern||a.type,phase:spec.phase||1});
+ }
+ function enemyCanCommit(a){
+  if(time-lastEnemyCommit<.28)return false;
+  let count=0;for(const other of actors.values())if(other!==a&&other!==player&&canAct(other)&&['windup','attack'].includes(other.state)){
+   count++;if((a.type==='oracle')===(other.type==='oracle'))return false;
+  }
+  return count<2;
  }
  function moveIntent(a,velocity,dt){a.desiredDelta.x+=velocity.x*dt;a.desiredDelta.y+=finite(velocity.y)*dt;a.desiredDelta.z+=velocity.z*dt;}
  function enemyStep(a,dt){
@@ -157,7 +164,7 @@ export function createCombat({isClear=()=>true,onEvent=()=>{},getWeaponPoints=nu
   // Search toward the last observable location. Cover never reveals live motion.
   const knownPosition=sees?player.position:a.lastSeenPosition,d=flatDistance(a.position,knownPosition);
   const desired=Math.atan2(a.position.x-knownPosition.x,a.position.z-knownPosition.z),turn=wrap(desired-a.heading);a.heading+=clamp(turn,-dt*(a.type==='porter'?1.5:2.8),dt*(a.type==='porter'?1.5:2.8));
-  if(sees&&d<spec.reach&&height<1.6&&a.aiCooldown<=0){beginEnemyAttack(a);return;}
+  if(sees&&d<spec.reach&&height<1.6&&a.aiCooldown<=0&&enemyCanCommit(a)){beginEnemyAttack(a);return;}
   // The Carillonneur is bound to the bell. Its source has no gait clip.
   if(spec.speed===0){if(a.state!=='idle')idle(a);return;}
   const stop=a.type==='oracle'?spec.reach*.68:spec.reach*.75;
@@ -181,6 +188,8 @@ export function createCombat({isClear=()=>true,onEvent=()=>{},getWeaponPoints=nu
    const spec=a.action.spec;a.moveScale=a.stateTime<spec.hitAt?.55:a.stateTime<spec.activeEnd+.12?.25:.8;
    const end=spec.activeEnd+.12,delta=spec.travel*(smooth(a.stateTime/end)-smooth(old/end)),f=forward(a.action.heading);a.desiredDelta.x+=f.x*delta;a.desiredDelta.z+=f.z*delta;
    strikePlayer(a,old,a.stateTime);
+   if(a.queuedDodge){const queued=a.queuedDodge;if(time>queued.until)a.queuedDodge=null;else if(a.stateTime>=spec.activeEnd){a.queuedDodge=null;dodge(queued);return;}}
+   if(a.queuedAttack){const queued=a.queuedAttack;if(time>queued.until)a.queuedAttack=false;else if(a.stateTime>=spec.cancelAt){a.queuedAttack=false;beginAttack(queued.heavy,queued.preparedTime);return;}}
    if(a.stateTime+1e-8>=a.stateDuration){const queue=a.queuedAttack;a.queuedAttack=false;idle(a);if(queue)beginAttack(queue.heavy);}return;
   }
   a.moveScale=a.guardHeld?.48:a.state==='charge'?.4:1;
@@ -200,12 +209,12 @@ export function createCombat({isClear=()=>true,onEvent=()=>{},getWeaponPoints=nu
   if(type==='dodge')return dodge(data);
   if(type==='power')return power();
   if(type==='guard')return setGuard(data.active!==false);
-  if(type==='attack-start'){if(!canAct(player)||!canCancel(player))return false;player.chargeStarted=time;setState(player,'charge',.6);return true;}
-  if(type==='attack-release'){if(player?.chargeStarted===null)return false;return beginAttack(time-player.chargeStarted>=.40);}
+  if(type==='attack-start'){if(!canAct(player))return false;if(!canCancel(player)){if(!player.state.startsWith('attack')||player.action.spec.cancelAt-player.stateTime>.25)return false;player.chargeStarted=time;return true;}player.chargeStarted=time;setState(player,'charge',.6);return true;}
+  if(type==='attack-release'){if(!player||player.chargeStarted===null)return false;const held=time-player.chargeStarted,heavy=held>=.40;player.chargeStarted=null;return beginAttack(heavy,heavy?.36:0);}
   if(type==='cancel-charge'){if(player)player.chargeStarted=null;if(player?.state==='charge')idle(player);return true;}
   return false;
  }
- function reset({player:definition,enemies=[]}={}){actors.clear();history.length=0;time=0;eventSerial=attackSerial=0;lastInputGuard=false;disposed=false;for(const k of Object.keys(stats))stats[k]=0;player=definition?makeActor({...definition,id:definition.id||'player'},true):null;if(player)actors.set(player.id,player);for(const def of enemies)addEnemy(def);return snapshot();}
+ function reset({player:definition,enemies=[]}={}){actors.clear();history.length=0;time=0;eventSerial=attackSerial=0;lastInputGuard=false;lastEnemyCommit=-Infinity;disposed=false;for(const k of Object.keys(stats))stats[k]=0;player=definition?makeActor({...definition,id:definition.id||'player'},true):null;if(player)actors.set(player.id,player);for(const def of enemies)addEnemy(def);return snapshot();}
  function addEnemy(def){const actor=makeActor(def);if(actors.has(actor.id))throw Error('Duplicate combat id');actors.set(actor.id,actor);return snapshotActor(actor,time);}
  function setActorPose(id,pose){const a=actors.get(id);if(!a||!pose)return false;const p=pose.position||pose;if(['x','y','z'].every(k=>Number.isFinite(p[k]))){a.lastPosition={...a.position};a.position=clonePoint(p);}if(Number.isFinite(pose.heading)&&(!a.action||a===player&&['idle','guard','charge'].includes(a.state)))a.heading=pose.heading;if(typeof pose.grounded==='boolean')a.grounded=pose.grounded;return true;}
  function setWeaponSamples(id,value){const a=actors.get(id);if(!a)return false;a.weaponSamples=value;return true;}

@@ -3,7 +3,7 @@
  * metres, Y up. Collision state is explicit and never reads render visibility.
  * Character/root intent remains game-owned; this adapter resolves translation.
  */
-import RAPIER from './vendor/rapier/rapier.mjs?v=2.0-sequence-1';
+import RAPIER from './vendor/rapier/rapier.mjs?v=2.0-sequence-2';
 let ready;
 const UP = Object.freeze({ x: 0, y: 1, z: 0 });
 const IDENTITY = Object.freeze({ x: 0, y: 0, z: 0, w: 1 });

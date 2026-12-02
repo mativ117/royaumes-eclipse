@@ -86,7 +86,8 @@
           }
         ]
       },
-      "native_inputs": "PASS"
+      "native_inputs": "PASS",
+      "focus_regression": "visible touch blur keeps movement; element blur ignored; real visibility and desktop focus loss pause"
     },
     {
       "size": [
@@ -172,7 +173,8 @@
           }
         ]
       },
-      "native_inputs": "PASS"
+      "native_inputs": "PASS",
+      "focus_regression": "visible touch blur keeps movement; element blur ignored; real visibility and desktop focus loss pause"
     },
     {
       "size": [
@@ -258,7 +260,8 @@
           }
         ]
       },
-      "native_inputs": "PASS"
+      "native_inputs": "PASS",
+      "focus_regression": "visible touch blur keeps movement; element blur ignored; real visibility and desktop focus loss pause"
     },
     {
       "size": [
@@ -344,7 +347,8 @@
           }
         ]
       },
-      "native_inputs": "PASS"
+      "native_inputs": "PASS",
+      "focus_regression": "visible touch blur keeps movement; element blur ignored; real visibility and desktop focus loss pause"
     },
     {
       "size": [
@@ -430,7 +434,8 @@
           }
         ]
       },
-      "native_inputs": "PASS"
+      "native_inputs": "PASS",
+      "focus_regression": "visible touch blur keeps movement; element blur ignored; real visibility and desktop focus loss pause"
     },
     {
       "size": [
@@ -516,7 +521,8 @@
           }
         ]
       },
-      "native_inputs": "PASS"
+      "native_inputs": "PASS",
+      "focus_regression": "visible touch blur keeps movement; element blur ignored; real visibility and desktop focus loss pause"
     }
   ]
 }

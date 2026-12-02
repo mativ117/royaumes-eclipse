@@ -65,6 +65,14 @@ hero.update(.016, { state: 'power', actualVelocity: velocity, actionTime: .2, ac
 assert.equal(hero.animation.upper, 'power_v110'); assert.equal(hero.animation.lower, 'run');
 hero.update(.016, { state: 'power', actualVelocity: { x: 0, z: 0 }, actionTime: .2, actionDuration: .78, actionSerial: 30 });
 assert.equal(hero.animation.lower, 'power_v110');
+// A small analog-speed variation must not restart the leg crossfade each tick.
+hero.update(1/60,{state:'move',actualVelocity:{x:0,z:-1.4},heading:0,actionSerial:100});
+for(let i=0;i<60;i++){hero.update(1/60,{state:'move',actualVelocity:{x:0,z:i%2?-1.75:-1.85},heading:0,actionSerial:100});assert.equal(hero.animation.lower,'walk');finitePose(hero);}
+hero.update(1/60,{state:'move',actualVelocity:{x:0,z:-3},heading:0,actionSerial:100});
+const oldGait=hero.layers[1].actions.get('walk'),oldTime=oldGait.time;
+hero.update(1/60,{state:'move',actualVelocity:{x:0,z:-3},heading:0,actionSerial:100});assert.notEqual(oldGait.time,oldTime,'Outgoing gait keeps moving during its transition');
+const stoppedPhase=hero.animation.phase;for(let i=0;i<20;i++)hero.update(1/60,{state:'idle',actualVelocity:{x:0,z:0},grounded:true,actionSerial:101});assert.equal(hero.animation.phase,stoppedPhase,'A stationary body never advances the distance gait');
+hero.update(1/60,{state:'charge',actualVelocity:{x:0,z:-2.2},actionTime:.5,actionDuration:.6,actionSerial:102});assert.equal(hero.animation.upper,'attack3');assert.equal(hero.animation.lower,'run');assert(hero.layers[0].time<.6,'The charged pose stays before blade contact');finitePose(hero);
 hero.setPosition(3, 4, 5); hero.update(.016, { state: 'idle', grounded: true });
 assert.deepEqual(hero.root.position.toArray(), [3, 4, 5]);
 for (const point of Object.values(hero.getWeaponPoints())) assert(point.toArray().every(Number.isFinite));

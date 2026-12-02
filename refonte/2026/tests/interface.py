@@ -36,8 +36,19 @@ try:
     assert page.evaluate('ui.input.moveX>.5')
     cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':sx+28,'y':sy,'id':1},{'x':ax,'y':ay,'id':2}]})
     assert page.evaluate('ui.input.attackHeld&&ui.input.moveX>.5&&ui.mode==="playing"&&pauses.length===0')
+    page.evaluate("window.dispatchEvent(new FocusEvent('blur'))")
+    page.wait_for_timeout(160)
+    assert page.evaluate('ui.input.attackHeld&&ui.input.moveX>.5&&ui.mode==="playing"&&pauses.length===0'),'Visible mobile blur interrupts a held joystick'
+    page.evaluate("document.querySelector('#world').dispatchEvent(new FocusEvent('blur',{bubbles:true}))")
+    assert page.evaluate('ui.mode==="playing"&&ui.input.moveX>.5'),'Element focus must not pause the game'
     cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});assert page.evaluate('!ui.input.attackHeld&&ui.input.moveX===0&&pauses.length===0')
     cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':300,'y':340,'id':3}]});cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':328,'y':350,'id':3}]});assert page.evaluate('ui.input.lookX>=27&&ui.input.lookY>=9&&pauses.length===0');cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+    cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':sx,'y':sy,'id':4}]});cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':sx+2,'y':sy,'id':4}]});assert page.evaluate('ui.input.moveX===0'),'Thumb jitter must stay in the dead zone'
+    cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':sx+28,'y':sy,'id':4}]});assert page.evaluate('ui.input.moveX>.5');cdp.send('Input.dispatchTouchEvent',{'type':'touchCancel','touchPoints':[]});assert page.evaluate('ui.input.moveX===0&&!ui.input.attackHeld&&ui.mode==="playing"'),'Cancelled touch must release without a pause'
+    page.evaluate("Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'))");assert page.evaluate('ui.mode==="paused"&&pauses.at(-1)==="hidden"');page.evaluate("delete document.hidden");page.click('#resumeJourney')
+   if not mobile:
+    page.evaluate("document.querySelector('#world').dispatchEvent(new FocusEvent('blur',{bubbles:true}))");page.wait_for_timeout(160);assert page.evaluate('ui.mode==="playing"'),'An element blur is not a window focus loss'
+    page.evaluate("Object.defineProperty(document,'hasFocus',{configurable:true,value:()=>false});window.dispatchEvent(new FocusEvent('blur'))");page.wait_for_timeout(180);assert page.evaluate('ui.mode==="paused"&&pauses.at(-1)==="blur"');page.evaluate("delete document.hasFocus");page.click('#resumeJourney')
    page.click('#pauseJourney');page.click('#pauseSettings');assert page.locator('#settingsDialog').evaluate('(e)=>e.open')
    page.locator('[data-binding-action=dodge]').click();page.keyboard.press('l');assert page.evaluate('ui.settings.bindings.dodge==="KeyL"')
    page.locator('#volumeSetting').fill('0');page.locator('#volumeSetting').dispatch_event('input');assert page.evaluate('ui.settings.volume===0')
@@ -45,8 +56,8 @@ try:
    page.click('#readSubtitle');assert page.locator('#readingDialog').evaluate('(e)=>e.open');assert page.locator('#readingText').text_content()=='Lise. C’est son nom. Hier, elle l’ouvrait.';page.keyboard.press('Escape');assert page.evaluate('ui.mode==="playing"')
    page.evaluate("ui.showMenu();ui.setResumeAvailable(true,'Reprendre après le serment →')");assert page.locator('#continueJourney').is_visible();page.click('#continueJourney');assert page.evaluate('actions.some(([a])=>a==="continue")&&ui.mode==="playing"')
    page.evaluate("ui.setError({message:'Échec de test',retry:()=>actions.push(['retry'])});ui.showMenu()");assert page.locator('#enterJourney').is_enabled();page.click('#enterJourney');assert page.evaluate('actions.some(([a])=>a==="retry")')
-   assert not errors,errors;rows.append({'size':[w,h],'touch':mobile,'rectangles':boxes,'native_inputs':'PASS'});page.close()
+   assert not errors,errors;rows.append({'size':[w,h],'touch':mobile,'rectangles':boxes,'native_inputs':'PASS','focus_regression':'visible touch blur keeps movement; element blur ignored; real visibility and desktop focus loss pause' });page.close()
   b.close()
 finally:server.shutdown();server.server_close()
 Path('/tmp/passage-ui-dom.json').write_text(json.dumps({'status':'PASS','scope':'GPU disabled DOM/native input, not engine screenshot','cases':rows},ensure_ascii=False,indent=2)+'\n')
-print('PASS: six layouts, 44px controls, non-overlap, real two-touch joystick+attack without pause, native keys/remap/focus, subtitles, settings, resume and retry; GPU disabled.')
+print('PASS: six layouts, 44px controls, non-overlap, real multi-touch joystick+attack with visible blur, dead zone, cancellation and confirmed background pause, native keys/remap/focus, subtitles, settings, resume and retry; GPU disabled.')

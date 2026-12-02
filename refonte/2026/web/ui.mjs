@@ -25,7 +25,7 @@ export function createUI(callbacks={},options={}) {
   let storage;try{storage=win.localStorage;}catch{}
   const settings=loadSettings(storage,win),keys=new Set(),holds={attack:new Set(),guard:new Set()},cleanup=[],resetPointers=[];
   const input={moveX:0,moveZ:0,lookX:0,lookY:0,zoomDelta:0,pointerX:0,pointerY:0,attackHeld:false,guardHeld:false,heavyHeld:false,usingTouch:!!win.matchMedia?.('(pointer:coarse)').matches,actions:[]};
-  let mode='menu',ready=false,resumeAvailable=false,pendingStart=false,disposed=false,captureAction=null,settingsReturnMode='menu',readingReturnMode='menu',previousFocus=null,lastSubtitle='',subtitleSpeaker='',interaction=null,stickPointer=null,lookPointer=null,lookLastX=0,lookLastY=0,stickX=0,stickZ=0,attackSince=0,hintTimeout=null,layoutFrame=0;
+  let mode='menu',ready=false,resumeAvailable=false,pendingStart=false,disposed=false,captureAction=null,settingsReturnMode='menu',readingReturnMode='menu',previousFocus=null,lastSubtitle='',subtitleSpeaker='',interaction=null,stickPointer=null,lookPointer=null,lookLastX=0,lookLastY=0,stickX=0,stickZ=0,attackSince=0,hintTimeout=null,blurTimer=null,layoutFrame=0;
   const listen=(target,type,fn,opts)=>{target.addEventListener(type,fn,opts);cleanup.push(()=>target.removeEventListener(type,fn,opts));};
   const invoke=(name,...args)=>{if(typeof callbacks[name]==='function')return callbacks[name](...args);};
   const getSettings=()=>({...settings,bindings:{...settings.bindings}});
@@ -44,7 +44,7 @@ export function createUI(callbacks={},options={}) {
   function updateTouch(){doc.body.classList.toggle('ui-touch',input.usingTouch);$('touchControls').hidden=mode!=='playing'||!input.usingTouch;syncControlLabels();}
   function setTouch(){if(!input.usingTouch){input.usingTouch=true;updateTouch();}}
   function focusCanvas(){if(mode==='playing')canvas.focus({preventScroll:true});}
-  function requestPause(reason='manual') {if(mode!=='playing')return;clearInput();if(typeof callbacks.onPause==='function')invoke('onPause',reason);else showPause(reason);}
+  function requestPause(reason='manual') {if(mode!=='playing')return;if(typeof callbacks.onPause==='function')invoke('onPause',reason);else showPause(reason);clearInput();}
   function requestResume(){if(typeof callbacks.onResume==='function')invoke('onResume');else showPlaying();}
   function scheduleHUDLayout(){if(layoutFrame)return;layoutFrame=win.requestAnimationFrame(()=>{layoutFrame=0;const r=doc.querySelector('.status-block').getBoundingClientRect();doc.documentElement.style.setProperty('--hud-bottom',`${Math.round(r.bottom)}px`);});}
   function showMenu(){mode='menu';clearInput();closeDialogs(false);$('front').hidden=false;$('gameHUD').hidden=true;$('pauseScreen').hidden=$('endScreen').hidden=true;updateTouch();doc.body.dataset.uiMode=mode;syncLoading();$('enterJourney').focus({preventScroll:true});}
@@ -87,7 +87,16 @@ export function createUI(callbacks={},options={}) {
     if(action==='attack'||action==='guard')setHeld(action,'key:'+event.code,true);else emit(action);
   });
   listen(win,'keyup',event=>{keys.delete(event.code);for(const action of ['attack','guard'])setHeld(action,'key:'+event.code,false);updateMove();});
-  listen(win,'blur',()=>{if(mode==='playing')requestPause('blur');else clearInput();});
+  listen(win,'blur',event=>{
+    if(event.target!==win)return;
+    win.clearTimeout(blurTimer);
+    if(doc.hidden){if(mode==='playing')requestPause('hidden');else clearInput();return;}
+    // On touch browsers a visible canvas/control focus transition may emit a
+    // window blur. The owned pointer stays valid; visibility owns suspension.
+    if(input.usingTouch||win.matchMedia?.('(pointer:coarse)').matches)return;
+    blurTimer=win.setTimeout(()=>{if(mode==='playing'&&doc.hasFocus?.()===false)requestPause('blur');},120);
+  });
+  listen(win,'focus',()=>win.clearTimeout(blurTimer));
   listen(doc,'visibilitychange',()=>{if(doc.hidden&&mode==='playing')requestPause('hidden');});
   listen(win,'resize',scheduleHUDLayout);
   const coarse=win.matchMedia?.('(pointer:coarse)');if(coarse?.addEventListener)listen(coarse,'change',event=>{input.usingTouch=event.matches;updateTouch();});
@@ -98,7 +107,8 @@ export function createUI(callbacks={},options={}) {
   listen(win,'pointerup',endCanvas);listen(canvas,'pointercancel',endCanvas);listen(canvas,'lostpointercapture',endCanvas);
   listen(canvas,'wheel',event=>{if(mode==='playing'){event.preventDefault();input.zoomDelta+=clamp(event.deltaY,-100,100);}},{passive:false});
   const stick=$('moveStick');
-  function moveStick(event){if(event.pointerId!==stickPointer)return;const rect=stick.getBoundingClientRect(),radius=rect.width*.31,dx=event.clientX-rect.left-rect.width*.5,dz=event.clientY-rect.top-rect.height*.5,length=Math.hypot(dx,dz),gain=length>radius?radius/length:1;stickX=dx*gain/radius;stickZ=dz*gain/radius;$('stickKnob').style.translate=`${dx*gain}px ${dz*gain}px`;updateMove();}
+  for(const node of[canvas,$('touchControls')])listen(node,'contextmenu',event=>{if(mode==='playing')event.preventDefault();});
+  function moveStick(event){if(event.pointerId!==stickPointer)return;const rect=stick.getBoundingClientRect(),radius=rect.width*.31,dx=event.clientX-rect.left-rect.width*.5,dz=event.clientY-rect.top-rect.height*.5,length=Math.hypot(dx,dz),gain=length>radius?radius/length:1;const magnitude=Math.min(1,length/radius),response=magnitude<=.1?0:(magnitude-.1)/.9;stickX=length?dx/length*response:0;stickZ=length?dz/length*response:0;$('stickKnob').style.translate=`${dx*gain}px ${dz*gain}px`;updateMove();}
   listen(stick,'pointerdown',event=>{if(mode!=='playing'||stickPointer!==null)return;event.preventDefault();setTouch();stickPointer=event.pointerId;stick.setPointerCapture?.(event.pointerId);moveStick(event);});
   listen(stick,'pointermove',event=>{if(event.pointerId===stickPointer){event.preventDefault();moveStick(event);}});
   const stopStick=event=>{if(event.pointerId!==stickPointer)return;stickPointer=null;stickX=stickZ=0;$('stickKnob').style.translate='0px 0px';updateMove();};for(const kind of ['pointerup','pointercancel','lostpointercapture'])listen(stick,kind,stopStick);
@@ -121,7 +131,7 @@ export function createUI(callbacks={},options={}) {
     consumeActions(){const out=input.actions.splice(0);return out;},
     requestPointerLock(){if(mode==='playing')return canvas.requestPointerLock?.();},
     get mode(){return mode;},
-    dispose(){if(disposed)return;disposed=true;clearInput();win.clearTimeout(hintTimeout);if(layoutFrame)win.cancelAnimationFrame(layoutFrame);closeDialogs(false);for(const off of cleanup)off();},
+    dispose(){if(disposed)return;disposed=true;clearInput();win.clearTimeout(hintTimeout);win.clearTimeout(blurTimer);if(layoutFrame)win.cancelAnimationFrame(layoutFrame);closeDialogs(false);for(const off of cleanup)off();},
   };
 }
 export { STORAGE_KEY, DEFAULT_BINDINGS };

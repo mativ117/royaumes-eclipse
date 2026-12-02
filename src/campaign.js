@@ -128,6 +128,7 @@ function steerToward(e,target,dt,speed=2.8){
 }
 function updateOracle(e,dt){
  if(e.mode==='idle'&&distance(e,p)>18&&e.alert>0)steerToward(e,p,dt,1.5);
+ e.root.position.set(e.x,0,e.z);
  e.timer-=dt;e.root.rotation.y+=dt*.6;
  if(e.mode==='recover'){if(e.timer<=0){e.mode='idle';e.timer=1.3;}return;}
  if(e.mode==='windup'){if(e.timer<=0){e.mode='recover';e.timer=2.2;}return;}

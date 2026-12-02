@@ -8,7 +8,7 @@
       "source": "assets/source/motion/MOTION-1.10.json",
       "sourceSha256": "e7699a2a744e58066899bca9872335729098e730708302c84824ce35dbdf2e3f",
       "generator": "scripts/author_motion_v110.js",
-      "generatorSha256": "6a94f74f3c8ffd37b5b781040799ad00645d2cbd61b696013030c54a25b73e3f",
+      "generatorSha256": "df311b43fd6752cc1f02c6e926f221565c54491044a7775bbc62340b4a125cee",
       "family": "supported",
       "clips": {
         "forward": "evade_forward_v110",
@@ -26,7 +26,7 @@
       "baseBinarySha256": "71d6b9caed597a243d09654d2f015b9b22ebe05c3d5fe368fa51be9e3a2c54e8",
       "artRigMaterialSha256": "416e23323baf882412b5cf1a6b2defeaf7a18970ecd55265be9229a36c78b059",
       "oldAnimationJsonSha256": "c436ac4e66528f879d26e30801d8ce91421718cb8c1633eff97741b081061b58",
-      "sha256": "4a0b7f8fed026f6f6d097a8b417e1a3399abdb5b29b8247184020c78bed01360",
+      "sha256": "86f36e6f73724b49842335a5c1c9cfd1095095aae579df9fa60d9d2b25466722",
       "bytes": 3458308,
       "runtime": {
         "version": 110,
@@ -127,7 +127,7 @@
       "source": "assets/source/motion/MOTION-1.10.json",
       "sourceSha256": "e7699a2a744e58066899bca9872335729098e730708302c84824ce35dbdf2e3f",
       "generator": "scripts/author_motion_v110.js",
-      "generatorSha256": "6a94f74f3c8ffd37b5b781040799ad00645d2cbd61b696013030c54a25b73e3f",
+      "generatorSha256": "df311b43fd6752cc1f02c6e926f221565c54491044a7775bbc62340b4a125cee",
       "family": "blade",
       "clips": {
         "forward": "evade_forward_v110",
@@ -145,7 +145,7 @@
       "baseBinarySha256": "2189203c2818e84fcb13fc1c31b8ad6624ab7f04717885ed1ee9a09b58f84d8c",
       "artRigMaterialSha256": "e048f3d3953591d77ff07347fecadd7c1f1010d5630184f8194690a053166e9f",
       "oldAnimationJsonSha256": "febb82d98103aa15f8f63a3de0a56ff0553ad663a9d2305f6e221282f78d758c",
-      "sha256": "96c65963fba73d67960c1431c7b22ef47fb1421750bbf19fecbdb05e508b19f8",
+      "sha256": "6a15833d360661521cfe8546bb68aea8b58af49a957050d8ceae29d2ecc9185f",
       "bytes": 7529184,
       "runtime": {
         "version": 110,
@@ -246,7 +246,7 @@
       "source": "assets/source/motion/MOTION-1.10.json",
       "sourceSha256": "e7699a2a744e58066899bca9872335729098e730708302c84824ce35dbdf2e3f",
       "generator": "scripts/author_motion_v110.js",
-      "generatorSha256": "6a94f74f3c8ffd37b5b781040799ad00645d2cbd61b696013030c54a25b73e3f",
+      "generatorSha256": "df311b43fd6752cc1f02c6e926f221565c54491044a7775bbc62340b4a125cee",
       "family": "weight",
       "clips": {
         "forward": "evade_forward_v110",
@@ -264,7 +264,7 @@
       "baseBinarySha256": "e215399e52f9215417d678f573392a79b7a8a6622b8a1393d7a021539adb74e1",
       "artRigMaterialSha256": "41245fa0ea50c4b46fe34b3e41b7643c89964ea8369ed1484146eb27ee33fc9a",
       "oldAnimationJsonSha256": "86b1f41ec73ddeacc0292c842a633cf86078ffdda2af87a1fc4271cda2d1b6b9",
-      "sha256": "296783a70f46b034ae00ea90e7d7ac930a8410d2f7050c1c4fc29abe9fb55d9c",
+      "sha256": "153f83475a84419e8b0b7a7a3d30d948bd8a51d5ac5214650c5ec7417bbbfe0e",
       "bytes": 3597980,
       "runtime": {
         "version": 110,
@@ -365,7 +365,7 @@
       "source": "assets/source/motion/MOTION-1.10.json",
       "sourceSha256": "e7699a2a744e58066899bca9872335729098e730708302c84824ce35dbdf2e3f",
       "generator": "scripts/author_motion_v110.js",
-      "generatorSha256": "6a94f74f3c8ffd37b5b781040799ad00645d2cbd61b696013030c54a25b73e3f",
+      "generatorSha256": "df311b43fd6752cc1f02c6e926f221565c54491044a7775bbc62340b4a125cee",
       "family": "glide",
       "clips": {
         "forward": "evade_forward_v110",
@@ -383,7 +383,7 @@
       "baseBinarySha256": "60b00064c8762a1874a4d186714dd574a58b748a7a2c6a00d1c0c623a134450e",
       "artRigMaterialSha256": "01969370db588337b4e732dbfd368f591049823519d44abdf0871bca0a1be919",
       "oldAnimationJsonSha256": "93c3f39c43a6039bbec22cec2289a4ac1f91fb75ab3148875b0b9884305e7273",
-      "sha256": "4745dc5dad9a4f65aee48df5ede59f9dd4f3c6f92a7c70fb198404581f06dd4b",
+      "sha256": "769369859ea84076ab3c177a1aa33019b57a611051298b3e9d8ecaba5b8432ac",
       "bytes": 3255996,
       "runtime": {
         "version": 110,
@@ -484,7 +484,7 @@
       "source": "assets/source/motion/MOTION-1.10.json",
       "sourceSha256": "e7699a2a744e58066899bca9872335729098e730708302c84824ce35dbdf2e3f",
       "generator": "scripts/author_motion_v110.js",
-      "generatorSha256": "6a94f74f3c8ffd37b5b781040799ad00645d2cbd61b696013030c54a25b73e3f",
+      "generatorSha256": "df311b43fd6752cc1f02c6e926f221565c54491044a7775bbc62340b4a125cee",
       "family": "supported",
       "clips": {
         "forward": "evade_forward_v110",
@@ -502,7 +502,7 @@
       "baseBinarySha256": "f1aa185da851e268852fbb315a5607cebdf31756bb2d4e307d9cd7473c4f8435",
       "artRigMaterialSha256": "1d6f8b304bd4876bc71879240726cbdf6ab6fc3ca3a06f56e39dcbfa767d5fd9",
       "oldAnimationJsonSha256": "c436ac4e66528f879d26e30801d8ce91421718cb8c1633eff97741b081061b58",
-      "sha256": "5282a302d6b0a43edbac9cc6c5f8edeff8af4c3aa6c3780aa77522cf1d6e64a7",
+      "sha256": "16d2ef3d48a4e1e9c866a4df3a04b0763a61631c7735521aab9d7d89bc952fbf",
       "bytes": 3472552,
       "runtime": {
         "version": 110,
@@ -603,7 +603,7 @@
       "source": "assets/source/motion/MOTION-1.10.json",
       "sourceSha256": "e7699a2a744e58066899bca9872335729098e730708302c84824ce35dbdf2e3f",
       "generator": "scripts/author_motion_v110.js",
-      "generatorSha256": "6a94f74f3c8ffd37b5b781040799ad00645d2cbd61b696013030c54a25b73e3f",
+      "generatorSha256": "df311b43fd6752cc1f02c6e926f221565c54491044a7775bbc62340b4a125cee",
       "family": "blade",
       "clips": {
         "forward": "evade_forward_v110",
@@ -621,7 +621,7 @@
       "baseBinarySha256": "791bd75cd2e38790e1f80b2bcf06c1213adee550e1e23d179bcde4af036c0d8c",
       "artRigMaterialSha256": "d03eb845eb9f3c0b396722ea9a34f50d996ba85c10b0a4d0ea7ea6fd21e1a4e9",
       "oldAnimationJsonSha256": "0bbab93b15f64de99201e73b363b83cf9c78096c49a7fc535c43850296e005d8",
-      "sha256": "aacc1917e979effd038178d22788ba1bb73b078b3aa81ae86faecfa5a78d54b2",
+      "sha256": "4e56027df646a6bce6b926ed0c6c5836255812a269dcee39b92582f0e185e74c",
       "bytes": 3309072,
       "runtime": {
         "version": 110,
@@ -722,7 +722,7 @@
       "source": "assets/source/motion/MOTION-1.10.json",
       "sourceSha256": "e7699a2a744e58066899bca9872335729098e730708302c84824ce35dbdf2e3f",
       "generator": "scripts/author_motion_v110.js",
-      "generatorSha256": "6a94f74f3c8ffd37b5b781040799ad00645d2cbd61b696013030c54a25b73e3f",
+      "generatorSha256": "df311b43fd6752cc1f02c6e926f221565c54491044a7775bbc62340b4a125cee",
       "family": "lowSlip",
       "clips": {
         "forward": "evade_forward_v110",
@@ -740,7 +740,7 @@
       "baseBinarySha256": "bcaa83ae3ded087238a90346b9d9ef1929a2ee7ba94e983da48d5f2921d5e0cf",
       "artRigMaterialSha256": "9c9df74a8402885dc74cd84a4c77c6c76a7751de202b75a4e51f1b3c1efbcbc3",
       "oldAnimationJsonSha256": "aeadc04ff0b03be2150133d21c80fd5871ac315c3db03f1ab12f5b5ac53fee52",
-      "sha256": "8377200c91658ddd9ecd43f0ff98d4356c9e5b9de8a9300d36264561b64d2d92",
+      "sha256": "dc37e054d4cee833179db11d735ec5f1da90bb75b7469b10020c827f1cd3ac60",
       "bytes": 3285424,
       "runtime": {
         "version": 110,
@@ -841,7 +841,7 @@
       "source": "assets/source/motion/MOTION-1.10.json",
       "sourceSha256": "e7699a2a744e58066899bca9872335729098e730708302c84824ce35dbdf2e3f",
       "generator": "scripts/author_motion_v110.js",
-      "generatorSha256": "6a94f74f3c8ffd37b5b781040799ad00645d2cbd61b696013030c54a25b73e3f",
+      "generatorSha256": "df311b43fd6752cc1f02c6e926f221565c54491044a7775bbc62340b4a125cee",
       "family": "glide",
       "clips": {
         "forward": "evade_forward_v110",
@@ -859,7 +859,7 @@
       "baseBinarySha256": "bf6c1cd91b55515bb73f9a6071704e5ace2eb3d34351902e445c412842c0e0fd",
       "artRigMaterialSha256": "b0156cb3472e1dc2867715b21db8b20b1367e6a762cbd511c72857ed637c2e69",
       "oldAnimationJsonSha256": "016ecbd7d2d145fa6786792ea61600e27c4e42683200adf8b95224825fcef7e0",
-      "sha256": "7d0bada8dfcfbc73adea526c81aa11f48fd8c375dc77ac42572d346e149c91dc",
+      "sha256": "cdd93168482071bcf96241b7a12ef03a6ab84b6b2b91f38d7749e49bd3612f5e",
       "bytes": 3577884,
       "runtime": {
         "version": 110,
@@ -960,7 +960,7 @@
       "source": "assets/source/motion/MOTION-1.10.json",
       "sourceSha256": "e7699a2a744e58066899bca9872335729098e730708302c84824ce35dbdf2e3f",
       "generator": "scripts/author_motion_v110.js",
-      "generatorSha256": "6a94f74f3c8ffd37b5b781040799ad00645d2cbd61b696013030c54a25b73e3f",
+      "generatorSha256": "df311b43fd6752cc1f02c6e926f221565c54491044a7775bbc62340b4a125cee",
       "family": "ritual",
       "clips": {
         "forward": "evade_forward_v110",
@@ -978,7 +978,7 @@
       "baseBinarySha256": "b3e6eb16e661004d878683cccc2794f43e284bfabca7620e20593b31192997e8",
       "artRigMaterialSha256": "894370232d8389ec0e2ce330a6f9ffa367fa8d8363f085a31a6dc62b5c5de12a",
       "oldAnimationJsonSha256": "e0bf7979c7bbff9021ec27e4ed1c61eb32fc49abc54005a7d4fb101b08e95c3e",
-      "sha256": "cf6feb8d880044112bb233e034c7cf30a881654b647bd0db8d9a9c29a8527d06",
+      "sha256": "99f35c962f0f6dcf078f3ef9f9ffc17ff348b0123cba16580405ac42101a1938",
       "bytes": 3296216,
       "runtime": {
         "version": 110,
@@ -1079,7 +1079,7 @@
       "source": "assets/source/motion/MOTION-1.10.json",
       "sourceSha256": "e7699a2a744e58066899bca9872335729098e730708302c84824ce35dbdf2e3f",
       "generator": "scripts/author_motion_v110.js",
-      "generatorSha256": "6a94f74f3c8ffd37b5b781040799ad00645d2cbd61b696013030c54a25b73e3f",
+      "generatorSha256": "df311b43fd6752cc1f02c6e926f221565c54491044a7775bbc62340b4a125cee",
       "family": "ritual",
       "clips": {
         "forward": "evade_forward_v110",
@@ -1097,7 +1097,7 @@
       "baseBinarySha256": "5b33abe6fe48f4cb8924a8115e600d5143ad0f8e2d969510ca1ecfb2fa8fc981",
       "artRigMaterialSha256": "a31c69e3e4baea84fd75c06f57dc7099334165c943bf1eabb4517547cfbed2ec",
       "oldAnimationJsonSha256": "2844da044d72bd05851231ae9617b8ed7fbe0423462cf7ee50385c093a2e97eb",
-      "sha256": "2b99e8494c07628e82ab51b5dd2a9719aa6481aee8c561f4928dafcc9e05d04d",
+      "sha256": "cb2284680a9bb97ff8acbcb296b5a9eb05c6aa5e151f325c011c8c0cdc61d150",
       "bytes": 3387696,
       "runtime": {
         "version": 110,
@@ -1198,7 +1198,7 @@
       "source": "assets/source/motion/MOTION-1.10.json",
       "sourceSha256": "e7699a2a744e58066899bca9872335729098e730708302c84824ce35dbdf2e3f",
       "generator": "scripts/author_motion_v110.js",
-      "generatorSha256": "6a94f74f3c8ffd37b5b781040799ad00645d2cbd61b696013030c54a25b73e3f",
+      "generatorSha256": "df311b43fd6752cc1f02c6e926f221565c54491044a7775bbc62340b4a125cee",
       "family": "ritual",
       "clips": {
         "forward": "evade_forward_v110",
@@ -1216,7 +1216,7 @@
       "baseBinarySha256": "b7c4c165a8457385896018ca7b533b631088f497929b7a6f40d3fa706de90e46",
       "artRigMaterialSha256": "1540ba4d7f63a95e45b2e323202b076ec865fe76da185e27ff5865b77999552e",
       "oldAnimationJsonSha256": "347d27a5c776ff780fd0aeb00a89315737a43c6d87042a46ffdb9343ead8dd65",
-      "sha256": "74583e19bb45f30813bbf00bbc309923ebacb8f2dc15a420db9c5a82106ab97d",
+      "sha256": "66497f1afef20f79d737b7ff00174ad85c2b2f4fb2db16255c7ba66cb753b61e",
       "bytes": 3315920,
       "runtime": {
         "version": 110,

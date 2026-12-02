@@ -71,7 +71,7 @@ function bootPoints(a){const result={L:[],R:[]};a.root.traverse(mesh=>{if(!mesh.
 function sole(points){let min=Infinity;scene.updateMatrixWorld(true);const refreshed=new Set();for(const {mesh,i}of points){if(!refreshed.has(mesh)){mesh.skeleton.update();refreshed.add(mesh);}min=Math.min(min,mesh.getVertexPosition(i,V()).applyMatrix4(mesh.matrixWorld).y);}return min;}
 function poseVector(a){const result=[];for(const name of ['pelvis','chest','head','footL','footR','handL','handR'])result.push(...a.root.getObjectByName(name).getWorldPosition(V()).toArray());return result;}
 function difference(a,b){return Math.sqrt(a.reduce((sum,v,i)=>sum+(v-b[i])**2,0));}
-function supportingPalm(a){return a.foregrip.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(a.root.getObjectByName('handL').getWorldQuaternion(new THREE.Quaternion()));}
+function supportingPalm(a){return a.foregrip.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(a.root.getObjectByName('handL').getWorldQuaternion(new THREE.Quaternion())).normalize();}
 (async()=>{const report=[];
 for(const id of Object.keys(authored.heroes)){
  hero=id;const gltf=await load(id),a=makeHeroAvatar(gltf.scene,gltf.animations,id);global.a=a;

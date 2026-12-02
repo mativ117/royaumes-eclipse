@@ -244,7 +244,7 @@
           "minimumSole": -0.00023344668041705083,
           "endpointGap": 1.1867990291208885e-07,
           "maxForegripError": 3.7192067557529267e-06,
-          "maxForegripAngleError": 0,
+          "maxForegripAngleError": 9.102353305791284e-06,
           "headExcursion": 0.17461720416170082,
           "footExcursion": 0.2640177538297743,
           "maxPlantedSupportDrift": 0.0008729273888631447
@@ -253,7 +253,7 @@
           "minimumSole": -0.00024862746408527495,
           "endpointGap": 1.1867990291208885e-07,
           "maxForegripError": 1.6470543457978135e-06,
-          "maxForegripAngleError": 0,
+          "maxForegripAngleError": 3.961355363921159e-06,
           "headExcursion": 0.16478169386549948,
           "footExcursion": 0.2640176548532603,
           "maxPlantedSupportDrift": 0.0008728295479053114
@@ -262,7 +262,7 @@
           "minimumSole": -0.00020497419050397384,
           "endpointGap": 1.2297358582477602e-07,
           "maxForegripError": 1.6328335620899954e-06,
-          "maxForegripAngleError": 0,
+          "maxForegripAngleError": 3.865695527516265e-06,
           "headExcursion": 0.1690669376999167,
           "footExcursion": 0.2826582808035801,
           "maxPlantedSupportDrift": 0.0007472580815654978
@@ -271,7 +271,7 @@
           "minimumSole": -0.00019474049895803341,
           "endpointGap": 1.1078313102291792e-07,
           "maxForegripError": 1.2981562666702496e-06,
-          "maxForegripAngleError": 0,
+          "maxForegripAngleError": 3.0060484430612182e-06,
           "headExcursion": 0.1718525278406056,
           "footExcursion": 0.2826594014673743,
           "maxPlantedSupportDrift": 0.0007750200682961176
@@ -283,7 +283,7 @@
         "minimumSole": -0.00038030632234548056,
         "endpointGap": 1.1867990291208885e-07,
         "maxForegripError": 0.00030860411106752787,
-        "maxForegripAngleError": 0,
+        "maxForegripAngleError": 0.00046052648482979827,
         "maxPlantedSupportDrift": 0.0003871177139755376,
         "bodyExcursion": 0.3229721054585338,
         "nearestDodgePoseDistance": 0.6497348268016325
@@ -420,7 +420,7 @@
           "minimumSole": -0.00043825329157815354,
           "endpointGap": 1.1867990291208885e-07,
           "maxForegripError": 6.740344841802168e-06,
-          "maxForegripAngleError": 0,
+          "maxForegripAngleError": 1.651153556822019e-05,
           "headExcursion": 0.19983475114863866,
           "footExcursion": 0.26916947359037563,
           "maxPlantedSupportDrift": 0.000886839772831634
@@ -429,7 +429,7 @@
           "minimumSole": -0.0003992567715194392,
           "endpointGap": 1.1867990291208885e-07,
           "maxForegripError": 2.9994267862059916e-06,
-          "maxForegripAngleError": 0,
+          "maxForegripAngleError": 7.2942668056628545e-06,
           "headExcursion": 0.1864488481077164,
           "footExcursion": 0.2691694726257957,
           "maxPlantedSupportDrift": 0.0009039951506945725
@@ -438,7 +438,7 @@
           "minimumSole": -0.00023022353761951303,
           "endpointGap": 1.2297358582477602e-07,
           "maxForegripError": 2.982731077314149e-06,
-          "maxForegripAngleError": 0,
+          "maxForegripAngleError": 7.26302835470904e-06,
           "headExcursion": 0.19251886352066783,
           "footExcursion": 0.28828536825188594,
           "maxPlantedSupportDrift": 0.0007464420519876116
@@ -447,7 +447,7 @@
           "minimumSole": -0.00022053406175282647,
           "endpointGap": 1.1078313102291792e-07,
           "maxForegripError": 2.097486269581293e-06,
-          "maxForegripAngleError": 0,
+          "maxForegripAngleError": 5.061659282753383e-06,
           "headExcursion": 0.19629222837955917,
           "footExcursion": 0.28828654950277655,
           "maxPlantedSupportDrift": 0.0007794547687910347
@@ -459,7 +459,7 @@
         "minimumSole": -0.0004173232740666902,
         "endpointGap": 1.1867990291208885e-07,
         "maxForegripError": 0.0003365670534378034,
-        "maxForegripAngleError": 0,
+        "maxForegripAngleError": 0.0001426401231408844,
         "maxPlantedSupportDrift": 0.0004234564450305116,
         "bodyExcursion": 0.37294123852763233,
         "nearestDodgePoseDistance": 0.5920452516698425

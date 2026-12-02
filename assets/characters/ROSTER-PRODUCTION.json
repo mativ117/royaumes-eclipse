@@ -7,7 +7,7 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/rempart.blend",
-      "sha256": "4a0b7f8fed026f6f6d097a8b417e1a3399abdb5b29b8247184020c78bed01360",
+      "sha256": "86f36e6f73724b49842335a5c1c9cfd1095095aae579df9fa60d9d2b25466722",
       "bytes": 3458308,
       "motion_calibration": {
         "version": 1,
@@ -317,7 +317,7 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/voltigeur.blend",
-      "sha256": "aacc1917e979effd038178d22788ba1bb73b078b3aa81ae86faecfa5a78d54b2",
+      "sha256": "4e56027df646a6bce6b926ed0c6c5836255812a269dcee39b92582f0e185e74c",
       "bytes": 3309072,
       "motion_calibration": {
         "version": 1,
@@ -627,7 +627,7 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/tisseuse.blend",
-      "sha256": "cf6feb8d880044112bb233e034c7cf30a881654b647bd0db8d9a9c29a8527d06",
+      "sha256": "99f35c962f0f6dcf078f3ef9f9ffc17ff348b0123cba16580405ac42101a1938",
       "bytes": 3296216,
       "motion_calibration": {
         "version": 1,
@@ -937,7 +937,7 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/cendres.blend",
-      "sha256": "5282a302d6b0a43edbac9cc6c5f8edeff8af4c3aa6c3780aa77522cf1d6e64a7",
+      "sha256": "16d2ef3d48a4e1e9c866a4df3a04b0763a61631c7735521aab9d7d89bc952fbf",
       "bytes": 3472552,
       "motion_calibration": {
         "version": 1,
@@ -1247,7 +1247,7 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/voleur.blend",
-      "sha256": "8377200c91658ddd9ecd43f0ff98d4356c9e5b9de8a9300d36264561b64d2d92",
+      "sha256": "dc37e054d4cee833179db11d735ec5f1da90bb75b7469b10020c827f1cd3ac60",
       "bytes": 3285424,
       "motion_calibration": {
         "version": 1,
@@ -1557,7 +1557,7 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/bergere.blend",
-      "sha256": "2b99e8494c07628e82ab51b5dd2a9719aa6481aee8c561f4928dafcc9e05d04d",
+      "sha256": "cb2284680a9bb97ff8acbcb296b5a9eb05c6aa5e151f325c011c8c0cdc61d150",
       "bytes": 3387696,
       "motion_calibration": {
         "version": 1,
@@ -1867,7 +1867,7 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/colosse.blend",
-      "sha256": "296783a70f46b034ae00ea90e7d7ac930a8410d2f7050c1c4fc29abe9fb55d9c",
+      "sha256": "153f83475a84419e8b0b7a7a3d30d948bd8a51d5ac5214650c5ec7417bbbfe0e",
       "bytes": 3597980,
       "motion_calibration": {
         "version": 1,
@@ -2177,7 +2177,7 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/accordeur.blend",
-      "sha256": "74583e19bb45f30813bbf00bbc309923ebacb8f2dc15a420db9c5a82106ab97d",
+      "sha256": "66497f1afef20f79d737b7ff00174ad85c2b2f4fb2db16255c7ba66cb753b61e",
       "bytes": 3315920,
       "motion_calibration": {
         "version": 1,
@@ -2487,7 +2487,7 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/neant.blend",
-      "sha256": "4745dc5dad9a4f65aee48df5ede59f9dd4f3c6f92a7c70fb198404581f06dd4b",
+      "sha256": "769369859ea84076ab3c177a1aa33019b57a611051298b3e9d8ecaba5b8432ac",
       "bytes": 3255996,
       "motion_calibration": {
         "version": 1,
@@ -2797,7 +2797,7 @@
       "generator": "scripts/retarget_roster_animations.py",
       "art_generator": "scripts/upgrade_roster_art.py",
       "source": "assets/source/roster/eclipse.blend",
-      "sha256": "7d0bada8dfcfbc73adea526c81aa11f48fd8c375dc77ac42572d346e149c91dc",
+      "sha256": "cdd93168482071bcf96241b7a12ef03a6ab84b6b2b91f38d7749e49bd3612f5e",
       "bytes": 3577884,
       "motion_calibration": {
         "version": 1,

@@ -1,0 +1,517 @@
+{
+  "label": "before",
+  "version": "1.9.1-rc1",
+  "captured_at_utc": "2026-12-02T03:52:03Z",
+  "html_sha256": "5f045046891714c03b7e3b3474e2f335aee976269ba2d5ceca0774b6f58a6539",
+  "conditions": {
+    "seed": 1010,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    },
+    "device_scale_factor": 1,
+    "quality": "standard",
+    "hero": "rempart",
+    "sound": false,
+    "automatic_requestAnimationFrame": false,
+    "camera_only_settling_steps": 90,
+    "full_frame_warmups": 2,
+    "measured_full_frames": 18,
+    "frame_timestamp_delta_ms": 16.666666666666668,
+    "measurement": "renderer.info.autoReset=false; reset/read around each actual frame(last+1000/60), including reflection/shadows/presentation passes",
+    "isolated_scene_contexts": true
+  },
+  "scope": "Software Chromium/SwiftShader rendered work; draw-call and triangle counts, not hardware GPU time, frame rate or real-device performance. Fixed timestamps are not measured FPS. Native RAF startup is validated separately.",
+  "scenes": [
+    {
+      "samples": [
+        {
+          "frame": 0,
+          "calls": 660,
+          "triangles": 422592,
+          "lines": 0,
+          "points": 320,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.666666666666515,
+          "gameTime": 0.03333333333333333,
+          "gameDelta": 0.016666666666666666
+        },
+        {
+          "frame": 1,
+          "calls": 660,
+          "triangles": 422592,
+          "lines": 0,
+          "points": 320,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.666666666666515,
+          "gameTime": 0.05,
+          "gameDelta": 0.01666666666666667
+        },
+        {
+          "frame": 2,
+          "calls": 660,
+          "triangles": 422592,
+          "lines": 0,
+          "points": 320,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.666666666666515,
+          "gameTime": 0.06666666666666667,
+          "gameDelta": 0.016666666666666663
+        },
+        {
+          "frame": 3,
+          "calls": 660,
+          "triangles": 422592,
+          "lines": 0,
+          "points": 320,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.666666666666515,
+          "gameTime": 0.08333333333333333,
+          "gameDelta": 0.016666666666666663
+        },
+        {
+          "frame": 4,
+          "calls": 660,
+          "triangles": 422592,
+          "lines": 0,
+          "points": 320,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.666666666666515,
+          "gameTime": 0.09999999999999999,
+          "gameDelta": 0.016666666666666663
+        },
+        {
+          "frame": 5,
+          "calls": 660,
+          "triangles": 422592,
+          "lines": 0,
+          "points": 320,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.666666666666515,
+          "gameTime": 0.11666666666666665,
+          "gameDelta": 0.016666666666666663
+        },
+        {
+          "frame": 6,
+          "calls": 660,
+          "triangles": 422592,
+          "lines": 0,
+          "points": 320,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.666666666666515,
+          "gameTime": 0.13333333333333333,
+          "gameDelta": 0.016666666666666677
+        },
+        {
+          "frame": 7,
+          "calls": 660,
+          "triangles": 422592,
+          "lines": 0,
+          "points": 320,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.666666666666515,
+          "gameTime": 0.15,
+          "gameDelta": 0.016666666666666663
+        },
+        {
+          "frame": 8,
+          "calls": 660,
+          "triangles": 422592,
+          "lines": 0,
+          "points": 320,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.666666666666515,
+          "gameTime": 0.16666666666666666,
+          "gameDelta": 0.016666666666666663
+        },
+        {
+          "frame": 9,
+          "calls": 660,
+          "triangles": 422592,
+          "lines": 0,
+          "points": 320,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.666666666666515,
+          "gameTime": 0.18333333333333332,
+          "gameDelta": 0.016666666666666663
+        },
+        {
+          "frame": 10,
+          "calls": 660,
+          "triangles": 422592,
+          "lines": 0,
+          "points": 320,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.666666666666515,
+          "gameTime": 0.19999999999999998,
+          "gameDelta": 0.016666666666666663
+        },
+        {
+          "frame": 11,
+          "calls": 660,
+          "triangles": 422592,
+          "lines": 0,
+          "points": 320,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.666666666666515,
+          "gameTime": 0.21666666666666665,
+          "gameDelta": 0.016666666666666663
+        },
+        {
+          "frame": 12,
+          "calls": 660,
+          "triangles": 422592,
+          "lines": 0,
+          "points": 320,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.666666666666515,
+          "gameTime": 0.2333333333333333,
+          "gameDelta": 0.016666666666666663
+        },
+        {
+          "frame": 13,
+          "calls": 660,
+          "triangles": 422592,
+          "lines": 0,
+          "points": 320,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.666666666666515,
+          "gameTime": 0.24999999999999997,
+          "gameDelta": 0.016666666666666663
+        },
+        {
+          "frame": 14,
+          "calls": 660,
+          "triangles": 422592,
+          "lines": 0,
+          "points": 320,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.666666666666515,
+          "gameTime": 0.26666666666666666,
+          "gameDelta": 0.01666666666666669
+        },
+        {
+          "frame": 15,
+          "calls": 660,
+          "triangles": 422592,
+          "lines": 0,
+          "points": 320,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.666666666666515,
+          "gameTime": 0.2833333333333333,
+          "gameDelta": 0.016666666666666663
+        },
+        {
+          "frame": 16,
+          "calls": 660,
+          "triangles": 422592,
+          "lines": 0,
+          "points": 320,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.666666666666515,
+          "gameTime": 0.3,
+          "gameDelta": 0.016666666666666663
+        },
+        {
+          "frame": 17,
+          "calls": 660,
+          "triangles": 422592,
+          "lines": 0,
+          "points": 320,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.666666666666515,
+          "gameTime": 0.31666666666666665,
+          "gameDelta": 0.016666666666666663
+        }
+      ],
+      "state": "playing",
+      "hero": "rempart",
+      "quality": "standard",
+      "pixelRatio": 1,
+      "position": {
+        "x": 0,
+        "z": 23
+      },
+      "camera": [
+        0,
+        6.7,
+        33.8
+      ],
+      "actualViewport": [
+        960,
+        540
+      ],
+      "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "reviewMode": false,
+      "renderBudget": null,
+      "scene": "atrium_initial",
+      "statistics": {
+        "calls": {
+          "mean": 660,
+          "min": 660,
+          "max": 660
+        },
+        "triangles": {
+          "mean": 422592,
+          "min": 422592,
+          "max": 422592
+        },
+        "lines": {
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        },
+        "points": {
+          "mean": 320,
+          "min": 320,
+          "max": 320
+        }
+      }
+    },
+    {
+      "samples": [
+        {
+          "frame": 0,
+          "calls": 211,
+          "triangles": 298139,
+          "lines": 0,
+          "points": 160,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.66666666666424,
+          "gameTime": 0.03333333333333333,
+          "gameDelta": 0.016666666666666666
+        },
+        {
+          "frame": 1,
+          "calls": 211,
+          "triangles": 298139,
+          "lines": 0,
+          "points": 160,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.66666666666424,
+          "gameTime": 0.05,
+          "gameDelta": 0.01666666666666667
+        },
+        {
+          "frame": 2,
+          "calls": 211,
+          "triangles": 298139,
+          "lines": 0,
+          "points": 160,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.66666666666424,
+          "gameTime": 0.06666666666666667,
+          "gameDelta": 0.016666666666666663
+        },
+        {
+          "frame": 3,
+          "calls": 211,
+          "triangles": 298139,
+          "lines": 0,
+          "points": 160,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.66666666666424,
+          "gameTime": 0.08333333333333333,
+          "gameDelta": 0.016666666666666663
+        },
+        {
+          "frame": 4,
+          "calls": 211,
+          "triangles": 298139,
+          "lines": 0,
+          "points": 160,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.66666666666424,
+          "gameTime": 0.09999999999999999,
+          "gameDelta": 0.016666666666666663
+        },
+        {
+          "frame": 5,
+          "calls": 211,
+          "triangles": 298139,
+          "lines": 0,
+          "points": 160,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.66666666666424,
+          "gameTime": 0.11666666666666665,
+          "gameDelta": 0.016666666666666663
+        },
+        {
+          "frame": 6,
+          "calls": 211,
+          "triangles": 298139,
+          "lines": 0,
+          "points": 160,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.66666666666424,
+          "gameTime": 0.13333333333333333,
+          "gameDelta": 0.016666666666666677
+        },
+        {
+          "frame": 7,
+          "calls": 211,
+          "triangles": 298139,
+          "lines": 0,
+          "points": 160,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.66666666666424,
+          "gameTime": 0.15,
+          "gameDelta": 0.016666666666666663
+        },
+        {
+          "frame": 8,
+          "calls": 211,
+          "triangles": 298139,
+          "lines": 0,
+          "points": 160,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.66666666666424,
+          "gameTime": 0.16666666666666666,
+          "gameDelta": 0.016666666666666663
+        },
+        {
+          "frame": 9,
+          "calls": 211,
+          "triangles": 298139,
+          "lines": 0,
+          "points": 160,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.66666666666424,
+          "gameTime": 0.18333333333333332,
+          "gameDelta": 0.016666666666666663
+        },
+        {
+          "frame": 10,
+          "calls": 211,
+          "triangles": 298139,
+          "lines": 0,
+          "points": 160,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.66666666666424,
+          "gameTime": 0.19999999999999998,
+          "gameDelta": 0.016666666666666663
+        },
+        {
+          "frame": 11,
+          "calls": 211,
+          "triangles": 298139,
+          "lines": 0,
+          "points": 160,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.66666666666424,
+          "gameTime": 0.21666666666666665,
+          "gameDelta": 0.016666666666666663
+        },
+        {
+          "frame": 12,
+          "calls": 211,
+          "triangles": 298139,
+          "lines": 0,
+          "points": 160,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.66666666666424,
+          "gameTime": 0.2333333333333333,
+          "gameDelta": 0.016666666666666663
+        },
+        {
+          "frame": 13,
+          "calls": 211,
+          "triangles": 298139,
+          "lines": 0,
+          "points": 160,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.66666666666424,
+          "gameTime": 0.24999999999999997,
+          "gameDelta": 0.016666666666666663
+        },
+        {
+          "frame": 14,
+          "calls": 211,
+          "triangles": 298139,
+          "lines": 0,
+          "points": 160,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.66666666666424,
+          "gameTime": 0.26666666666666666,
+          "gameDelta": 0.01666666666666669
+        },
+        {
+          "frame": 15,
+          "calls": 211,
+          "triangles": 298139,
+          "lines": 0,
+          "points": 160,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.66666666666424,
+          "gameTime": 0.2833333333333333,
+          "gameDelta": 0.016666666666666663
+        },
+        {
+          "frame": 16,
+          "calls": 211,
+          "triangles": 298139,
+          "lines": 0,
+          "points": 160,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.66666666666424,
+          "gameTime": 0.3,
+          "gameDelta": 0.016666666666666663
+        },
+        {
+          "frame": 17,
+          "calls": 211,
+          "triangles": 298139,
+          "lines": 0,
+          "points": 160,
+          "pixelRatio": 1,
+          "deltaTimestampMs": 16.66666666666424,
+          "gameTime": 0.31666666666666665,
+          "gameDelta": 0.016666666666666663
+        }
+      ],
+      "state": "playing",
+      "hero": "rempart",
+      "quality": "standard",
+      "pixelRatio": 1,
+      "position": {
+        "x": 0,
+        "z": -55
+      },
+      "camera": [
+        0,
+        6.7,
+        -44.2
+      ],
+      "actualViewport": [
+        960,
+        540
+      ],
+      "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "reviewMode": false,
+      "renderBudget": null,
+      "scene": "nef",
+      "statistics": {
+        "calls": {
+          "mean": 211,
+          "min": 211,
+          "max": 211
+        },
+        "triangles": {
+          "mean": 298139,
+          "min": 298139,
+          "max": 298139
+        },
+        "lines": {
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        },
+        "points": {
+          "mean": 160,
+          "min": 160,
+          "max": 160
+        }
+      }
+    }
+  ]
+}

@@ -43,6 +43,7 @@ def main():
                     # A fresh isolated context gives each scene the same seed,
                     # campaign origin and empty local storage; no prior sample leaks.
                     page = browser.new_page(viewport=VIEWPORT, device_scale_factor=1)
+                    page.set_default_timeout(120000)
                     errors = []
                     page.on("pageerror", lambda e: errors.append(str(e)))
                     page.add_init_script(

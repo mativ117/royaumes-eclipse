@@ -2,7 +2,7 @@
 
 **2.0-sequence-1 — séquence jouable de référence pour la refonte.**
 
-[Ouvrir le Passage des noms](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/) · [Direction de production](REFONTE.md) · [Sources Web](web/) · [Preuves et limites des contrôles](preuves/)
+[Ouvrir le Passage des noms](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/) · [Direction de production](REFONTE.md) · [Sources Web](web/) · [Validation](VALIDATION.md) · [Publication vérifiée](PUBLICATION.json) · [Captures et audio](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/fabrication.html)
 
 Avec la Lame d’Éclipse, rejoignez Iria, approchez le gardien de la passerelle et découvrez ce qui retient Lise. Délier le serment pacifie le gardien et conserve le passage ; le briser ferme la passerelle et laisse un détour praticable. La suite associe une rencontre de plusieurs familles au dernier serment du Carillon.
 

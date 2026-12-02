@@ -1,5 +1,5 @@
 {
-  "version": "2.0-sequence-1",
+  "version": "2.0-sequence-2",
   "scope": "Native RAF in tested layouts; software WebGL. Controlled contacts separate. No hardware FPS, physical Safari, human playtime or AAA claim.",
   "public": false,
   "scenarios": [
@@ -11,15 +11,16 @@
       ],
       "dpr": 3,
       "quality": "light",
+      "touch_regression": null,
       "pixels": [
         [
-          103,
-          79,
+          104,
+          80,
           55,
           255
         ],
         [
-          12,
+          11,
           11,
           10,
           255
@@ -31,9 +32,9 @@
           255
         ],
         [
-          39,
-          32,
-          30,
+          58,
+          46,
+          35,
           255
         ]
       ],
@@ -46,9 +47,9 @@
         }
       },
       "position_after": {
-        "x": 1.8117979152521002e-06,
-        "y": 0.0021025896072388583,
-        "z": 11.05780029296875
+        "x": 9.351608127872169e-07,
+        "y": 0.001734352111816495,
+        "z": 11.063461303710938
       },
       "status": {
         "audio": {
@@ -61,10 +62,10 @@
           "disposed": false,
           "state": "ready",
           "formats": {
-            "percussion": "audio/ogg",
+            "exploration": "audio/ogg",
             "step-stone-1": "audio/mpeg",
             "tension": "audio/ogg",
-            "exploration": "audio/ogg",
+            "percussion": "audio/ogg",
             "step-wood-1": "audio/mpeg",
             "step-stone-2": "audio/mpeg",
             "step-wood-2": "audio/mpeg",
@@ -73,24 +74,28 @@
             "metal-hit-1": "audio/mpeg",
             "metal-hit-2": "audio/mpeg",
             "stone-hit-1": "audio/mpeg",
-            "stone-hit-2": "audio/mpeg",
             "block-1": "audio/mpeg",
+            "stone-hit-2": "audio/mpeg",
             "block-2": "audio/mpeg",
             "dodge-1": "audio/mpeg",
             "dodge-2": "audio/mpeg",
             "hurt-1": "audio/mpeg",
             "power-1": "audio/mpeg",
             "warning-1": "audio/mpeg",
-            "broken-1": "audio/mpeg",
             "release-1": "audio/mpeg",
             "interact-1": "audio/mpeg",
+            "broken-1": "audio/mpeg",
             "victory-1": "audio/mpeg"
           },
+          "listenerUpdates": 12,
+          "mixUpdates": 3,
+          "activeFilters": 0,
+          "peakFilters": 0,
           "context": "running"
         },
         "state": "playing",
         "stage": "arrival",
-        "clock": 3.59999999999999,
+        "clock": 3.4999999999999902,
         "primaryOutcome": null,
         "primaryResolved": false,
         "waveStarted": false,
@@ -101,8 +106,8 @@
           "disposed": false,
           "actors": 3,
           "colliders": 78,
-          "steps": 219,
-          "queryRefreshes": 439,
+          "steps": 213,
+          "queryRefreshes": 427,
           "engine": "Rapier 0.21.0"
         },
         "models": {
@@ -122,9 +127,24 @@
         }
       },
       "render": {
-        "calls": 73,
-        "triangles": 210346,
-        "dpr": 1
+        "calls": 71,
+        "triangles": 210218,
+        "dpr": 1,
+        "resolution": {
+          "dpr": 1,
+          "ceiling": 1,
+          "floor": 0.8,
+          "adjustments": 0
+        },
+        "camera": {
+          "yaw": 0,
+          "pitch": 0.25,
+          "position": [
+            1.0474060445631044e-06,
+            4.206945348396667,
+            18.750487518310546
+          ]
+        }
       },
       "errors": [],
       "missing": []

@@ -2,6 +2,9 @@
 
 **2.0-sequence-2 — séquence jouable de référence pour la refonte.**
 
+Cette passe corrige la pause déclenchée par le joystick sur une perte de focus visible. Elle ajoute une zone neutre précise, les gestes simultanés vérifiés, des transitions de jambes stables, des enchaînements moins tardifs, des avertissements cohérents avec les attaques et des sons d’impact différenciés. La résolution s’ajuste progressivement en cas de rendu durablement lent ; aucune cadence sur matériel physique n’est encore revendiquée.
+
+
 [Ouvrir le Passage des noms](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/) · [Direction de production](REFONTE.md) · [Sources Web](web/) · [Validation](VALIDATION.md) · [Publication vérifiée](PUBLICATION.json) · [Captures et audio](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/fabrication.html)
 
 Avec la Lame d’Éclipse, rejoignez Iria, approchez le gardien de la passerelle et découvrez ce qui retient Lise. Délier le serment pacifie le gardien et conserve le passage ; le briser ferme la passerelle et laisse un détour praticable. La suite associe une rencontre de plusieurs familles au dernier serment du Carillon.

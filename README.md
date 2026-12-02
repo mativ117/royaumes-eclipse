@@ -1,6 +1,6 @@
 # Les Royaumes de l’Éclipse
 
-**Nouvelle séquence de refonte : [Le Passage des noms](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/?v=2.0-sequence-1).** Une nouvelle géographie en relief, une caméra rapprochée, la Lame, Iria, un combat fondé sur les contacts et deux conséquences physiques : délier un gardien conserve la passerelle ; le tuer impose le détour. [Captures réelles et audio](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/fabrication.html) · [Sources, commandes et construction](refonte/2026/README.md) · [Validation et écarts](refonte/2026/VALIDATION.md).
+**Correctif tactile et mouvements · séquence 2 : [Le Passage des noms](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/?v=2.0-sequence-2).** Une nouvelle géographie en relief, une caméra rapprochée, la Lame, Iria, un combat fondé sur les contacts et deux conséquences physiques : délier un gardien conserve la passerelle ; le tuer impose le détour. [Captures réelles et audio](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/fabrication.html) · [Sources, commandes et construction](refonte/2026/README.md) · [Validation et écarts](refonte/2026/VALIDATION.md).
 
 Cette séquence indépendante établit les nouvelles fondations. La campagne 1.10 ci-dessous reste accessible et gelée avec ses personnages, modes et sauvegardes. Les trois chapitres et onze héros ne sont pas encore portés dans cette refonte ; l’objectif AAA reste entier.
 

@@ -1,3 +1,9 @@
+# Passe courante · séquence 2 · commandes et mouvements
+
+Correction reproduite du `blur` visible qui ouvrait la pause pendant un maintien du joystick tactile. Zone neutre, gestes à trois doigts, annulation, relâchement et vraie pause d’arrière-plan éprouvés. L’élan ne se conserve plus après esquive ou contre un mur ; transitions de jambes, charge, enchaînements, cadence de groupe, avertissements, sons et budget de rendu sont repris. [Validation](../refonte/2026/VALIDATION.md) · [Historique gelé de la séquence 1](../refonte/2026/historique/2.0-sequence-1/ARCHIVE.md).
+
+La publication de la séquence 2 reste en cours de vérification. La cible AAA du jeu entier et les essais sur appareils identifiés restent ouverts. La 1.10, ses personnages, modes et sauvegardes demeurent inchangés.
+
 # Chantier courant · Le Passage des noms · 2.0-sequence-1
 
 Une séquence jouable indépendante remplace les anciennes fondations pour ce premier lieu : modules ES indépendants, Rapier 0.21.0 local, relief parcourable, contacts de lame et parades, serment lié à la route, accompagnement d'Iria et conclusion au Carillon. La Lame et les acteurs réemploient les sources approuvées de la 1.10. [Périmètre et commandes](../refonte/2026/README.md) · [Validation et écarts](../refonte/2026/VALIDATION.md) · [Direction complète](../refonte/2026/REFONTE.md).

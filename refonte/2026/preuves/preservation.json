@@ -22,5 +22,12 @@
       "sha256": "909805647e8ad72e59ba8214187fd271a60314ffc7e1bb316da5bbb5fc3fd03c",
       "bytes": 102176924
     }
-  ]
+  ],
+  "previous_sequence": {
+    "version": "2.0-sequence-1",
+    "source_commit": "75297086fae64708d349d0a4ed48f23f00634c6c",
+    "metadata_commit": "340cae7",
+    "archive": "historique/2.0-sequence-1",
+    "manifest_sha256": "14b985652fb3c051f477274c8baec8821a2e6697a99658dbe5a739fe3825c85e"
+  }
 }

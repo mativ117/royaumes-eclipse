@@ -12,6 +12,8 @@ Le correctif courant `1.9.1-rc1` traite le démarrage sans campagne et impose le
 
 La livraison courante `1.10-rc1` poursuit les esquives/pouvoirs des onze héros, trois familles ennemies, les effets, l’interface et le budget de rendu. Lire `design/VALIDATION-1.10.md`, `design/COUVERTURE-1.10.md` et `design/REPRISE-1.10.md`. Les 55 pistes additionnelles doivent conserver intégralement le cohort 1.9.1 ; vérifier avec `tests/motion_v110.py`. Le test historique `dodges_v19.py` décrit sa calibration 1.9. Garder les validations et ZIP précédents gelés.
 
+La 1.10 est désormais **publiée et gelée** (`b14107c`, workflow46807642775, `design/PUBLICATION-1.10.json`). Ne pas reconstruire/écraser son ZIP ou son HTML autonome après les rapports de publication ; passer à une nouvelle valeur de VERSION avant une prochaine fabrication.
+
 ## Reprise et continuité
 
 - Identifier la version dans `VERSION` et le périmètre dans `README.md`. Lire `design/SUIVI.md`, la matrice de prise en charge de la livraison courante et son relevé de validation pour distinguer implémentation, vérification et travail restant.

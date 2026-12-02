@@ -1,0 +1,46 @@
+{
+  "version": "1.10-rc1",
+  "html_sha256": "8366eb6cb5bab33c7b5c20c6faf541104456fe6a214c9c0eb71edbd09ea60b3d",
+  "verified_models": 11,
+  "verified_creatures": 9,
+  "modes": [
+    "solo",
+    "duel",
+    "lan"
+  ],
+  "package_scope": "Current playable and editable project; full history stays in repository",
+  "package_file": "historique/livraisons-zip/royaumes-eclipse-1.10-rc1-projet.zip",
+  "zip_bytes": 102176924,
+  "zip_sha256": "909805647e8ad72e59ba8214187fd271a60314ffc7e1bb316da5bbb5fc3fd03c",
+  "verified_review_files": [
+    "gestes-et-creatures.html",
+    "atelier-lame.html",
+    "ambre-obsidienne.html",
+    "assets/concepts/lame-01.png"
+  ],
+  "verified_current_media": [
+    "previews/r10-bastion-after.jpg",
+    "previews/r10-bastion-before.jpg",
+    "previews/r10-combat-after.mp4",
+    "previews/r10-combat-before.mp4",
+    "previews/r10-dodge-after.jpg",
+    "previews/r10-dodge-before.jpg",
+    "previews/r10-families-after.jpg",
+    "previews/r10-families-before.jpg",
+    "previews/r10-hud-after.jpg",
+    "previews/r10-hud-before.jpg",
+    "previews/r10-shot-after.jpg",
+    "previews/r10-shot-before.jpg",
+    "previews/r10-story-after.jpg",
+    "previews/r10-story-before.jpg",
+    "previews/r110-desktop-after.png",
+    "previews/r110-phone-after.png",
+    "previews/r110-phone-landscape-after.png",
+    "previews/r110-phone-preview-after.png"
+  ],
+  "real_device_lan_validation": false,
+  "public_artifact_bytes": 594481322,
+  "publication_status": "lean_publication_verified",
+  "lean_publication_verified": true,
+  "historical_html_preserved": true
+}

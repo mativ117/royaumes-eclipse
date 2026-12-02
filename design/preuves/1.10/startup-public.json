@@ -1,0 +1,100 @@
+{
+  "version": "1.10-rc1",
+  "captured_at_utc": "2026-12-02T04:10:55.490589+00:00",
+  "source": "public",
+  "status": "PASS",
+  "scope": "Native game RAF, real menu/start/movement, software WebGL pixels; no physical Safari or device FPS claim",
+  "scenarios": [
+    {
+      "scenario": "phone",
+      "viewport": [
+        390,
+        844
+      ],
+      "device_scale_factor": 3,
+      "quality": "standard",
+      "html_sha256": "8366eb6cb5bab33c7b5c20c6faf541104456fe6a214c9c0eb71edbd09ea60b3d",
+      "menu_before": {
+        "last": 25292.4,
+        "campaignNull": true,
+        "contextLost": false
+      },
+      "menu_after": {
+        "last": 25742.4,
+        "campaignNull": true,
+        "contextLost": false
+      },
+      "game_start": {
+        "t": 0.39999999999999997,
+        "last": 37142,
+        "accumulator": 1.0408340855860843e-16
+      },
+      "preview": {
+        "pixels": [
+          [
+            39,
+            28,
+            22,
+            255
+          ],
+          [
+            13,
+            14,
+            11,
+            255
+          ],
+          [
+            18,
+            17,
+            22,
+            255
+          ]
+        ],
+        "model": true,
+        "calls": 15,
+        "lost": false
+      },
+      "game_after": {
+        "t": 0.7000000000000005,
+        "last": 42191.7,
+        "accumulator": 1.8735013540549517e-16,
+        "hitPause": 0,
+        "state": "playing",
+        "contextLost": false,
+        "passes": 3,
+        "sceneCalls": 193
+      },
+      "pixels": [
+        [
+          108,
+          77,
+          53,
+          255
+        ],
+        [
+          8,
+          10,
+          11,
+          255
+        ],
+        [
+          94,
+          62,
+          41,
+          255
+        ],
+        [
+          23,
+          17,
+          22,
+          255
+        ]
+      ],
+      "healthy": true,
+      "errors": [],
+      "missing": [],
+      "screenshot": "design/preuves/1.10/public/r110-phone-after.png",
+      "image_sha256": "2bb09f347b1497af7474917766970effec4bfe66abb080ffaacc873eb0f85b77"
+    }
+  ]
+}

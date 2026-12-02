@@ -1,5 +1,7 @@
 # Livraison courante · 1.10
 
+**Publiée et vérifiée le 2 décembre** : [relevé distant](PUBLICATION-1.10.json), démarrage natif sur le lien public et conservation des archives confirmés.
+
 La passe concerne les défauts signalés après la 1.9.1 : esquive trop courte, pouvoirs ressemblant aux esquives, effets en grands anneaux, silhouettes ennemies coniques, fenêtres trop envahissantes et travail de rendu élevé. Les sources sont intégrées, les anciens fichiers sont conservés. [Validation courante](VALIDATION-1.10.md) · [Couverture et écarts](COUVERTURE-1.10.md) · [Reprise](REPRISE-1.10.md).
 
 La qualité AAA reste à démontrer dans chaque domaine du jeu entier. Les preuves techniques et les captures de cette passe ne terminent pas la production des niveaux, de la narration, des transitions de tous les acteurs ou du mix. Les relevés ci-dessous sont historiques.

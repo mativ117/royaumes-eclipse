@@ -34,3 +34,11 @@ Les appels complets de dessin moyens passent de660 à444 dans l’Atrium et de21
 Les captures tactiles sont réalisées dans un vrai contexte mobile simulé, scène préparée avant la prise de vue ; les combats utilisent un contexte PC séparé. La référence avant est relue directement depuis le ZIP1.9.1 immuable, y compris ses propres modèles. La trajectoire mesurée du Rempart passe de1,498 à2,8 unités en0,43 s ; cette durée reste celle du geste, pas une fenêtre d’invulnérabilité supplémentaire.
 
 Le client LAN conserve encore certains anciens visuels répliqués de projectiles/effets persistants ; le présent chantier de formes d’action concerne leur propriétaire de simulation. Le bot local et les règles réseau restent utilisables. Cette limite visuelle est un travail ouvert, pas un mode ajouté ni une équivalence artistique annoncée.
+
+## Publication vérifiée
+
+La 1.10 est publiée par le workflow GitHub Actions46807642775, réussi pour `b14107c05c3fc10e7b4ca88abeef01345c234abf`. Le HTML public, les onze héros, les neuf créatures, les pages et dix-huit médias courants correspondent aux octets locaux. L’artefact public fait594481322 octets. Le ZIP éditable déterministe fait102176924 octets, sous la limite GitHub de100 Mio ; les seules omissions sont sept anciens PNG1.9.1 déjà conservés dans le dépôt et sur Pages, tracés dans le manifeste. Toutes les sources Blender, licences, animations et preuves1.10 restent dans le paquet. Les archives antérieures n’ont pas changé.
+
+Le dernier contrôle public avec RAF natif passe en390×844/DPR3 Haute sur le code final : aperçu, scène, pixels, temps, déplacement et pause/reprise. Voir `preuves/1.10/startup-public.json`, `PUBLICATION-1.10.json` et les comparatifs du moteur. Ce navigateur reste Chromium/SwiftShader, et non un iPhone physique. Les écarts artistiques, audio, de réseau natif et de mesure matérielle restent ceux de la matrice.
+
+L’archive1.10 publiée est gelée ; les rapports distants ajoutés ensuite dans le dépôt ne la reconstruisent pas. Une nouvelle fabrication doit commencer par une nouvelle version.

@@ -1,21 +1,21 @@
 {
-  "version": "2.0-sequence-1",
+  "version": "2.0-sequence-2",
   "state": "published_and_verified",
-  "checked_at": "2026-12-02T17:15:35.729946+00:00",
-  "source_commit": "75297086fae64708d349d0a4ed48f23f00634c6c",
-  "url": "https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/?v=2.0-sequence-1",
+  "checked_at": "2026-12-02T23:02:11.912221+00:00",
+  "source_commit": "cec37c9b53004d5c3b976432a13849729859c6af",
+  "url": "https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/?v=2.0-sequence-2",
   "comparison_url": "https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/fabrication.html",
   "deployment": {
-    "run_id": 46932007675,
-    "url": "https://github.com/mativ117/royaumes-eclipse/actions/runs/46932007675",
+    "run_id": 46990067197,
+    "url": "https://github.com/mativ117/royaumes-eclipse/actions/runs/46990067197",
     "conclusion": "success"
   },
-  "manifest_sha256": "14b985652fb3c051f477274c8baec8821a2e6697a99658dbe5a739fe3825c85e",
+  "manifest_sha256": "1495dbb6c777a0682eddd00d76aff39afd362721d0818cc642ef5cd17efcb214",
   "public_integrity": {
     "report": "preuves/public/integrity.json",
-    "route_files": 69,
+    "route_files": 71,
     "shared_models": 6,
-    "bytes": 607180559,
+    "bytes": 607548639,
     "status": "PASS"
   },
   "native_public": {
@@ -31,20 +31,31 @@
     "checks": [
       "visible scene pixels",
       "native RAF game clock",
-      "player movement",
-      "pause/resume",
+      "native joystick + attack + camera simultaneously",
+      "visible window blur keeps joystick and attack held",
+      "touch cancellation releases input without pause",
+      "manual pause/resume",
       "audio context running",
       "no page errors or missing resources"
     ],
+    "regression": {
+      "joystick": "native CDP touch",
+      "three_fingers": "move + attack + camera",
+      "visible_blur": "still playing, movement held",
+      "touch_cancel": "released, no pause",
+      "scope": "Window blur injected during native touches; no physical Safari claim"
+    },
     "status": "PASS"
   },
   "local_reports": [
+    "preuves/focus-reproduction.json",
     "preuves/integration-cpu.json",
     "preuves/interface-dom.json",
     "preuves/browser-desktop.json",
     "preuves/browser-phone.json",
     "preuves/browser-landscape.json",
-    "preuves/browser-contact.json"
+    "preuves/browser-contact.json",
+    "preuves/final-build.json"
   ],
   "preserved": {
     "status": "PASS",
@@ -70,11 +81,27 @@
         "sha256": "909805647e8ad72e59ba8214187fd271a60314ffc7e1bb316da5bbb5fc3fd03c",
         "bytes": 102176924
       }
-    ]
+    ],
+    "previous_sequence": {
+      "version": "2.0-sequence-1",
+      "source_commit": "75297086fae64708d349d0a4ed48f23f00634c6c",
+      "metadata_commit": "340cae7",
+      "archive": "historique/2.0-sequence-1",
+      "manifest_sha256": "14b985652fb3c051f477274c8baec8821a2e6697a99658dbe5a739fe3825c85e"
+    }
   },
+  "previous_release": "historique/2.0-sequence-1/PUBLICATION.json",
   "frozen": {
     "route": "docs/passage-des-noms/",
     "build_guard": "Refuse rebuilding this version while PUBLICATION.json matches VERSION. Increment version before a later production."
   },
-  "scope": "Independent reference sequence with the Lame. Existing GLB art reused, original offline synthesized score. Controlled finish fixture places actors and isolates foes; not human balance or duration. No physical phone FPS/Safari, AAA parity or full three-chapter/eleven-hero migration claim. Legacy adventure, bot and experimental LAN remain accessible and unchanged."
+  "changes": [
+    "Visible mobile focus changes no longer pause owned touches; true background visibility still pauses",
+    "Analog dead zone, released input and confirmed desktop focus loss",
+    "Distance gait continuity, movement thresholds and held preparation",
+    "Legal attack/dodge buffers and spaced enemy engagements",
+    "Source-correct hazard signs and differentiated sampled audio",
+    "Camera collision, shadow projection and resolution hysteresis"
+  ],
+  "scope": "Reference sequence with the Lame and reused immutable GLB art. Native touches in simulated mobile Chromium with injected blur; no physical Safari or device FPS claim. Controlled complete-flow fixture places actors and isolates foes; not human balance or duration. No AAA parity or full three-chapter/eleven-hero migration claim. Legacy adventure, bot, LAN and saves remain unchanged."
 }

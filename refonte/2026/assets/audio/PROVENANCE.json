@@ -1,0 +1,12 @@
+{
+  "license": "CC0-1.0",
+  "copyright": "Original project composition and original offline synthesis; no external samples or recordings.",
+  "authors": "Les Royaumes de l’Éclipse project",
+  "seed": 20261202,
+  "score_sha256": "f32cf51e9ab49a263e959d849cf1e4d947efb6d85f2350d3fe587d73e0d7e946",
+  "generator_sha256": "efb7feab1c68cb061ed533951668a196dfaf3a819d58ce38edbea105008d7f8f",
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "sampleRate": 24000,
+  "totalExportedBytes": 1539324,
+  "scope": "Peak/RMS/seam analysis of authored PCM and encoded media. No claim of live musicians, recorded instruments, physical audio-device mix or AAA artistic acceptance."
+}

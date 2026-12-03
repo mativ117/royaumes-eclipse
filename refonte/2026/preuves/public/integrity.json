@@ -1,18 +1,18 @@
 {
-  "version": "2.0-sequence-3",
-  "checked_at": "2026-12-03T09:06:47.986443+00:00",
+  "version": "2.0-sequence-4",
+  "checked_at": "2026-12-03T12:02:02.475756+00:00",
   "status": "PASS",
   "url": "https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/",
   "files": [
     {
       "file": "actors.mjs",
-      "bytes": 25551,
-      "sha256": "e78b18adfad332632cd9d85511311665f8a8cb2eedb7b5dc10d61df87e42ce71"
+      "bytes": 27199,
+      "sha256": "92383a71b7ebfe7a50dd48f084d04560ce30dfe5dcb055c5ea3ef7c2cf426266"
     },
     {
       "file": "app.mjs",
-      "bytes": 30959,
-      "sha256": "20a2f65a3ce887e304fb44d48b91bb5e00177d666fa4e528d78c1a2aad9a8658"
+      "bytes": 31566,
+      "sha256": "58ed54a4547e0af2943399b5347ae380e17f2ed994e731148c51eb2ea48a9e14"
     },
     {
       "file": "assets/audio/LIFECYCLE-CPU.txt",
@@ -180,6 +180,46 @@
       "sha256": "586668488f83598551961ae9d158343309d64b663b6da3a1615f6f59e7100930"
     },
     {
+      "file": "assets/cast/bell-PROVENANCE.json",
+      "bytes": 1251,
+      "sha256": "4cdd40a0e4b8e1126af5e355702fa3d354aee94c6c0f3cfbe3ff4b93de323af0"
+    },
+    {
+      "file": "assets/cast/bell.glb",
+      "bytes": 1017684,
+      "sha256": "61e0b65fa43b0b0a3eff6fe72dec210ec51b025543656ce7044749b1f0762e3e"
+    },
+    {
+      "file": "assets/cast/oracle-PROVENANCE.json",
+      "bytes": 1154,
+      "sha256": "61117b301f4d4119a9215175ec038f6e9b637965cbe8862770f5977179965d39"
+    },
+    {
+      "file": "assets/cast/oracle.glb",
+      "bytes": 849956,
+      "sha256": "fd5fa79badec9e07661a3d0a4765f6ad3ef1d531519014de6dc3dd798b6925fb"
+    },
+    {
+      "file": "assets/cast/porter-PROVENANCE.json",
+      "bytes": 1149,
+      "sha256": "a6bd703db269469f2150231109772eff6efb16a436cfedcdfd8c576035206679"
+    },
+    {
+      "file": "assets/cast/porter.glb",
+      "bytes": 854544,
+      "sha256": "7f8afdd5bb7d2ab850fd258564a95e81610d8c50bef7d801fc12c884133fba9b"
+    },
+    {
+      "file": "assets/cast/sentinel-PROVENANCE.json",
+      "bytes": 1158,
+      "sha256": "9e623b252dd48acd1b06dbaecfbdaa1c318f96e4269ac972a61b78f32ad7b36e"
+    },
+    {
+      "file": "assets/cast/sentinel.glb",
+      "bytes": 761428,
+      "sha256": "b809d3f09441e02241a9595508ff023d03ba10f8a383518257b87202b37142de"
+    },
+    {
       "file": "assets/environment/MATERIAL-LICENSE.md",
       "bytes": 1413,
       "sha256": "a32f50270f32e19b42d409cd953303f38fcf88ade7d05bb71f38e61b33a0013f"
@@ -226,8 +266,8 @@
     },
     {
       "file": "combat.mjs",
-      "bytes": 25953,
-      "sha256": "1925436d87e704099793a6ed6fb9b8c07865da39cffc80f28caece3666c7d77c"
+      "bytes": 26025,
+      "sha256": "b18b6fcbd72c2d3bce9f6b23cf5bc544c1a168dac773161461378fefac682f1f"
     },
     {
       "file": "core/demo-serment.mjs",
@@ -246,8 +286,8 @@
     },
     {
       "file": "fabrication.html",
-      "bytes": 9528,
-      "sha256": "8547ee4686e9b7e7adfad88b330c399ff61501482db9c80f8e6e39883a86744a"
+      "bytes": 12668,
+      "sha256": "1a0347dc3225c63e713fbe0b7d7dc328883bfabd6efeabca6f0554697252459b"
     },
     {
       "file": "fx.mjs",
@@ -257,12 +297,17 @@
     {
       "file": "index.html",
       "bytes": 827502,
-      "sha256": "6a210bb373fdf5e6690f9f6f11ad0fc28736665cbc2fbf450dc8957f726977bf"
+      "sha256": "508d77ca5234f35cbda3485e27bc9ef06b7c605ed1533d34a3e9775e67ec79b0"
+    },
+    {
+      "file": "performance.mjs",
+      "bytes": 2022,
+      "sha256": "c1728d142640fec81e083f6f3354fa34b84f2c5ba22618fef4a5d599e10a8def"
     },
     {
       "file": "physics.mjs",
       "bytes": 11645,
-      "sha256": "03397a26f73d210c2a7debe048528d29f68fcf8133c676e7ae99091a51259ca7"
+      "sha256": "f9d559e93962f6aff718601e72d53bf978f80c16a0d9dc18ce28e9b601cd9fa6"
     },
     {
       "file": "presentation.mjs",
@@ -280,14 +325,54 @@
       "sha256": "700c20c970de0a35181a1f3f90a1fe9b793517c4f75d98a42f49720e2d2b9333"
     },
     {
+      "file": "previews/avant-sequence-3-combat.jpg",
+      "bytes": 140469,
+      "sha256": "6b9b21e9f1f18689c463ca50fbbdf6bffe174c9a5328432c07564cf3262d91b8"
+    },
+    {
+      "file": "previews/cast-carillonneur.jpg",
+      "bytes": 160432,
+      "sha256": "191371bb6867ee42be74f12b4a160f61c67d71d08f1ae4c8a0d5b88b04fbdafd"
+    },
+    {
+      "file": "previews/cast-gardien.jpg",
+      "bytes": 167235,
+      "sha256": "2f766a73d56c6c13cd3f78d9f50df0c51d8a353013a264763cbd697f71cf1ba4"
+    },
+    {
+      "file": "previews/cast-oracle.jpg",
+      "bytes": 159574,
+      "sha256": "fac4592164293bbc1887defb7155ce5ec2553b33e0ea734228632e50e51c68ea"
+    },
+    {
+      "file": "previews/cast-porte-ancre.jpg",
+      "bytes": 159930,
+      "sha256": "71a1b7d2bda91979dfa7d529fa7f4c8e1108f89401122c24f2f666c9ebd4dc79"
+    },
+    {
       "file": "previews/desktop-menu.jpg",
-      "bytes": 98439,
-      "sha256": "a1b90d598ca219084768d47970145b3e9210d89435cf5da80af3136b2f517c5f"
+      "bytes": 98420,
+      "sha256": "0de01d78dfc2fb81c97a831f1895a12d4fb9c85c74fa7d9e9e3bed0f92eabf11"
     },
     {
       "file": "previews/desktop-playing.jpg",
-      "bytes": 135196,
-      "sha256": "d8014a7fdba5fa14ad8f46ee9671e4d4d969f067f4e3d78f39f50e7afe816a40"
+      "bytes": 135217,
+      "sha256": "e1f6ed0223c72f56b0b7c75aab27c3caa08db4848933586455417c1f20aa3fac"
+    },
+    {
+      "file": "previews/gestes-combat.jpg",
+      "bytes": 134122,
+      "sha256": "121a39f6d7ed35b77f000e6a3524945f7fedb911a8be6156dfdf240e589105e1"
+    },
+    {
+      "file": "previews/gestes-contact.jpg",
+      "bytes": 77084,
+      "sha256": "3d8e46cb61a980e314f9f09fc95a4b71f0d65845236f4fb7470396fd430b44b9"
+    },
+    {
+      "file": "previews/gestes-sequence-4.mp4",
+      "bytes": 1313721,
+      "sha256": "70c34cf36112803a8c3c6d551b5c724d9d09a51ed2924ce037e73b14dbbefcd8"
     },
     {
       "file": "previews/landscape-menu.jpg",
@@ -296,18 +381,18 @@
     },
     {
       "file": "previews/landscape-playing.jpg",
-      "bytes": 260082,
-      "sha256": "a0b96eefdb24045d407b19acc32dcd25ac03610ecd1cb33321f830e5822ed310"
+      "bytes": 260070,
+      "sha256": "83e09e2b5b6caea49649d37660a369c8aa0f612eb4602dfb1564ccc3eab88d7c"
     },
     {
       "file": "previews/phone-menu.jpg",
-      "bytes": 224080,
-      "sha256": "a28b32c1e3a0e12f03c905ffded141f1f2ba9864d47c5805437c9e4b14b61fb8"
+      "bytes": 224097,
+      "sha256": "ad29bf21a15a41975f04e930056e44a83d0454aab3c0f58cb64627ffd42f24a2"
     },
     {
       "file": "previews/phone-playing.jpg",
-      "bytes": 301904,
-      "sha256": "cabdbfaad9d6ae3c34c4c38559f4838569c949dc4a48c62c8256e12c7ee6e75f"
+      "bytes": 301555,
+      "sha256": "55d021d51551b7ec350a973bc8332a097e212c337e693fa68559fb1e7d28000a"
     },
     {
       "file": "previews/prise-en-main-combat.jpg",
@@ -326,18 +411,18 @@
     },
     {
       "file": "previews/resolution.jpg",
-      "bytes": 34493,
-      "sha256": "476e590f9fa88437e61422bceabbe97c4d8552332b4ddc878fc34226cda928af"
+      "bytes": 34604,
+      "sha256": "df5778a5379405b0d50ee735414c3e9100dd63dc14ea709f59d252fc0f2aaacb"
     },
     {
       "file": "previews/serment-broken.jpg",
-      "bytes": 127427,
-      "sha256": "8f14f5c87736627d5dd05dc5ddc6fa194c1162bfbd0d49b0aef9cd866e77bb13"
+      "bytes": 127246,
+      "sha256": "bb72f9fe5ced77bcf56cc2c0118088ce7d9015eab33aa378c103cdde89d95831"
     },
     {
       "file": "previews/serment-released.jpg",
-      "bytes": 131357,
-      "sha256": "6dddbd384c4b9248ee1fadbe2b7926c8b33b5e150cf5425ab093356f99bd563d"
+      "bytes": 131360,
+      "sha256": "0d2068dea9e0b84304c7cc5f7271d84192949c6f6b4456de32e268ad4e4a2bc0"
     },
     {
       "file": "style.css",
@@ -382,7 +467,7 @@
     {
       "file": "world.mjs",
       "bytes": 25257,
-      "sha256": "d982266317a2ba16d5411d787ad225dd15ffbdae41e309dc41bb949d104d3a9b"
+      "sha256": "4fe114ecfd99737d8144dc1b215f23a20fa9c0a8737e06383e3304ac7694b98e"
     }
   ],
   "shared_models": [
@@ -422,6 +507,6 @@
     "sha256": "8366eb6cb5bab33c7b5c20c6faf541104456fe6a214c9c0eb71edbd09ea60b3d",
     "bytes": 4239875
   },
-  "publication_bytes": 608114078,
+  "publication_bytes": 613924876,
   "scope": "Exact published bytes and legacy HTML; no artistic, balance or device performance claim."
 }

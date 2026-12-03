@@ -1,8 +1,9 @@
 {
-  "version": "2.0-sequence-3",
+  "version": "2.0-sequence-4",
   "status": "PASS",
-  "exit_code": 1,
-  "output_untouched": true,
-  "manifest_sha256": "384ba67786c1f8ba0f7ceb756d66faa42ee721c05360df8160f64fbb62dbc7d3",
-  "reason": "Published version is frozen; increment version before rebuilding."
+  "build_exit": 1,
+  "authoring_exit": 17,
+  "route_and_cast_unchanged": true,
+  "manifest_sha256": "f03a18a5de5e16d5d60df3ab40e0984a73f3cd3fb46f94c1da5f8b50c6838b1f",
+  "reason": "Both published-version guards refuse authoring/rebuild before changing resources."
 }

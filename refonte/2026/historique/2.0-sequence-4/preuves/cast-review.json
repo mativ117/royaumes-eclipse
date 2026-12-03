@@ -1,0 +1,232 @@
+{
+  "version": "2.0-sequence-4",
+  "status": "PASS",
+  "scope": "Actual cast in actual level/camera. Review fixed steps, placed poses, isolated adversaries and real heavy contacts; no assigned health. Staged screenshots are not native cadence, human balance or AAA proof.",
+  "captures": [
+    {
+      "actor": "guardian",
+      "file": "media/cast-gardien.jpg",
+      "snapshot": {
+        "id": "guardian",
+        "type": "sentinel",
+        "team": "enemy",
+        "position": {
+          "x": 0.3846313953399658,
+          "y": 3.0003604888916016,
+          "z": -27.95644760131836
+        },
+        "heading": -2.5659573374895603,
+        "grounded": true,
+        "hp": 150,
+        "maxHp": 150,
+        "posture": 60,
+        "maxPosture": 60,
+        "alive": true,
+        "pacified": false,
+        "active": true,
+        "state": "windup",
+        "actionTime": 0.40833333333333377,
+        "actionDuration": 1.05,
+        "actionSerial": 3,
+        "attackHitAt": null,
+        "dodgeDirection": "forward",
+        "guardHeld": false,
+        "exposedUntil": 0,
+        "dodgeCooldown": 0,
+        "powerCooldown": 0,
+        "contactMode": "analytic",
+        "telegraph": {
+          "point": {
+            "x": 1.2000000476837158,
+            "y": 3.0001002311706544,
+            "z": -26.700000762939453
+          },
+          "radius": 0.7,
+          "pattern": "sentinel",
+          "remaining": 0.8416666666666663
+        }
+      },
+      "animation": {
+        "upper": "windup",
+        "lower": "windup",
+        "phase": 0.5057790623548006,
+        "footstepSerial": 0,
+        "footstepSide": null,
+        "reaction": null,
+        "state": "windup",
+        "speed": 0
+      }
+    },
+    {
+      "video": "media/gestes-sequence-4.mp4",
+      "frames": 120,
+      "fps": 30,
+      "simulation_seconds": 4,
+      "audio": false,
+      "method": "Previously exported real-engine fixed-step sequence, central world crop excluding UI; playback 1x simulation, not hardware cadence."
+    },
+    {
+      "actor": "oracle",
+      "file": "media/cast-oracle.jpg",
+      "snapshot": {
+        "id": "oracle",
+        "type": "oracle",
+        "team": "enemy",
+        "position": {
+          "x": -0.6174567937850952,
+          "y": 3.0033092498779297,
+          "z": -29.479745864868164
+        },
+        "heading": -2.5625357231014796,
+        "grounded": true,
+        "hp": 100,
+        "maxHp": 100,
+        "posture": 55,
+        "maxPosture": 55,
+        "alive": true,
+        "pacified": false,
+        "active": true,
+        "state": "windup",
+        "actionTime": 0.40833333333333377,
+        "actionDuration": 1.25,
+        "actionSerial": 2,
+        "attackHitAt": null,
+        "dodgeDirection": "forward",
+        "guardHeld": false,
+        "exposedUntil": 0,
+        "dodgeCooldown": 0,
+        "powerCooldown": 0,
+        "contactMode": "analytic",
+        "telegraph": {
+          "point": {
+            "x": 1.2000000476837158,
+            "y": 3.0001002311706544,
+            "z": -26.700000762939453
+          },
+          "radius": 2.2,
+          "pattern": "oracle",
+          "remaining": 1.0416666666666663
+        }
+      },
+      "animation": {
+        "upper": "windup",
+        "lower": "windup",
+        "phase": 0.6575404005220425,
+        "footstepSerial": 0,
+        "footstepSide": null,
+        "reaction": null,
+        "state": "windup",
+        "speed": 0
+      }
+    },
+    {
+      "actor": "porter",
+      "file": "media/cast-porte-ancre.jpg",
+      "snapshot": {
+        "id": "porter",
+        "type": "porter",
+        "team": "enemy",
+        "position": {
+          "x": 1.632373596294201e-06,
+          "y": 3.000100040435791,
+          "z": -29
+        },
+        "heading": -2.66070577893099,
+        "grounded": true,
+        "hp": 260,
+        "maxHp": 260,
+        "posture": 95,
+        "maxPosture": 95,
+        "alive": true,
+        "pacified": false,
+        "active": true,
+        "state": "windup",
+        "actionTime": 0.40833333333333377,
+        "actionDuration": 1.4,
+        "actionSerial": 3,
+        "attackHitAt": null,
+        "dodgeDirection": "forward",
+        "guardHeld": false,
+        "exposedUntil": 0,
+        "dodgeCooldown": 0,
+        "powerCooldown": 0,
+        "contactMode": "analytic",
+        "telegraph": {
+          "point": {
+            "x": 1.2000000476837158,
+            "y": 3.0001002311706544,
+            "z": -26.700000762939453
+          },
+          "radius": 3.15,
+          "pattern": "porter",
+          "remaining": 1.231666666666666
+        }
+      },
+      "animation": {
+        "upper": "windup",
+        "lower": "windup",
+        "phase": 0.023042276263056875,
+        "footstepSerial": 0,
+        "footstepSide": null,
+        "reaction": null,
+        "state": "windup",
+        "speed": 0
+      }
+    },
+    {
+      "actor": "carillonneur",
+      "file": "media/cast-carillonneur.jpg",
+      "snapshot": {
+        "id": "carillonneur",
+        "type": "boss",
+        "team": "enemy",
+        "position": {
+          "x": 2.8656781978497747e-06,
+          "y": 3.0001001358032227,
+          "z": -29.000001907348633
+        },
+        "heading": -2.6607065405087513,
+        "grounded": true,
+        "hp": 340,
+        "maxHp": 340,
+        "posture": 100,
+        "maxPosture": 100,
+        "alive": true,
+        "pacified": false,
+        "active": true,
+        "state": "windup",
+        "actionTime": 0.40833333333333377,
+        "actionDuration": 1.4,
+        "actionSerial": 1,
+        "attackHitAt": null,
+        "dodgeDirection": "forward",
+        "guardHeld": false,
+        "exposedUntil": 0,
+        "dodgeCooldown": 0,
+        "powerCooldown": 0,
+        "contactMode": "analytic",
+        "telegraph": {
+          "point": {
+            "x": 1.2000000476837158,
+            "y": 3.0001002311706544,
+            "z": -26.700000762939453
+          },
+          "radius": 2.9,
+          "pattern": "swing",
+          "remaining": 1.3916666666666662
+        }
+      },
+      "animation": {
+        "upper": "windup_swing",
+        "lower": "windup_swing",
+        "phase": 1.6384649874587965e-06,
+        "footstepSerial": 0,
+        "footstepSide": null,
+        "reaction": null,
+        "state": "windup",
+        "speed": 0
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,8 @@
+{
+  "version_before": "2.0-sequence-1",
+  "failed_assertion": "Visible mobile blur interrupts a held joystick",
+  "method": "Chromium DOM fixture without GPU. Native CDP joystick + held attack, injected visible window FocusEvent blur.",
+  "result_before": "FAIL: ui.mode became paused and held movement was cleared",
+  "source": "web/ui.mjs unconditional window blur handler",
+  "physical_Safari_reproduction": false
+}

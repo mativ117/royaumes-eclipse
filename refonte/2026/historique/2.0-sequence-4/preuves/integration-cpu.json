@@ -1,0 +1,52 @@
+{
+  "version": "2.0-sequence-4",
+  "date": "2026-12-03T10:36:23.813837+00:00",
+  "results": [
+    {
+      "command": [
+        "node",
+        "refonte/2026/tests/performance.mjs"
+      ],
+      "exit": 0,
+      "stdout": "PASS acted reactions: event ownership, distinct impact/block/parry/rebound, pause, expiry and bounded weight transfer at 30/60/120Hz. No visual or hardware certification.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "refonte/2026/tests/acteurs.mjs"
+      ],
+      "exit": 0,
+      "stdout": "PASS actors CPU: six real GLB sources, lazy loading, independent skins/materials, directional legs, committed/free attack layers, four current dodges, power, grounded 3D snapshots, charge legs, true weapon sockets, scoped atlas repair and ownership-safe disposal. No GPU/visual quality/device cadence claim.\n",
+      "stderr": "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation\n"
+    },
+    {
+      "command": [
+        "node",
+        "refonte/2026/tests/combat.mjs"
+      ],
+      "exit": 0,
+      "stdout": "✔ Player contact uses clip timing, true damage once, and deterministic rates (15.314644ms)\n✔ Cover and actual weapon sweep veto analytical proximity hits (5.300089ms)\n✔ Dodge travels exactly three units at every simulated cadence and locks direction (4.766453ms)\n✔ Dodge invulnerability is an explicit sub-window, not the entire animation (6.595898ms)\n✔ Real Rapier actor contact stops a charge: held guard blocks, timed guard parries (543.927526ms)\n✔ Sentinel frontal shield protects health and flanking rewards real placement (1.450227ms)\n✔ Dead and pacified actors never attack; death time still advances for presentation (4.795175ms)\n✔ Oracle and Porter have distinct tells, hazards and spatial reach; walls stop their damage (9.685891ms)\n✔ Boss enters a genuine second phase with two attack intents and delayed echo (3.263929ms)\n✔ A power has a separate travel/impact path; public snapshots do not mutate rules (1.702758ms)\n✔ Occlusion freezes the remembered target position instead of tracking hidden movement (5.970717ms)\n✔ Recovering a continuously held guard after dodge does not manufacture a parry press (2.189035ms)\n✔ The bell keeper stays physically anchored rather than sliding without a gait (6.059528ms)\n✔ A tactile tap in the last recovery buffer chains at the legal cancel time, not the clip end (0.716115ms)\n✔ A dodge press in the short contact buffer waits for contact completion and retains direction (0.308675ms)\n✔ Group windups are spaced and only one melee family commits at a time (8.696173ms)\n✔ Held preparation belongs to the heavy windup and cannot cause an early or duplicate hit (0.693301ms)\n✔ An instant release acquires the supplied heading before the real contact window (0.382433ms)\n✔ Cancelling held preparation never becomes a light or heavy attack later (3.243799ms)\n✔ Clearing input for a pause cancels held charge, guard and buffered future actions (0.949409ms)\nℹ tests 20\nℹ suites 0\nℹ pass 20\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 640.422569\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "refonte/2026/tests/targeting.mjs"
+      ],
+      "exit": 0,
+      "stdout": "PASS target selection: stable ownership, no occluded/inactive/pacified acquisition, expiry, manual look grace and frame-rate independent follow.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "refonte/2026/tests/effects.mjs"
+      ],
+      "exit": 0,
+      "stdout": "PASS effect ownership: true heading, replaced/cancelled/expired threats, fixed 96-particle capacity and disposal. No GPU or artistic certification.\n",
+      "stderr": "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation\n"
+    }
+  ],
+  "scope": "New cast, acted reaction presentation and contact/target/effect invariants. No GPU or physical-device performance certification."
+}

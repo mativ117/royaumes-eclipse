@@ -1,13 +1,12 @@
-# Couverture · séquence 4
+# Couverture · séquence 5
 
 | Domaine/contenu | Fabrication et contrôle | Écart ouvert |
 |---|---|---|
-| Lame : frappe en mouvement | Couches jambes/torse et poids repris ; noyau, GLB et parcours natif | Qualité artistique complète du rig, appuis sur relief et revue humaine |
-| Réactions au contact | Impact, lourd, blocage, coup repoussé et parade via événements ; expiration vérifiée | Finesse des déformations, prise d’arme et sensation en groupe |
-| Gardien / Oracle / Porte-Ancre | Trois nouvelles ressources avec clips propres ; sources Blender et provenance | Sculptures procédurales, déformations et lisibilité selon distances à poursuivre |
-| Carillonneur | Nouvelle couronne/drapé, préparations et attaques pour deux intentions | Présence finale, contre-jeu humain et mix |
-| Commandes / reprise / physique | Invariants conservés ; démarrages et conclusion contrôlée passés | Essais humains, Safari et mesures sur matériel identifié |
-| Autres héros / trois chapitres / bot / LAN | Conservés dans l’aventure historique 1.10, sources et sauvegardes intactes | Portage non réalisé dans cette référence |
-| Musique / récit / architecture / VFX | Fabrications précédentes conservées ; synchronisation sur événements inchangée | Refonte artistique et sonore finale non couverte par cette passe |
+| Caméra contre poteaux | Reproduction 0,91 m → 8,20 m, premier plan et collision séparés ; volume/retour bornés | Revue humaine aux angles extrêmes et dans les endroits fermés |
+| Plateformes et bords | Garde-corps des vrais supports, ouvertures et deux routes testées, soubassements et butée du pont brisé | Architecture et détails artistiques finaux |
+| Visibilité / physique | Sols opaques, couvert devant le héros conservé, collision de poteau toujours active | Essais physiques Safari et performance/chauffe identifiées |
+| Lame / quatre créatures | Fabrication 4 conservée, gestes et matériaux inchangés | Déformations, appuis indépendants sur relief et prise d’arme finales |
+| Autres héros / trois chapitres / bot / LAN | Sources, modes et sauvegardes 1.10 préservés | Portage non terminé dans cette référence |
+| Musique / récit / VFX | Fabrications précédentes conservées | Refonte artistique et sonore finale non couverte par cette passe |
 
-Aucun domaine n’est déclaré de qualité AAA par ses seuls tests techniques. La référence doit être prolongée sur tout le périmètre du jeu.
+Aucune parité AAA ne découle des tests techniques ou du nombre de géométries.

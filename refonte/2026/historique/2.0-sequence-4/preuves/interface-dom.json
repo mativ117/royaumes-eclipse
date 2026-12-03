@@ -1,0 +1,536 @@
+{
+  "status": "PASS",
+  "scope": "GPU disabled DOM/native input, not engine screenshot",
+  "cases": [
+    {
+      "size": [
+        320,
+        568
+      ],
+      "touch": true,
+      "rectangles": {
+        "hud": {
+          "x": 12,
+          "y": 12,
+          "width": 216,
+          "height": 95.34375,
+          "top": 12,
+          "right": 228,
+          "bottom": 107.34375,
+          "left": 12
+        },
+        "subtitle": {
+          "x": 12,
+          "y": 114,
+          "w": 296,
+          "h": 45.328125,
+          "right": 308,
+          "bottom": 159.328125
+        },
+        "interaction": {
+          "x": 90.4375,
+          "y": 317,
+          "w": 139.125,
+          "h": 44,
+          "right": 229.5625,
+          "bottom": 361
+        },
+        "pause": {
+          "x": 244,
+          "y": 12,
+          "w": 64,
+          "h": 44,
+          "right": 308,
+          "bottom": 56
+        },
+        "stick": {
+          "x": 20,
+          "y": 430,
+          "w": 112,
+          "h": 112,
+          "right": 132,
+          "bottom": 542
+        },
+        "buttons": [
+          {
+            "x": 220,
+            "y": 461,
+            "w": 86,
+            "h": 86,
+            "right": 306,
+            "bottom": 547
+          },
+          {
+            "x": 238,
+            "y": 369,
+            "w": 68,
+            "h": 68,
+            "right": 306,
+            "bottom": 437
+          },
+          {
+            "x": 132,
+            "y": 474,
+            "w": 68,
+            "h": 68,
+            "right": 200,
+            "bottom": 542
+          },
+          {
+            "x": 136,
+            "y": 392,
+            "w": 66,
+            "h": 66,
+            "right": 202,
+            "bottom": 458
+          }
+        ]
+      },
+      "native_inputs": "PASS",
+      "focus_regression": "visible touch blur keeps movement; element blur ignored; real visibility and desktop focus loss pause"
+    },
+    {
+      "size": [
+        390,
+        844
+      ],
+      "touch": true,
+      "rectangles": {
+        "hud": {
+          "x": 12,
+          "y": 12,
+          "width": 286,
+          "height": 95.34375,
+          "top": 12,
+          "right": 298,
+          "bottom": 107.34375,
+          "left": 12
+        },
+        "subtitle": {
+          "x": 12,
+          "y": 114,
+          "w": 366,
+          "h": 45.328125,
+          "right": 378,
+          "bottom": 159.328125
+        },
+        "interaction": {
+          "x": 125.4375,
+          "y": 593,
+          "w": 139.125,
+          "h": 44,
+          "right": 264.5625,
+          "bottom": 637
+        },
+        "pause": {
+          "x": 314,
+          "y": 12,
+          "w": 64,
+          "h": 44,
+          "right": 378,
+          "bottom": 56
+        },
+        "stick": {
+          "x": 20,
+          "y": 706,
+          "w": 112,
+          "h": 112,
+          "right": 132,
+          "bottom": 818
+        },
+        "buttons": [
+          {
+            "x": 290,
+            "y": 737,
+            "w": 86,
+            "h": 86,
+            "right": 376,
+            "bottom": 823
+          },
+          {
+            "x": 308,
+            "y": 645,
+            "w": 68,
+            "h": 68,
+            "right": 376,
+            "bottom": 713
+          },
+          {
+            "x": 202,
+            "y": 750,
+            "w": 68,
+            "h": 68,
+            "right": 270,
+            "bottom": 818
+          },
+          {
+            "x": 206,
+            "y": 668,
+            "w": 66,
+            "h": 66,
+            "right": 272,
+            "bottom": 734
+          }
+        ]
+      },
+      "native_inputs": "PASS",
+      "focus_regression": "visible touch blur keeps movement; element blur ignored; real visibility and desktop focus loss pause"
+    },
+    {
+      "size": [
+        844,
+        390
+      ],
+      "touch": true,
+      "rectangles": {
+        "hud": {
+          "x": 12,
+          "y": 10,
+          "width": 280,
+          "height": 86.140625,
+          "top": 10,
+          "right": 292,
+          "bottom": 96.140625,
+          "left": 12
+        },
+        "subtitle": {
+          "x": 12,
+          "y": 102,
+          "w": 400,
+          "h": 44,
+          "right": 412,
+          "bottom": 146
+        },
+        "interaction": {
+          "x": 356.734375,
+          "y": 320,
+          "w": 130.53125,
+          "h": 44,
+          "right": 487.265625,
+          "bottom": 364
+        },
+        "pause": {
+          "x": 768,
+          "y": 10,
+          "w": 64,
+          "h": 44,
+          "right": 832,
+          "bottom": 54
+        },
+        "stick": {
+          "x": 22,
+          "y": 277,
+          "w": 98,
+          "h": 98,
+          "right": 120,
+          "bottom": 375
+        },
+        "buttons": [
+          {
+            "x": 752,
+            "y": 304,
+            "w": 74,
+            "h": 74,
+            "right": 826,
+            "bottom": 378
+          },
+          {
+            "x": 767,
+            "y": 227,
+            "w": 59,
+            "h": 59,
+            "right": 826,
+            "bottom": 286
+          },
+          {
+            "x": 671,
+            "y": 313,
+            "w": 60,
+            "h": 60,
+            "right": 731,
+            "bottom": 373
+          },
+          {
+            "x": 675,
+            "y": 239,
+            "w": 59,
+            "h": 59,
+            "right": 734,
+            "bottom": 298
+          }
+        ]
+      },
+      "native_inputs": "PASS",
+      "focus_regression": "visible touch blur keeps movement; element blur ignored; real visibility and desktop focus loss pause"
+    },
+    {
+      "size": [
+        1366,
+        768
+      ],
+      "touch": false,
+      "rectangles": {
+        "hud": {
+          "x": 18,
+          "y": 18,
+          "width": 300,
+          "height": 104.6875,
+          "top": 18,
+          "right": 318,
+          "bottom": 122.6875,
+          "left": 18
+        },
+        "subtitle": {
+          "x": 18,
+          "y": 131,
+          "w": 480,
+          "h": 50.984375,
+          "right": 498,
+          "bottom": 181.984375
+        },
+        "interaction": {
+          "x": 594.640625,
+          "y": 636,
+          "w": 176.71875,
+          "h": 44,
+          "right": 771.359375,
+          "bottom": 680
+        },
+        "pause": {
+          "x": 1272,
+          "y": 18,
+          "w": 76,
+          "h": 49,
+          "right": 1348,
+          "bottom": 67
+        },
+        "stick": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "buttons": [
+          {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0
+          }
+        ]
+      },
+      "native_inputs": "PASS",
+      "focus_regression": "visible touch blur keeps movement; element blur ignored; real visibility and desktop focus loss pause"
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "touch": false,
+      "rectangles": {
+        "hud": {
+          "x": 18,
+          "y": 18,
+          "width": 300,
+          "height": 104.6875,
+          "top": 18,
+          "right": 318,
+          "bottom": 122.6875,
+          "left": 18
+        },
+        "subtitle": {
+          "x": 18,
+          "y": 131,
+          "w": 480,
+          "h": 50.984375,
+          "right": 498,
+          "bottom": 181.984375
+        },
+        "interaction": {
+          "x": 871.640625,
+          "y": 948,
+          "w": 176.71875,
+          "h": 44,
+          "right": 1048.359375,
+          "bottom": 992
+        },
+        "pause": {
+          "x": 1826,
+          "y": 18,
+          "w": 76,
+          "h": 49,
+          "right": 1902,
+          "bottom": 67
+        },
+        "stick": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "buttons": [
+          {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0
+          }
+        ]
+      },
+      "native_inputs": "PASS",
+      "focus_regression": "visible touch blur keeps movement; element blur ignored; real visibility and desktop focus loss pause"
+    },
+    {
+      "size": [
+        1024,
+        768
+      ],
+      "touch": false,
+      "rectangles": {
+        "hud": {
+          "x": 18,
+          "y": 18,
+          "width": 300,
+          "height": 104.6875,
+          "top": 18,
+          "right": 318,
+          "bottom": 122.6875,
+          "left": 18
+        },
+        "subtitle": {
+          "x": 18,
+          "y": 131,
+          "w": 480,
+          "h": 50.984375,
+          "right": 498,
+          "bottom": 181.984375
+        },
+        "interaction": {
+          "x": 423.640625,
+          "y": 636,
+          "w": 176.71875,
+          "h": 44,
+          "right": 600.359375,
+          "bottom": 680
+        },
+        "pause": {
+          "x": 930,
+          "y": 18,
+          "w": 76,
+          "h": 49,
+          "right": 1006,
+          "bottom": 67
+        },
+        "stick": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "buttons": [
+          {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0
+          }
+        ]
+      },
+      "native_inputs": "PASS",
+      "focus_regression": "visible touch blur keeps movement; element blur ignored; real visibility and desktop focus loss pause"
+    }
+  ],
+  "additional": {
+    "mouse_capture": "native",
+    "legacy_settings_preserved": true,
+    "two_thumb_look": true,
+    "cancel_without_release": true,
+    "remap_alias_priority": true,
+    "complete_objectives": true
+  }
+}

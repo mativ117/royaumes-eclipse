@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {createCameraOcclusion} from '../web/occlusion.mjs';
+const T=createRequire(import.meta.url)('../../../vendor/three.min.js');
+const cutaway=createCameraOcclusion(T),m=new T.MeshStandardMaterial(),shader={uniforms:{},vertexShader:'#include <begin_vertex>',fragmentShader:'#include <clipping_planes_fragment>'};
+cutaway.apply(m);m.onBeforeCompile(shader);
+const camera=new T.Vector3(0,4.2,8),focus=new T.Vector3(0,1.6,-2.7);
+cutaway.update({camera,player:{x:0,y:0,z:0},focus});
+const body=shader.uniforms.passageCameraBody.value,foreground=shader.uniforms.passageCameraFocus.value;
+assert(foreground.distanceTo(camera)<=body.distanceTo(camera)+1e-8,'Aiming ahead does not extend fading past the hero into combat cover');
+assert(foreground.distanceTo(focus)>1,'The actual forward aiming point is excluded from foreground fading');
+const floor=new T.BoxGeometry(8,1,8);cutaway.attributes(floor);assert(floor.attributes.passageOcclusionMask.array.every(x=>x===0),'Unmarked floor geometry stays opaque');
+const pole=new T.BoxGeometry(1,5,1);pole.computeBoundingBox();cutaway.attributes(pole,pole.boundingBox);assert(pole.attributes.passageOcclusionMask.array.every(x=>x===1),'Only explicitly tagged foreground can fade');
+const cache=m.customProgramCacheKey();cutaway.update({camera:new T.Vector3(2,5,8),player:{x:1,y:0,z:0},focus});assert.equal(m.customProgramCacheKey(),cache,'Camera motion updates uniforms without rebuilding shader programs');
+cutaway.update({});assert.equal(shader.uniforms.passageOcclusionEnabled.value,0,'Menu view does not cut arbitrary scenery');
+floor.dispose();pole.dispose();m.dispose();console.log('PASS foreground-only fade extent, opaque support, explicit occluder tagging, stable shader program and menu reset. GPU compilation checked separately.');

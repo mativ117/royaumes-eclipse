@@ -1,4 +1,6 @@
-import {shadowAnchor} from './presentation.mjs?v=2.0-sequence-4';
+import {shadowAnchor} from './presentation.mjs?v=2.0-sequence-5';
+import {CAMERA_SOFT_ROLES} from './camera.mjs?v=2.0-sequence-5';
+import {createCameraOcclusion} from './occlusion.mjs?v=2.0-sequence-5';
 /**
  * Passage des noms — original authored scene, independent of game rules.
  * Box collider data and rendered support volumes share the same source records.
@@ -44,15 +46,52 @@ export function createPassageDefinition() {
   floor('carillon-dais', 0, 3.6, -69.1, 8.2, 2.8, 'paleStone');
   box('exit-gate', [0, 4.25, -64.35], [9, 2.5, .28], 'gate', 'exit-gate');
 
-  // Solid parapets follow the real edges; openings are left at routes and stairs.
-  for (const side of [-1, 1]) {
-    box(`arrival-side-${side}`, [side * 10, .45, 9.5], [.5, .9, 16.7], 'paleStone', 'parapet');
-    box(`court-side-${side}`, [side * 14, .55, -4.7], [.55, 1.1, 8.6], 'paleStone', 'parapet');
-    box(`upper-side-${side}`, [side * 14, 3.6, -26.3], [.5, 1.2, 8], 'paleStone', 'parapet');
-    box(`final-side-${side}`, [side * 15, 3.6, -57.5], [.5, 1.2, 16], 'paleStone', 'parapet');
+  // Every exposed terrace edge is derived from the union of real supports.
+  // Neighbours at the next climbable height leave ramp/stair/door openings.
+  const supports=boxes.filter(v=>['floor','ramp','step','bridge'].includes(v.role));
+  const heightAt=(v,x,z)=>{
+    const [cx,cy,cz]=v.position,[w,h,d]=v.size;
+    if(Math.abs(x-cx)>w/2+.015)return null;
+    const angle=2*Math.atan2(v.rotation[0],v.rotation[3]),co=Math.cos(angle),si=Math.sin(angle);
+    const localZ=(z-cz-si*h/2)/co;
+    if(Math.abs(localZ)>d/2+.015)return null;
+    return cy+h/(2*co)-Math.tan(angle)*(z-cz);
+  };
+  const lines=new Map();
+  for(const slab of supports.filter(v=>v.role==='floor')){
+    const [x,y,z]=slab.position,[w,h,d]=slab.size,top=y+h/2;
+    for(const [axis,fixed,lo,hi,sign] of [['x',x-w/2,z-d/2,z+d/2,-1],['x',x+w/2,z-d/2,z+d/2,1],['z',z-d/2,x-w/2,x+w/2,-1],['z',z+d/2,x-w/2,x+w/2,1]]){
+      const n=Math.ceil((hi-lo)/.4);
+      for(let i=0;i<n;i++){
+        const a=lo+(hi-lo)*i/n,b=lo+(hi-lo)*(i+1)/n,q=(a+b)/2;
+        const px=axis==='x'?fixed+sign*.14:q,pz=axis==='z'?fixed+sign*.14:q;
+        const connected=supports.some(v=>v!==slab&&heightAt(v,px,pz)!==null&&Math.abs(heightAt(v,px,pz)-top)<.34);
+        if(connected)continue;
+        const key=axis+':'+fixed.toFixed(3)+':'+top.toFixed(3);
+        if(!lines.has(key))lines.set(key,{axis,fixed,top,intervals:[]});lines.get(key).intervals.push([a,b]);
+      }
+    }
   }
-  box('detour-outer-rail', [-19.2, 3.57, -42], [.28, 1.14, 21], 'paleStone', 'parapet');
-  box('detour-inner-rail', [-14.8, 3.54, -42.1], [.24, 1.08, 12.5], 'paleStone', 'parapet');
+  let edgeSerial=0;
+  for(const line of lines.values()){
+    const spans=[];for(const [a,b] of line.intervals.sort((a,b)=>a[0]-b[0])){const last=spans.at(-1);if(last&&a<=last[1]+.02)last[1]=Math.max(last[1],b);else spans.push([a,b]);}
+    for(const [a,b] of spans){const along=(a+b)/2,len=b-a,x=line.axis==='x'?line.fixed:along,z=line.axis==='z'?line.fixed:along;
+      box('terrace-edge-'+edgeSerial++,[x,line.top+.53,z],line.axis==='x'?[.22,1.06,len]:[len,1.06,.22],'paleStone','parapet');
+    }
+  }
+  // Continuous slope rails match the actual ramp, with stepped stair flanks.
+  for(const side of [-1,1]){
+    box('ramp-edge-'+side,[side*4,1.5+.54*Math.cos(pitch),-16+.54*Math.sin(pitch)],[.20,1.08,Math.hypot(12,3)],'paleStone','parapet',qx(pitch));
+    for(let i=1;i<=12;i++)box('stair-edge-'+side+'-'+i,[11.5+side*2.25,i*.25+.5,-9.5-i],[.2,1,1.04],'paleStone','parapet');
+  }
+  // The slabs are the tops of masonry buildings, rather than floating sheets.
+  for(const slab of supports.filter(v=>v.role==='floor')){
+    const [x,y,z]=slab.position,[w,h,d]=slab.size,bottom=-11.7,top=y-h/2;
+    box(slab.id+'-foundation',[x,(top+bottom)/2,z],[w,top-bottom,d],'masonry','foundation');
+  }
+  box('ramp-foundation',[0,1.5-2*Math.cos(pitch),-16-2*Math.sin(pitch)],[8,3.6,Math.hypot(12,3)],'masonry','foundation',qx(pitch));
+  box('bridge-broken-stop',[0,3.53,-49.62],[4.8,1.06,.22],'bronze','remnant-blocker');
+  colliders.find(v=>v.id==='bridge-broken-stop').enabled=false;
   box('refuge-back-wall', [-15.9, 1.7, 3.8], [.8, 3.4, 10.8], 'masonry', 'wall');
   box('refuge-north-wall', [-13.3, 1.6, -1.6], [5.4, 3.2, .65], 'masonry', 'wall');
   // Paired shafts make three architectural thresholds. Arches above are scenery.
@@ -108,6 +147,7 @@ export function createPassageDefinition() {
 export function buildPassageWorld(THREE, scene, options = {}) {
   if (!THREE?.Group || !scene?.add) throw new TypeError('Three scene required');
   const spec = createPassageDefinition(), root = new THREE.Group(); root.name = 'Passage des noms — authored world'; scene.add(root);
+  const occlusion=createCameraOcclusion(THREE);
   const textures = new Set(), materials = new Set(), geometries = new Set(), meshes = [], batches = new Map(), pending = [], cloths = [];
   const textureBase = options.assetBase || './assets/environment/';
   const loader = new THREE.TextureLoader(); let disposed = false, quality = options.quality === 'light' ? 'light' : 'standard';
@@ -119,7 +159,7 @@ export function buildPassageWorld(THREE, scene, options = {}) {
   };
   const stoneMap = texture('stone-map.jpg', true), stoneNormal = texture('stone-normal.jpg'), stoneRough = texture('stone-rough.jpg');
   const wallMap = texture('masonry-map.jpg', true), wallNormal = texture('masonry-normal.jpg'), wallRough = texture('masonry-rough.jpg');
-  const material = values => { const m = new THREE.MeshStandardMaterial(values); materials.add(m); return m; };
+  const material = values => { const m = new THREE.MeshStandardMaterial(values); materials.add(m); occlusion.apply(m); return m; };
   const palette = {
     stone: material({ color: '#b5ada2', map: stoneMap, normalMap: stoneNormal, roughnessMap: stoneRough, normalScale: new THREE.Vector2(.45, .45), roughness: .88, metalness: .04 }),
     paleStone: material({ color: '#c9c4b6', map: stoneMap, normalMap: stoneNormal, roughnessMap: stoneRough, normalScale: new THREE.Vector2(.30, .30), roughness: .9, metalness: .03 }),
@@ -134,11 +174,13 @@ export function buildPassageWorld(THREE, scene, options = {}) {
     glow: material({ color: '#f2c77f', emissive: '#edaa4d', emissiveIntensity: 1.15, roughness: .6 }),
     gate: material({ color: '#627882', metalness: .68, roughness: .38 }),
   };
-  const addGeometry = (geometry, matrix, key, target = root) => {
+  const addGeometry = (geometry, matrix, key, target = root, occludes=false) => {
     const batchKey = target === root ? key : `${target.uuid}:${key}`;
-    let b = batches.get(batchKey); if (!b) { b = { positions: [], normals: [], uvs: [], indices: [], target, material: key }; batches.set(batchKey, b); }
+    let b = batches.get(batchKey); if (!b) { b = { positions: [], normals: [], uvs: [], indices: [], mins:[], maxs:[], masks:[], target, material: key }; batches.set(batchKey, b); }
     const p = geometry.attributes.position, n = geometry.attributes.normal, index = geometry.index, normalMatrix = new THREE.Matrix3().getNormalMatrix(matrix), vector = new THREE.Vector3(), norm = new THREE.Vector3(), offset = b.positions.length / 3;
+    geometry.computeBoundingBox();const bounds=geometry.boundingBox.clone().applyMatrix4(matrix);
     for (let i = 0; i < p.count; i++) {
+      b.mins.push(occludes?bounds.min.x:0,occludes?bounds.min.y:0,occludes?bounds.min.z:0);b.maxs.push(occludes?bounds.max.x:0,occludes?bounds.max.y:0,occludes?bounds.max.z:0);b.masks.push(occludes?1:0);
       vector.fromBufferAttribute(p, i).applyMatrix4(matrix); norm.fromBufferAttribute(n, i).applyNormalMatrix(normalMatrix);
       b.positions.push(vector.x, vector.y, vector.z); b.normals.push(norm.x, norm.y, norm.z);
       if (Math.abs(norm.y) > .65) b.uvs.push(vector.x * .21, vector.z * .21);
@@ -150,10 +192,11 @@ export function buildPassageWorld(THREE, scene, options = {}) {
     geometry.dispose(); return null;
   };
   const transform = (position = [0, 0, 0], rotation = IDENTITY, scale = [1, 1, 1]) => new THREE.Matrix4().compose(new THREE.Vector3(...position), new THREE.Quaternion(...rotation), new THREE.Vector3(...scale));
-  const box = (position, size, key = 'stone', rotation = IDENTITY, target = root) => addGeometry(new THREE.BoxGeometry(...size), transform(position, rotation), key, target);
+  const box = (position, size, key = 'stone', rotation = IDENTITY, target = root, occludes=false) => addGeometry(new THREE.BoxGeometry(...size), transform(position, rotation), key, target, occludes);
   const bridgeRoot = new THREE.Group(); bridgeRoot.name = 'physical bridge'; root.add(bridgeRoot);
   const gateRoot = new THREE.Group(); gateRoot.name = 'bridge locking gate'; root.add(gateRoot);
   const exitRoot = new THREE.Group(); exitRoot.name = 'carillon threshold'; root.add(exitRoot);
+  const brokenRoot=new THREE.Group();brokenRoot.name='broken bridge boundary';brokenRoot.visible=false;root.add(brokenRoot);
   for (const item of spec.boxes) {
     if (item.id === 'bridge-gate' || item.id === 'exit-gate') {
       // The physical slab contains an ornamental portcullis; it never becomes a
@@ -162,7 +205,11 @@ export function buildPassageWorld(THREE, scene, options = {}) {
       const [x, y, z] = item.position, [w, h, d] = item.size;
       box([x, y + h / 2 - .09, z], [w, .18, d], 'bronze', IDENTITY, target);
       for (let i = 0; i <= Math.floor(w / .32); i++) box([x - w / 2 + i * w / Math.floor(w / .32), y, z], [.065, h, d], 'gate', IDENTITY, target);
-    } else box(item.position, item.size, item.material, item.rotation, item.role.startsWith('bridge') ? bridgeRoot : root);
+    } else {
+      const target=item.id==='bridge-broken-stop'?brokenRoot:item.role.startsWith('bridge')?bridgeRoot:root;
+      box(item.position,item.size,item.material,item.rotation,target,CAMERA_SOFT_ROLES.includes(item.role));
+      if(item.role==='parapet')box([item.position[0],item.position[1]+item.size[1]/2+.035,item.position[2]],[item.size[0]+.055,.07,item.size[2]+.055],'bronze',item.rotation,target,true);
+    }
   }
 
   const archGeometry = (width, shoulder, rise, depth, thickness = .48) => {
@@ -174,14 +221,14 @@ export function buildPassageWorld(THREE, scene, options = {}) {
     const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelSize: .065, bevelThickness: .06, bevelSegments: 1, steps: 1, curveSegments: 12 }); g.translate(0, 0, -depth / 2); return g;
   };
   for (const [z, base, half, rise] of [[13.4, 0, 8.8, 7.8], [-25, 3, 11.6, 8.8], [-60.5, 3, 13.3, 9.8]]) {
-    addGeometry(archGeometry(half * 2, 8.5, rise, 1.15, .55), transform([0, base, z]), 'paleStone');
-    addGeometry(archGeometry(half * 2 - .36, 8.5, rise - .10, 1.22, .10), transform([0, base, z]), 'bronze');
+    addGeometry(archGeometry(half * 2, 8.5, rise, 1.15, .55), transform([0, base, z]), 'paleStone',root,true);
+    addGeometry(archGeometry(half * 2 - .36, 8.5, rise - .10, 1.22, .10), transform([0, base, z]), 'bronze',root,true);
   }
   // A low arcade gives the refuge a human scale under the monumental approach.
   for (const z of [1.1, 6.5]) {
-    addGeometry(archGeometry(4.9, 2.7, 2.1, .34, .27), transform([-12.75, 0, z]), 'warmStone');
+    addGeometry(archGeometry(4.9, 2.7, 2.1, .34, .27), transform([-12.75, 0, z]), 'warmStone',root,true);
   }
-  box([-13.25, 4.5, 3.8], [5.8, .25, 7.9], 'blackStone');
+  box([-13.25, 4.5, 3.8], [5.8, .25, 7.9], 'blackStone',IDENTITY,root,true);
 
   // Original name-mark slabs, inlays and a counterweight physically explain use.
   for (const [cx, cy, cz, r] of [[0, .018, 6, 3.1], [0, 3.018, -29.5, 4.8], [0, 3.018, -56.6, 6.1]]) {
@@ -192,9 +239,9 @@ export function buildPassageWorld(THREE, scene, options = {}) {
     for (let i = -2; i <= 2; i++) box([x + i * .19, y + .14 * Math.sin(i), z], [.025, .55 - Math.abs(i) * .06, .035], 'glow');
   }
   const counterWeight = new THREE.Group(); root.add(counterWeight); counterWeight.position.set(6.7, 7.3, -32.2);
-  const weightGeo = new THREE.CylinderGeometry(.48, .54, 1.7, 7); geometries.add(weightGeo); const weight = new THREE.Mesh(weightGeo, palette.blackStone); weight.castShadow = true; counterWeight.add(weight);
+  const weightGeo = new THREE.CylinderGeometry(.48, .54, 1.7, 7); geometries.add(weightGeo); const weight = new THREE.Mesh(weightGeo, palette.blackStone); weight.castShadow = true; counterWeight.add(weight);weightGeo.computeBoundingBox();const weightBounds=weightGeo.boundingBox.clone().translate(counterWeight.position);weightBounds.min.y-=1.3;occlusion.attributes(weightGeo,weightBounds);
   box([6.7, 8.3, -32.2], [.055, 2.6, .055], 'bronze');
-  box([3.35, 9.6, -32.2], [7.6, .24, .3], 'bronze');
+  box([3.35, 9.6, -32.2], [7.6, .24, .3], 'bronze',IDENTITY,root,true);
   box([0, 6.45, -32.2], [.055, 6.5, .055], 'brass');
 
   // Carillon bells: differing profiles / sizes instead of enlarged spheres.
@@ -203,8 +250,8 @@ export function buildPassageWorld(THREE, scene, options = {}) {
     const geo = new THREE.LatheGeometry(bellProfile, 24); addGeometry(geo, transform([x, y, -70.8], IDENTITY, [scale, scale, scale]), 'brass');
     box([x, y + 3.2, -70.8], [.065, 4.4, .065], 'bronze');
   }
-  box([0, 14.5, -70.8], [9.5, .36, .55], 'blackStone');
-  for (const x of [-4.3, 4.3]) box([x, 9.6, -70.8], [.7, 10.5, .85], 'blackStone');
+  box([0, 14.5, -70.8], [9.5, .36, .55], 'blackStone',IDENTITY,root,true);
+  for (const x of [-4.3, 4.3]) box([x, 9.6, -70.8], [.7, 10.5, .85], 'blackStone',IDENTITY,root,true);
 
   // World props placed off travel lanes; solid lower objects own their colliders.
   for (const [x, y, z] of LANTERNS) {
@@ -217,13 +264,13 @@ export function buildPassageWorld(THREE, scene, options = {}) {
   // walking surfaces. Their offsets break the old repeated-cylinder silhouette.
   for (let i = 0; i < 14; i++) {
     const side = i % 2 ? -1 : 1, x = side * (21 + (i % 3) * 3.4), z = 18 - i * 6.9, top = 5 + (i % 4) * 2.7;
-    box([x, top / 2 - 3, z], [3.8 + (i % 3), top + 8, 5.1], 'blackStone');
-    box([x - side * 1.3, top - 1.1, z], [2.8, .55, 5.8], 'warmStone');
+    box([x, top / 2 - 3, z], [3.8 + (i % 3), top + 8, 5.1], 'blackStone',IDENTITY,root,true);
+    box([x - side * 1.3, top - 1.1, z], [2.8, .55, 5.8], 'warmStone',IDENTITY,root,true);
   }
 
   for (const [batchKey, b] of batches) {
     const key = b.material;
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(b.positions, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(b.normals, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(b.uvs, 2)); g.setIndex(b.indices); g.computeBoundingSphere(); geometries.add(g);
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(b.positions, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(b.normals, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(b.uvs, 2)); g.setAttribute('passageOcclusionMin',new THREE.Float32BufferAttribute(b.mins,3));g.setAttribute('passageOcclusionMax',new THREE.Float32BufferAttribute(b.maxs,3));g.setAttribute('passageOcclusionMask',new THREE.Float32BufferAttribute(b.masks,1));g.setIndex(b.indices); g.computeBoundingSphere(); geometries.add(g);
     const mesh = new THREE.Mesh(g, palette[key]); mesh.name = `authored static scene / ${key}`; mesh.castShadow = !['glow', 'brass'].includes(key); mesh.receiveShadow = true; b.target.add(mesh); meshes.push(mesh);
   }
 
@@ -239,7 +286,7 @@ export function buildPassageWorld(THREE, scene, options = {}) {
       p.push(x, y, zz); uv.push(u, v); normals.push(0, 0, 1);
       if (r < rows && c < cols) { const i = r * (cols + 1) + c; idx.push(i, i + 1, i + cols + 1, i + 1, i + cols + 2, i + cols + 1); }
     }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); geometries.add(g);
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();g.computeBoundingBox();occlusion.attributes(g,g.boundingBox); geometries.add(g);
     const mesh = new THREE.Mesh(g, clothMat); mesh.castShadow = false; mesh.receiveShadow = true; mesh.frustumCulled = false; mesh.name = 'suspended memorial veil'; root.add(mesh); meshes.push(mesh); cloths.push({ mesh, base: [...p], side, phase: z * .13 });
   };
   makeVeil(-1, 10.5, 12, 18.3, 5.5); makeVeil(1, -22.7, 13, 23, 8); makeVeil(-1, -58.8, 16, 27, 8.2);
@@ -258,6 +305,7 @@ export function buildPassageWorld(THREE, scene, options = {}) {
   const sermentLight = new THREE.PointLight('#e5b977', 7, 8, 2); sermentLight.position.set(0, 5.1, -34.1); root.add(sermentLight);
   const bellLight = new THREE.PointLight('#c3d4d7', 7, 12, 2); bellLight.position.set(0, 9, -69.5); root.add(bellLight);
 
+  root.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial&&!o.geometry.attributes.passageOcclusionMask)occlusion.attributes(o.geometry);});
   let time = 0, clothTime = 0, bridgePhase = 'bound', exitOpen = false;
   const bridgeIds = ['bridge-deck', 'bridge-rail-west', 'bridge-rail-east'];
   const api = {
@@ -267,8 +315,9 @@ export function buildPassageWorld(THREE, scene, options = {}) {
     setBridgeState(phase) {
       if (!['bound', 'released', 'broken'].includes(phase)) throw new TypeError('Unknown bridge phase');
       bridgePhase = phase; const deck = phase !== 'broken', gate = phase !== 'released'; bridgeRoot.visible = deck; gateRoot.visible = gate; bondRoot.visible = phase === 'bound';
+      brokenRoot.visible=phase==='broken';
       counterWeight.position.y = phase === 'released' ? 6.55 : phase === 'broken' ? 6.0 : 7.3;
-      const changes = [...bridgeIds.map(id => ({ id, enabled: deck })), { id: 'bridge-gate', enabled: gate }];
+      const changes = [...bridgeIds.map(id => ({ id, enabled: deck })), { id: 'bridge-gate', enabled: gate },{id:'bridge-broken-stop',enabled:phase==='broken'}];
       for (const change of changes) { const item = spec.colliders.find(c => c.id === change.id); item.enabled = change.enabled; }
       return changes;
     },
@@ -276,6 +325,7 @@ export function buildPassageWorld(THREE, scene, options = {}) {
     setQuality(next) { const choice=next === 'light' ? 'light' : 'standard';if(choice===quality)return;quality=choice; for (const t of textures) { t.anisotropy = quality === 'light' ? 2 : 4; t.needsUpdate = true; } key.shadow.mapSize.set(quality === 'light' ? 1024 : 2048, quality === 'light' ? 1024 : 2048); if (key.shadow.map) { key.shadow.map.dispose(); key.shadow.map = null; } key.shadow.needsUpdate = true; },
     update(dt, context = {}) {
       if (disposed) return; dt = Math.min(.1, Math.max(0, Number.isFinite(dt) ? dt : 0)); time += dt; clothTime += dt;
+      occlusion.update(context);
       const player = context.player || (Number.isFinite(context.x) ? context : null);
       if (player) { const anchor=shadowAnchor(player,key.shadow.mapSize.x);key.position.set(anchor.x+18,anchor.y+27,anchor.z+12);key.target.position.set(anchor.x,anchor.y,anchor.z);sky.position.set(player.x,player.y,player.z); }
       if (!context.reducedMotion && quality !== 'light' && clothTime > 1 / 20) { clothTime = 0; for (const cloth of cloths) { const p = cloth.mesh.geometry.attributes.position, base = cloth.base; for (let i = 0; i < p.count; i++) { const v = 1 - (i % 9) / 8, fall = (i / 9) / 36; p.setZ(i, base[i * 3 + 2] + Math.sin(time * .75 + cloth.phase + fall * 4) * fall * .20 + Math.sin(time * 1.15 + v * 6) * fall * .06); } p.needsUpdate = true; cloth.mesh.geometry.computeVertexNormals(); } }

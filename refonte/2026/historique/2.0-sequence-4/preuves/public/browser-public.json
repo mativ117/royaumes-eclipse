@@ -1,0 +1,162 @@
+{
+  "version": "2.0-sequence-4",
+  "scope": "Native RAF in tested layouts; software WebGL. Controlled contacts separate. No hardware FPS, physical Safari, human playtime or AAA claim.",
+  "public": true,
+  "scenarios": [
+    {
+      "scenario": "phone",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 3,
+      "quality": "high",
+      "touch_regression": {
+        "joystick": "native CDP touch",
+        "two_thumbs": "move + attack + camera with two contacts only",
+        "visible_blur": "still playing, movement held",
+        "touch_cancel": "released, no pause",
+        "scope": "Window blur injected during native touches; no physical Safari claim"
+      },
+      "pixels": [
+        [
+          73,
+          55,
+          35,
+          255
+        ],
+        [
+          12,
+          11,
+          10,
+          255
+        ],
+        [
+          74,
+          46,
+          33,
+          255
+        ],
+        [
+          19,
+          18,
+          24,
+          255
+        ]
+      ],
+      "start": {
+        "clock": 0.6000000000000003,
+        "position": {
+          "x": 1.6603171388851479e-06,
+          "y": 9.999275207528413e-05,
+          "z": 14
+        }
+      },
+      "position_after": {
+        "x": -0.1344863772392273,
+        "y": 0.004099464416503995,
+        "z": 9.442351341247559
+      },
+      "status": {
+        "audio": {
+          "loaded": 24,
+          "failed": [],
+          "played": 6,
+          "dropped": 0,
+          "peakVoices": 1,
+          "activeVoices": 0,
+          "disposed": false,
+          "state": "ready",
+          "formats": {
+            "step-stone-1": "audio/mpeg",
+            "percussion": "audio/ogg",
+            "exploration": "audio/ogg",
+            "tension": "audio/ogg",
+            "step-stone-2": "audio/mpeg",
+            "step-wood-1": "audio/mpeg",
+            "step-wood-2": "audio/mpeg",
+            "miss-1": "audio/mpeg",
+            "miss-2": "audio/mpeg",
+            "metal-hit-1": "audio/mpeg",
+            "metal-hit-2": "audio/mpeg",
+            "stone-hit-1": "audio/mpeg",
+            "block-2": "audio/mpeg",
+            "block-1": "audio/mpeg",
+            "stone-hit-2": "audio/mpeg",
+            "dodge-1": "audio/mpeg",
+            "dodge-2": "audio/mpeg",
+            "power-1": "audio/mpeg",
+            "hurt-1": "audio/mpeg",
+            "warning-1": "audio/mpeg",
+            "interact-1": "audio/mpeg",
+            "broken-1": "audio/mpeg",
+            "release-1": "audio/mpeg",
+            "victory-1": "audio/mpeg"
+          },
+          "listenerUpdates": 26,
+          "mixUpdates": 3,
+          "activeFilters": 0,
+          "peakFilters": 1,
+          "context": "running"
+        },
+        "state": "playing",
+        "stage": "arrival",
+        "clock": 6.100000000000093,
+        "primaryOutcome": null,
+        "primaryResolved": false,
+        "waveStarted": false,
+        "bossStarted": false,
+        "encounterStarted": false,
+        "target": null,
+        "ready": true,
+        "failures": [],
+        "physics": {
+          "disposed": false,
+          "actors": 3,
+          "colliders": 78,
+          "steps": 369,
+          "queryRefreshes": 739,
+          "engine": "Rapier 0.21.0"
+        },
+        "models": {
+          "loadedSources": [
+            "sentinel",
+            "bergere",
+            "lame",
+            "oracle",
+            "porter",
+            "carillonneur"
+          ],
+          "instances": 5,
+          "created": 5,
+          "disposedInstances": 0,
+          "pending": 0,
+          "disposed": false
+        }
+      },
+      "render": {
+        "calls": 70,
+        "triangles": 209262,
+        "dpr": 1.5,
+        "resolution": {
+          "dpr": 1.5,
+          "ceiling": 1.5,
+          "floor": 1,
+          "adjustments": 0
+        },
+        "camera": {
+          "yaw": 0.112,
+          "pitch": 0.28,
+          "position": [
+            0.8502351329319326,
+            4.79190195077789,
+            18.197689847360014
+          ]
+        }
+      },
+      "errors": [],
+      "missing": []
+    }
+  ],
+  "status": "PASS"
+}

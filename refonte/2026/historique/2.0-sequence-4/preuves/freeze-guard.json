@@ -1,0 +1,9 @@
+{
+  "version": "2.0-sequence-4",
+  "status": "PASS",
+  "build_exit": 1,
+  "authoring_exit": 17,
+  "route_and_cast_unchanged": true,
+  "manifest_sha256": "f03a18a5de5e16d5d60df3ab40e0984a73f3cd3fb46f94c1da5f8b50c6838b1f",
+  "reason": "Both published-version guards refuse authoring/rebuild before changing resources."
+}

@@ -1,0 +1,1743 @@
+{
+  "version": "2.0-sequence-4",
+  "tested_runtime": {
+    "index.html": "508d77ca5234f35cbda3485e27bc9ef06b7c605ed1533d34a3e9775e67ec79b0",
+    "app.mjs": "58ed54a4547e0af2943399b5347ae380e17f2ed994e731148c51eb2ea48a9e14",
+    "ui.mjs": "b6951e45c6dabeb90db6a21029cd151a982cd0454feb092ffa5720c385f3be4c",
+    "style.css": "fd60556a7e3268263f5c519715c016f5f68bbce867ce0fc6ab2b31fb3bcee21a",
+    "combat.mjs": "b18b6fcbd72c2d3bce9f6b23cf5bc544c1a168dac773161461378fefac682f1f",
+    "targeting.mjs": "2c54ef3ba17b94679a3d703ea884ae680e86a132ae7da0c77a8fdc1b8e318692",
+    "actors.mjs": "92383a71b7ebfe7a50dd48f084d04560ce30dfe5dcb055c5ea3ef7c2cf426266",
+    "performance.mjs": "c1728d142640fec81e083f6f3354fa34b84f2c5ba22618fef4a5d599e10a8def",
+    "assets/cast/sentinel.glb": "b809d3f09441e02241a9595508ff023d03ba10f8a383518257b87202b37142de",
+    "assets/cast/oracle.glb": "fd5fa79badec9e07661a3d0a4765f6ad3ef1d531519014de6dc3dd798b6925fb",
+    "assets/cast/porter.glb": "7f8afdd5bb7d2ab850fd258564a95e81610d8c50bef7d801fc12c884133fba9b",
+    "assets/cast/bell.glb": "61e0b65fa43b0b0a3eff6fe72dec210ec51b025543656ce7044749b1f0762e3e"
+  },
+  "url": "http://127.0.0.1:8765/passage-des-noms/?v=2.0-sequence-4",
+  "scope": "Native RAF, Light, 390x844/DPR2, software WebGL. Prescribed waypoints and normal native touchscreen controls only; no review hook, teleport, assigned HP, isolated enemies, human fun/duration or physical Safari claim.",
+  "observations": [
+    {
+      "test": "two-thumb-action-camera-and-cancel",
+      "input": {
+        "yaw": 0.096,
+        "moving": -0.6889400921658987,
+        "attack": true
+      },
+      "before_cancel": {
+        "clock": 2.099999999999995,
+        "state": "playing",
+        "player": {
+          "id": "player",
+          "type": "lame",
+          "team": "player",
+          "position": {
+            "x": -0.027605948969721794,
+            "y": 0.002991056442260831,
+            "z": 12.320061683654785
+          },
+          "heading": 0.09493353633232873,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 70,
+          "maxPosture": 70,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "charge",
+          "actionTime": 0.6999999999999977,
+          "actionDuration": 0.6,
+          "actionSerial": 1,
+          "attackHitAt": null,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "guardian": {
+          "id": "guardian",
+          "type": "sentinel",
+          "team": "enemy",
+          "position": {
+            "x": 2.1571154320554342e-06,
+            "y": 3.0001001358032227,
+            "z": -29
+          },
+          "heading": 3.141592653589793,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 60,
+          "maxPosture": 60,
+          "alive": true,
+          "pacified": false,
+          "active": false,
+          "state": "idle",
+          "actionTime": 0,
+          "actionDuration": 0,
+          "actionSerial": 0,
+          "attackHitAt": null,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "stats": {
+          "contacts": 0,
+          "blocks": 0,
+          "parries": 0,
+          "misses": 0,
+          "deaths": 0
+        },
+        "camera": {
+          "yaw": 0.096,
+          "pitch": 0.25,
+          "position": [
+            0.8268624277040495,
+            4.529401268536681,
+            21.37014120258657
+          ]
+        },
+        "objective": "La porte a oublié Lise",
+        "detail": "Approchez Iria sous les voiles.",
+        "interaction": null
+      },
+      "after_cancel": {
+        "clock": 2.399999999999994,
+        "state": "playing",
+        "player": {
+          "id": "player",
+          "type": "lame",
+          "team": "player",
+          "position": {
+            "x": -0.06236439198255539,
+            "y": 0.0033989906311036044,
+            "z": 11.957965850830078
+          },
+          "heading": 0.09598815265880768,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 70,
+          "maxPosture": 70,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "idle",
+          "actionTime": 0,
+          "actionDuration": 0,
+          "actionSerial": 2,
+          "attackHitAt": null,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "guardian": {
+          "id": "guardian",
+          "type": "sentinel",
+          "team": "enemy",
+          "position": {
+            "x": 2.1571154320554342e-06,
+            "y": 3.0001001358032227,
+            "z": -29
+          },
+          "heading": 3.141592653589793,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 60,
+          "maxPosture": 60,
+          "alive": true,
+          "pacified": false,
+          "active": false,
+          "state": "idle",
+          "actionTime": 0,
+          "actionDuration": 0,
+          "actionSerial": 0,
+          "attackHitAt": null,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "stats": {
+          "contacts": 0,
+          "blocks": 0,
+          "parries": 0,
+          "misses": 0,
+          "deaths": 0
+        },
+        "camera": {
+          "yaw": 0.096,
+          "pitch": 0.25,
+          "position": [
+            0.8081583854752127,
+            4.529953321451947,
+            21.006941831012885
+          ]
+        },
+        "objective": "La porte a oublié Lise",
+        "detail": "Approchez Iria sous les voiles.",
+        "interaction": null
+      }
+    },
+    {
+      "test": "distinct-default-dodge-and-power",
+      "before": {
+        "clock": 2.7999999999999927,
+        "state": "playing",
+        "player": {
+          "id": "player",
+          "type": "lame",
+          "team": "player",
+          "position": {
+            "x": -0.0662299245595932,
+            "y": 0.003701663017273038,
+            "z": 11.917813301086426
+          },
+          "heading": 0.09598815265880768,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 70,
+          "maxPosture": 70,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "idle",
+          "actionTime": 0.4000000000000004,
+          "actionDuration": 0,
+          "actionSerial": 2,
+          "attackHitAt": null,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "guardian": {
+          "id": "guardian",
+          "type": "sentinel",
+          "team": "enemy",
+          "position": {
+            "x": 2.1571154320554342e-06,
+            "y": 3.0001001358032227,
+            "z": -29
+          },
+          "heading": 3.141592653589793,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 60,
+          "maxPosture": 60,
+          "alive": true,
+          "pacified": false,
+          "active": false,
+          "state": "idle",
+          "actionTime": 0,
+          "actionDuration": 0,
+          "actionSerial": 0,
+          "attackHitAt": null,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "stats": {
+          "contacts": 0,
+          "blocks": 0,
+          "parries": 0,
+          "misses": 0,
+          "deaths": 0
+        },
+        "camera": {
+          "yaw": 0.096,
+          "pitch": 0.25,
+          "position": [
+            0.7966726481377651,
+            4.530330263563174,
+            20.878915228487728
+          ]
+        },
+        "objective": "La porte a oublié Lise",
+        "detail": "Approchez Iria sous les voiles.",
+        "interaction": null
+      },
+      "dodge": {
+        "clock": 5.100000000000043,
+        "state": "playing",
+        "player": {
+          "id": "player",
+          "type": "lame",
+          "team": "player",
+          "position": {
+            "x": 0.22129248082637787,
+            "y": 0.005289292335510343,
+            "z": 14.904003143310547
+          },
+          "heading": 0.09598815265880768,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 70,
+          "maxPosture": 70,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "idle",
+          "actionTime": 0.7666666666666664,
+          "actionDuration": 0,
+          "actionSerial": 4,
+          "attackHitAt": null,
+          "dodgeDirection": "back",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0.14999999999994618,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "guardian": {
+          "id": "guardian",
+          "type": "sentinel",
+          "team": "enemy",
+          "position": {
+            "x": 2.1571154320554342e-06,
+            "y": 3.0001001358032227,
+            "z": -29
+          },
+          "heading": 3.141592653589793,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 60,
+          "maxPosture": 60,
+          "alive": true,
+          "pacified": false,
+          "active": false,
+          "state": "idle",
+          "actionTime": 0,
+          "actionDuration": 0,
+          "actionSerial": 0,
+          "attackHitAt": null,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "stats": {
+          "contacts": 0,
+          "blocks": 0,
+          "parries": 0,
+          "misses": 0,
+          "deaths": 0
+        },
+        "camera": {
+          "yaw": 0.096,
+          "pitch": 0.25,
+          "position": [
+            1.0839504731487488,
+            4.531924778276648,
+            23.862401845492585
+          ]
+        },
+        "objective": "La porte a oublié Lise",
+        "detail": "Approchez Iria sous les voiles.",
+        "interaction": null
+      },
+      "power": {
+        "clock": 7.6000000000001675,
+        "state": "playing",
+        "player": {
+          "id": "player",
+          "type": "lame",
+          "team": "player",
+          "position": {
+            "x": -0.1045663133263588,
+            "y": 0.006676173210144132,
+            "z": 11.519655227661133
+          },
+          "heading": 0.09598815265880768,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 70,
+          "maxPosture": 70,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "idle",
+          "actionTime": 0.7749999999999997,
+          "actionDuration": 0,
+          "actionSerial": 6,
+          "attackHitAt": null,
+          "dodgeDirection": "back",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 5.599999999999931,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "guardian": {
+          "id": "guardian",
+          "type": "sentinel",
+          "team": "enemy",
+          "position": {
+            "x": 2.1571154320554342e-06,
+            "y": 3.0001001358032227,
+            "z": -29
+          },
+          "heading": 3.141592653589793,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 60,
+          "maxPosture": 60,
+          "alive": true,
+          "pacified": false,
+          "active": false,
+          "state": "idle",
+          "actionTime": 0,
+          "actionDuration": 0,
+          "actionSerial": 0,
+          "attackHitAt": null,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "stats": {
+          "contacts": 0,
+          "blocks": 0,
+          "parries": 0,
+          "misses": 0,
+          "deaths": 0
+        },
+        "camera": {
+          "yaw": 0.096,
+          "pitch": 0.25,
+          "position": [
+            0.7581080921871931,
+            4.533311802912409,
+            20.47822439617564
+          ]
+        },
+        "objective": "La porte a oublié Lise",
+        "detail": "Approchez Iria sous les voiles.",
+        "interaction": null
+      }
+    },
+    {
+      "test": "walk-to-Iria",
+      "prescribed_target": [
+        -3.2,
+        5.2
+      ],
+      "reason": "arrived",
+      "start": {
+        "clock": 7.8000000000001775,
+        "state": "playing",
+        "player": {
+          "id": "player",
+          "type": "lame",
+          "team": "player",
+          "position": {
+            "x": -0.1045663133263588,
+            "y": 0.006676173210144132,
+            "z": 11.519655227661133
+          },
+          "heading": 0.09598815265880768,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 70,
+          "maxPosture": 70,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "idle",
+          "actionTime": 0.974999999999999,
+          "actionDuration": 0,
+          "actionSerial": 6,
+          "attackHitAt": null,
+          "dodgeDirection": "back",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 5.399999999999921,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "guardian": {
+          "id": "guardian",
+          "type": "sentinel",
+          "team": "enemy",
+          "position": {
+            "x": 2.1571154320554342e-06,
+            "y": 3.0001001358032227,
+            "z": -29
+          },
+          "heading": 3.141592653589793,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 60,
+          "maxPosture": 60,
+          "alive": true,
+          "pacified": false,
+          "active": false,
+          "state": "idle",
+          "actionTime": 0,
+          "actionDuration": 0,
+          "actionSerial": 0,
+          "attackHitAt": null,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "stats": {
+          "contacts": 0,
+          "blocks": 0,
+          "parries": 0,
+          "misses": 0,
+          "deaths": 0
+        },
+        "camera": {
+          "yaw": 0.096,
+          "pitch": 0.25,
+          "position": [
+            0.7581073156160753,
+            4.533311806015208,
+            20.47821633075491
+          ]
+        },
+        "objective": "La porte a oublié Lise",
+        "detail": "Approchez Iria sous les voiles.",
+        "interaction": null
+      },
+      "end": {
+        "clock": 11.699999999999976,
+        "state": "playing",
+        "player": {
+          "id": "player",
+          "type": "lame",
+          "team": "player",
+          "position": {
+            "x": -2.89040470123291,
+            "y": 0.011357164382934659,
+            "z": 5.950878143310547
+          },
+          "heading": 0.4554623633838863,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 70,
+          "maxPosture": 70,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "idle",
+          "actionTime": 4.875000000000032,
+          "actionDuration": 0,
+          "actionSerial": 6,
+          "attackHitAt": null,
+          "dodgeDirection": "back",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 1.5000000000001226,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "guardian": {
+          "id": "guardian",
+          "type": "sentinel",
+          "team": "enemy",
+          "position": {
+            "x": 2.1571154320554342e-06,
+            "y": 3.0001001358032227,
+            "z": -29
+          },
+          "heading": 3.141592653589793,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 60,
+          "maxPosture": 60,
+          "alive": true,
+          "pacified": false,
+          "active": false,
+          "state": "idle",
+          "actionTime": 0,
+          "actionDuration": 0,
+          "actionSerial": 0,
+          "attackHitAt": null,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "stats": {
+          "contacts": 0,
+          "blocks": 0,
+          "parries": 0,
+          "misses": 0,
+          "deaths": 0
+        },
+        "camera": {
+          "yaw": 0.096,
+          "pitch": 0.25,
+          "position": [
+            -2.027693028094934,
+            4.537991963001947,
+            14.90942155030746
+          ]
+        },
+        "objective": "La porte a oublié Lise",
+        "detail": "Approchez Iria sous les voiles.",
+        "interaction": "Écouter Iria"
+      }
+    },
+    {
+      "test": "talk-to-Iria",
+      "observed": {
+        "clock": 13.199999999999891,
+        "state": "playing",
+        "player": {
+          "id": "player",
+          "type": "lame",
+          "team": "player",
+          "position": {
+            "x": -2.89040470123291,
+            "y": 0.011357164382934659,
+            "z": 5.950878143310547
+          },
+          "heading": 0.4554623633838863,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 70,
+          "maxPosture": 70,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "idle",
+          "actionTime": 6.375000000000107,
+          "actionDuration": 0,
+          "actionSerial": 6,
+          "attackHitAt": null,
+          "dodgeDirection": "back",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 2.078337502098293e-13,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "guardian": {
+          "id": "guardian",
+          "type": "sentinel",
+          "team": "enemy",
+          "position": {
+            "x": 2.1571154320554342e-06,
+            "y": 3.0001001358032227,
+            "z": -29
+          },
+          "heading": 3.141592653589793,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 60,
+          "maxPosture": 60,
+          "alive": true,
+          "pacified": false,
+          "active": false,
+          "state": "idle",
+          "actionTime": 0,
+          "actionDuration": 0,
+          "actionSerial": 0,
+          "attackHitAt": null,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "stats": {
+          "contacts": 0,
+          "blocks": 0,
+          "parries": 0,
+          "misses": 0,
+          "deaths": 0
+        },
+        "camera": {
+          "yaw": 0.096,
+          "pitch": 0.25,
+          "position": [
+            -2.0277311938258817,
+            4.537992797673386,
+            14.909437984018657
+          ]
+        },
+        "objective": "Préparer le premier combat",
+        "detail": "Approchez le gardien ou Sorel. Ouvrez Objectif et aide pour commencer en sécurité.",
+        "interaction": null
+      }
+    },
+    {
+      "test": "walk-up-the-ramp",
+      "prescribed_target": [
+        0,
+        -27
+      ],
+      "reason": "arrived",
+      "start": {
+        "clock": 14.199999999999834,
+        "state": "playing",
+        "player": {
+          "id": "player",
+          "type": "lame",
+          "team": "player",
+          "position": {
+            "x": -2.89040470123291,
+            "y": 0.011357164382934659,
+            "z": 5.950878143310547
+          },
+          "heading": 0.4554623633838863,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 70,
+          "maxPosture": 70,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "idle",
+          "actionTime": 7.375000000000156,
+          "actionDuration": 0,
+          "actionSerial": 6,
+          "attackHitAt": null,
+          "dodgeDirection": "back",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "guardian": {
+          "id": "guardian",
+          "type": "sentinel",
+          "team": "enemy",
+          "position": {
+            "x": 2.1571154320554342e-06,
+            "y": 3.0001001358032227,
+            "z": -29
+          },
+          "heading": 3.141592653589793,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 60,
+          "maxPosture": 60,
+          "alive": true,
+          "pacified": false,
+          "active": false,
+          "state": "idle",
+          "actionTime": 0,
+          "actionDuration": 0,
+          "actionSerial": 0,
+          "attackHitAt": null,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "stats": {
+          "contacts": 0,
+          "blocks": 0,
+          "parries": 0,
+          "misses": 0,
+          "deaths": 0
+        },
+        "camera": {
+          "yaw": 0.096,
+          "pitch": 0.25,
+          "position": [
+            -2.0277311938375564,
+            4.537992797673641,
+            14.909437984023686
+          ]
+        },
+        "objective": "Préparer le premier combat",
+        "detail": "Approchez le gardien ou Sorel. Ouvrez Objectif et aide pour commencer en sécurité.",
+        "interaction": null
+      },
+      "end": {
+        "clock": 24.69999999999924,
+        "state": "playing",
+        "player": {
+          "id": "player",
+          "type": "lame",
+          "team": "player",
+          "position": {
+            "x": 0.32393118739128113,
+            "y": 3.011604881286621,
+            "z": -28.253110885620117
+          },
+          "heading": -0.0445527914714566,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 70,
+          "maxPosture": 70,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "idle",
+          "actionTime": 17.874999999999627,
+          "actionDuration": 0,
+          "actionSerial": 6,
+          "attackHitAt": null,
+          "dodgeDirection": "back",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "guardian": {
+          "id": "guardian",
+          "type": "sentinel",
+          "team": "enemy",
+          "position": {
+            "x": 2.1571154320554342e-06,
+            "y": 3.0001001358032227,
+            "z": -29
+          },
+          "heading": 3.141592653589793,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 60,
+          "maxPosture": 60,
+          "alive": true,
+          "pacified": false,
+          "active": false,
+          "state": "idle",
+          "actionTime": 0,
+          "actionDuration": 0,
+          "actionSerial": 0,
+          "attackHitAt": null,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "stats": {
+          "contacts": 0,
+          "blocks": 0,
+          "parries": 0,
+          "misses": 0,
+          "deaths": 0
+        },
+        "camera": {
+          "yaw": 0.096,
+          "pitch": 0.25,
+          "position": [
+            1.1863118762438927,
+            7.53823933020048,
+            -19.294379811069597
+          ]
+        },
+        "objective": "Préparer le premier combat",
+        "detail": "Approchez le gardien ou Sorel. Ouvrez Objectif et aide pour commencer en sécurité.",
+        "interaction": "Comprendre le serment"
+      }
+    },
+    {
+      "test": "touch-attacks-after-guided-approach",
+      "before": {
+        "clock": 27.199999999999097,
+        "state": "playing",
+        "player": {
+          "id": "player",
+          "type": "lame",
+          "team": "player",
+          "position": {
+            "x": 0.32393118739128113,
+            "y": 3.011604881286621,
+            "z": -28.253110885620117
+          },
+          "heading": 0.40922011758573273,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 70,
+          "maxPosture": 70,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "idle",
+          "actionTime": 20.374999999999485,
+          "actionDuration": 0,
+          "actionSerial": 6,
+          "attackHitAt": null,
+          "dodgeDirection": "back",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "guardian": {
+          "id": "guardian",
+          "type": "sentinel",
+          "team": "enemy",
+          "position": {
+            "x": 2.1571154320554342e-06,
+            "y": 3.0001001358032227,
+            "z": -29
+          },
+          "heading": -2.7323725360040605,
+          "grounded": true,
+          "hp": 150,
+          "maxHp": 150,
+          "posture": 60,
+          "maxPosture": 60,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "windup",
+          "actionTime": 0.39166666666666705,
+          "actionDuration": 1.05,
+          "actionSerial": 1,
+          "attackHitAt": null,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": {
+            "point": {
+              "x": 0.32393118739128113,
+              "y": 3.011604881286621,
+              "z": -28.253110885620117
+            },
+            "radius": 0.7,
+            "pattern": "sentinel",
+            "remaining": 0.858333333333333
+          }
+        },
+        "stats": {
+          "contacts": 0,
+          "blocks": 0,
+          "parries": 0,
+          "misses": 0,
+          "deaths": 0
+        },
+        "camera": {
+          "yaw": 0.4084437225374914,
+          "pitch": 0.25,
+          "position": [
+            3.894678895799245,
+            7.538240514577328,
+            -19.991787267445847
+          ]
+        },
+        "objective": "Affaiblir, puis délier",
+        "detail": "Parez ou frappez le bouclier.",
+        "interaction": null
+      },
+      "after": {
+        "clock": 42.49999999999823,
+        "state": "playing",
+        "player": {
+          "id": "player",
+          "type": "lame",
+          "team": "player",
+          "position": {
+            "x": 0.3459906280040741,
+            "y": 3.011402702331543,
+            "z": -28.2307186126709
+          },
+          "heading": 0.45613415885495356,
+          "grounded": true,
+          "hp": 50,
+          "maxHp": 150,
+          "posture": 70,
+          "maxPosture": 70,
+          "alive": true,
+          "pacified": false,
+          "active": true,
+          "state": "attack1",
+          "actionTime": 0.7999999999999996,
+          "actionDuration": 0.933333,
+          "actionSerial": 33,
+          "attackHitAt": null,
+          "dodgeDirection": "back",
+          "guardHeld": false,
+          "exposedUntil": 0,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "weapon-sweep",
+          "telegraph": null
+        },
+        "guardian": {
+          "id": "guardian",
+          "type": "sentinel",
+          "team": "enemy",
+          "position": {
+            "x": -0.014614146202802658,
+            "y": 3.0063724517822266,
+            "z": -28.970651626586914
+          },
+          "heading": -2.686850846164235,
+          "grounded": true,
+          "hp": 0,
+          "maxHp": 150,
+          "posture": 7,
+          "maxPosture": 60,
+          "alive": false,
+          "pacified": false,
+          "active": true,
+          "state": "death",
+          "actionTime": 0.5500000000000005,
+          "actionDuration": 1.4,
+          "actionSerial": 19,
+          "attackHitAt": null,
+          "dodgeDirection": "forward",
+          "guardHeld": false,
+          "exposedUntil": 34.29999999999878,
+          "dodgeCooldown": 0,
+          "powerCooldown": 0,
+          "contactMode": "analytic",
+          "telegraph": null
+        },
+        "stats": {
+          "contacts": 9,
+          "blocks": 1,
+          "parries": 0,
+          "misses": 0,
+          "deaths": 1
+        },
+        "camera": {
+          "yaw": 0.45568826213857466,
+          "pitch": 0.25,
+          "position": [
+            4.306604694912673,
+            7.538039007540256,
+            -20.149343519112886
+          ]
+        },
+        "objective": "Le passage de l’ouest",
+        "detail": "Le pont a cédé. Suivez la galerie à gauche.",
+        "interaction": null
+      },
+      "events": [
+        {
+          "id": 1,
+          "type": "dodge",
+          "time": 3.899999999999989,
+          "source": "player",
+          "target": null,
+          "position": {
+            "x": -0.0662299245595932,
+            "y": 1.086701663017273,
+            "z": 11.917813301086426
+          },
+          "direction": {
+            "x": 0.0958408191355321,
+            "y": 0,
+            "z": 0.9953966733857564
+          },
+          "duration": 0.43,
+          "invulnerableFrom": 3.9449999999999887,
+          "invulnerableUntil": 4.184999999999989
+        },
+        {
+          "id": 2,
+          "type": "power",
+          "time": 6.200000000000098,
+          "source": "player",
+          "target": null,
+          "position": {
+            "x": 0.22129248082637787,
+            "y": 1.0882892923355103,
+            "z": 14.904003143310547
+          },
+          "duration": 0.62
+        },
+        {
+          "id": 3,
+          "type": "windup",
+          "time": 26.808333333332452,
+          "source": "guardian",
+          "target": "player",
+          "position": {
+            "x": 0.32393118739128113,
+            "y": 4.094604881286621,
+            "z": -28.253110885620117
+          },
+          "duration": 1.05,
+          "hitAt": 1.25,
+          "point": {
+            "x": 0.32393118739128113,
+            "y": 3.011604881286621,
+            "z": -28.253110885620117
+          },
+          "radius": 0.7,
+          "kind": "sentinel",
+          "pattern": "sentinel",
+          "phase": 1
+        },
+        {
+          "id": 4,
+          "type": "enemy-attack",
+          "time": 27.858333333332393,
+          "source": "guardian",
+          "target": "player",
+          "position": {
+            "x": 0.32393118739128113,
+            "y": 4.094604881286621,
+            "z": -28.253110885620117
+          },
+          "kind": "sentinel",
+          "duration": 0.55
+        },
+        {
+          "id": 5,
+          "type": "contact",
+          "time": 28.066666666665714,
+          "source": "guardian",
+          "target": "player",
+          "position": {
+            "x": 0.32393118739128113,
+            "y": 4.094604881286621,
+            "z": -28.253110885620117
+          },
+          "damage": 25,
+          "posture": 28,
+          "blocked": false,
+          "kind": "melee",
+          "contactMode": "analytic"
+        },
+        {
+          "id": 6,
+          "type": "attack-start",
+          "time": 28.39999999999903,
+          "source": "player",
+          "target": null,
+          "position": {
+            "x": 0.32393118739128113,
+            "y": 4.094604881286621,
+            "z": -28.253110885620117
+          },
+          "kind": "melee",
+          "clip": "attack1",
+          "duration": 0.933333,
+          "hitAt": 0.233333,
+          "activeEnd": 0.333333
+        },
+        {
+          "id": 7,
+          "type": "recover",
+          "time": 28.40833333333236,
+          "source": "guardian",
+          "target": null,
+          "position": {
+            "x": -0.10083439946174622,
+            "y": 4.141872062683105,
+            "z": -28.94537925720215
+          },
+          "duration": 1.65
+        },
+        {
+          "id": 8,
+          "type": "contact",
+          "time": 28.658333333332347,
+          "source": "player",
+          "target": "guardian",
+          "position": {
+            "x": -0.10635297000408173,
+            "y": 4.141973628997802,
+            "z": -28.942035675048828
+          },
+          "damage": 24,
+          "posture": 25,
+          "blocked": false,
+          "kind": "melee",
+          "contactMode": "weapon-sweep"
+        },
+        {
+          "id": 9,
+          "type": "posture-hit",
+          "time": 28.658333333332347,
+          "source": "player",
+          "target": "guardian",
+          "position": {
+            "x": -0.10635297000408173,
+            "y": 4.141973628997802,
+            "z": -28.942035675048828
+          },
+          "amount": 25,
+          "posture": 25,
+          "kind": "melee"
+        },
+        {
+          "id": 10,
+          "type": "attack-start",
+          "time": 30.29999999999892,
+          "source": "player",
+          "target": null,
+          "position": {
+            "x": 0.33477646112442017,
+            "y": 4.094303043365478,
+            "z": -28.247081756591797
+          },
+          "kind": "melee",
+          "clip": "attack2",
+          "duration": 1.033333,
+          "hitAt": 0.2,
+          "activeEnd": 0.333333
+        },
+        {
+          "id": 11,
+          "type": "windup",
+          "time": 30.35833333333225,
+          "source": "guardian",
+          "target": "player",
+          "position": {
+            "x": 0.33380794525146484,
+            "y": 4.0942939834594725,
+            "z": -28.248607635498047
+          },
+          "duration": 1.05,
+          "hitAt": 1.25,
+          "point": {
+            "x": 0.33380794525146484,
+            "y": 3.0112939834594727,
+            "z": -28.248607635498047
+          },
+          "radius": 0.7,
+          "kind": "sentinel",
+          "pattern": "sentinel",
+          "phase": 1
+        },
+        {
+          "id": 12,
+          "type": "contact",
+          "time": 30.49999999999891,
+          "source": "player",
+          "target": "guardian",
+          "position": {
+            "x": -0.10635297000408173,
+            "y": 4.141973628997802,
+            "z": -28.942035675048828
+          },
+          "damage": 26,
+          "posture": 27,
+          "blocked": false,
+          "kind": "melee",
+          "contactMode": "weapon-sweep"
+        },
+        {
+          "id": 13,
+          "type": "posture-hit",
+          "time": 30.49999999999891,
+          "source": "player",
+          "target": "guardian",
+          "position": {
+            "x": -0.10635297000408173,
+            "y": 4.141973628997802,
+            "z": -28.942035675048828
+          },
+          "amount": 27,
+          "posture": 27,
+          "kind": "melee"
+        },
+        {
+          "id": 14,
+          "type": "enemy-attack",
+          "time": 31.40833333333219,
+          "source": "guardian",
+          "target": "player",
+          "position": {
+            "x": 0.330316424369812,
+            "y": 4.09430256652832,
+            "z": -28.2548885345459
+          },
+          "kind": "sentinel",
+          "duration": 0.55
+        },
+        {
+          "id": 15,
+          "type": "contact",
+          "time": 31.616666666665513,
+          "source": "guardian",
+          "target": "player",
+          "position": {
+            "x": 0.330316424369812,
+            "y": 4.09430256652832,
+            "z": -28.2548885345459
+          },
+          "damage": 25,
+          "posture": 28,
+          "blocked": false,
+          "kind": "melee",
+          "contactMode": "analytic"
+        },
+        {
+          "id": 16,
+          "type": "recover",
+          "time": 31.95833333333216,
+          "source": "guardian",
+          "target": null,
+          "position": {
+            "x": -0.2699751555919647,
+            "y": 4.1433073425292966,
+            "z": -28.802345275878906
+          },
+          "duration": 1.65
+        },
+        {
+          "id": 17,
+          "type": "attack-start",
+          "time": 32.199999999998816,
+          "source": "player",
+          "target": null,
+          "position": {
+            "x": 0.330316424369812,
+            "y": 4.09430256652832,
+            "z": -28.2548885345459
+          },
+          "kind": "melee",
+          "clip": "attack3",
+          "duration": 1.4,
+          "hitAt": 0.6,
+          "activeEnd": 0.733333
+        },
+        {
+          "id": 18,
+          "type": "contact",
+          "time": 32.79999999999878,
+          "source": "player",
+          "target": "guardian",
+          "position": {
+            "x": -0.2777785360813141,
+            "y": 4.143409385681152,
+            "z": -28.793344497680664
+          },
+          "damage": 45,
+          "posture": 46,
+          "blocked": false,
+          "kind": "melee",
+          "contactMode": "weapon-sweep"
+        },
+        {
+          "id": 19,
+          "type": "posture-hit",
+          "time": 32.79999999999878,
+          "source": "player",
+          "target": "guardian",
+          "position": {
+            "x": -0.2777785360813141,
+            "y": 4.143409385681152,
+            "z": -28.793344497680664
+          },
+          "amount": 8,
+          "posture": 8,
+          "kind": "melee"
+        },
+        {
+          "id": 20,
+          "type": "exposed",
+          "time": 32.79999999999878,
+          "source": "player",
+          "target": "guardian",
+          "position": {
+            "x": -0.2777785360813141,
+            "y": 4.143409385681152,
+            "z": -28.793344497680664
+          },
+          "until": 34.29999999999878
+        },
+        {
+          "id": 21,
+          "type": "attack-start",
+          "time": 34.09999999999871,
+          "source": "player",
+          "target": null,
+          "position": {
+            "x": 0.3337331712245941,
+            "y": 4.09430256652832,
+            "z": -28.255558013916016
+          },
+          "kind": "melee",
+          "clip": "attack1",
+          "duration": 0.933333,
+          "hitAt": 0.233333,
+          "activeEnd": 0.333333
+        },
+        {
+          "id": 22,
+          "type": "posture-restored",
+          "time": 34.2999999999987,
+          "source": "guardian",
+          "target": "guardian",
+          "position": {
+            "x": -0.2777785360813141,
+            "y": 4.143409385681152,
+            "z": -28.793344497680664
+          },
+          "amount": 60
+        },
+        {
+          "id": 23,
+          "type": "block",
+          "time": 34.35833333333203,
+          "source": "player",
+          "target": "guardian",
+          "position": {
+            "x": -0.2777785360813141,
+            "y": 4.143409385681152,
+            "z": -28.793344497680664
+          },
+          "damage": 0,
+          "blocked": true,
+          "kind": "melee"
+        },
+        {
+          "id": 24,
+          "type": "posture-hit",
+          "time": 34.35833333333203,
+          "source": "player",
+          "target": "guardian",
+          "position": {
+            "x": -0.2777785360813141,
+            "y": 4.143409385681152,
+            "z": -28.793344497680664
+          },
+          "amount": 7.000000000000001,
+          "posture": 7.000000000000001,
+          "kind": "guard-pressure"
+        },
+        {
+          "id": 25,
+          "type": "windup",
+          "time": 34.849999999998666,
+          "source": "guardian",
+          "target": "player",
+          "position": {
+            "x": 0.33893951773643494,
+            "y": 4.09430256652832,
+            "z": -28.248136520385742
+          },
+          "duration": 1.05,
+          "hitAt": 1.25,
+          "point": {
+            "x": 0.33893951773643494,
+            "y": 3.0113025665283204,
+            "z": -28.248136520385742
+          },
+          "radius": 0.7,
+          "kind": "sentinel",
+          "pattern": "sentinel",
+          "phase": 1
+        },
+        {
+          "id": 26,
+          "type": "enemy-attack",
+          "time": 35.899999999998606,
+          "source": "guardian",
+          "target": "player",
+          "position": {
+            "x": 0.33893951773643494,
+            "y": 4.09430256652832,
+            "z": -28.248136520385742
+          },
+          "kind": "sentinel",
+          "duration": 0.55
+        },
+        {
+          "id": 27,
+          "type": "attack-start",
+          "time": 35.9999999999986,
+          "source": "player",
+          "target": null,
+          "position": {
+            "x": 0.33893951773643494,
+            "y": 4.09430256652832,
+            "z": -28.248136520385742
+          },
+          "kind": "melee",
+          "clip": "attack2",
+          "duration": 1.033333,
+          "hitAt": 0.2,
+          "activeEnd": 0.333333
+        },
+        {
+          "id": 28,
+          "type": "contact",
+          "time": 36.10833333333193,
+          "source": "guardian",
+          "target": "player",
+          "position": {
+            "x": 0.3388928174972534,
+            "y": 4.094402702331543,
+            "z": -28.248254776000977
+          },
+          "damage": 25,
+          "posture": 28,
+          "blocked": false,
+          "kind": "melee",
+          "contactMode": "analytic"
+        },
+        {
+          "id": 29,
+          "type": "recover",
+          "time": 36.449999999998575,
+          "source": "guardian",
+          "target": null,
+          "position": {
+            "x": -0.2918730080127716,
+            "y": 4.144842758178711,
+            "z": -28.750263214111328
+          },
+          "duration": 1.65
+        },
+        {
+          "id": 30,
+          "type": "attack-start",
+          "time": 37.89999999999849,
+          "source": "player",
+          "target": null,
+          "position": {
+            "x": 0.3434215784072876,
+            "y": 4.094703109741211,
+            "z": -28.244367599487305
+          },
+          "kind": "melee",
+          "clip": "attack3",
+          "duration": 1.4,
+          "hitAt": 0.6,
+          "activeEnd": 0.733333
+        },
+        {
+          "id": 31,
+          "type": "windup",
+          "time": 38.399999999998464,
+          "source": "guardian",
+          "target": "player",
+          "position": {
+            "x": 0.3424396812915802,
+            "y": 4.094994934082031,
+            "z": -28.243154525756836
+          },
+          "duration": 1.05,
+          "hitAt": 1.25,
+          "point": {
+            "x": 0.3424396812915802,
+            "y": 3.0119949340820313,
+            "z": -28.243154525756836
+          },
+          "radius": 0.7,
+          "kind": "sentinel",
+          "pattern": "sentinel",
+          "phase": 1
+        },
+        {
+          "id": 32,
+          "type": "contact",
+          "time": 38.49999999999846,
+          "source": "player",
+          "target": "guardian",
+          "position": {
+            "x": -0.2947576940059662,
+            "y": 4.144842758178711,
+            "z": -28.746625900268555
+          },
+          "damage": 45,
+          "posture": 46,
+          "blocked": false,
+          "kind": "melee",
+          "contactMode": "weapon-sweep"
+        },
+        {
+          "id": 33,
+          "type": "posture-hit",
+          "time": 38.49999999999846,
+          "source": "player",
+          "target": "guardian",
+          "position": {
+            "x": -0.2947576940059662,
+            "y": 4.144842758178711,
+            "z": -28.746625900268555
+          },
+          "amount": 46,
+          "posture": 46,
+          "kind": "melee"
+        },
+        {
+          "id": 34,
+          "type": "enemy-attack",
+          "time": 39.449999999998404,
+          "source": "guardian",
+          "target": "player",
+          "position": {
+            "x": 0.3434699773788452,
+            "y": 4.094402702331543,
+            "z": -28.240825653076172
+          },
+          "kind": "sentinel",
+          "duration": 0.55
+        },
+        {
+          "id": 35,
+          "type": "contact",
+          "time": 39.658333333331726,
+          "source": "guardian",
+          "target": "player",
+          "position": {
+            "x": 0.3434699773788452,
+            "y": 4.094402702331543,
+            "z": -28.240825653076172
+          },
+          "damage": 25,
+          "posture": 28,
+          "blocked": false,
+          "kind": "melee",
+          "contactMode": "analytic"
+        },
+        {
+          "id": 36,
+          "type": "recover",
+          "time": 39.99999999999837,
+          "source": "guardian",
+          "target": null,
+          "position": {
+            "x": -0.046562664210796356,
+            "y": 4.146270885467529,
+            "z": -28.953941345214844
+          },
+          "duration": 1.65
+        },
+        {
+          "id": 37,
+          "type": "attack-start",
+          "time": 41.699999999998276,
+          "source": "player",
+          "target": null,
+          "position": {
+            "x": 0.3434699773788452,
+            "y": 4.094402702331543,
+            "z": -28.240825653076172
+          },
+          "kind": "melee",
+          "clip": "attack1",
+          "duration": 0.933333,
+          "hitAt": 0.233333,
+          "activeEnd": 0.333333
+        },
+        {
+          "id": 38,
+          "type": "windup",
+          "time": 41.94999999999826,
+          "source": "guardian",
+          "target": "player",
+          "position": {
+            "x": 0.3420673608779907,
+            "y": 4.094402702331543,
+            "z": -28.241117477416992
+          },
+          "duration": 1.05,
+          "hitAt": 1.25,
+          "point": {
+            "x": 0.3420673608779907,
+            "y": 3.011402702331543,
+            "z": -28.241117477416992
+          },
+          "radius": 0.7,
+          "kind": "sentinel",
+          "pattern": "sentinel",
+          "phase": 1
+        },
+        {
+          "id": 39,
+          "type": "contact",
+          "time": 41.958333333331595,
+          "source": "player",
+          "target": "guardian",
+          "position": {
+            "x": -0.014614146202802658,
+            "y": 4.146372451782226,
+            "z": -28.970651626586914
+          },
+          "damage": 10,
+          "posture": 25,
+          "blocked": false,
+          "kind": "melee",
+          "contactMode": "weapon-sweep"
+        },
+        {
+          "id": 40,
+          "type": "death",
+          "time": 41.958333333331595,
+          "source": "player",
+          "target": "guardian",
+          "position": {
+            "x": -0.014614146202802658,
+            "y": 4.146372451782226,
+            "z": -28.970651626586914
+          },
+          "kind": "melee"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

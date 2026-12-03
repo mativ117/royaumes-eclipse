@@ -1,8 +1,8 @@
 {
-  "version": "2.0-sequence-4",
+  "version": "2.0-sequence-5",
   "status": "PASS",
-  "files": 433,
-  "bytes": 613924876,
-  "route_files": 93,
-  "scope": "Final route exact manifest; historic public pages retained; sources and ZIPs remain in GitHub."
+  "files": 442,
+  "bytes": 614763912,
+  "route_files": 102,
+  "scope": "Exact final route plus preserved historical pages; sources and ZIPs remain in GitHub."
 }

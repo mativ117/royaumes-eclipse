@@ -1,8 +1,10 @@
 # Le Passage des noms
 
-**2.0-sequence-4 · gestes, réactions et créatures.**
+**2.0-sequence-5 · caméra et limites du monde.**
 
-[Entrer dans le passage](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/?v=2.0-sequence-4) · [Validation et limites](VALIDATION.md) · [Comparaisons du moteur](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/fabrication.html) · [Direction complète](REFONTE.md).
+[Entrer dans le passage](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/?v=2.0-sequence-5) · [Validation et limites](VALIDATION.md) · [Comparaisons du moteur](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/fabrication.html) · [Direction complète](REFONTE.md).
+
+Les terrasses ont des limites continues et des soubassements. Les poteaux au premier plan s’estompent sans faire plonger la caméra sur le héros ; les vrais murs gardent leur collision, avec un retour progressif à la distance normale. Les obstacles devant le personnage restent visibles et solides.
 
 Quatre créatures de cette route possèdent des sculptures et animations propres : gardien fermé, Oracle voilé, Porte-Ancre à six appuis et Carillonneur à couronne brisée. Les jambes continuent leur déplacement pendant l’engagement de lame ; impacts, blocages et parades produisent des réactions corporelles différentes.
 

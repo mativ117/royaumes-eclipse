@@ -3,7 +3,7 @@
  * physics body or assign damage. Human rigs are immutable; the cast is local.
  * THREE and a glTF loader are injected, without CDN or engine-global game state.
  */
-import {createPerformance} from './performance.mjs?v=2.0-sequence-4';
+import {createPerformance} from './performance.mjs?v=2.0-sequence-5';
 const SOURCES = Object.freeze({
   lame: { file: 'characters/lame.glb', hero: 'lame' },
   bergere: { file: 'characters/bergere.glb', hero: 'bergere' },

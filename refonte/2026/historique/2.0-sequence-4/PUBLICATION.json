@@ -1,0 +1,134 @@
+{
+  "version": "2.0-sequence-4",
+  "state": "published_and_verified",
+  "checked_at": "2026-12-03T12:04:31.139266+00:00",
+  "source_commit": "4c456c8096b83889164ae23ee7679ccc02b3a21d",
+  "source_tree_sha": "25908fd1266b18630f440a5237dd7421c0a6dc89",
+  "local_source_snapshot": "51ccf78dbad798b4b31b80a663721919bc7fe121",
+  "url": "https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/?v=2.0-sequence-4",
+  "comparison_url": "https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/fabrication.html?v=2.0-sequence-4",
+  "deployment": {
+    "run_id": 47101147484,
+    "url": "https://github.com/mativ117/royaumes-eclipse/actions/runs/47101147484",
+    "conclusion": "success"
+  },
+  "manifest_sha256": "f03a18a5de5e16d5d60df3ab40e0984a73f3cd3fb46f94c1da5f8b50c6838b1f",
+  "public_integrity": {
+    "report": "preuves/public/integrity.json",
+    "route_files": 93,
+    "preserved_shared_models": 6,
+    "bytes": 613924876,
+    "status": "PASS"
+  },
+  "native_public": {
+    "report": "preuves/public/browser-public.json",
+    "scenario": "phone",
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 3,
+    "quality": "high",
+    "renderer": "Chromium software WebGL",
+    "checks": [
+      "visible scene pixels and native RAF clock",
+      "two-thumb joystick + held attack + camera",
+      "visible window blur keeps input held",
+      "cancellation releases touch without pause",
+      "manual pause/resume",
+      "audio running",
+      "no page errors or missing resources"
+    ],
+    "regression": {
+      "joystick": "native CDP touch",
+      "two_thumbs": "move + attack + camera with two contacts only",
+      "visible_blur": "still playing, movement held",
+      "touch_cancel": "released, no pause",
+      "scope": "Window blur injected during native touches; no physical Safari claim"
+    },
+    "status": "PASS"
+  },
+  "cast_exports": [
+    {
+      "file": "assets/cast/bell.glb",
+      "source": "refonte/2026/source/cast/bell.blend",
+      "sha256": "61e0b65fa43b0b0a3eff6fe72dec210ec51b025543656ce7044749b1f0762e3e"
+    },
+    {
+      "file": "assets/cast/oracle.glb",
+      "source": "refonte/2026/source/cast/oracle.blend",
+      "sha256": "fd5fa79badec9e07661a3d0a4765f6ad3ef1d531519014de6dc3dd798b6925fb"
+    },
+    {
+      "file": "assets/cast/porter.glb",
+      "source": "refonte/2026/source/cast/porter.blend",
+      "sha256": "7f8afdd5bb7d2ab850fd258564a95e81610d8c50bef7d801fc12c884133fba9b"
+    },
+    {
+      "file": "assets/cast/sentinel.glb",
+      "source": "refonte/2026/source/cast/sentinel.blend",
+      "sha256": "b809d3f09441e02241a9595508ff023d03ba10f8a383518257b87202b37142de"
+    }
+  ],
+  "local_reports": [
+    "preuves/integration-cpu.json",
+    "preuves/browser-all.json",
+    "preuves/prise-en-main/first-encounter.json",
+    "preuves/cast-review.json",
+    "preuves/comparison-dom.json",
+    "preuves/final-build.json",
+    "preuves/publication-staging.json",
+    "preuves/freeze-guard.json"
+  ],
+  "preserved": {
+    "status": "PASS",
+    "baseline_commit": "a5797b65ec72e1ea2d57f048c5a33f9d8c2e6e87",
+    "preserved": [
+      {
+        "file": "VERSION",
+        "sha256": "e04b889ad5a5519709aec84a9328c439a0299735bf9d0cf819fc8be9c7b07a6d",
+        "bytes": 9
+      },
+      {
+        "file": "docs/index.html",
+        "sha256": "8366eb6cb5bab33c7b5c20c6faf541104456fe6a214c9c0eb71edbd09ea60b3d",
+        "bytes": 4239875
+      },
+      {
+        "file": "assets/characters/lame.glb",
+        "sha256": "6a15833d360661521cfe8546bb68aea8b58af49a957050d8ceae29d2ecc9185f",
+        "bytes": 7529184
+      },
+      {
+        "file": "historique/livraisons-zip/royaumes-eclipse-1.10-rc1-projet.zip",
+        "sha256": "909805647e8ad72e59ba8214187fd271a60314ffc7e1bb316da5bbb5fc3fd03c",
+        "bytes": 102176924
+      }
+    ],
+    "previous_sequence": {
+      "version": "2.0-sequence-3",
+      "source_commit": "6ecd7ca11142b8d5ad886690f86948e06caf4d31",
+      "metadata_commit": "125125e541af7068dc217d0c60356608f279713e",
+      "archive": "historique/2.0-sequence-3",
+      "manifest_sha256": "384ba67786c1f8ba0f7ceb756d66faa42ee721c05360df8160f64fbb62dbc7d3"
+    }
+  },
+  "previous_release": "historique/2.0-sequence-3/PUBLICATION.json",
+  "frozen": {
+    "route": "docs/passage-des-noms/",
+    "build_guard": "Builder and cast authoring refuse to overwrite a published version. Increment VERSION before a later production."
+  },
+  "changes": [
+    "Four local original creature sculptures, rigs, PBR materials, authored phases and editable packed-texture Blender sources.",
+    "Moving attacks preserve lower-body locomotion, with bounded weight transfer.",
+    "Event-owned impact, heavy impact, block, rebound and parry reactions; no gameplay authority in presentation.",
+    "Enemy animation contact sampled at simulation attackHitAt; distinct boss swing and wave clips."
+  ],
+  "scope": "Lame and Passage des noms reference only. Legacy eleven heroes, three chapters, bot, LAN and old saves remain unchanged. Human art uses the approved legacy rigs.",
+  "remaining": [
+    "Close combat camera composition and obstacle transitions; bodies can still mask one another.",
+    "Final anatomical sculpture, skin deformation, hand/weapon and drape animation; remaining heroes and chapter migration.",
+    "Human balance, group comfort, full chapter duration, physical PC/phone performance, Safari and native LAN pairing.",
+    "Audio, story, architecture and VFX retain previous production; AAA parity not established."
+  ]
+}

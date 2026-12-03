@@ -3,7 +3,7 @@
  * metres, Y up. Collision state is explicit and never reads render visibility.
  * Character/root intent remains game-owned; this adapter resolves translation.
  */
-import RAPIER from './vendor/rapier/rapier.mjs?v=2.0-sequence-4';
+import RAPIER from './vendor/rapier/rapier.mjs?v=2.0-sequence-5';
 let ready;
 const UP = Object.freeze({ x: 0, y: 1, z: 0 });
 const IDENTITY = Object.freeze({ x: 0, y: 0, z: 0, w: 1 });
@@ -124,7 +124,8 @@ export async function createPhysics(definition = {}, options = {}) {
   }
   function queryFilter(options) {
     const excluded = new Set(Array.isArray(options.excludeActors) ? options.excludeActors : []); if (options.excludeActor) excluded.add(options.excludeActor);
-    return c => { const m = metadata.get(c.handle); return (!(options.obstaclesOnly || options.excludeActors === true) || !m?.actorId) && !excluded.has(m?.actorId); };
+    const roles=new Set(options.excludeRoles||[]),ids=new Set(options.excludeColliders||[]);
+    return c => { const m = metadata.get(c.handle); return (!(options.obstaclesOnly || options.excludeActors === true) || !m?.actorId) && !excluded.has(m?.actorId) && !roles.has(m?.role) && !ids.has(m?.colliderId); };
   }
   function cast(fromValue, toValue, radius, options = {}) {
     alive(); const from = vector(fromValue), to = vector(toValue), d = { x: to.x - from.x, y: to.y - from.y, z: to.z - from.z }, length = Math.hypot(d.x, d.y, d.z);

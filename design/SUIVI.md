@@ -1,6 +1,6 @@
 # Passe courante · séquence 3 · rendre le premier combat compréhensible
 
-Après l’audit, fabrication sans agents : deux pouces pour mouvement/attaque/regard, annulation sans coup, alias sans conflit, cible stable avec orientation au déclenchement et caméra de suivi, objectif complet, lecture protégée et démarrage explicite du gardien, vie/attache et retours du combat. [Validation](../refonte/2026/VALIDATION.md). Les essais ne certifient ni confort humain ni qualité AAA. Publication en cours de vérification ; les anciennes séquences et la 1.10 restent conservées.
+Après l’audit, fabrication sans agents : deux pouces pour mouvement/attaque/regard, annulation sans coup, alias sans conflit, cible stable avec orientation au déclenchement et caméra de suivi, objectif complet, lecture protégée et démarrage explicite du gardien, vie/attache et retours du combat. [Validation](../refonte/2026/VALIDATION.md). Les essais ne certifient ni confort humain ni qualité AAA. Séquence 3 publiée et vérifiée le 3 décembre : [relevé](../refonte/2026/PUBLICATION.json), workflow **47072502761** réussi pour `6ecd7ca`. 76 fichiers et six modèles identiques, commandes natives à deux pouces et pause/reprise confirmées sur le lien public. Les anciennes séquences, la 1.10 et les sauvegardes restent conservées.
 
 # Passe courante · séquence 2 · commandes et mouvements
 

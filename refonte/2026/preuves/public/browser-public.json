@@ -1,5 +1,5 @@
 {
-  "version": "2.0-sequence-2",
+  "version": "2.0-sequence-3",
   "scope": "Native RAF in tested layouts; software WebGL. Controlled contacts separate. No hardware FPS, physical Safari, human playtime or AAA claim.",
   "public": true,
   "scenarios": [
@@ -13,7 +13,7 @@
       "quality": "high",
       "touch_regression": {
         "joystick": "native CDP touch",
-        "three_fingers": "move + attack + camera",
+        "two_thumbs": "move + attack + camera with two contacts only",
         "visible_blur": "still playing, movement held",
         "touch_cancel": "released, no pause",
         "scope": "Window blur injected during native touches; no physical Safari claim"
@@ -45,7 +45,7 @@
         ]
       ],
       "start": {
-        "clock": 0.5000000000000007,
+        "clock": 0.6000000000000003,
         "position": {
           "x": 1.6603171388851479e-06,
           "y": 9.999275207528413e-05,
@@ -53,9 +53,9 @@
         }
       },
       "position_after": {
-        "x": 0.13449208438396454,
-        "y": 0.004293417930603116,
-        "z": 8.844688415527344
+        "x": -0.1344863772392273,
+        "y": 0.004099464416503995,
+        "z": 9.442351341247559
       },
       "status": {
         "audio": {
@@ -69,31 +69,31 @@
           "state": "ready",
           "formats": {
             "step-stone-1": "audio/mpeg",
-            "exploration": "audio/ogg",
-            "percussion": "audio/ogg",
             "tension": "audio/ogg",
+            "percussion": "audio/ogg",
+            "exploration": "audio/ogg",
             "step-wood-1": "audio/mpeg",
-            "step-stone-2": "audio/mpeg",
             "step-wood-2": "audio/mpeg",
+            "step-stone-2": "audio/mpeg",
             "miss-1": "audio/mpeg",
             "miss-2": "audio/mpeg",
-            "stone-hit-1": "audio/mpeg",
             "metal-hit-1": "audio/mpeg",
             "metal-hit-2": "audio/mpeg",
-            "block-1": "audio/mpeg",
+            "stone-hit-1": "audio/mpeg",
             "stone-hit-2": "audio/mpeg",
+            "block-1": "audio/mpeg",
             "dodge-1": "audio/mpeg",
             "block-2": "audio/mpeg",
+            "dodge-2": "audio/mpeg",
             "hurt-1": "audio/mpeg",
             "warning-1": "audio/mpeg",
-            "dodge-2": "audio/mpeg",
             "power-1": "audio/mpeg",
-            "interact-1": "audio/mpeg",
-            "broken-1": "audio/mpeg",
             "release-1": "audio/mpeg",
+            "broken-1": "audio/mpeg",
+            "interact-1": "audio/mpeg",
             "victory-1": "audio/mpeg"
           },
-          "listenerUpdates": 30,
+          "listenerUpdates": 26,
           "mixUpdates": 3,
           "activeFilters": 0,
           "peakFilters": 1,
@@ -101,19 +101,21 @@
         },
         "state": "playing",
         "stage": "arrival",
-        "clock": 6.300000000000103,
+        "clock": 6.100000000000093,
         "primaryOutcome": null,
         "primaryResolved": false,
         "waveStarted": false,
         "bossStarted": false,
+        "encounterStarted": false,
+        "target": null,
         "ready": true,
         "failures": [],
         "physics": {
           "disposed": false,
           "actors": 3,
           "colliders": 78,
-          "steps": 381,
-          "queryRefreshes": 763,
+          "steps": 369,
+          "queryRefreshes": 739,
           "engine": "Rapier 0.21.0"
         },
         "models": {
@@ -121,9 +123,9 @@
             "sentinel",
             "bergere",
             "lame",
-            "carillonneur",
+            "oracle",
             "porter",
-            "oracle"
+            "carillonneur"
           ],
           "instances": 5,
           "created": 5,
@@ -133,8 +135,8 @@
         }
       },
       "render": {
-        "calls": 71,
-        "triangles": 210218,
+        "calls": 70,
+        "triangles": 210190,
         "dpr": 1.5,
         "resolution": {
           "dpr": 1.5,
@@ -143,12 +145,12 @@
           "adjustments": 0
         },
         "camera": {
-          "yaw": -0.112,
+          "yaw": 0.112,
           "pitch": 0.28,
           "position": [
-            -0.8502294406883566,
-            4.792198901118161,
-            17.600026921639795
+            0.8502351329319326,
+            4.79190195077789,
+            18.197689847360014
           ]
         }
       },

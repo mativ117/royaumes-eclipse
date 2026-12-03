@@ -212,6 +212,7 @@ export function createCombat({isClear=()=>true,onEvent=()=>{},getWeaponPoints=nu
   if(type==='guard')return setGuard(data.active!==false);
   if(type==='attack-start'){if(!canAct(player))return false;if(!canCancel(player)){if(!player.state.startsWith('attack')||player.action.spec.cancelAt-player.stateTime>.25)return false;player.chargeStarted=time;return true;}player.chargeStarted=time;setState(player,'charge',.6);return true;}
   if(type==='attack-release'){if(!player||player.chargeStarted===null)return false;const held=time-player.chargeStarted,heavy=held>=.40;player.chargeStarted=null;return beginAttack(heavy,heavy?.36:0,data.heading);}
+  if(type==='clear-input'){if(!player)return false;player.chargeStarted=null;player.queuedAttack=false;player.queuedDodge=null;player.guardHeld=false;if(['charge','guard'].includes(player.state))idle(player);return true;}
   if(type==='cancel-charge'){if(player)player.chargeStarted=null;if(player?.state==='charge')idle(player);return true;}
   return false;
  }

@@ -1,6 +1,6 @@
 """A short scripted player-input journey, native RAF, no review hooks/teleports."""
 from pathlib import Path
-import sys,json,time,math
+import sys,json,time,math,hashlib
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[3];sys.path.insert(0,str(ROOT/'scripts'))
 from browser_checks import install_csp_wait
@@ -28,6 +28,8 @@ with sync_playwright() as pw:
  before_cancel=observe();send('touchCancel',[]);after_cancel=observe();assert after_cancel['player']['state']=='idle';assert not p.evaluate('passage.combat.snapshot().events.some(e=>e.type==="attack-start")')
  rows.append({'test':'two-thumb-action-camera-and-cancel','input':same,'before_cancel':before_cancel,'after_cancel':after_cancel});print('PASS native: two thumbs move/charge/look; cancellation leaves idle without attack',flush=True)
  p.wait_for_function('passage.combat.getActor("player").state==="idle"',polling=100)
+ initial=observe();p.tap('#touchDodge');wait_game(.6);dodged=observe();assert dodged['player']['position']['z']-initial['player']['position']['z']>2.7
+ p.tap('#touchPower');wait_game(.8);powered=observe();assert powered['player']['position']['z']-dodged['player']['position']['z']< -3.1;rows.append({'test':'distinct-default-dodge-and-power','before':initial,'dodge':dodged,'power':powered});print('PASS native: still dodge retreats, power advances',flush=True)
  def walk(x,z,label,limit=14):
   began=clock();initial=observe();last=initial['player']['position'];stalled=0;send('touchStart',[{'x':q['sx'],'y':q['sy'],'id':10}]);reason='time-limit'
   while clock()-began<limit and p.evaluate('passage.state==="playing"'):
@@ -38,13 +40,14 @@ with sync_playwright() as pw:
    if stalled>=1.5:reason='blocked';break
   send('touchEnd',[]);wait_game(.2);end=observe();rows.append({'test':label,'prescribed_target':[x,z],'reason':reason,'start':initial,'end':end});print(label,reason,'at game second',round(end['clock'],2),flush=True);return end
  walk(-3.2,5.2,'walk-to-Iria',8);assert p.locator('#interaction').is_visible();p.tap('#interaction');rows.append({'test':'talk-to-Iria','observed':observe()});p.screenshot(path=str(OUT/'native-Iria.jpg'),type='jpeg',quality=84)
- walk(0,-27,'walk-up-the-ramp',15);assert p.evaluate('!passage.combat.getActor("guardian").active&&passage.combat.getActor("player").hp===150');p.tap('#interaction');assert p.locator('#objectiveDialog').evaluate('(e)=>e.open');paused=clock();p.wait_for_timeout(250);assert clock()==paused;p.tap('#beginEncounter');assert p.evaluate('passage.status.encounterStarted&&passage.status.target==="guardian"');assert p.locator('#targetLock').is_visible();p.screenshot(path=str(OUT/'native-first-encounter.jpg'),type='jpeg',quality=84)
+ walk(0,-27,'walk-up-the-ramp',15);assert p.evaluate('!passage.combat.getActor("guardian").active&&passage.combat.getActor("player").hp===150');p.tap('#interaction');assert p.locator('#objectiveDialog').evaluate('(e)=>e.open');paused=clock();p.wait_for_timeout(250);assert clock()==paused;p.screenshot(path=str(OUT/'native-consignes.jpg'),type='jpeg',quality=84);p.tap('#beginEncounter');assert p.evaluate('passage.status.encounterStarted&&passage.status.target==="guardian"');assert p.locator('#targetLock').is_visible();p.screenshot(path=str(OUT/'native-first-encounter.jpg'),type='jpeg',quality=84)
  if p.evaluate('passage.state==="playing"'):
   before=observe()
   for i in range(8):
    if not p.evaluate('passage.state==="playing"'):break
    p.tap('#touchAttack');wait_game(.22)
   after=observe();events=p.evaluate('passage.combat.snapshot().events');assert any(e['source']=='player' and e['type'] in ['contact','posture-hit'] for e in events),'Normal aimed attacks must produce a true contact or shield pressure';rows.append({'test':'touch-attacks-after-guided-approach','before':before,'after':after,'events':events})
+  p.screenshot(path=str(OUT/'native-resultat.jpg'),type='jpeg',quality=84)
   if p.evaluate('passage.state==="playing"'):p.click('#pauseJourney')
  assert not errors,errors
- (OUT/'first-encounter.json').write_text(json.dumps({'version':'2.0-sequence-3','url':p.url,'scope':'Native RAF, Light, 390x844/DPR2, software WebGL. Prescribed waypoints and normal native touchscreen controls only; no review hook, teleport, assigned HP, isolated enemies, human fun/duration or physical Safari claim.','observations':rows,'errors':errors},ensure_ascii=False,indent=2)+'\n');b.close()
+ (OUT/'first-encounter.json').write_text(json.dumps({'version':'2.0-sequence-3','tested_runtime':{name:hashlib.sha256((ROOT/'docs/passage-des-noms'/name).read_bytes()).hexdigest() for name in ['index.html','app.mjs','ui.mjs','style.css','combat.mjs','targeting.mjs']},'url':p.url,'scope':'Native RAF, Light, 390x844/DPR2, software WebGL. Prescribed waypoints and normal native touchscreen controls only; no review hook, teleport, assigned HP, isolated enemies, human fun/duration or physical Safari claim.','observations':rows,'errors':errors},ensure_ascii=False,indent=2)+'\n');b.close()

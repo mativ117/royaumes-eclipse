@@ -1,27 +1,20 @@
 # Le Passage des noms
 
-**2.0-sequence-2 — séquence jouable de référence pour la refonte.**
+**2.0-sequence-3 · commandes, ciblage et premier combat.**
 
-**Audit de prise en main après livraison :** [cas reproduits, limites et ordre de correction](audits/2.0-sequence-2/AUDIT.md). Les essais à deux pouces montrent des défauts qui ne sont pas couverts par la réussite technique à trois doigts. L’audit n’a modifié ni le jeu publié ni les sauvegardes ; les travaux suivants attendent le retour de l’utilisateur.
+[Entrer dans le passage](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/?v=2.0-sequence-3) · [Validation et limites](VALIDATION.md) · [Comparaisons du moteur](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/fabrication.html) · [Direction complète](REFONTE.md).
 
-
-Cette passe corrige la pause déclenchée par le joystick sur une perte de focus visible. Elle ajoute une zone neutre précise, les gestes simultanés vérifiés, des transitions de jambes stables, des enchaînements moins tardifs, des avertissements cohérents avec les attaques et des sons d’impact différenciés. La résolution s’ajuste progressivement en cas de rendu durablement lent ; aucune cadence sur matériel physique n’est encore revendiquée.
-
-
-[Ouvrir le Passage des noms](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/) · [Direction de production](REFONTE.md) · [Sources Web](web/) · [Validation](VALIDATION.md) · [Publication vérifiée](PUBLICATION.json) · [Captures et audio](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/fabrication.html)
-
-Avec la Lame d’Éclipse, rejoignez Iria, approchez le gardien de la passerelle et découvrez ce qui retient Lise. Délier le serment pacifie le gardien et conserve le passage ; le briser ferme la passerelle et laisse un détour praticable. La suite associe une rencontre de plusieurs familles au dernier serment du Carillon.
-
-Cette route introduit une physique 3D avec support, marches et pentes, une caméra de troisième personne, des règles de combat séparées du rendu, des conséquences locales et une musique par couches avec effets audio exportés. Elle réemploie les modèles existants et leurs animations ; la fabrication complète des personnages reste à poursuivre.
+La caméra peut se glisser depuis Frapper ou Garde avec le même pouce. Les annulations ne frappent plus ; les touches remappées ne conservent pas un ancien alias de déplacement. Une cible stable suit le combat, avec sa vie et son attache visibles. L’objectif complet se consulte en pause. Le premier gardien attend que vous ayez lu et choisi de commencer.
 
 ## Jouer
 
 | Action | PC | Téléphone |
 |---|---|---|
-| Se déplacer / regarder | ZQSD, WASD ou flèches / souris | Joystick gauche / glisser sur le décor |
+| Se déplacer / regarder | ZQSD, WASD ou flèches / souris au glisser ou capturée | Joystick gauche / glisser sur le décor, Frapper ou Garde |
 | Frapper / charger | Clic gauche ou J ; maintenir pour charger | Frapper ; maintenir pour charger |
-| Parer | Clic droit ou K | Parer |
-| Esquiver / traverser | Espace / E | Esquive / Traversée |
+| Garde / parade | Maintenir clic droit ou K / presser au bon moment | Garde |
+| Esquiver / traverser | Espace / E ; sans direction, esquive vers l’arrière | Esquive / Traversée |
+| Cible / recentrer | R, remappable | Fiche de cible |
 | Parler, examiner, délier | F près d’une interaction | Bouton contextuel |
 | Pause et réglages | Échap ou Pause | Pause |
 

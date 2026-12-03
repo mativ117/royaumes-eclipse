@@ -13,19 +13,19 @@
           "x": 12,
           "y": 12,
           "width": 216,
-          "height": 79.84375,
+          "height": 95.34375,
           "top": 12,
           "right": 228,
-          "bottom": 91.84375,
+          "bottom": 107.34375,
           "left": 12
         },
         "subtitle": {
           "x": 12,
-          "y": 99,
+          "y": 114,
           "w": 296,
           "h": 45.328125,
           "right": 308,
-          "bottom": 144.328125
+          "bottom": 159.328125
         },
         "interaction": {
           "x": 90.4375,
@@ -100,19 +100,19 @@
           "x": 12,
           "y": 12,
           "width": 286,
-          "height": 79.84375,
+          "height": 95.34375,
           "top": 12,
           "right": 298,
-          "bottom": 91.84375,
+          "bottom": 107.34375,
           "left": 12
         },
         "subtitle": {
           "x": 12,
-          "y": 99,
+          "y": 114,
           "w": 366,
           "h": 45.328125,
           "right": 378,
-          "bottom": 144.328125
+          "bottom": 159.328125
         },
         "interaction": {
           "x": 125.4375,
@@ -186,20 +186,20 @@
         "hud": {
           "x": 12,
           "y": 10,
-          "width": 260,
-          "height": 55,
+          "width": 280,
+          "height": 86.140625,
           "top": 10,
-          "right": 272,
-          "bottom": 65,
+          "right": 292,
+          "bottom": 96.140625,
           "left": 12
         },
         "subtitle": {
           "x": 12,
-          "y": 71,
+          "y": 102,
           "w": 400,
           "h": 44,
           "right": 412,
-          "bottom": 115
+          "bottom": 146
         },
         "interaction": {
           "x": 356.734375,
@@ -274,19 +274,19 @@
           "x": 18,
           "y": 18,
           "width": 300,
-          "height": 89.1875,
+          "height": 104.6875,
           "top": 18,
           "right": 318,
-          "bottom": 107.1875,
+          "bottom": 122.6875,
           "left": 18
         },
         "subtitle": {
           "x": 18,
-          "y": 115,
+          "y": 131,
           "w": 480,
           "h": 50.984375,
           "right": 498,
-          "bottom": 165.984375
+          "bottom": 181.984375
         },
         "interaction": {
           "x": 594.640625,
@@ -361,19 +361,19 @@
           "x": 18,
           "y": 18,
           "width": 300,
-          "height": 89.1875,
+          "height": 104.6875,
           "top": 18,
           "right": 318,
-          "bottom": 107.1875,
+          "bottom": 122.6875,
           "left": 18
         },
         "subtitle": {
           "x": 18,
-          "y": 115,
+          "y": 131,
           "w": 480,
           "h": 50.984375,
           "right": 498,
-          "bottom": 165.984375
+          "bottom": 181.984375
         },
         "interaction": {
           "x": 871.640625,
@@ -448,19 +448,19 @@
           "x": 18,
           "y": 18,
           "width": 300,
-          "height": 89.1875,
+          "height": 104.6875,
           "top": 18,
           "right": 318,
-          "bottom": 107.1875,
+          "bottom": 122.6875,
           "left": 18
         },
         "subtitle": {
           "x": 18,
-          "y": 115,
+          "y": 131,
           "w": 480,
           "h": 50.984375,
           "right": 498,
-          "bottom": 165.984375
+          "bottom": 181.984375
         },
         "interaction": {
           "x": 423.640625,
@@ -524,5 +524,13 @@
       "native_inputs": "PASS",
       "focus_regression": "visible touch blur keeps movement; element blur ignored; real visibility and desktop focus loss pause"
     }
-  ]
+  ],
+  "additional": {
+    "mouse_capture": "native",
+    "legacy_settings_preserved": true,
+    "two_thumb_look": true,
+    "cancel_without_release": true,
+    "remap_alias_priority": true,
+    "complete_objectives": true
+  }
 }

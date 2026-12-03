@@ -1,7 +1,16 @@
 {
-  "version": "2.0-sequence-2",
-  "date": "2026-12-02T22:52:41.959595+00:00",
+  "version": "2.0-sequence-3",
+  "date": "2026-12-02T23:50:13.572504+00:00",
   "results": [
+    {
+      "command": [
+        "node",
+        "refonte/2026/tests/targeting.mjs"
+      ],
+      "exit": 0,
+      "stdout": "PASS target selection: stable ownership, no occluded/inactive/pacified acquisition, expiry, manual look grace and frame-rate independent follow.\n",
+      "stderr": ""
+    },
     {
       "command": [
         "node",
@@ -26,7 +35,7 @@
         "refonte/2026/tests/combat.mjs"
       ],
       "exit": 0,
-      "stdout": "✔ Player contact uses clip timing, true damage once, and deterministic rates (5.01913ms)\n✔ Cover and actual weapon sweep veto analytical proximity hits (2.155723ms)\n✔ Dodge travels exactly three units at every simulated cadence and locks direction (1.163698ms)\n✔ Dodge invulnerability is an explicit sub-window, not the entire animation (3.509031ms)\n✔ Real Rapier actor contact stops a charge: held guard blocks, timed guard parries (484.325933ms)\n✔ Sentinel frontal shield protects health and flanking rewards real placement (1.312097ms)\n✔ Dead and pacified actors never attack; death time still advances for presentation (5.006032ms)\n✔ Oracle and Porter have distinct tells, hazards and spatial reach; walls stop their damage (16.059923ms)\n✔ Boss enters a genuine second phase with two attack intents and delayed echo (34.749437ms)\n✔ A power has a separate travel/impact path; public snapshots do not mutate rules (1.561986ms)\n✔ Occlusion freezes the remembered target position instead of tracking hidden movement (5.758522ms)\n✔ Recovering a continuously held guard after dodge does not manufacture a parry press (1.895418ms)\n✔ The bell keeper stays physically anchored rather than sliding without a gait (7.882688ms)\n✔ A tactile tap in the last recovery buffer chains at the legal cancel time, not the clip end (0.646975ms)\n✔ A dodge press in the short contact buffer waits for contact completion and retains direction (0.36567ms)\n✔ Group windups are spaced and only one melee family commits at a time (8.442885ms)\n✔ Held preparation belongs to the heavy windup and cannot cause an early or duplicate hit (0.338971ms)\nℹ tests 17\nℹ suites 0\nℹ pass 17\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 589.622263\n",
+      "stdout": "✔ Player contact uses clip timing, true damage once, and deterministic rates (7.173957ms)\n✔ Cover and actual weapon sweep veto analytical proximity hits (4.056745ms)\n✔ Dodge travels exactly three units at every simulated cadence and locks direction (1.510095ms)\n✔ Dodge invulnerability is an explicit sub-window, not the entire animation (5.326165ms)\n✔ Real Rapier actor contact stops a charge: held guard blocks, timed guard parries (855.874949ms)\n✔ Sentinel frontal shield protects health and flanking rewards real placement (1.037278ms)\n✔ Dead and pacified actors never attack; death time still advances for presentation (7.06139ms)\n✔ Oracle and Porter have distinct tells, hazards and spatial reach; walls stop their damage (21.326591ms)\n✔ Boss enters a genuine second phase with two attack intents and delayed echo (3.241755ms)\n✔ A power has a separate travel/impact path; public snapshots do not mutate rules (0.749934ms)\n✔ Occlusion freezes the remembered target position instead of tracking hidden movement (1.492629ms)\n✔ Recovering a continuously held guard after dodge does not manufacture a parry press (51.639026ms)\n✔ The bell keeper stays physically anchored rather than sliding without a gait (16.091001ms)\n✔ A tactile tap in the last recovery buffer chains at the legal cancel time, not the clip end (4.423336ms)\n✔ A dodge press in the short contact buffer waits for contact completion and retains direction (0.281725ms)\n✔ Group windups are spaced and only one melee family commits at a time (14.053368ms)\n✔ Held preparation belongs to the heavy windup and cannot cause an early or duplicate hit (0.423744ms)\n✔ An instant release acquires the supplied heading before the real contact window (0.262116ms)\n✔ Cancelling held preparation never becomes a light or heavy attack later (0.935618ms)\n✔ Clearing input for a pause cancels held charge, guard and buffered future actions (0.888048ms)\nℹ tests 20\nℹ suites 0\nℹ pass 20\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1015.410763\n",
       "stderr": ""
     },
     {

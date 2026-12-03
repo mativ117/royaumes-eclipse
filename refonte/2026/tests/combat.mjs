@@ -129,3 +129,9 @@ test('An instant release acquires the supplied heading before the real contact w
 test('Cancelling held preparation never becomes a light or heavy attack later',()=>{
  const{combat,events}=fixture(null);combat.command('attack-start');advance(combat,.6);assert(combat.command('cancel-charge'));assert.equal(combat.command('attack-release'),false);advance(combat,2);assert.equal(combat.getActor('player').state,'idle');assert(!events.some(e=>e.type==='attack-start'));
 });
+
+test('Clearing input for a pause cancels held charge, guard and buffered future actions',()=>{
+ const{combat,events}=fixture(null);combat.command('attack-start');advance(combat,.6);combat.command('clear-input');advance(combat,.1,120,{move:false});assert.equal(combat.getActor('player').state,'idle');assert(!events.some(e=>e.type==='attack-start'));
+ combat.command('attack');advance(combat,.4);combat.command('attack');combat.command('clear-input');advance(combat,1.3);assert.equal(events.filter(e=>e.type==='attack-start').length,1);assert.equal(combat.getActor('player').state,'idle');
+ combat.command('guard',{active:true});combat.command('clear-input');assert.equal(combat.getActor('player').guardHeld,false);assert.equal(combat.getActor('player').state,'idle');
+});

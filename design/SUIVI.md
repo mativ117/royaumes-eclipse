@@ -1,8 +1,12 @@
+# Passe courante · séquence 3 · rendre le premier combat compréhensible
+
+Après l’audit, fabrication sans agents : deux pouces pour mouvement/attaque/regard, annulation sans coup, alias sans conflit, cible stable avec orientation au déclenchement et caméra de suivi, objectif complet, lecture protégée et démarrage explicite du gardien, vie/attache et retours du combat. [Validation](../refonte/2026/VALIDATION.md). Les essais ne certifient ni confort humain ni qualité AAA. Publication en cours de vérification ; les anciennes séquences et la 1.10 restent conservées.
+
 # Passe courante · séquence 2 · commandes et mouvements
 
 Correction reproduite du `blur` visible qui ouvrait la pause pendant un maintien du joystick tactile. Zone neutre, gestes à trois doigts, annulation, relâchement et vraie pause d’arrière-plan éprouvés. L’élan ne se conserve plus après esquive ou contre un mur ; transitions de jambes, charge, enchaînements, cadence de groupe, avertissements, sons et budget de rendu sont repris. [Validation](../refonte/2026/VALIDATION.md) · [Historique gelé de la séquence 1](../refonte/2026/historique/2.0-sequence-1/ARCHIVE.md).
 
-Séquence 2 publiée et vérifiée : [relevé](../refonte/2026/PUBLICATION.json), workflow 46990067197 réussi ; 71 fichiers et six modèles identiques, scénario public natif à trois doigts et focus visible passé. La cible AAA du jeu entier et les essais sur appareils identifiés restent ouverts. La 1.10, ses personnages, modes et sauvegardes demeurent inchangés.
+Séquence 2 publiée et vérifiée : [relevé](../refonte/2026/historique/2.0-sequence-2/PUBLICATION.json), workflow 46990067197 réussi ; 71 fichiers et six modèles identiques, scénario public natif à trois doigts et focus visible passé. La cible AAA du jeu entier et les essais sur appareils identifiés restent ouverts. La 1.10, ses personnages, modes et sauvegardes demeurent inchangés.
 
 # Chantier courant · Le Passage des noms · 2.0-sequence-1
 

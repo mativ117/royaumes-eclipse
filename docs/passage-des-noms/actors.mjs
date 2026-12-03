@@ -1,15 +1,16 @@
 /**
  * Passage des noms: actors consume presentation snapshots; they never move a
- * physics body or assign damage. Geometry/rigs remain the immutable 1.10 assets.
+ * physics body or assign damage. Human rigs are immutable; the cast is local.
  * THREE and a glTF loader are injected, without CDN or engine-global game state.
  */
+import {createPerformance} from './performance.mjs?v=2.0-sequence-4';
 const SOURCES = Object.freeze({
   lame: { file: 'characters/lame.glb', hero: 'lame' },
   bergere: { file: 'characters/bergere.glb', hero: 'bergere' },
-  sentinel: { file: 'creatures/sentinel-v110.glb' },
-  oracle: { file: 'creatures/oracle-v110.glb' },
-  porter: { file: 'creatures/porter-v110.glb' },
-  carillonneur: { file: 'creatures/boss-veilleur-v19.glb' },
+  sentinel: { file: './assets/cast/sentinel.glb', local: true },
+  oracle: { file: './assets/cast/oracle.glb', local: true },
+  porter: { file: './assets/cast/porter.glb', local: true },
+  carillonneur: { file: './assets/cast/bell.glb', local: true },
 });
 const ROLES = Object.freeze({
   lame: { source: 'lame', scale: 1.07, radius: .42, height: 2.12 },
@@ -24,7 +25,7 @@ const ROLES = Object.freeze({
 });
 const GAITS = ['walk', 'run', 'walk_back', 'strafe_left', 'strafe_right'];
 const LOWER = /^(root|pelvis|thigh[LR]|shin[LR]|foot[LR])$/;
-const ONCE = /^(attack[123]?|hit|death|interact|shield|start|stop|turn_left|turn_right|power.*|evade_.*|leap)$/;
+const ONCE = /^(attack.*|windup.*|recover|hit|death|interact|shield|start|stop|turn_left|turn_right|power.*|evade_.*|leap)$/;
 const TAU = Math.PI * 2;
 const finite = (n, fallback = 0) => Number.isFinite(n) ? n : fallback;
 const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
@@ -141,6 +142,9 @@ class PassageActor {
     this.onFootstep = options.onFootstep || null; this.onDispose = onDispose;
     this.bladeTip = bone(this.visual, 'blade_tip'); this.bladeBase = bone(this.visual, 'blade_base') || bone(this.visual, 'bladebase') || bone(this.visual, 'hand.R');
     this.head = bone(this.visual, 'head') || this.visual;
+    this.performance=createPerformance();
+    this.acted={chest:bone(this.visual,'chest'),spine:bone(this.visual,'spine'),neck:bone(this.visual,'neck'),head:bone(this.visual,'head'),pelvis:bone(this.visual,'pelvis'),arm:bone(this.visual,this.hero?'upper_arm.L':'upper_L')};
+    this.actedEuler=new THREE.Euler();this.actedQuaternion=new THREE.Quaternion();
     this.timings = Object.freeze({ attacks: this.motion?.attacks || {}, dodge: this.combatMotion?.dodge || this.motion?.dodge || {}, power: this.combatMotion?.power || this.motion?.power || {}, enemy: this.family || {} });
     this.legs = [];
     this.update(0, { state: 'idle', grounded: true }); this._initLegs(); this._initWeaponTip();
@@ -215,6 +219,18 @@ class PassageActor {
     return this.lastGait=speed>(last==='run'?1.6:1.95)?'run':'walk';
   }
 
+  react(kind,options){return this.performance.react(kind,options);}
+  _act(dt,snapshot,heading,velocity){
+    const p=this.performance.sample(dt,{heading,velocity,state:snapshot.state,actionTime:snapshot.actionTime});
+    const add=(b,x=0,y=0,z=0)=>{if(!b)return;this.actedEuler.set(x,y,z);this.actedQuaternion.setFromEuler(this.actedEuler);b.quaternion.multiply(this.actedQuaternion);};
+    add(this.acted.chest,p.leanX+p.hit+p.collapse*.32,p.twist,p.leanZ-p.turn);
+    add(this.acted.spine,p.collapse*.28,p.twist*.35,p.leanZ*.3);
+    add(this.acted.head,-p.hit*.35+p.collapse*.22,-p.twist*.25,p.turn*.4);
+    add(this.acted.arm,p.brace,0,p.brace*.35);
+    if(this.hero)add(this.acted.pelvis,p.collapse*.2,0,p.collapse*.32);
+    this.animation.reaction=p.kind;this.root.updateMatrixWorld(true);
+  }
+
   update(dt, snapshot = {}) {
     if (this.disposed) return false;
     if (dt && typeof dt === 'object') { snapshot = dt; dt = snapshot.dt; }
@@ -234,7 +250,7 @@ class PassageActor {
     const onceTime = name => actionDuration > 0 ? actionTime / actionDuration * (this.clips.get(name)?.duration || actionDuration) : actionTime;
     if (this.hero) {
       if(state==='charge'){upper='attack3';lower=moving?gait:upper;fullBody=!moving;explicitTime=.10+Math.min(1,actionTime/.4)*.24;} else if (/^attack[123]$/.test(state)) {
-        upper = state; const spec = this.motion?.attacks?.[state]; fullBody = snapshot.fullBody === true || !moving || actionTime < finite(snapshot.committedUntil, finite(spec?.activeEnd, .35) + .08); lower = fullBody ? state : gait; explicitTime = onceTime(state);
+        upper = state; fullBody = snapshot.fullBody === true || !moving; lower = fullBody ? state : gait; explicitTime = onceTime(state);
       } else if (state === 'dodge' || state === 'evade') {
         const direction = ['forward', 'back', 'left', 'right'].includes(snapshot.dodgeDirection) ? snapshot.dodgeDirection : 'forward';
         upper = lower = this.combatMotion?.dodge?.clips?.[direction] || `evade_${direction}`; fullBody = true; explicitTime = onceTime(upper);
@@ -244,12 +260,18 @@ class PassageActor {
         if (state === 'guard') explicitTime = Math.min(this.clips.get(upper)?.duration * .4 || .3, actionTime);
       }
     } else {
-      if (state === 'exposed') { upper = lower = this.clips.has('recover') ? 'recover' : 'hit'; }
-      else if (state === 'released' || state === 'pacified') upper = lower = this.clips.has('recover') ? 'recover' : 'idle';
+      if (state === 'exposed') { upper = lower = this.clips.has('exposed') ? 'exposed' : 'hit'; }
+      else if (state === 'released' || state === 'pacified') upper = lower = 'idle';
       else upper = lower = this.clips.has(state) ? state : gait;
+      const variant=state+'_'+(snapshot.telegraph?.pattern==='swing'?'swing':'wave');
+      if(this.source==='carillonneur'&&this.clips.has(variant))upper=lower=variant;
       fullBody = true; if (!['move', 'idle'].includes(upper)) explicitTime = onceTime(upper);
-      if (['exposed','released','pacified'].includes(state)) explicitTime = (this.clips.get(upper)?.duration || .6) * .48;
+      if (state==='exposed') explicitTime = this.clock % (this.clips.get(upper)?.duration || 1.4);
       if (this.split && speed > .12 && ['attack', 'charge'].includes(state)) { upper = 'attack'; lower = 'move'; fullBody = false; explicitTime = onceTime('attack'); }
+      if(state==='attack'&&Number.isFinite(snapshot.attackHitAt)&&actionDuration>0){
+        const clip=this.clips.get(upper),contact=finite(this.family?.attack_contact_at,.21),duration=clip?.duration||.5,hit=snapshot.attackHitAt;
+        explicitTime=actionTime<=hit?actionTime/Math.max(.001,hit)*contact:contact+(actionTime-hit)/Math.max(.001,actionDuration-hit)*(duration-contact);
+      }
     }
     const cycleDistance = this.hero ? finite(this.motion?.gaits?.[gait]?.cycleDistance, gait === 'run' ? 1.5 : 1.2) * this.scale : finite(this.family?.move_cycle_distance, 1.8) * this.scale;
     this.phase = (this.phase + speed * dt / Math.max(.2, cycleDistance)) % 1;
@@ -265,12 +287,12 @@ class PassageActor {
     if (this.split) this._play(this.layers[1], lower, sampleTime(lower), dt, restart && fullBody);
     this.mixer.update(0);
     for (const pose of this.pose) { pose.p.copy(pose.bone.position); pose.q.copy(pose.bone.quaternion); pose.s.copy(pose.bone.scale); }
+    this._act(dt,snapshot,heading,velocity);
     this.root.updateMatrixWorld(true);
     this._plantFeet(dt, lower, snapshot, heading, speed, fullBody);
     this.animation.upper = upper; this.animation.lower = lower; this.animation.phase = this.phase;
     this.animation.state = state; this.animation.speed = speed;
-    if (this.hero && ['death', 'dead'].includes(state)) this.visual.rotation.z = Math.min(1.35, actionTime * 2);
-    else this.visual.rotation.z = 0;
+    this.visual.rotation.z = 0;
     this.lastMoving = moving; this.lastHeading = heading;
     return true;
   }
@@ -335,7 +357,7 @@ export async function loadActors(THREE, loader, baseURL = '../assets/', options 
     if (loaded.has(source)) return loaded.get(source);
     if (pending.has(source)) return pending.get(source);
     const task = (async () => {
-      const file = SOURCES[source].file, url = baseURL.replace(/\/?$/, '/') + file + (options.version ? '?v=' + encodeURIComponent(options.version) : '');
+      const file = SOURCES[source].file, url = (SOURCES[source].local ? file : baseURL.replace(/\/?$/, '/') + file) + (options.version ? '?v=' + encodeURIComponent(SOURCES[source].local?'2.0-sequence-4':options.version) : '');
       const response = await (options.fetch || globalThis.fetch)(url); if (!response.ok) throw new Error(`Modèle indisponible : ${source}`);
       const bytes = await response.arrayBuffer();
       const gltf = await new Promise((resolve, reject) => parseLoader.parse(bytes, '', resolve, reject));

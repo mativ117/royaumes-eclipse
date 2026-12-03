@@ -1,17 +1,27 @@
 {
-  "version": "2.0-sequence-3",
+  "version": "2.0-sequence-4",
   "status": "PASS",
-  "scope": "GPU-disabled publication comparison page: all images load, no horizontal overflow in PC and portrait. No artistic certification.",
+  "scope": "GPU-disabled publication page: all images load, video metadata matches actual export, no horizontal overflow. No artistic certification.",
   "layouts": [
     {
       "width": 1100,
       "scroll": 1100,
-      "images": 12
+      "images": 18,
+      "video": {
+        "duration": 4,
+        "width": 1100,
+        "height": 500
+      }
     },
     {
       "width": 390,
       "scroll": 390,
-      "images": 12
+      "images": 18,
+      "video": {
+        "duration": 4,
+        "width": 1100,
+        "height": 500
+      }
     }
   ],
   "errors": []

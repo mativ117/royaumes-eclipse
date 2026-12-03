@@ -1,0 +1,8 @@
+{
+  "version": "2.0-sequence-3",
+  "status": "PASS",
+  "exit_code": 1,
+  "output_untouched": true,
+  "manifest_sha256": "384ba67786c1f8ba0f7ceb756d66faa42ee721c05360df8160f64fbb62dbc7d3",
+  "reason": "Published version is frozen; increment version before rebuilding."
+}

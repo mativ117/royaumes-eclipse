@@ -1,8 +1,10 @@
 # Le Passage des noms
 
-**2.0-sequence-3 · commandes, ciblage et premier combat.**
+**2.0-sequence-4 · gestes, réactions et créatures.**
 
-[Entrer dans le passage](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/?v=2.0-sequence-3) · [Validation et limites](VALIDATION.md) · [Comparaisons du moteur](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/fabrication.html) · [Direction complète](REFONTE.md).
+[Entrer dans le passage](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/?v=2.0-sequence-4) · [Validation et limites](VALIDATION.md) · [Comparaisons du moteur](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/fabrication.html) · [Direction complète](REFONTE.md).
+
+Quatre créatures de cette route possèdent des sculptures et animations propres : gardien fermé, Oracle voilé, Porte-Ancre à six appuis et Carillonneur à couronne brisée. Les jambes continuent leur déplacement pendant l’engagement de lame ; impacts, blocages et parades produisent des réactions corporelles différentes.
 
 La caméra peut se glisser depuis Frapper ou Garde avec le même pouce. Les annulations ne frappent plus ; les touches remappées ne conservent pas un ancien alias de déplacement. Une cible stable suit le combat, avec sa vie et son attache visibles. L’objectif complet se consulte en pause. Le premier gardien attend que vous ayez lu et choisi de commencer.
 

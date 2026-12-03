@@ -9,7 +9,7 @@ import {createTargeting,headingTo} from './targeting.mjs';
 import {createLocomotion,createRenderBudget} from './presentation.mjs';
 import {createSerment,applySerment,getSermentRoutes} from './core/serment.mjs';
 const REVIEW=new URLSearchParams(location.search).get('review')==='1';
-const T=window.THREE,VERSION='2.0-sequence-3',KEY='eclipse.passage.checkpoint.v2';
+const T=window.THREE,VERSION='2.0-sequence-4',KEY='eclipse.passage.checkpoint.v2';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z),wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const canvas=document.querySelector('#world');
 let renderer,scene,camera,world,physics,library,audio,combat,fx,state='loading',last=0,accumulator=0,settings,ready=false;
@@ -47,6 +47,11 @@ async function startRun(resumeFromSave){if(!ready)return;await audio.unlock();au
 }
 function advanceSerments(time){for(const[id,s]of serments){if(time>=s.time){const r=applySerment(s,{type:'advance',to:time});if(r.ok)serments.set(id,r.state);}}}
 function onCombatEvent(e){advanceSerments(e.time);
+ const receiver=actors.get(e.target),sender=actors.get(e.source),from=combat?.getActor(e.source),to=combat?.getActor(e.target);
+ const side=from&&to?Math.sign(Math.cos(to.heading)*(from.position.x-to.position.x)-Math.sin(to.heading)*(from.position.z-to.position.z))||1:1;
+ if(e.type==='contact')receiver?.react(['heavy','power'].includes(e.kind)?'heavy':'impact',{direction:side,intensity:Math.min(1.3,(e.damage||20)/25)});
+ if(e.type==='block'){receiver?.react('block');sender?.react('rebound',{direction:-side});}
+ if(e.type==='parry'){sender?.react('parry');receiver?.react('parried',{direction:side});}
  if(e.type==='parry')feedback('Parade ! Attache affaiblie.',3);
  if(e.type==='block'&&e.target==='player')feedback('Garde : coup bloqué. Pressez à l’impact pour parer.',1);
  if(e.type==='posture-hit'&&e.source==='player')feedback(`Attache −${Math.ceil(e.amount)}`,2);

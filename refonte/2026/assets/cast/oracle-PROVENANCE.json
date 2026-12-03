@@ -1,0 +1,45 @@
+{
+  "asset": "oracle.glb",
+  "name": "L’Oracle voilé",
+  "source": "refonte/2026/source/cast/oracle.blend",
+  "generator": "refonte/2026/scripts/author_cast.py",
+  "helpers": [
+    "scripts/author_enemy_families_v110.py",
+    "scripts/author_boss_v19.py"
+  ],
+  "license": "CC0-1.0",
+  "original_art": true,
+  "external_assets": [],
+  "vertices": 5278,
+  "polygons": 4622,
+  "joints": 27,
+  "motion": {
+    "version": 4,
+    "role": "oracle",
+    "name": "L’Oracle voilé",
+    "clips": {
+      "idle": 2.4,
+      "move": 1.12,
+      "windup": 1.0,
+      "attack": 0.5,
+      "recover": 1.2,
+      "guard": 1.2,
+      "exposed": 1.4,
+      "hit": 0.32,
+      "death": 1.4
+    },
+    "attack_contact_at": 0.21,
+    "attack_total": 0.5,
+    "move_cycle_distance": 1.3,
+    "source_fps": 30,
+    "material_groups": 2,
+    "front": "positiveZ",
+    "no_gameplay_override": true
+  },
+  "bytes": 849956,
+  "sha256": "fd5fa79badec9e07661a3d0a4765f6ad3ef1d531519014de6dc3dd798b6925fb",
+  "limitations": [
+    "Original procedural sculpture; not scanned anatomy or motion capture.",
+    "No cloth simulation; physical mobile performance not measured."
+  ]
+}

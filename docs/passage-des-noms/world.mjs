@@ -1,4 +1,4 @@
-import {shadowAnchor} from './presentation.mjs?v=2.0-sequence-3';
+import {shadowAnchor} from './presentation.mjs?v=2.0-sequence-4';
 /**
  * Passage des noms — original authored scene, independent of game rules.
  * Box collider data and rendered support volumes share the same source records.

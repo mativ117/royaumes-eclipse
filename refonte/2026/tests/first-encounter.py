@@ -13,9 +13,9 @@ with sync_playwright() as pw:
  ap=argparse.ArgumentParser();ap.add_argument('--public',action='store_true');args=ap.parse_args()
  if args.public:OUT=ROOT/'refonte/2026/preuves/public/prise-en-main';OUT.mkdir(parents=True,exist_ok=True)
  base='https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/' if args.public else 'http://127.0.0.1:8765/passage-des-noms/'
- p.goto(base+'?v=2.0-sequence-3');p.wait_for_function('window.passage?.status.ready',polling=100)
+ p.goto(base+'?v=2.0-sequence-4');p.wait_for_function('window.passage?.status.ready',polling=100)
  p.click('#frontSettings');p.select_option('#qualitySetting','light');p.click('#closeSettings');p.click('#enterJourney');p.wait_for_function('passage.state==="playing"&&passage.clock>.03',polling=100)
- assert p.evaluate('passage.review===null&&passage.version==="2.0-sequence-3"')
+ assert p.evaluate('passage.review===null&&passage.version==="2.0-sequence-4"')
  c=p.context.new_cdp_session(p)
  def send(kind,points):c.send('Input.dispatchTouchEvent',{'type':kind,'touchPoints':points})
  def clock():return p.evaluate('passage.clock')
@@ -50,4 +50,4 @@ with sync_playwright() as pw:
   p.screenshot(path=str(OUT/'native-resultat.jpg'),type='jpeg',quality=84)
   if p.evaluate('passage.state==="playing"'):p.click('#pauseJourney')
  assert not errors,errors
- (OUT/'first-encounter.json').write_text(json.dumps({'version':'2.0-sequence-3','tested_runtime':{name:hashlib.sha256((ROOT/'docs/passage-des-noms'/name).read_bytes()).hexdigest() for name in ['index.html','app.mjs','ui.mjs','style.css','combat.mjs','targeting.mjs']},'url':p.url,'scope':'Native RAF, Light, 390x844/DPR2, software WebGL. Prescribed waypoints and normal native touchscreen controls only; no review hook, teleport, assigned HP, isolated enemies, human fun/duration or physical Safari claim.','observations':rows,'errors':errors},ensure_ascii=False,indent=2)+'\n');b.close()
+ (OUT/'first-encounter.json').write_text(json.dumps({'version':'2.0-sequence-4','tested_runtime':{name:hashlib.sha256((ROOT/'docs/passage-des-noms'/name).read_bytes()).hexdigest() for name in ['index.html','app.mjs','ui.mjs','style.css','combat.mjs','targeting.mjs','actors.mjs','performance.mjs','assets/cast/sentinel.glb','assets/cast/oracle.glb','assets/cast/porter.glb','assets/cast/bell.glb']},'url':p.url,'scope':'Native RAF, Light, 390x844/DPR2, software WebGL. Prescribed waypoints and normal native touchscreen controls only; no review hook, teleport, assigned HP, isolated enemies, human fun/duration or physical Safari claim.','observations':rows,'errors':errors},ensure_ascii=False,indent=2)+'\n');b.close()

@@ -1,0 +1,49 @@
+{
+  "asset": "bell.glb",
+  "name": "Le Carillonneur",
+  "source": "refonte/2026/source/cast/bell.blend",
+  "generator": "refonte/2026/scripts/author_cast.py",
+  "helpers": [
+    "scripts/author_enemy_families_v110.py",
+    "scripts/author_boss_v19.py"
+  ],
+  "license": "CC0-1.0",
+  "original_art": true,
+  "external_assets": [],
+  "vertices": 7438,
+  "polygons": 6540,
+  "joints": 22,
+  "motion": {
+    "version": 4,
+    "role": "bell",
+    "name": "Le Carillonneur",
+    "clips": {
+      "idle": 2.4,
+      "move": 0.86,
+      "windup": 1.0,
+      "attack": 0.5,
+      "recover": 1.2,
+      "guard": 1.2,
+      "exposed": 1.4,
+      "hit": 0.32,
+      "death": 1.4,
+      "windup_swing": 1.0,
+      "attack_swing": 0.5,
+      "windup_wave": 1.0,
+      "attack_wave": 0.5
+    },
+    "attack_contact_at": 0.21,
+    "attack_total": 0.5,
+    "move_cycle_distance": 1.8,
+    "source_fps": 30,
+    "material_groups": 2,
+    "front": "positiveZ",
+    "no_gameplay_override": true
+  },
+  "bytes": 1017684,
+  "sha256": "61e0b65fa43b0b0a3eff6fe72dec210ec51b025543656ce7044749b1f0762e3e",
+  "limitations": [
+    "Original procedural sculpture; not scanned anatomy or motion capture.",
+    "No cloth simulation; physical mobile performance not measured."
+  ]
+}

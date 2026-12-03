@@ -1,0 +1,16 @@
+{
+  "version": "2.0-sequence-3",
+  "status": "PASS",
+  "deterministic": true,
+  "native_tested_runtime_unchanged": {
+    "index.html": "6a210bb373fdf5e6690f9f6f11ad0fc28736665cbc2fbf450dc8957f726977bf",
+    "app.mjs": "20a2f65a3ce887e304fb44d48b91bb5e00177d666fa4e528d78c1a2aad9a8658",
+    "ui.mjs": "b6951e45c6dabeb90db6a21029cd151a982cd0454feb092ffa5720c385f3be4c",
+    "style.css": "fd60556a7e3268263f5c519715c016f5f68bbce867ce0fc6ab2b31fb3bcee21a",
+    "combat.mjs": "1925436d87e704099793a6ed6fb9b8c07865da39cffc80f28caece3666c7d77c",
+    "targeting.mjs": "2c54ef3ba17b94679a3d703ea884ae680e86a132ae7da0c77a8fdc1b8e318692"
+  },
+  "native_runtime_report": "prise-en-main/first-encounter.json",
+  "manifest_sha256": "384ba67786c1f8ba0f7ceb756d66faa42ee721c05360df8160f64fbb62dbc7d3",
+  "route_files": 76
+}

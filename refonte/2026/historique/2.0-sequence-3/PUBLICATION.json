@@ -1,0 +1,114 @@
+{
+  "version": "2.0-sequence-3",
+  "state": "published_and_verified",
+  "checked_at": "2026-12-03T09:09:14.711724+00:00",
+  "source_commit": "6ecd7ca11142b8d5ad886690f86948e06caf4d31",
+  "url": "https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/?v=2.0-sequence-3",
+  "comparison_url": "https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/fabrication.html",
+  "deployment": {
+    "run_id": 47072502761,
+    "url": "https://github.com/mativ117/royaumes-eclipse/actions/runs/47072502761",
+    "conclusion": "success"
+  },
+  "manifest_sha256": "384ba67786c1f8ba0f7ceb756d66faa42ee721c05360df8160f64fbb62dbc7d3",
+  "public_integrity": {
+    "report": "preuves/public/integrity.json",
+    "route_files": 76,
+    "shared_models": 6,
+    "bytes": 608114078,
+    "status": "PASS"
+  },
+  "native_public": {
+    "report": "preuves/public/browser-public.json",
+    "scenario": "phone",
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 3,
+    "quality": "high",
+    "renderer": "Chromium software WebGL",
+    "checks": [
+      "visible scene pixels",
+      "native RAF game clock",
+      "joystick + held attack + camera with two native touch contacts",
+      "visible window blur keeps joystick and attack held",
+      "touch cancellation releases input without pause",
+      "manual pause/resume",
+      "audio context running",
+      "no page errors or missing resources"
+    ],
+    "regression": {
+      "joystick": "native CDP touch",
+      "two_thumbs": "move + attack + camera with two contacts only",
+      "visible_blur": "still playing, movement held",
+      "touch_cancel": "released, no pause",
+      "scope": "Window blur injected during native touches; no physical Safari claim"
+    },
+    "status": "PASS"
+  },
+  "local_reports": [
+    "preuves/integration-cpu.json",
+    "preuves/interface-dom.json",
+    "preuves/browser-desktop.json",
+    "preuves/browser-phone.json",
+    "preuves/browser-landscape.json",
+    "preuves/browser-contact.json",
+    "preuves/prise-en-main/first-encounter.json",
+    "preuves/comparison-dom.json",
+    "preuves/final-build.json",
+    "preuves/publication-staging.json"
+  ],
+  "preserved": {
+    "status": "PASS",
+    "baseline_commit": "a5797b65ec72e1ea2d57f048c5a33f9d8c2e6e87",
+    "preserved": [
+      {
+        "file": "VERSION",
+        "sha256": "e04b889ad5a5519709aec84a9328c439a0299735bf9d0cf819fc8be9c7b07a6d",
+        "bytes": 9
+      },
+      {
+        "file": "docs/index.html",
+        "sha256": "8366eb6cb5bab33c7b5c20c6faf541104456fe6a214c9c0eb71edbd09ea60b3d",
+        "bytes": 4239875
+      },
+      {
+        "file": "assets/characters/lame.glb",
+        "sha256": "6a15833d360661521cfe8546bb68aea8b58af49a957050d8ceae29d2ecc9185f",
+        "bytes": 7529184
+      },
+      {
+        "file": "historique/livraisons-zip/royaumes-eclipse-1.10-rc1-projet.zip",
+        "sha256": "909805647e8ad72e59ba8214187fd271a60314ffc7e1bb316da5bbb5fc3fd03c",
+        "bytes": 102176924
+      }
+    ],
+    "previous_sequence": {
+      "version": "2.0-sequence-2",
+      "source_commit": "cec37c9b53004d5c3b976432a13849729859c6af",
+      "metadata_commit": "7e80719a28cc236e676e37ea1519155b671b0059",
+      "archive": "historique/2.0-sequence-2",
+      "manifest_sha256": "1495dbb6c777a0682eddd00d76aff39afd362721d0818cc642ef5cd17efcb214"
+    }
+  },
+  "previous_release": "historique/2.0-sequence-2/PUBLICATION.json",
+  "frozen": {
+    "route": "docs/passage-des-noms/",
+    "build_guard": "Refuse rebuilding this version while PUBLICATION.json matches VERSION. Increment version before a later production."
+  },
+  "changes": [
+    "Two-thumb movement, held action and camera control; pointer cancellation does not release an attack.",
+    "Stable visible target selection, aim at action start, manual camera grace, target health and real oath posture.",
+    "First guardian starts only after explicit confirmation; complete objective and combat instructions can be read with the clock paused.",
+    "Explicit remaps override movement aliases; old custom settings are preserved; optional captured PC camera with drag fallback.",
+    "No-direction dodge moves backwards while Traversée moves forwards; pause/menu/end clear held preparation and queued intentions."
+  ],
+  "scope": "Lame and Passage des noms only. Eleven heroes, three chapters, bot, LAN and old profiles remain in frozen legacy 1.10, not ported by this pass.",
+  "remaining": [
+    "Human usability, group combat comfort, balance and full chapter playtime.",
+    "Physical PC/phone performance, Safari and native LAN pairing.",
+    "Final character/creature art, full animation production, audio and narrative presentation across all chapters.",
+    "AAA parity not established by these technical tests."
+  ]
+}

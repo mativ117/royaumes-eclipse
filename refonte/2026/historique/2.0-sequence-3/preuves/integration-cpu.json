@@ -1,0 +1,106 @@
+{
+  "version": "2.0-sequence-3",
+  "date": "2026-12-02T23:50:13.572504+00:00",
+  "results": [
+    {
+      "command": [
+        "node",
+        "refonte/2026/tests/targeting.mjs"
+      ],
+      "exit": 0,
+      "stdout": "PASS target selection: stable ownership, no occluded/inactive/pacified acquisition, expiry, manual look grace and frame-rate independent follow.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "refonte/2026/tests/presentation.mjs"
+      ],
+      "exit": 0,
+      "stdout": "PASS actual control helpers: 30/60/120 Hz starts/stops/reversals, no retained dodge/wall momentum, bounded resolution hysteresis and shadow-plane texel snapping. No hardware FPS or artistic claim.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "refonte/2026/tests/effects.mjs"
+      ],
+      "exit": 0,
+      "stdout": "PASS effect ownership: true heading, replaced/cancelled/expired threats, fixed 96-particle capacity and disposal. No GPU or artistic certification.\n",
+      "stderr": "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation\n"
+    },
+    {
+      "command": [
+        "node",
+        "refonte/2026/tests/combat.mjs"
+      ],
+      "exit": 0,
+      "stdout": "✔ Player contact uses clip timing, true damage once, and deterministic rates (7.173957ms)\n✔ Cover and actual weapon sweep veto analytical proximity hits (4.056745ms)\n✔ Dodge travels exactly three units at every simulated cadence and locks direction (1.510095ms)\n✔ Dodge invulnerability is an explicit sub-window, not the entire animation (5.326165ms)\n✔ Real Rapier actor contact stops a charge: held guard blocks, timed guard parries (855.874949ms)\n✔ Sentinel frontal shield protects health and flanking rewards real placement (1.037278ms)\n✔ Dead and pacified actors never attack; death time still advances for presentation (7.06139ms)\n✔ Oracle and Porter have distinct tells, hazards and spatial reach; walls stop their damage (21.326591ms)\n✔ Boss enters a genuine second phase with two attack intents and delayed echo (3.241755ms)\n✔ A power has a separate travel/impact path; public snapshots do not mutate rules (0.749934ms)\n✔ Occlusion freezes the remembered target position instead of tracking hidden movement (1.492629ms)\n✔ Recovering a continuously held guard after dodge does not manufacture a parry press (51.639026ms)\n✔ The bell keeper stays physically anchored rather than sliding without a gait (16.091001ms)\n✔ A tactile tap in the last recovery buffer chains at the legal cancel time, not the clip end (4.423336ms)\n✔ A dodge press in the short contact buffer waits for contact completion and retains direction (0.281725ms)\n✔ Group windups are spaced and only one melee family commits at a time (14.053368ms)\n✔ Held preparation belongs to the heavy windup and cannot cause an early or duplicate hit (0.423744ms)\n✔ An instant release acquires the supplied heading before the real contact window (0.262116ms)\n✔ Cancelling held preparation never becomes a light or heavy attack later (0.935618ms)\n✔ Clearing input for a pause cancels held charge, guard and buffered future actions (0.888048ms)\nℹ tests 20\nℹ suites 0\nℹ pass 20\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1015.410763\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "refonte/2026/tests/acteurs.mjs"
+      ],
+      "exit": 0,
+      "stdout": "PASS actors CPU: six real GLB sources, lazy loading, independent skins/materials, directional legs, committed/free attack layers, four current dodges, power, grounded 3D snapshots, charge legs, true weapon sockets, scoped atlas repair and ownership-safe disposal. No GPU/visual quality/device cadence claim.\n",
+      "stderr": "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation\n"
+    },
+    {
+      "command": [
+        "node",
+        "refonte/2026/tests/physique.mjs"
+      ],
+      "exit": 0,
+      "stdout": "PASS grounded displacement and rest @30Hz\nPASS thin closed/open door, queries and explicit state @30Hz\nPASS actual 24cm steps @30Hz\nPASS true 3m ramp with elevated landing @30Hz\nPASS ledge fall, no flat-plane clamp @30Hz\nPASS grounded displacement and rest @60Hz\nPASS thin closed/open door, queries and explicit state @60Hz\nPASS actual 24cm steps @60Hz\nPASS true 3m ramp with elevated landing @60Hz\nPASS ledge fall, no flat-plane clamp @60Hz\nPASS grounded displacement and rest @120Hz\nPASS thin closed/open door, queries and explicit state @120Hz\nPASS actual 24cm steps @120Hz\nPASS true 3m ramp with elevated landing @120Hz\nPASS ledge fall, no flat-plane clamp @120Hz\nPASS steep wall/rotated collider/actor query exclusion/reset/removal\nPASS physics: real Rapier WASM, 30/60/120Hz floor/door/steps/ramp/fall and resource cleanup. No FPS/AAA claim.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "refonte/2026/tests/navigation.mjs"
+      ],
+      "exit": 0,
+      "stdout": "PASS actual authored course released approach/elevation/crossing/support\nPASS actual authored course broken approach/elevation/crossing/support\nPASS actual twelve stairs match visual height. No renderer/device FPS claim.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "refonte/2026/core/serment.test.mjs"
+      ],
+      "exit": 0,
+      "stdout": "PASS Only the confirmed contact at current game time can expose the serment\nPASS Release requires an open window and real 3D proximity, including elevation\nPASS A moving guardian uses the confirmed current pose without changing the open window\nPASS The contact window is inclusive at opening and exclusive at expiry\nPASS Expiry and outcomes agree across 30/60/120 Hz and one long time step\nPASS Release changes the guardian, person and bridge atomically exactly once\nPASS Lethal damage without release breaks the tie once, even during exposure\nPASS Both resolutions leave an accessible route; their consequences remain distinct\nPASS Malformed commands and state are rejected without mutation or getter execution\nPASS Successful commands neither freeze nor rewrite caller-owned mutable data\nPASS 10 meaningful rule groups. No renderer, network, movement animation or AAA assessment.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "refonte/2026/scripts/test_audio.mjs"
+      ],
+      "exit": 0,
+      "stdout": "PASS audio CPU: actual one-voice heavy/light/miss/contact/material/guard/parry/role profiles, bounded damage gain, synchronized loops and codec fallback, 16-voice/filter cap with priorities, no repeated listener/mix writes across600 static frames, warning duck retained under parry, pause/mute/resume and complete idempotent disposal. No audio-device/listening/GPU claim.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "refonte/2026/assets/environment/verify-world.mjs"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"colliders\": 75,\n  \"meshes\": 23,\n  \"triangles\": 11260,\n  \"ramp\": {\n    \"near\": [\n      0,\n      2.220446049250313e-16,\n      -9.951492874992734\n    ],\n    \"far\": [\n      0,\n      3,\n      -21.95149287499273\n    ]\n  },\n  \"scope\": \"CPU geometry, matching box transforms, route support, bridge visibility/collider states, quality and cleanup. Not GPU, device performance, aesthetics or playtime.\"\n}\n",
+      "stderr": "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation\n"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/pages_publication.py"
+      ],
+      "exit": 0,
+      "stdout": "PASS public publication: web allowlist, byte hashes, stable historical URLs, immutable source/ZIP history, no symlink leakage or overwrite.\n",
+      "stderr": ""
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,45 @@
+{
+  "asset": "porter.glb",
+  "name": "Le Porte-Ancre",
+  "source": "refonte/2026/source/cast/porter.blend",
+  "generator": "refonte/2026/scripts/author_cast.py",
+  "helpers": [
+    "scripts/author_enemy_families_v110.py",
+    "scripts/author_boss_v19.py"
+  ],
+  "license": "CC0-1.0",
+  "original_art": true,
+  "external_assets": [],
+  "vertices": 4877,
+  "polygons": 4406,
+  "joints": 25,
+  "motion": {
+    "version": 4,
+    "role": "porter",
+    "name": "Le Porte-Ancre",
+    "clips": {
+      "idle": 2.4,
+      "move": 0.86,
+      "windup": 1.0,
+      "attack": 0.5,
+      "recover": 1.2,
+      "guard": 1.2,
+      "exposed": 1.4,
+      "hit": 0.32,
+      "death": 1.4
+    },
+    "attack_contact_at": 0.21,
+    "attack_total": 0.5,
+    "move_cycle_distance": 0.67,
+    "source_fps": 30,
+    "material_groups": 2,
+    "front": "positiveZ",
+    "no_gameplay_override": true
+  },
+  "bytes": 854544,
+  "sha256": "7f8afdd5bb7d2ab850fd258564a95e81610d8c50bef7d801fc12c884133fba9b",
+  "limitations": [
+    "Original procedural sculpture; not scanned anatomy or motion capture.",
+    "No cloth simulation; physical mobile performance not measured."
+  ]
+}

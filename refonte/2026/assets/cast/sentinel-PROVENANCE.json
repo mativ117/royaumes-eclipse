@@ -1,0 +1,45 @@
+{
+  "asset": "sentinel.glb",
+  "name": "Le Gardien cousu",
+  "source": "refonte/2026/source/cast/sentinel.blend",
+  "generator": "refonte/2026/scripts/author_cast.py",
+  "helpers": [
+    "scripts/author_enemy_families_v110.py",
+    "scripts/author_boss_v19.py"
+  ],
+  "license": "CC0-1.0",
+  "original_art": true,
+  "external_assets": [],
+  "vertices": 4008,
+  "polygons": 3596,
+  "joints": 24,
+  "motion": {
+    "version": 4,
+    "role": "sentinel",
+    "name": "Le Gardien cousu",
+    "clips": {
+      "idle": 2.4,
+      "move": 0.86,
+      "windup": 1.0,
+      "attack": 0.5,
+      "recover": 1.2,
+      "guard": 1.2,
+      "exposed": 1.4,
+      "hit": 0.32,
+      "death": 1.4
+    },
+    "attack_contact_at": 0.21,
+    "attack_total": 0.5,
+    "move_cycle_distance": 2.2,
+    "source_fps": 30,
+    "material_groups": 2,
+    "front": "positiveZ",
+    "no_gameplay_override": true
+  },
+  "bytes": 761428,
+  "sha256": "b809d3f09441e02241a9595508ff023d03ba10f8a383518257b87202b37142de",
+  "limitations": [
+    "Original procedural sculpture; not scanned anatomy or motion capture.",
+    "No cloth simulation; physical mobile performance not measured."
+  ]
+}

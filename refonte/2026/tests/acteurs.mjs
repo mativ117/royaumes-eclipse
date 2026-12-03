@@ -25,8 +25,9 @@ function fixture(raw) {
   const result = Buffer.concat([header, json, binary]); return result.buffer.slice(result.byteOffset, result.byteOffset + result.byteLength);
 }
 const fetchFixture = async url => {
-  requests.push(url); const file = url.split('/fixture/')[1].split('?')[0];
-  const bytes = fixture(await readFile(resolve(root, 'assets', file)));
+  requests.push(url); const file = url.split('?')[0];
+  const path=file.startsWith('./assets/cast/')?resolve(root,'refonte/2026',file.slice(2)):resolve(root,'assets',file.split('/fixture/')[1]);
+  const bytes = fixture(await readFile(path));
   return { ok: true, arrayBuffer: async () => bytes };
 };
 const library = await loadActors(THREE, new RoyaumesGLTFLoader(), '/fixture/', { version: 'test', fetch: fetchFixture, onProgress: row => progress.push(row) });
@@ -55,7 +56,9 @@ const velocity = { x: 0, y: 0, z: -2 };
 hero.update(1 / 60, { state: 'attack1', actualVelocity: velocity, actionTime: .5, actionDuration: .933, committedUntil: .3, actionSerial: 20 });
 assert.equal(hero.animation.upper, 'attack1'); assert.equal(hero.animation.lower, 'run');
 hero.update(1 / 60, { state: 'attack1', actualVelocity: velocity, actionTime: .15, actionDuration: .933, committedUntil: .3, actionSerial: 21 });
-assert.equal(hero.animation.lower, 'attack1');
+assert.equal(hero.animation.lower, 'run','Actual movement keeps legs moving during blade commitment');
+hero.update(.016,{state:'attack1',actualVelocity:{x:0,z:0},actionTime:.15,actionDuration:.933,actionSerial:22});
+assert.equal(hero.animation.lower,'attack1','Stationary attack retains authored planted pose');
 for (const direction of ['forward', 'back', 'left', 'right']) {
   hero.update(1 / 60, { state: 'dodge', actualVelocity: velocity, actionTime: .2, actionDuration: .43, dodgeDirection: direction, grounded: true, actionSerial: direction });
   assert.equal(hero.animation.upper, 'evade_' + direction + '_v110'); assert.equal(hero.animation.upper, hero.animation.lower);
@@ -81,6 +84,10 @@ assert.equal(hero2.animation.state, 'idle', 'instances retain independent pose s
 sentinel.update(.02, { state: 'charge', actualVelocity: { x: 0, z: -5 }, actionTime: .2, actionDuration: .5, grounded: true });
 assert.equal(sentinel.animation.upper, 'attack'); assert.equal(sentinel.animation.lower, 'move'); finitePose(sentinel);
 assert(sentinel.hasWeapon); const sentinelWeapon = sentinel.getWeaponPoints(); assert(sentinelWeapon.base.distanceTo(sentinelWeapon.tip) > .3, 'actual skinned glaive endpoint, not body centre');
+sentinel.update(.02,{state:'attack',actualVelocity:{x:0,z:0},actionTime:.2,actionDuration:.55,attackHitAt:.2,actionSerial:700});
+assert(Math.abs(sentinel.layers[0].time-.21)<1e-6,'Authored weapon contact is sampled at the simulation contact time');
+hero.react('impact',{direction:1});hero.update(.04,{state:'guard',actualVelocity:{x:0,z:0},actionSerial:701});assert.equal(hero.animation.reaction,'impact');
+for(let i=0;i<30;i++)hero.update(1/60,{state:'guard',actualVelocity:{x:0,z:0},actionSerial:701});assert.equal(hero.animation.reaction,null);finitePose(hero);
 const heights = [];
 for (let i = 0; i < 90; i++) {
   hero.update(1 / 60, { state: 'move', position: { x: i / 100, y: i / 200, z: 0 }, actualVelocity: { x: .6, y: .3, z: 0 }, heading: -Math.PI / 2, grounded: true, groundHeightAt: x => x * .5 });
@@ -91,6 +98,12 @@ await library.ensure('oracle'); await library.ensure('porter'); await library.en
 for (const role of ['oracle', 'porter', 'carillonneur']) {
   const actor = library.spawn(role); scene.add(actor.root);
   for (const state of ['idle', 'move', 'windup', 'attack', 'recover', 'hit', 'death', 'released']) { actor.update(.02, { state, actualVelocity:{x:0,y:0,z:-2}, actionTime: .22, actionDuration: .7, grounded: true }); finitePose(actor); assert(actor.clips.has(actor.animation.upper), 'missing clips must use an existing pose'); }
+  actor.update(.02,{state:'exposed',grounded:true,actionSerial:800});assert.equal(actor.animation.upper,'exposed','Real vulnerable pose, rather than a frozen recovery');
+  assert(actor.family.version===4,'Current route uses its own authored creature, not a frozen legacy export');
+  if(role==='carillonneur'){
+   actor.update(.02,{state:'windup',actionTime:.3,actionDuration:1.4,telegraph:{pattern:'swing'},actionSerial:801});assert.equal(actor.animation.upper,'windup_swing');
+   actor.update(.02,{state:'windup',actionTime:.3,actionDuration:1.4,telegraph:{pattern:'bell-wave'},actionSerial:802});assert.equal(actor.animation.upper,'windup_wave');
+  }
 }
 assert.equal(requests.length, 6);
 assert.throws(() => library.spawn('__proto__')); assert.throws(() => library.spawn('constructor'));

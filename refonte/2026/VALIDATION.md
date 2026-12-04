@@ -23,4 +23,4 @@ Documentation officielle consultée le 3 décembre : [Spring arm / plan proche e
 
 Les murs peuvent encore nécessiter un rapprochement réel ; une caméra ne traverse pas arbitrairement un volume fermé. Les détails d’architecture, les déformations des personnages, la durée et difficulté humaines, les performances et la chauffe sur PC/téléphone identifiés restent ouverts. Le fond monumental conserve des formes procédurales. La parité AAA n’est pas déclarée par ces contrôles.
 
-[Archive gelée de la séquence 4](historique/2.0-sequence-4/ARCHIVE.md). Publication distante en attente des dernières preuves.
+[Archive gelée de la séquence 4](historique/2.0-sequence-4/ARCHIVE.md). Publication vérifiée le 4 décembre : [relevé](PUBLICATION.json), workflow **47298867694** réussi pour `388c050`. Les **102 fichiers** publics et les six modèles historiques contrôlés sont conformes ; scène et commandes natives publiques passent. La livraison est gelée ; les deux fabricants refusent de réécrire ses ressources.

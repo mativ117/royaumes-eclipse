@@ -1,23 +1,22 @@
 {
-  "version": "2.0-sequence-4",
+  "version": "2.0-sequence-5",
   "state": "published_and_verified",
-  "checked_at": "2026-12-03T12:04:31.139266+00:00",
-  "source_commit": "4c456c8096b83889164ae23ee7679ccc02b3a21d",
-  "source_tree_sha": "25908fd1266b18630f440a5237dd7421c0a6dc89",
-  "local_source_snapshot": "51ccf78dbad798b4b31b80a663721919bc7fe121",
-  "url": "https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/?v=2.0-sequence-4",
-  "comparison_url": "https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/fabrication.html?v=2.0-sequence-4",
+  "checked_at": "2026-12-04T08:40:37.904743+00:00",
+  "source_commit": "388c050bb791aa05421596901699573f0077afec",
+  "source_tree_sha": "0a2a768ce5430361d668ba93c72ec188b2c6cb4d",
+  "url": "https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/?v=2.0-sequence-5",
+  "comparison_url": "https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/fabrication.html?v=2.0-sequence-5",
   "deployment": {
-    "run_id": 47101147484,
-    "url": "https://github.com/mativ117/royaumes-eclipse/actions/runs/47101147484",
+    "run_id": 47298867694,
+    "url": "https://github.com/mativ117/royaumes-eclipse/actions/runs/47298867694",
     "conclusion": "success"
   },
-  "manifest_sha256": "f03a18a5de5e16d5d60df3ab40e0984a73f3cd3fb46f94c1da5f8b50c6838b1f",
+  "manifest_sha256": "9d469b38ca19b4fea39aa7e2ad7c37d325f9ab31c240aa75bc92f885d67a9d11",
   "public_integrity": {
     "report": "preuves/public/integrity.json",
-    "route_files": 93,
+    "route_files": 102,
     "preserved_shared_models": 6,
-    "bytes": 613924876,
+    "bytes": 614763912,
     "status": "PASS"
   },
   "native_public": {
@@ -31,13 +30,13 @@
     "quality": "high",
     "renderer": "Chromium software WebGL",
     "checks": [
-      "visible scene pixels and native RAF clock",
-      "two-thumb joystick + held attack + camera",
-      "visible window blur keeps input held",
-      "cancellation releases touch without pause",
-      "manual pause/resume",
+      "visible scene and native RAF clock",
+      "two-thumb movement + attack + camera",
+      "visible blur keeps input held",
+      "cancellation releases touch",
+      "pause/resume",
       "audio running",
-      "no page errors or missing resources"
+      "no page or shader console errors and no missing resources"
     ],
     "regression": {
       "joystick": "native CDP touch",
@@ -73,8 +72,8 @@
   "local_reports": [
     "preuves/integration-cpu.json",
     "preuves/browser-all.json",
-    "preuves/prise-en-main/first-encounter.json",
-    "preuves/cast-review.json",
+    "preuves/camera-world/avant.json",
+    "preuves/camera-world/apres.json",
     "preuves/comparison-dom.json",
     "preuves/final-build.json",
     "preuves/publication-staging.json",
@@ -106,29 +105,30 @@
       }
     ],
     "previous_sequence": {
-      "version": "2.0-sequence-3",
-      "source_commit": "6ecd7ca11142b8d5ad886690f86948e06caf4d31",
-      "metadata_commit": "125125e541af7068dc217d0c60356608f279713e",
-      "archive": "historique/2.0-sequence-3",
-      "manifest_sha256": "384ba67786c1f8ba0f7ceb756d66faa42ee721c05360df8160f64fbb62dbc7d3"
+      "version": "2.0-sequence-4",
+      "source_commit": "4c456c8096b83889164ae23ee7679ccc02b3a21d",
+      "metadata_commit": "6ef3adf0d48bd9ef474b2b0006b3cbc8908c2229",
+      "archive": "historique/2.0-sequence-4",
+      "manifest_sha256": "f03a18a5de5e16d5d60df3ab40e0984a73f3cd3fb46f94c1da5f8b50c6838b1f"
     }
   },
-  "previous_release": "historique/2.0-sequence-3/PUBLICATION.json",
+  "previous_release": "historique/2.0-sequence-4/PUBLICATION.json",
   "frozen": {
     "route": "docs/passage-des-noms/",
     "build_guard": "Builder and cast authoring refuse to overwrite a published version. Increment VERSION before a later production."
   },
   "changes": [
-    "Four local original creature sculptures, rigs, PBR materials, authored phases and editable packed-texture Blender sources.",
-    "Moving attacks preserve lower-body locomotion, with bounded weight transfer.",
-    "Event-owned impact, heavy impact, block, rebound and parry reactions; no gameplay authority in presentation.",
-    "Enemy animation contact sampled at simulation attackHitAt; distinct boss swing and wave clips."
+    "Projection-sized camera clearance separates foreground poles from solid actor/combat collision.",
+    "Constant FOV, safe wall retraction and delayed bounded return to normal distance.",
+    "Batched foreground cutaway keeps support and forward combat cover opaque.",
+    "Support-derived terrace boundaries, connected openings, ramp/stair flanks, masonry foundations and a matching broken-bridge far-side barrier."
   ],
   "scope": "Lame and Passage des noms reference only. Legacy eleven heroes, three chapters, bot, LAN and old saves remain unchanged. Human art uses the approved legacy rigs.",
   "remaining": [
-    "Close combat camera composition and obstacle transitions; bodies can still mask one another.",
-    "Final anatomical sculpture, skin deformation, hand/weapon and drape animation; remaining heroes and chapter migration.",
-    "Human balance, group comfort, full chapter duration, physical PC/phone performance, Safari and native LAN pairing.",
-    "Audio, story, architecture and VFX retain previous production; AAA parity not established."
-  ]
+    "Human camera review at extreme angles, enclosed spaces and group encounters.",
+    "Final architecture, character deformation, hands and drapes; porting the remaining heroes and chapters.",
+    "Physical-device frame time/heat, Safari, human balance and native LAN pairing.",
+    "AAA parity not established by technical tests."
+  ],
+  "inherited_cast_release": "historique/2.0-sequence-4/PUBLICATION.json"
 }

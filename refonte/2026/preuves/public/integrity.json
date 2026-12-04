@@ -1,18 +1,18 @@
 {
-  "version": "2.0-sequence-4",
-  "checked_at": "2026-12-03T12:02:02.475756+00:00",
+  "version": "2.0-sequence-5",
+  "checked_at": "2026-12-04T08:37:13.672763+00:00",
   "status": "PASS",
   "url": "https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/",
   "files": [
     {
       "file": "actors.mjs",
       "bytes": 27199,
-      "sha256": "92383a71b7ebfe7a50dd48f084d04560ce30dfe5dcb055c5ea3ef7c2cf426266"
+      "sha256": "c2953d9b6efcd4434104a04bc525cf2d3e5801d7497aca285e75f8c79edb00a9"
     },
     {
       "file": "app.mjs",
-      "bytes": 31566,
-      "sha256": "58ed54a4547e0af2943399b5347ae380e17f2ed994e731148c51eb2ea48a9e14"
+      "bytes": 31482,
+      "sha256": "9b3002226dce6b0dfb1d26f2af08e1f05a12ba97f943e04efc415e78a2d3c918"
     },
     {
       "file": "assets/audio/LIFECYCLE-CPU.txt",
@@ -265,6 +265,11 @@
       "sha256": "791f414f8d49f0efb202512f30b07be53fe979abd19bb8d2e30bd85a12a11bf0"
     },
     {
+      "file": "camera.mjs",
+      "bytes": 2743,
+      "sha256": "a5aa13b1b18f69b7f6c30e2f9f1ab4701544af2a7ddcec217bcccec61174ca56"
+    },
+    {
       "file": "combat.mjs",
       "bytes": 26025,
       "sha256": "b18b6fcbd72c2d3bce9f6b23cf5bc544c1a168dac773161461378fefac682f1f"
@@ -286,8 +291,8 @@
     },
     {
       "file": "fabrication.html",
-      "bytes": 12668,
-      "sha256": "1a0347dc3225c63e713fbe0b7d7dc328883bfabd6efeabca6f0554697252459b"
+      "bytes": 14607,
+      "sha256": "a24b74c2eda5466057149ad4f2e8565f0f1bfd35e8f22c300d74e9bbda4eec78"
     },
     {
       "file": "fx.mjs",
@@ -297,7 +302,12 @@
     {
       "file": "index.html",
       "bytes": 827502,
-      "sha256": "508d77ca5234f35cbda3485e27bc9ef06b7c605ed1533d34a3e9775e67ec79b0"
+      "sha256": "936461b010116ce2050d55aef23eb35c213210da90612e93bf6a0c76af2c93cb"
+    },
+    {
+      "file": "occlusion.mjs",
+      "bytes": 3383,
+      "sha256": "a2e7b265fe3e8b973987afe39b785186ed14599165370442faceee1b4cc6765a"
     },
     {
       "file": "performance.mjs",
@@ -306,8 +316,8 @@
     },
     {
       "file": "physics.mjs",
-      "bytes": 11645,
-      "sha256": "f9d559e93962f6aff718601e72d53bf978f80c16a0d9dc18ce28e9b601cd9fa6"
+      "bytes": 11788,
+      "sha256": "232b716fce5b1c4caf01c71d7bd7c996762f70e183ca7334f050fc314b36fbb6"
     },
     {
       "file": "presentation.mjs",
@@ -328,6 +338,11 @@
       "file": "previews/avant-sequence-3-combat.jpg",
       "bytes": 140469,
       "sha256": "6b9b21e9f1f18689c463ca50fbbdf6bffe174c9a5328432c07564cf3262d91b8"
+    },
+    {
+      "file": "previews/carillon-apres.jpg",
+      "bytes": 146265,
+      "sha256": "732b220d493bed3371d620af8b3ea69ddd4aaa2fdfffda7195f3257eba5238ab"
     },
     {
       "file": "previews/cast-carillonneur.jpg",
@@ -351,13 +366,13 @@
     },
     {
       "file": "previews/desktop-menu.jpg",
-      "bytes": 98420,
-      "sha256": "0de01d78dfc2fb81c97a831f1895a12d4fb9c85c74fa7d9e9e3bed0f92eabf11"
+      "bytes": 102170,
+      "sha256": "bbb57f1c0aaa9b2d7f96cdd110db045e976adde792a2e95094ccf1d3f7a52fd3"
     },
     {
       "file": "previews/desktop-playing.jpg",
-      "bytes": 135217,
-      "sha256": "e1f6ed0223c72f56b0b7c75aab27c3caa08db4848933586455417c1f20aa3fac"
+      "bytes": 139082,
+      "sha256": "54f0d32c0b169f2e261df956c5f4d767a46cd29d479dbd5f97700faf92aa1357"
     },
     {
       "file": "previews/gestes-combat.jpg",
@@ -376,23 +391,43 @@
     },
     {
       "file": "previews/landscape-menu.jpg",
-      "bytes": 209622,
-      "sha256": "c9f1f19d5325ba67c88c79c7f764d03a2f060d70d9fc52aba481ffe653440a23"
+      "bytes": 214774,
+      "sha256": "6dc0db7c85897c24c086e9c204909a438320ff0b600304234f50d878287405f7"
     },
     {
       "file": "previews/landscape-playing.jpg",
-      "bytes": 260070,
-      "sha256": "83e09e2b5b6caea49649d37660a369c8aa0f612eb4602dfb1564ccc3eab88d7c"
+      "bytes": 264228,
+      "sha256": "5087fbe0e66652a9eab66a128f4c933f4e7707b46a0fea81c057c3c64b1c8e51"
+    },
+    {
+      "file": "previews/monde-apres.jpg",
+      "bytes": 107740,
+      "sha256": "653a94e53ef8943fc2622b7e3ccb41fb8d2e436cb6629111b33827cd6101ceb8"
+    },
+    {
+      "file": "previews/monde-avant.jpg",
+      "bytes": 101891,
+      "sha256": "5577d37582614bb0c7c47f1ace833b28cfffb48abaee78c3d78feed3b9f302db"
     },
     {
       "file": "previews/phone-menu.jpg",
-      "bytes": 224097,
-      "sha256": "ad29bf21a15a41975f04e930056e44a83d0454aab3c0f58cb64627ffd42f24a2"
+      "bytes": 228492,
+      "sha256": "70af805bdb0fe00d6df4383dc0c7b952f6a58f7b2e9e0b6772e831b28cb5b4b0"
     },
     {
       "file": "previews/phone-playing.jpg",
-      "bytes": 301555,
-      "sha256": "55d021d51551b7ec350a973bc8332a097e212c337e693fa68559fb1e7d28000a"
+      "bytes": 315530,
+      "sha256": "88a15d5b7e8934f6e01b3f7e7016d3508bcfc42cde42847a65db9e1b23ddec38"
+    },
+    {
+      "file": "previews/poteau-apres.jpg",
+      "bytes": 120787,
+      "sha256": "e20f30c5e647f15d8bb761ee78bd531ae812f7645c3ce68ab21c009d7bf2f9ac"
+    },
+    {
+      "file": "previews/poteau-avant.jpg",
+      "bytes": 96578,
+      "sha256": "d933d23f318eb64980870d9dd2a8153bcc6d86f1c7c18dd03b2e1f13774398c2"
     },
     {
       "file": "previews/prise-en-main-combat.jpg",
@@ -410,19 +445,29 @@
       "sha256": "2610adcd39cf7fdc2a2f2b3824a75b46e424ce6243181390715aa4e73db061be"
     },
     {
+      "file": "previews/refuge-apres.jpg",
+      "bytes": 122234,
+      "sha256": "2fd0965fef897ac993c9bd674be7cf4718a02488c82c9d98ae4504fb9a7045fd"
+    },
+    {
+      "file": "previews/refuge-avant.jpg",
+      "bytes": 99791,
+      "sha256": "6bb5f7f47e24f166af1220a6d1c0bf6246af47b8d2e0cabbc9d11bfdb873398e"
+    },
+    {
       "file": "previews/resolution.jpg",
-      "bytes": 34604,
-      "sha256": "df5778a5379405b0d50ee735414c3e9100dd63dc14ea709f59d252fc0f2aaacb"
+      "bytes": 34183,
+      "sha256": "419db57f7aeeee1124574b3365a6f5af1983fd12ca8f9175aae282a6c0e52ecc"
     },
     {
       "file": "previews/serment-broken.jpg",
-      "bytes": 127246,
-      "sha256": "bb72f9fe5ced77bcf56cc2c0118088ce7d9015eab33aa378c103cdde89d95831"
+      "bytes": 124790,
+      "sha256": "cc05f0c366f01ca175851df6d8cc83e41303bce9a106965f7aa1d8a0b6a607b7"
     },
     {
       "file": "previews/serment-released.jpg",
-      "bytes": 131360,
-      "sha256": "0d2068dea9e0b84304c7cc5f7271d84192949c6f6b4456de32e268ad4e4a2bc0"
+      "bytes": 128681,
+      "sha256": "57f315d4f333471f3e2e85a986bab24dba9aa2a71e29a67caec968f64068106e"
     },
     {
       "file": "style.css",
@@ -466,8 +511,8 @@
     },
     {
       "file": "world.mjs",
-      "bytes": 25257,
-      "sha256": "4fe114ecfd99737d8144dc1b215f23a20fa9c0a8737e06383e3304ac7694b98e"
+      "bytes": 29387,
+      "sha256": "d886e3a20af3b22307c8e3abbebc319c6ac9afd1945aa927af10d193fc15d87e"
     }
   ],
   "shared_models": [
@@ -507,6 +552,6 @@
     "sha256": "8366eb6cb5bab33c7b5c20c6faf541104456fe6a214c9c0eb71edbd09ea60b3d",
     "bytes": 4239875
   },
-  "publication_bytes": 613924876,
+  "publication_bytes": 614763912,
   "scope": "Exact published bytes and legacy HTML; no artistic, balance or device performance claim."
 }

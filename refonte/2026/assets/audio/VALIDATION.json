@@ -3,179 +3,179 @@
   "files": [
     {
       "file": "exploration.ogg",
-      "bytes": 178771,
+      "bytes": 199385,
       "duration_decoded": 48.0,
-      "peak_decoded": 0.25046128034591675,
-      "rms_decoded": 0.050514861941337585,
-      "sha256": "e421bf9686068752b4ff18ead818d0b2f5a0ce3bd254b02441a11d0ada71e042"
+      "peak_decoded": 0.04459243640303612,
+      "rms_decoded": 0.009943488985300064,
+      "sha256": "53d3644c04e937081601008056c0ec87de86cbc45470a98846a147107129b21d"
     },
     {
       "file": "exploration.mp3",
-      "bytes": 336548,
+      "bytes": 576884,
       "duration_decoded": 48.0,
-      "peak_decoded": 0.24243348836898804,
-      "rms_decoded": 0.04775068536400795,
-      "sha256": "e249898fb0debee9ed7c79f2a6424b37927532c406a6f570ddfda6bf7eb718f7"
+      "peak_decoded": 0.042945194989442825,
+      "rms_decoded": 0.009395729750394821,
+      "sha256": "114cd5e7a5a52a05e1391e16f118a994f658b98b326d8cf117a1d36ce50156fe"
     },
     {
       "file": "tension.ogg",
-      "bytes": 129086,
+      "bytes": 127082,
       "duration_decoded": 48.0,
-      "peak_decoded": 0.07130725681781769,
-      "rms_decoded": 0.01772981882095337,
-      "sha256": "89ebd25d258224736e61459bc51e84a961d4ed8bf687a098b056ffcff66a33d4"
+      "peak_decoded": 0.031798459589481354,
+      "rms_decoded": 0.0041910321451723576,
+      "sha256": "5f8f84a87d0c5dfbc9f12775a51201b14004637824adca46e97fd24163132069"
     },
     {
       "file": "tension.mp3",
-      "bytes": 336548,
+      "bytes": 576884,
       "duration_decoded": 48.0,
-      "peak_decoded": 0.06371115893125534,
-      "rms_decoded": 0.016774697229266167,
-      "sha256": "1101403fa0e8ffaf6feb6f5619f039680173c70badb09feeba70ed01bc64a0aa"
+      "peak_decoded": 0.030313389375805855,
+      "rms_decoded": 0.003968388773500919,
+      "sha256": "181ad717b0c9470a15add1012e01ac25a82ca2c7932da1fa56b4e1a0b4e1def4"
     },
     {
       "file": "percussion.ogg",
-      "bytes": 35739,
+      "bytes": 94442,
       "duration_decoded": 48.0,
-      "peak_decoded": 0.1645677238702774,
-      "rms_decoded": 0.010591521859169006,
-      "sha256": "45deae63b708bdd5e68de3a4866e62dd8d98c69e8513122d2d20e5f43c11d02b"
+      "peak_decoded": 0.048935193568468094,
+      "rms_decoded": 0.00397892203181982,
+      "sha256": "b0dcb0e7e49cbcc4401b469dda1e8869526caacb276e4c6d91340ba5c8a9995a"
     },
     {
       "file": "percussion.mp3",
-      "bytes": 336548,
+      "bytes": 576884,
       "duration_decoded": 48.0,
-      "peak_decoded": 0.15208357572555542,
-      "rms_decoded": 0.010091286152601242,
-      "sha256": "7cd10cc1594858ec818eb2818b7b7e3fc96da56a629df04e4337ee8949a20eb8"
+      "peak_decoded": 0.0434274896979332,
+      "rms_decoded": 0.003761162282899022,
+      "sha256": "df968e998b1bc2c9fc5381589ea9b77a9f66988281163839bd31343577970c0e"
     },
     {
       "file": "step-stone-1.mp3",
       "bytes": 2708,
       "duration_decoded": 0.26,
-      "peak_decoded": 0.7534005045890808,
-      "rms_decoded": 0.09444913268089294,
-      "sha256": "734df8420fd19b419c41197a1a34b4552544cf75eeacca874a7f4f0119f72232"
+      "peak_decoded": 0.6888484954833984,
+      "rms_decoded": 0.08911044150590897,
+      "sha256": "e007f87e88282119cc0270cc1c7484b05e5107135b816701abaf4bb53a760330"
     },
     {
       "file": "step-stone-2.mp3",
       "bytes": 2708,
       "duration_decoded": 0.26,
-      "peak_decoded": 0.741495668888092,
-      "rms_decoded": 0.0884060263633728,
-      "sha256": "5060fc0267e96e3f8159484b7308affb088b0822b4ab295da2c8e2d8a78db537"
+      "peak_decoded": 0.7927820682525635,
+      "rms_decoded": 0.08337035030126572,
+      "sha256": "ab5397107779d0e513eb3f9f5aa22d43981c64937af0760446d5878ef2aef558"
     },
     {
       "file": "step-wood-1.mp3",
       "bytes": 3092,
       "duration_decoded": 0.2899583333333333,
-      "peak_decoded": 0.7793756723403931,
-      "rms_decoded": 0.08100314438343048,
-      "sha256": "a339c2e81d7aab9bd345546522284fe4899c841306f2839544042e9972b03c56"
+      "peak_decoded": 0.7791376113891602,
+      "rms_decoded": 0.0948183685541153,
+      "sha256": "946b7a37073e0384025e1a83b94a4a42314477dd259eab879e068214edef3455"
     },
     {
       "file": "step-wood-2.mp3",
       "bytes": 3092,
       "duration_decoded": 0.2899583333333333,
-      "peak_decoded": 0.779289722442627,
-      "rms_decoded": 0.08858198672533035,
-      "sha256": "2e4e91c6b14175a09844c9c94a9ec48130c9c8e4777725f1e50d76226a6b0d81"
+      "peak_decoded": 0.7791550755500793,
+      "rms_decoded": 0.0903865396976471,
+      "sha256": "b997fe7ef77ba17ef4c4c23554ebc14b5ae8e3e1d422510c2287735b2661af45"
     },
     {
       "file": "miss-1.mp3",
       "bytes": 4244,
       "duration_decoded": 0.44,
-      "peak_decoded": 0.8005554676055908,
-      "rms_decoded": 0.10934033244848251,
-      "sha256": "ad1974867fbb992dfe0498c0a053c7b36bb3eeb535388e311794ded92efd71f7"
+      "peak_decoded": 0.7949246764183044,
+      "rms_decoded": 0.12426625192165375,
+      "sha256": "1f119615e03937e5cb23c9f94289465bb661bb44990bab91d4c3af8ba70b04af"
     },
     {
       "file": "miss-2.mp3",
       "bytes": 4244,
       "duration_decoded": 0.44,
-      "peak_decoded": 0.7803258895874023,
-      "rms_decoded": 0.14587362110614777,
-      "sha256": "e1d673697c771e09eeb396fb458fe9d2a5ed11922ef9e9cad49c63441d764b7a"
+      "peak_decoded": 0.8041955232620239,
+      "rms_decoded": 0.12683404982089996,
+      "sha256": "09ccb2ab4eb39adbd3a26e31d282f56245b60f667e041d476d237d5ff21862ff"
     },
     {
       "file": "metal-hit-1.mp3",
       "bytes": 5012,
       "duration_decoded": 0.55,
-      "peak_decoded": 0.7658639550209045,
-      "rms_decoded": 0.052443839609622955,
-      "sha256": "00aa89c63c1ac64d9ffe37ebde36fe598f244f1964b7907d69710533d9cb400d"
+      "peak_decoded": 0.62406325340271,
+      "rms_decoded": 0.05288989096879959,
+      "sha256": "45c11a1550525f1a965c5b7b0bbe9ea692e3b939b582d5cbb40094d83ba083e1"
     },
     {
       "file": "metal-hit-2.mp3",
       "bytes": 5012,
       "duration_decoded": 0.55,
-      "peak_decoded": 0.7606862187385559,
-      "rms_decoded": 0.05349291115999222,
-      "sha256": "e1279b9453d7ea8b42e8c083db771519ab0715ce97076cdc5ac24d42ca05d071"
+      "peak_decoded": 0.5905956625938416,
+      "rms_decoded": 0.05377131327986717,
+      "sha256": "169843b222d1792ea27aa20cbfa30fa9bff97ab25b4970d50960ea3a5f912a4b"
     },
     {
       "file": "stone-hit-1.mp3",
       "bytes": 4436,
       "duration_decoded": 0.48,
-      "peak_decoded": 0.77464759349823,
-      "rms_decoded": 0.06933001428842545,
-      "sha256": "47a8c62da73ec1857c6c08a4df8ebc568b639393f025c3e7ce70dd92ee3fa0f1"
+      "peak_decoded": 0.7870337963104248,
+      "rms_decoded": 0.06511566042900085,
+      "sha256": "0d39a14dc452b46d86f8edd78ec8890b622bbb9ea17d9b1e2ae4062cfb1da5f6"
     },
     {
       "file": "stone-hit-2.mp3",
       "bytes": 4436,
       "duration_decoded": 0.48,
-      "peak_decoded": 0.7947549819946289,
-      "rms_decoded": 0.0854901373386383,
-      "sha256": "853f5a5812474891c49833fa9919929c0984c9470d200845ae5354fc150128a7"
+      "peak_decoded": 0.7984601259231567,
+      "rms_decoded": 0.08267172425985336,
+      "sha256": "34cfa068881f448045d1f7365c6016f71599cd4474c7104b2135353533c13526"
     },
     {
       "file": "block-1.mp3",
       "bytes": 4628,
       "duration_decoded": 0.5,
-      "peak_decoded": 0.7002226114273071,
-      "rms_decoded": 0.06055499240756035,
-      "sha256": "4ed49991ab51687024d1af0fa4e7ea2187aa75a979aecc0ec4ca6d67841ef912"
+      "peak_decoded": 0.6532354354858398,
+      "rms_decoded": 0.06016978994011879,
+      "sha256": "7c08f20ae7f55564d6dae56da7738bffd33fb5141c7feba40cd2edfdf0e2050c"
     },
     {
       "file": "block-2.mp3",
       "bytes": 4628,
       "duration_decoded": 0.5,
-      "peak_decoded": 0.6395069360733032,
-      "rms_decoded": 0.05956711620092392,
-      "sha256": "929c9d7ef61c268226947b89380c0ef95544e2604c6a923400e5f3cab8a2f85b"
+      "peak_decoded": 0.7498274445533752,
+      "rms_decoded": 0.05583231523633003,
+      "sha256": "624dc8e4c228cc5d74596a8fc3f6400584413bf0e390501b2230585ed1c26aab"
     },
     {
       "file": "dodge-1.mp3",
       "bytes": 5972,
       "duration_decoded": 0.65,
-      "peak_decoded": 0.6585778594017029,
-      "rms_decoded": 0.10971838980913162,
-      "sha256": "49d2308f8f78cece925aba824ef0b423997187e3b1ba736ed4ed4ee9e48671ce"
+      "peak_decoded": 0.6183971166610718,
+      "rms_decoded": 0.11093741655349731,
+      "sha256": "d712c0af09aace23f74ec1dd787f2bf25283d23eb1bad69ff2ac1574daefb208"
     },
     {
       "file": "dodge-2.mp3",
       "bytes": 5972,
       "duration_decoded": 0.65,
-      "peak_decoded": 0.5649470090866089,
-      "rms_decoded": 0.10917927324771881,
-      "sha256": "44d5154605b06969800d8daa9bf48f6b7bed30b9207444a4c3c5fd7ee92888bd"
+      "peak_decoded": 0.5969183444976807,
+      "rms_decoded": 0.11187143623828888,
+      "sha256": "c594580ce911daf0726ef867326595c91f46b6de746e668b00180707adbc2619"
     },
     {
       "file": "hurt-1.mp3",
       "bytes": 5972,
       "duration_decoded": 0.65,
-      "peak_decoded": 0.5084616541862488,
-      "rms_decoded": 0.10006781667470932,
-      "sha256": "a481a18b134596ee5771fee1de4269e8c512edfd655fb51ec70d4d26d148a9dd"
+      "peak_decoded": 0.49438223242759705,
+      "rms_decoded": 0.09831486642360687,
+      "sha256": "c61def284bccb5fb461c0c3bc1098d93901080485c9551744741b91edddd465a"
     },
     {
       "file": "power-1.mp3",
       "bytes": 9428,
       "duration_decoded": 1.1,
-      "peak_decoded": 0.6831295490264893,
-      "rms_decoded": 0.12282735109329224,
-      "sha256": "e2cc793d608fb5456f430d3f5fabdaacc925f5d845fb7b37a58448a4f50b85f7"
+      "peak_decoded": 0.7057396769523621,
+      "rms_decoded": 0.12586148083209991,
+      "sha256": "d363d2154a36ea37f42a7091cfbb2692f9bd8657d47bef1b4ab6ad8cd27f8bec"
     },
     {
       "file": "warning-1.mp3",
@@ -197,9 +197,9 @@
       "file": "broken-1.mp3",
       "bytes": 14228,
       "duration_decoded": 1.7,
-      "peak_decoded": 0.7078268527984619,
-      "rms_decoded": 0.06944672018289566,
-      "sha256": "1c4f7b801d28f06ecb4f5be979ec93444d9adba9e555eada18454d0aaf233e3f"
+      "peak_decoded": 0.7747242450714111,
+      "rms_decoded": 0.06137558072805405,
+      "sha256": "8d6a5e27ed14c857bb8ddc53fcdc6413a72c4148fbd073b7bedb3b50a48f4489"
     },
     {
       "file": "interact-1.mp3",
@@ -216,9 +216,41 @@
       "peak_decoded": 0.30672118067741394,
       "rms_decoded": 0.05866951495409012,
       "sha256": "dee9812dc9c4841addfc15ab0ef49cb030abe4bea7d4008120e89538a6071228"
+    },
+    {
+      "file": "name-call-1.mp3",
+      "bytes": 14996,
+      "duration_decoded": 1.8,
+      "peak_decoded": 0.21754246950149536,
+      "rms_decoded": 0.06108912080526352,
+      "sha256": "a00ff09b575ac217fd0e3a29fdfe7cf9b077aaa045694dd5cb1a33dbf8811638"
+    },
+    {
+      "file": "door-refuse-1.mp3",
+      "bytes": 14228,
+      "duration_decoded": 1.7,
+      "peak_decoded": 0.4133492708206177,
+      "rms_decoded": 0.04150083661079407,
+      "sha256": "4843523b4cf4ae6fdb154e41ab571b482b82acf5d026f1803706b26c536f72da"
+    },
+    {
+      "file": "mechanism-1.mp3",
+      "bytes": 38996,
+      "duration_decoded": 4.8,
+      "peak_decoded": 0.48748672008514404,
+      "rms_decoded": 0.06906614452600479,
+      "sha256": "82433f58b03fb2ad038f1fd3e722d3f1f1e83fbff425c36408b42764f1a7ab31"
+    },
+    {
+      "file": "carillon-call-1.mp3",
+      "bytes": 43796,
+      "duration_decoded": 5.4,
+      "peak_decoded": 0.4625292420387268,
+      "rms_decoded": 0.09831933677196503,
+      "sha256": "f0e9273efe01287d88511f55994a845c73dbe5cd917904891751287e1c4900c0"
     }
   ],
-  "totalBytes": 1539324,
-  "peakDecoded": 0.8005554676055908,
-  "sourceProduction": "Offline original additive/modal and filtered-noise synthesis. No recorded orchestra, actor performance, borrowed melody or external sample."
+  "totalBytes": 2449661,
+  "peakDecoded": 0.8041955232620239,
+  "sourceProduction": "Original chamber score: sampled cello, strings, harp, piano, low horns and timpani, rendered offline with FluidSynth and GeneralUser GS 2.0.3. Original modal/noise SFX. No runtime synth, API, subscription or live orchestra."
 }

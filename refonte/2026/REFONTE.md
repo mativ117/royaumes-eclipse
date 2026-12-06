@@ -92,7 +92,11 @@ Dix minutes **visées**, à mesurer humainement. Une personne et un conflit sont
 
 Ce plan ne prouve aucune durée réelle. Les 10–15 minutes visées par chapitre restent la contrainte de départ. La référence est le premier outil de fabrication ; elle ne réduit pas le périmètre final aux personnages ou au lieu qu’elle contient.
 
-### Ouverture écrite à fabriquer
+### Ouverture : fabrication partielle depuis la séquence 6
+
+Le refus de la porte est maintenant joué : déplacement d’Iria, main vers le vrai point de contact, appel puis refus sonore et lumineux, fil visible vers la passerelle. La libération ouvre la porte sculptée et Lise retourne la franchir par la rampe. Le menu et la partition instrumentale sont intégrés. Les voix, visages, sauvetage interactif de la branche brisée et jeu d’acteur complet ci-dessous ne sont pas tous produits ; ce texte reste leur scénario de fabrication.
+
+### Scénario de référence
 
 Le joueur prend la main sous le voile ; Iria est déjà occupée à une action, pas placée face à la caméra en attente d’un dialogue.
 

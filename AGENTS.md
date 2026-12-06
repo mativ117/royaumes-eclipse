@@ -28,6 +28,8 @@ La 1.10 est désormais **publiée et gelée** (`b14107c`, workflow46807642775, `
 
 ## Choix à préserver
 
+- Budget confirmé le 6 décembre 2026 : **entièrement gratuit**. Aucun achat, abonnement ou génération à crédits. Réutiliser les outils locaux et les ressources gratuites à licence compatible ; tout changement de cette contrainte nécessite un choix explicite de l’utilisateur.
+
 - Jeu par lien dans le navigateur sur PC et téléphone ; pas de migration de moteur imposée.
 - Aventure solo et bots utilisables hors ligne, sans serveur cloud ni appel API. Conserver les duels contre une IA tactique locale ainsi que le LAN WebRTC direct expérimental avec appairage manuel entre navigateurs du même réseau, y compris téléphone ↔ téléphone sans PC. Son fonctionnement natif reste à démontrer ; ne pas réintroduire les anciens modes inutiles. Les archives restent intactes.
 - Détails visuels privilégiés avec réglage Léger. Une baisse de qualité doit préserver les informations, les contacts et les règles nécessaires pour jouer.

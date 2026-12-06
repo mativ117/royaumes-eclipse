@@ -1,0 +1,557 @@
+{
+  "version": "2.0-sequence-5",
+  "checked_at": "2026-12-04T08:37:13.672763+00:00",
+  "status": "PASS",
+  "url": "https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/",
+  "files": [
+    {
+      "file": "actors.mjs",
+      "bytes": 27199,
+      "sha256": "c2953d9b6efcd4434104a04bc525cf2d3e5801d7497aca285e75f8c79edb00a9"
+    },
+    {
+      "file": "app.mjs",
+      "bytes": 31482,
+      "sha256": "9b3002226dce6b0dfb1d26f2af08e1f05a12ba97f943e04efc415e78a2d3c918"
+    },
+    {
+      "file": "assets/audio/LIFECYCLE-CPU.txt",
+      "bytes": 245,
+      "sha256": "c2a830da5db1705e5cfb4ee6ac0ba09e701512d1fe64a64dc7f2c8534f377d7f"
+    },
+    {
+      "file": "assets/audio/PROVENANCE.json",
+      "bytes": 714,
+      "sha256": "664399b670478b1ce23880f3d34761dd368b498f411eed2a91647d765e06578d"
+    },
+    {
+      "file": "assets/audio/README.md",
+      "bytes": 3691,
+      "sha256": "61514cbb4ae955a1b9f18031f60d75243f66774538558b5f950a21a6c8ba7c7e"
+    },
+    {
+      "file": "assets/audio/VALIDATION.json",
+      "bytes": 7510,
+      "sha256": "c3f2f8521e3cc9120cf23b81b0e05e72314acc1715096245399bf7cc24aeddae"
+    },
+    {
+      "file": "assets/audio/block-1.mp3",
+      "bytes": 4628,
+      "sha256": "4ed49991ab51687024d1af0fa4e7ea2187aa75a979aecc0ec4ca6d67841ef912"
+    },
+    {
+      "file": "assets/audio/block-2.mp3",
+      "bytes": 4628,
+      "sha256": "929c9d7ef61c268226947b89380c0ef95544e2604c6a923400e5f3cab8a2f85b"
+    },
+    {
+      "file": "assets/audio/broken-1.mp3",
+      "bytes": 14228,
+      "sha256": "1c4f7b801d28f06ecb4f5be979ec93444d9adba9e555eada18454d0aaf233e3f"
+    },
+    {
+      "file": "assets/audio/dodge-1.mp3",
+      "bytes": 5972,
+      "sha256": "49d2308f8f78cece925aba824ef0b423997187e3b1ba736ed4ed4ee9e48671ce"
+    },
+    {
+      "file": "assets/audio/dodge-2.mp3",
+      "bytes": 5972,
+      "sha256": "44d5154605b06969800d8daa9bf48f6b7bed30b9207444a4c3c5fd7ee92888bd"
+    },
+    {
+      "file": "assets/audio/exploration.mp3",
+      "bytes": 336548,
+      "sha256": "e249898fb0debee9ed7c79f2a6424b37927532c406a6f570ddfda6bf7eb718f7"
+    },
+    {
+      "file": "assets/audio/exploration.ogg",
+      "bytes": 178771,
+      "sha256": "e421bf9686068752b4ff18ead818d0b2f5a0ce3bd254b02441a11d0ada71e042"
+    },
+    {
+      "file": "assets/audio/hurt-1.mp3",
+      "bytes": 5972,
+      "sha256": "a481a18b134596ee5771fee1de4269e8c512edfd655fb51ec70d4d26d148a9dd"
+    },
+    {
+      "file": "assets/audio/interact-1.mp3",
+      "bytes": 5972,
+      "sha256": "685ac1bbe695241742823852485b5c8228b00a6ac9369773b0b5955dda4a1ea9"
+    },
+    {
+      "file": "assets/audio/manifest.json",
+      "bytes": 10231,
+      "sha256": "2bc9f176ad7ba3b57458b26426a61ed9c387e54c4de8031cef2ef5000706d198"
+    },
+    {
+      "file": "assets/audio/metal-hit-1.mp3",
+      "bytes": 5012,
+      "sha256": "00aa89c63c1ac64d9ffe37ebde36fe598f244f1964b7907d69710533d9cb400d"
+    },
+    {
+      "file": "assets/audio/metal-hit-2.mp3",
+      "bytes": 5012,
+      "sha256": "e1279b9453d7ea8b42e8c083db771519ab0715ce97076cdc5ac24d42ca05d071"
+    },
+    {
+      "file": "assets/audio/miss-1.mp3",
+      "bytes": 4244,
+      "sha256": "ad1974867fbb992dfe0498c0a053c7b36bb3eeb535388e311794ded92efd71f7"
+    },
+    {
+      "file": "assets/audio/miss-2.mp3",
+      "bytes": 4244,
+      "sha256": "e1d673697c771e09eeb396fb458fe9d2a5ed11922ef9e9cad49c63441d764b7a"
+    },
+    {
+      "file": "assets/audio/percussion.mp3",
+      "bytes": 336548,
+      "sha256": "7cd10cc1594858ec818eb2818b7b7e3fc96da56a629df04e4337ee8949a20eb8"
+    },
+    {
+      "file": "assets/audio/percussion.ogg",
+      "bytes": 35739,
+      "sha256": "45deae63b708bdd5e68de3a4866e62dd8d98c69e8513122d2d20e5f43c11d02b"
+    },
+    {
+      "file": "assets/audio/power-1.mp3",
+      "bytes": 9428,
+      "sha256": "e2cc793d608fb5456f430d3f5fabdaacc925f5d845fb7b37a58448a4f50b85f7"
+    },
+    {
+      "file": "assets/audio/release-1.mp3",
+      "bytes": 30356,
+      "sha256": "6cb0c50ee592f113060967bf49fbc85765d0ac9aef028a9700270828dab1354c"
+    },
+    {
+      "file": "assets/audio/score.json",
+      "bytes": 1226,
+      "sha256": "f32cf51e9ab49a263e959d849cf1e4d947efb6d85f2350d3fe587d73e0d7e946"
+    },
+    {
+      "file": "assets/audio/step-stone-1.mp3",
+      "bytes": 2708,
+      "sha256": "734df8420fd19b419c41197a1a34b4552544cf75eeacca874a7f4f0119f72232"
+    },
+    {
+      "file": "assets/audio/step-stone-2.mp3",
+      "bytes": 2708,
+      "sha256": "5060fc0267e96e3f8159484b7308affb088b0822b4ab295da2c8e2d8a78db537"
+    },
+    {
+      "file": "assets/audio/step-wood-1.mp3",
+      "bytes": 3092,
+      "sha256": "a339c2e81d7aab9bd345546522284fe4899c841306f2839544042e9972b03c56"
+    },
+    {
+      "file": "assets/audio/step-wood-2.mp3",
+      "bytes": 3092,
+      "sha256": "2e4e91c6b14175a09844c9c94a9ec48130c9c8e4777725f1e50d76226a6b0d81"
+    },
+    {
+      "file": "assets/audio/stone-hit-1.mp3",
+      "bytes": 4436,
+      "sha256": "47a8c62da73ec1857c6c08a4df8ebc568b639393f025c3e7ce70dd92ee3fa0f1"
+    },
+    {
+      "file": "assets/audio/stone-hit-2.mp3",
+      "bytes": 4436,
+      "sha256": "853f5a5812474891c49833fa9919929c0984c9470d200845ae5354fc150128a7"
+    },
+    {
+      "file": "assets/audio/tension.mp3",
+      "bytes": 336548,
+      "sha256": "1101403fa0e8ffaf6feb6f5619f039680173c70badb09feeba70ed01bc64a0aa"
+    },
+    {
+      "file": "assets/audio/tension.ogg",
+      "bytes": 129086,
+      "sha256": "89ebd25d258224736e61459bc51e84a961d4ed8bf687a098b056ffcff66a33d4"
+    },
+    {
+      "file": "assets/audio/victory-1.mp3",
+      "bytes": 50324,
+      "sha256": "dee9812dc9c4841addfc15ab0ef49cb030abe4bea7d4008120e89538a6071228"
+    },
+    {
+      "file": "assets/audio/warning-1.mp3",
+      "bytes": 9620,
+      "sha256": "586668488f83598551961ae9d158343309d64b663b6da3a1615f6f59e7100930"
+    },
+    {
+      "file": "assets/cast/bell-PROVENANCE.json",
+      "bytes": 1251,
+      "sha256": "4cdd40a0e4b8e1126af5e355702fa3d354aee94c6c0f3cfbe3ff4b93de323af0"
+    },
+    {
+      "file": "assets/cast/bell.glb",
+      "bytes": 1017684,
+      "sha256": "61e0b65fa43b0b0a3eff6fe72dec210ec51b025543656ce7044749b1f0762e3e"
+    },
+    {
+      "file": "assets/cast/oracle-PROVENANCE.json",
+      "bytes": 1154,
+      "sha256": "61117b301f4d4119a9215175ec038f6e9b637965cbe8862770f5977179965d39"
+    },
+    {
+      "file": "assets/cast/oracle.glb",
+      "bytes": 849956,
+      "sha256": "fd5fa79badec9e07661a3d0a4765f6ad3ef1d531519014de6dc3dd798b6925fb"
+    },
+    {
+      "file": "assets/cast/porter-PROVENANCE.json",
+      "bytes": 1149,
+      "sha256": "a6bd703db269469f2150231109772eff6efb16a436cfedcdfd8c576035206679"
+    },
+    {
+      "file": "assets/cast/porter.glb",
+      "bytes": 854544,
+      "sha256": "7f8afdd5bb7d2ab850fd258564a95e81610d8c50bef7d801fc12c884133fba9b"
+    },
+    {
+      "file": "assets/cast/sentinel-PROVENANCE.json",
+      "bytes": 1158,
+      "sha256": "9e623b252dd48acd1b06dbaecfbdaa1c318f96e4269ac972a61b78f32ad7b36e"
+    },
+    {
+      "file": "assets/cast/sentinel.glb",
+      "bytes": 761428,
+      "sha256": "b809d3f09441e02241a9595508ff023d03ba10f8a383518257b87202b37142de"
+    },
+    {
+      "file": "assets/environment/MATERIAL-LICENSE.md",
+      "bytes": 1413,
+      "sha256": "a32f50270f32e19b42d409cd953303f38fcf88ade7d05bb71f38e61b33a0013f"
+    },
+    {
+      "file": "assets/environment/MATERIAL-PROVENANCE.json",
+      "bytes": 3282,
+      "sha256": "8f88af8be60ee40bd0c471addf36c83404ec441c6e91d50c95158a0c021c0cc3"
+    },
+    {
+      "file": "assets/environment/masonry-map.jpg",
+      "bytes": 116286,
+      "sha256": "80c913d5d19e42ff28cc6fd22d8d586ddbf073f62728286ea48ecad2514d227e"
+    },
+    {
+      "file": "assets/environment/masonry-normal.jpg",
+      "bytes": 135839,
+      "sha256": "3c464d14afffb872ac46599c5c88d7cc68acae4e762a79ec3e25c46026f6fb47"
+    },
+    {
+      "file": "assets/environment/masonry-rough.jpg",
+      "bytes": 116907,
+      "sha256": "0dbb967fcc89a942bd65afbcef332ee9743b06ca6f392c1b0f61850e776b082f"
+    },
+    {
+      "file": "assets/environment/stone-map.jpg",
+      "bytes": 74383,
+      "sha256": "07e2ec0625abd3cf7759f984894718d4b618f51690fbd4ec8b8c50773171f2e0"
+    },
+    {
+      "file": "assets/environment/stone-normal.jpg",
+      "bytes": 65231,
+      "sha256": "6ae5738c18c84fc7f28f674651d54c7946c601222957808e7ed156a7a11e3bfa"
+    },
+    {
+      "file": "assets/environment/stone-rough.jpg",
+      "bytes": 75295,
+      "sha256": "1e36b8e191642953f77da48569239c8900e76b6d47d8dc4aaf50850ed6da96cb"
+    },
+    {
+      "file": "audio.mjs",
+      "bytes": 18694,
+      "sha256": "791f414f8d49f0efb202512f30b07be53fe979abd19bb8d2e30bd85a12a11bf0"
+    },
+    {
+      "file": "camera.mjs",
+      "bytes": 2743,
+      "sha256": "a5aa13b1b18f69b7f6c30e2f9f1ab4701544af2a7ddcec217bcccec61174ca56"
+    },
+    {
+      "file": "combat.mjs",
+      "bytes": 26025,
+      "sha256": "b18b6fcbd72c2d3bce9f6b23cf5bc544c1a168dac773161461378fefac682f1f"
+    },
+    {
+      "file": "core/demo-serment.mjs",
+      "bytes": 1241,
+      "sha256": "387d38f340bbb9f650e29fb7dfae6fbf6dae0969c4f6635e5d8d70eb365d7da8"
+    },
+    {
+      "file": "core/serment.mjs",
+      "bytes": 11185,
+      "sha256": "b474f64e0b5d45fb91830efeb92301b98e4a13e62db164d8a71f9fc51a8d83ba"
+    },
+    {
+      "file": "core/serment.test.mjs",
+      "bytes": 9816,
+      "sha256": "02a3f1e656fc28cdc2af8dcc76be3b320f12892b5b646f48a3714da431e3abc0"
+    },
+    {
+      "file": "fabrication.html",
+      "bytes": 14607,
+      "sha256": "a24b74c2eda5466057149ad4f2e8565f0f1bfd35e8f22c300d74e9bbda4eec78"
+    },
+    {
+      "file": "fx.mjs",
+      "bytes": 5016,
+      "sha256": "fcf4956b899343e48bc68db9ff7272e87844f5143d8c629a5af978503ca73073"
+    },
+    {
+      "file": "index.html",
+      "bytes": 827502,
+      "sha256": "936461b010116ce2050d55aef23eb35c213210da90612e93bf6a0c76af2c93cb"
+    },
+    {
+      "file": "occlusion.mjs",
+      "bytes": 3383,
+      "sha256": "a2e7b265fe3e8b973987afe39b785186ed14599165370442faceee1b4cc6765a"
+    },
+    {
+      "file": "performance.mjs",
+      "bytes": 2022,
+      "sha256": "c1728d142640fec81e083f6f3354fa34b84f2c5ba22618fef4a5d599e10a8def"
+    },
+    {
+      "file": "physics.mjs",
+      "bytes": 11788,
+      "sha256": "232b716fce5b1c4caf01c71d7bd7c996762f70e183ca7334f050fc314b36fbb6"
+    },
+    {
+      "file": "presentation.mjs",
+      "bytes": 2272,
+      "sha256": "02e0f1c70a5d22012fa9e824b8d9ad95cfea0152a1b72776510384ecf102a9ff"
+    },
+    {
+      "file": "previews/avant-sequence-1-phone.jpg",
+      "bytes": 295272,
+      "sha256": "b8e6d59afcbe53cff38d7c83cbf190dd1eb857f7f898ea4eec760ba9751a7906"
+    },
+    {
+      "file": "previews/avant-sequence-2-combat.jpg",
+      "bytes": 134251,
+      "sha256": "700c20c970de0a35181a1f3f90a1fe9b793517c4f75d98a42f49720e2d2b9333"
+    },
+    {
+      "file": "previews/avant-sequence-3-combat.jpg",
+      "bytes": 140469,
+      "sha256": "6b9b21e9f1f18689c463ca50fbbdf6bffe174c9a5328432c07564cf3262d91b8"
+    },
+    {
+      "file": "previews/carillon-apres.jpg",
+      "bytes": 146265,
+      "sha256": "732b220d493bed3371d620af8b3ea69ddd4aaa2fdfffda7195f3257eba5238ab"
+    },
+    {
+      "file": "previews/cast-carillonneur.jpg",
+      "bytes": 160432,
+      "sha256": "191371bb6867ee42be74f12b4a160f61c67d71d08f1ae4c8a0d5b88b04fbdafd"
+    },
+    {
+      "file": "previews/cast-gardien.jpg",
+      "bytes": 167235,
+      "sha256": "2f766a73d56c6c13cd3f78d9f50df0c51d8a353013a264763cbd697f71cf1ba4"
+    },
+    {
+      "file": "previews/cast-oracle.jpg",
+      "bytes": 159574,
+      "sha256": "fac4592164293bbc1887defb7155ce5ec2553b33e0ea734228632e50e51c68ea"
+    },
+    {
+      "file": "previews/cast-porte-ancre.jpg",
+      "bytes": 159930,
+      "sha256": "71a1b7d2bda91979dfa7d529fa7f4c8e1108f89401122c24f2f666c9ebd4dc79"
+    },
+    {
+      "file": "previews/desktop-menu.jpg",
+      "bytes": 102170,
+      "sha256": "bbb57f1c0aaa9b2d7f96cdd110db045e976adde792a2e95094ccf1d3f7a52fd3"
+    },
+    {
+      "file": "previews/desktop-playing.jpg",
+      "bytes": 139082,
+      "sha256": "54f0d32c0b169f2e261df956c5f4d767a46cd29d479dbd5f97700faf92aa1357"
+    },
+    {
+      "file": "previews/gestes-combat.jpg",
+      "bytes": 134122,
+      "sha256": "121a39f6d7ed35b77f000e6a3524945f7fedb911a8be6156dfdf240e589105e1"
+    },
+    {
+      "file": "previews/gestes-contact.jpg",
+      "bytes": 77084,
+      "sha256": "3d8e46cb61a980e314f9f09fc95a4b71f0d65845236f4fb7470396fd430b44b9"
+    },
+    {
+      "file": "previews/gestes-sequence-4.mp4",
+      "bytes": 1313721,
+      "sha256": "70c34cf36112803a8c3c6d551b5c724d9d09a51ed2924ce037e73b14dbbefcd8"
+    },
+    {
+      "file": "previews/landscape-menu.jpg",
+      "bytes": 214774,
+      "sha256": "6dc0db7c85897c24c086e9c204909a438320ff0b600304234f50d878287405f7"
+    },
+    {
+      "file": "previews/landscape-playing.jpg",
+      "bytes": 264228,
+      "sha256": "5087fbe0e66652a9eab66a128f4c933f4e7707b46a0fea81c057c3c64b1c8e51"
+    },
+    {
+      "file": "previews/monde-apres.jpg",
+      "bytes": 107740,
+      "sha256": "653a94e53ef8943fc2622b7e3ccb41fb8d2e436cb6629111b33827cd6101ceb8"
+    },
+    {
+      "file": "previews/monde-avant.jpg",
+      "bytes": 101891,
+      "sha256": "5577d37582614bb0c7c47f1ace833b28cfffb48abaee78c3d78feed3b9f302db"
+    },
+    {
+      "file": "previews/phone-menu.jpg",
+      "bytes": 228492,
+      "sha256": "70af805bdb0fe00d6df4383dc0c7b952f6a58f7b2e9e0b6772e831b28cb5b4b0"
+    },
+    {
+      "file": "previews/phone-playing.jpg",
+      "bytes": 315530,
+      "sha256": "88a15d5b7e8934f6e01b3f7e7016d3508bcfc42cde42847a65db9e1b23ddec38"
+    },
+    {
+      "file": "previews/poteau-apres.jpg",
+      "bytes": 120787,
+      "sha256": "e20f30c5e647f15d8bb761ee78bd531ae812f7645c3ce68ab21c009d7bf2f9ac"
+    },
+    {
+      "file": "previews/poteau-avant.jpg",
+      "bytes": 96578,
+      "sha256": "d933d23f318eb64980870d9dd2a8153bcc6d86f1c7c18dd03b2e1f13774398c2"
+    },
+    {
+      "file": "previews/prise-en-main-combat.jpg",
+      "bytes": 140469,
+      "sha256": "6b9b21e9f1f18689c463ca50fbbdf6bffe174c9a5328432c07564cf3262d91b8"
+    },
+    {
+      "file": "previews/prise-en-main-consignes.jpg",
+      "bytes": 136855,
+      "sha256": "fc298334b7a4f9a494397b1c4ae8366c9dd3dea9da4843eeb4323a52a12308c2"
+    },
+    {
+      "file": "previews/prise-en-main-resultat.jpg",
+      "bytes": 127002,
+      "sha256": "2610adcd39cf7fdc2a2f2b3824a75b46e424ce6243181390715aa4e73db061be"
+    },
+    {
+      "file": "previews/refuge-apres.jpg",
+      "bytes": 122234,
+      "sha256": "2fd0965fef897ac993c9bd674be7cf4718a02488c82c9d98ae4504fb9a7045fd"
+    },
+    {
+      "file": "previews/refuge-avant.jpg",
+      "bytes": 99791,
+      "sha256": "6bb5f7f47e24f166af1220a6d1c0bf6246af47b8d2e0cabbc9d11bfdb873398e"
+    },
+    {
+      "file": "previews/resolution.jpg",
+      "bytes": 34183,
+      "sha256": "419db57f7aeeee1124574b3365a6f5af1983fd12ca8f9175aae282a6c0e52ecc"
+    },
+    {
+      "file": "previews/serment-broken.jpg",
+      "bytes": 124790,
+      "sha256": "cc05f0c366f01ca175851df6d8cc83e41303bce9a106965f7aa1d8a0b6a607b7"
+    },
+    {
+      "file": "previews/serment-released.jpg",
+      "bytes": 128681,
+      "sha256": "57f315d4f333471f3e2e85a986bab24dba9aa2a71e29a67caec968f64068106e"
+    },
+    {
+      "file": "style.css",
+      "bytes": 18180,
+      "sha256": "fd60556a7e3268263f5c519715c016f5f68bbce867ce0fc6ab2b31fb3bcee21a"
+    },
+    {
+      "file": "targeting.mjs",
+      "bytes": 1769,
+      "sha256": "2c54ef3ba17b94679a3d703ea884ae680e86a132ae7da0c77a8fdc1b8e318692"
+    },
+    {
+      "file": "ui.mjs",
+      "bytes": 31401,
+      "sha256": "b6951e45c6dabeb90db6a21029cd151a982cd0454feb092ffa5720c385f3be4c"
+    },
+    {
+      "file": "vendor/THREE-LICENSE.txt",
+      "bytes": 1081,
+      "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+    },
+    {
+      "file": "vendor/rapier/LICENSE",
+      "bytes": 11343,
+      "sha256": "4c05555705e3efde601fb1252ae48f1d63992af8a8fb8947745b7fa834e8f519"
+    },
+    {
+      "file": "vendor/rapier/PROVENANCE.json",
+      "bytes": 1532,
+      "sha256": "eb27345df5099350f97e26f5924c625ff339794e670cec2fe9c91fba0dcc10ec"
+    },
+    {
+      "file": "vendor/rapier/package.json",
+      "bytes": 814,
+      "sha256": "5abcda69edc27faac2516ab958bf3bb8b1f912ee1e47df4d2b9aea67535a20b3"
+    },
+    {
+      "file": "vendor/rapier/rapier.mjs",
+      "bytes": 4340292,
+      "sha256": "02dc6a4e2fffc013bab08fbb44fa68f501d8303615e9afe4c7d89ad4eedda0d0"
+    },
+    {
+      "file": "world.mjs",
+      "bytes": 29387,
+      "sha256": "d886e3a20af3b22307c8e3abbebc319c6ac9afd1945aa927af10d193fc15d87e"
+    }
+  ],
+  "shared_models": [
+    {
+      "file": "docs/assets/characters/lame.glb",
+      "bytes": 7529184,
+      "sha256": "6a15833d360661521cfe8546bb68aea8b58af49a957050d8ceae29d2ecc9185f"
+    },
+    {
+      "file": "docs/assets/characters/bergere.glb",
+      "bytes": 3387696,
+      "sha256": "cb2284680a9bb97ff8acbcb296b5a9eb05c6aa5e151f325c011c8c0cdc61d150"
+    },
+    {
+      "file": "docs/assets/creatures/sentinel-v110.glb",
+      "bytes": 758792,
+      "sha256": "628687afc5af705fe37ac94746dee4ad51e1e2621afef919fa9183a07078e1ce"
+    },
+    {
+      "file": "docs/assets/creatures/oracle-v110.glb",
+      "bytes": 781760,
+      "sha256": "574ba2ee86c177af7d6e479272cb91948ebff60336bfab5209d8133e8cc31823"
+    },
+    {
+      "file": "docs/assets/creatures/porter-v110.glb",
+      "bytes": 799364,
+      "sha256": "060789b4a037e579ff5338d1b780b01375a66073ce522d7e3f81d9688739517e"
+    },
+    {
+      "file": "docs/assets/creatures/boss-veilleur-v19.glb",
+      "bytes": 900068,
+      "sha256": "37ab3d01f26c4e72abe18b7a18f7903f305cfe8a393372ba136f173ff2a4f543"
+    }
+  ],
+  "legacy_html": {
+    "file": "docs/index.html",
+    "sha256": "8366eb6cb5bab33c7b5c20c6faf541104456fe6a214c9c0eb71edbd09ea60b3d",
+    "bytes": 4239875
+  },
+  "publication_bytes": 614763912,
+  "scope": "Exact published bytes and legacy HTML; no artistic, balance or device performance claim."
+}

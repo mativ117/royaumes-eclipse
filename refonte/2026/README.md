@@ -1,12 +1,14 @@
 # Le Passage des noms
 
-**2.0-sequence-5 · caméra et limites du monde.**
+**2.0-sequence-6 · La porte qui oublie.**
 
-[Entrer dans le passage](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/?v=2.0-sequence-5) · [Validation et limites](VALIDATION.md) · [Comparaisons du moteur](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/fabrication.html) · [Direction complète](REFONTE.md).
+[Entrer dans le passage](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/?v=2.0-sequence-6) · [Validation et limites](VALIDATION.md) · [Comparaisons du moteur](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/fabrication.html?v=2.0-sequence-6) · [Direction complète](REFONTE.md).
 
-Les terrasses ont des limites continues et des soubassements. Les poteaux au premier plan s’estompent sans faire plonger la caméra sur le héros ; les vrais murs gardent leur collision, avec un retour progressif à la distance normale. Les obstacles devant le personnage restent visibles et solides.
+Iria essaie réellement de faire reconnaître Lise à une porte sculptée. Elle approche, tend la main, reçoit un refus ; le nom remonte vers le gardien par un fil visible. Le joueur conserve ses commandes. Délier le serment ouvre la porte et permet à Lise de redescendre physiquement la rampe pour la franchir ; briser le serment la laisse fermée.
 
-Quatre créatures de cette route possèdent des sculptures et animations propres : gardien fermé, Oracle voilé, Porte-Ancre à six appuis et Carillonneur à couronne brisée. Les jambes continuent leur déplacement pendant l’engagement de lame ; impacts, blocages et parades produisent des réactions corporelles différentes.
+Le menu est composé autour de ce vrai lieu. La porte possède un GLB original et sa source Blender. L’éclairage réfléchi, les métaux, le ciel et les silhouettes lointaines sont repris. Une partition de chambre originale remplace les anciens timbres : violoncelle, cordes, harpe, piano, cors graves et timbales, fabriqués hors ligne avec une banque gratuite licenciée. Les pistes et sons restent locaux, sans API.
+
+Les garde-corps, soubassements, occultations de premier plan et protections de caméra de la séquence 5 restent conservés. Les quatre créatures gardent leurs ressources originales de la séquence 4 ; leur anatomie et les animations de combat ne sont pas annoncées comme nouvellement refaites par cette passe.
 
 La caméra peut se glisser depuis Frapper ou Garde avec le même pouce. Les annulations ne frappent plus ; les touches remappées ne conservent pas un ancien alias de déplacement. Une cible stable suit le combat, avec sa vie et son attache visibles. L’objectif complet se consulte en pause. Le premier gardien attend que vous ayez lu et choisi de commencer.
 

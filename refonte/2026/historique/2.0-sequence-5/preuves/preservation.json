@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "baseline_commit": "a5797b65ec72e1ea2d57f048c5a33f9d8c2e6e87",
+  "preserved": [
+    {
+      "file": "VERSION",
+      "sha256": "e04b889ad5a5519709aec84a9328c439a0299735bf9d0cf819fc8be9c7b07a6d",
+      "bytes": 9
+    },
+    {
+      "file": "docs/index.html",
+      "sha256": "8366eb6cb5bab33c7b5c20c6faf541104456fe6a214c9c0eb71edbd09ea60b3d",
+      "bytes": 4239875
+    },
+    {
+      "file": "assets/characters/lame.glb",
+      "sha256": "6a15833d360661521cfe8546bb68aea8b58af49a957050d8ceae29d2ecc9185f",
+      "bytes": 7529184
+    },
+    {
+      "file": "historique/livraisons-zip/royaumes-eclipse-1.10-rc1-projet.zip",
+      "sha256": "909805647e8ad72e59ba8214187fd271a60314ffc7e1bb316da5bbb5fc3fd03c",
+      "bytes": 102176924
+    }
+  ],
+  "previous_sequence": {
+    "version": "2.0-sequence-4",
+    "source_commit": "4c456c8096b83889164ae23ee7679ccc02b3a21d",
+    "metadata_commit": "6ef3adf0d48bd9ef474b2b0006b3cbc8908c2229",
+    "archive": "historique/2.0-sequence-4",
+    "manifest_sha256": "f03a18a5de5e16d5d60df3ab40e0984a73f3cd3fb46f94c1da5f8b50c6838b1f"
+  }
+}

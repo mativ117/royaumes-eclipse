@@ -5,7 +5,7 @@ Ces consignes complètent les instructions de la racine du dépôt pour le dossi
 ## Versions et préservation
 
 - Lire `README.md`, `REFONTE.md`, `VERSION`, les preuves courantes et le code avant de reprendre. Distinguer une intention de la fabrication et des contrôles réellement présents.
-- La route courante est `2.0-sequence-5`, définie dans `refonte/2026/VERSION`. Le `VERSION` de la racine décrit l’aventure 1.10 gelée ; il ne sert pas au constructeur de cette route. Après publication, une nouvelle fabrication doit incrémenter la version de la refonte avant construction ; les rapports de publication seuls ne reconstruisent pas la livraison gelée.
+- La route courante est `2.0-sequence-6`, définie dans `refonte/2026/VERSION`. Le `VERSION` de la racine décrit l’aventure 1.10 gelée ; il ne sert pas au constructeur de cette route. Après publication, une nouvelle fabrication doit incrémenter la version de la refonte avant construction ; les rapports de publication seuls ne reconstruisent pas la livraison gelée.
 - **Ne pas exécuter `scripts/build.py` ni `scripts/package_release.py` pour fabriquer cette séquence.** Ils concernent la livraison historique et pourraient reconstruire des fichiers gelés. Ne pas réécrire les ZIP ou HTML autonomes publiés de la 1.10 et des versions antérieures.
 - Conserver `docs/index.html`, les sources et exports partagés 1.10, les licences, provenances et sauvegardes. Une copie de personnage ou de matériau destinée à une nouvelle fabrication doit être distincte de son export gelé.
 - Les trois chapitres, dix héros initiaux, le héros secret, le bot local et le LAN expérimental restent dans le périmètre final. Leur accès historique doit rester disponible tant que leur port n’est pas fabriqué et vérifié. La nouvelle séquence ne les présente pas comme déjà portés.
@@ -87,3 +87,11 @@ Les quatre créatures actives de la séquence 4 sont propres à cette route (`as
 `occlusion.mjs` est un traitement de premier plan : il doit s’arrêter au plan du héros. Ne jamais rendre invisibles les sols ou la couverture devant lui. Les masques sont portés par les géométries regroupées ; ne pas créer un matériau transparent et un appel de rendu par poteau. Les shaders d’ombre et Rapier restent solides. Contrôler aussi les piliers décoratifs non collidables et le contrepoids.
 
 Les limites des terrasses proviennent des mêmes supports que la physique. Préserver les ouvertures de la rampe, des marches, du refuge et des deux routes. Le garde-corps du pont brisé au dernier palier suit le même état visuel et physique. Les tests de frontières et navigation sont requis après toute modification de ces données. La revue caméra place des poses connues dans le vrai niveau ; elle ne remplace pas le démarrage natif.
+
+## Ouverture, porte et musique — séquence 6
+
+`opening.mjs` consomme le temps fixe de simulation : pas de minuterie murale, caméra imposée, pause ou dégâts. La porte sculptée possède sa source dans `source/environment/`, son fabricant et sa provenance. Ses panneaux se retirent dans les montants ; les changements de collision de `setNameDoorState` sont appliqués par l’application. Garder les montants solides et le détour de Lise devant eux. Exécuter `tests/narrative-physics.mjs` après changement de ces données.
+
+L’environnement lumineux (`lighting.mjs`) se filtre une fois au démarrage. Ne pas recalculer la PMREM par image ou au changement de qualité. Le mode Détaillé reçoit ces reflets ; le mode Léger évite la PMREM et son shader de reflets, en gardant directions/couleurs, géométrie, ombres, informations et règles. La PMREM est fabriquée à la première demande de Détaillé, puis conservée pour les changements suivants.
+
+La partition instrumentale est rendue hors ligne via FluidSynth/GeneralUser GS. Conserver banque, licence, empreinte et partition sous `source/audio/`, hors du téléchargement du navigateur. Les échantillons ne sont pas CC0 ; composition et effets originaux le sont. Le fabricant audio, celui de la porte et le constructeur refusent de reconstruire une version publiée.

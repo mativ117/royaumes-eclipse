@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "version": "2.0-sequence-6",
+      "clock": 0,
+      "render": {
+        "calls": 76,
+        "triangles": 219382,
+        "dpr": 1,
+        "resolution": {
+          "dpr": 1,
+          "ceiling": 1,
+          "floor": 0.85,
+          "adjustments": 0
+        },
+        "camera": {
+          "yaw": 0.5,
+          "pitch": 0.25,
+          "position": [
+            2.262005312481106,
+            4.2050104624179685,
+            14.44575912646314
+          ],
+          "boom": 8.203815135618406,
+          "blockedBy": null,
+          "radius": 0.22
+        }
+      }
+    },
+    {
+      "version": "2.0-sequence-6",
+      "clock": 0,
+      "render": {
+        "calls": 68,
+        "triangles": 211826,
+        "dpr": 1,
+        "resolution": {
+          "dpr": 1,
+          "ceiling": 1,
+          "floor": 0.85,
+          "adjustments": 0
+        },
+        "camera": {
+          "yaw": 0,
+          "pitch": 0.25,
+          "position": [
+            2.65,
+            7.205010581627259,
+            -21.3
+          ],
+          "boom": 8.203815135618404,
+          "blockedBy": null,
+          "radius": 0.22
+        }
+      }
+    },
+    {
+      "phase": "refused",
+      "elapsed": 11.800000000000166,
+      "resolution": null,
+      "cues": 6
+    },
+    {
+      "test": "two real parries, release, actual Lise route and crossing",
+      "position": {
+        "x": -5.688620567321777,
+        "y": 0.01198279857635498,
+        "z": 1.6738548278808594
+      }
+    }
+  ],
+  "errors": [],
+  "missing": [],
+  "tested_runtime": {
+    "index.html": "1cbba0b2e438ed551d3515a8677b72d01c18753c6e0d67866f08c845537f2099",
+    "app.mjs": "2c60fa6fd5d434d4146988310743090b7d1e7a0bc47c81d6a809eeb0010ac089",
+    "world.mjs": "254c72acce06b4b0401b75d42a16ac73b5f0b53d5713b115e80473bf179a0593",
+    "opening.mjs": "327fc4679c19a967f80fa160a66b6a204142084b20ce338abe9d1c5df583f793",
+    "portal.mjs": "0a544ac2820e8dd811bf29f4c92862c5b0c912f068b021e8f6192bd3a80d19d2",
+    "lighting.mjs": "f65ce0715d4c5284bda6fbdc22bec2876db2d7e13a6c23157d68a1b3a348638b",
+    "audio.mjs": "06d68cee1b4a405a3b5245820d4638093030ec857db6cd1105182e8cc10ac885",
+    "actors.mjs": "878fbfa8d2d304f49fa19ad2e6dfa091d192e1433b9f57c5e23cbfd305947c17"
+  },
+  "scope": "Same actual level, placed camera, Detailed 1100x750 DPR1; before comparison used Light without reflections, same pose and size. Fixed review poses and simulation; native controls tested separately. No device performance or AAA claim."
+}

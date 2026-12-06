@@ -1,20 +1,66 @@
 {
-  "version": "2.0-sequence-5",
+  "version": "2.0-sequence-6",
   "status": "PASS",
-  "layouts": [
+  "local_links": [
+    "../favicon.svg",
+    "./?v=2.0-sequence-6",
+    "../index.html?v=1.10-rc1",
+    "./previews/ouverture-porte-avant.jpg",
+    "./previews/ouverture-porte-apres.jpg",
+    "./previews/ouverture-refus.jpg",
+    "./previews/ouverture-liberation.jpg",
+    "./previews/ouverture-horizon-avant.jpg",
+    "./previews/ouverture-horizon-apres.jpg",
+    "./previews/poteau-avant.jpg",
+    "./previews/poteau-apres.jpg",
+    "./previews/monde-avant.jpg",
+    "./previews/monde-apres.jpg",
+    "./previews/avant-sequence-3-combat.jpg",
+    "./previews/gestes-combat.jpg",
+    "./previews/gestes-sequence-4.mp4",
+    "./previews/cast-gardien.jpg",
+    "./previews/cast-oracle.jpg",
+    "./previews/cast-porte-ancre.jpg",
+    "./previews/cast-carillonneur.jpg",
+    "./previews/avant-sequence-2-combat.jpg",
+    "./previews/prise-en-main-combat.jpg",
+    "./previews/prise-en-main-consignes.jpg",
+    "./previews/prise-en-main-resultat.jpg",
+    "./previews/avant-sequence-1-phone.jpg",
+    "./previews/phone-playing.jpg",
+    "../previews/r10-hud-after.jpg",
+    "./previews/desktop-playing.jpg",
+    "./previews/serment-released.jpg",
+    "./previews/serment-broken.jpg",
+    "./previews/desktop-menu.jpg",
+    "./previews/resolution.jpg",
+    "./assets/audio/GENERALUSER-LICENSE.txt",
+    "./assets/audio/exploration.ogg",
+    "./assets/audio/exploration.mp3",
+    "./?v=2.0-sequence-6"
+  ],
+  "viewports": [
     {
-      "width": 1100,
-      "scroll": 1100,
-      "images": 22,
-      "videoDuration": 4
+      "viewport": [
+        320,
+        568
+      ],
+      "status": "PASS"
     },
     {
-      "width": 390,
-      "scroll": 390,
-      "images": 22,
-      "videoDuration": 4
+      "viewport": [
+        390,
+        844
+      ],
+      "status": "PASS"
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "status": "PASS"
     }
   ],
-  "errors": [],
-  "scope": "GPU-disabled publication page: images and existing video load, no horizontal overflow. Not artistic certification."
+  "scope": "Local file targets and DOM layout only; historical and current media scope identified in captions."
 }

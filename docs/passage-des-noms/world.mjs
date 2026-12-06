@@ -1,6 +1,7 @@
-import {shadowAnchor} from './presentation.mjs?v=2.0-sequence-5';
-import {CAMERA_SOFT_ROLES} from './camera.mjs?v=2.0-sequence-5';
-import {createCameraOcclusion} from './occlusion.mjs?v=2.0-sequence-5';
+import {shadowAnchor} from './presentation.mjs?v=2.0-sequence-6';
+import {CAMERA_SOFT_ROLES} from './camera.mjs?v=2.0-sequence-6';
+import {createCameraOcclusion} from './occlusion.mjs?v=2.0-sequence-6';
+import {createNameDoor} from './portal.mjs?v=2.0-sequence-6';
 /**
  * Passage des noms — original authored scene, independent of game rules.
  * Box collider data and rendered support volumes share the same source records.
@@ -104,6 +105,7 @@ export function createPassageDefinition() {
   }
   // Low readable props have matching collision, and never rely on visibility.
   box('name-door-body', [-5.7, 1.5, 2.6], [1.7, 3, .7], 'blackStone', 'door');
+  for(const side of [-1,1])box(`name-door-jamb-${side}`,[-5.7+side*1.22,2.175,2.6],[.66,4.35,.88],'blackStone','column');
   box('counterweight-socket', [5.8, 3.6, -32.2], [1.8, 1.2, 1.5], 'blackStone', 'prop');
   box('refuge-table', [-12.4, .45, 2.2], [2.4, .9, 1.2], 'wood', 'prop');
   box('upper-refuge-bench', [11.4, 3.4, -24.8], [2.3, .8, 1.1], 'wood', 'prop');
@@ -118,6 +120,7 @@ export function createPassageDefinition() {
     Iria: { x: -3.2, y: 0, z: 5.2 }, iria: { x: -3.2, y: 0, z: 5.2 },
     Sorel: { x: 9.6, y: 3, z: -25.4 }, sorel: { x: 9.6, y: 3, z: -25.4 },
     nameDoor: { x: -5.7, y: 0, z: 3.5 }, refuge: { x: 9.6, y: 3, z: -25.4 }, lowerRefuge: { x: -12, y: 0, z: 5 },
+    nameDoorInside:{x:-5.7,y:0,z:1.5},doorTouch:{x:-5.7,y:0,z:3.48},
     rampStart: { x: 0, y: 0, z: -9.2 }, rampEnd: { x: 0, y: 3, z: -22.4 },
     stairsStart: { x: 11.5, y: 0, z: -9 }, stairsEnd: { x: 11.5, y: 3, z: -22.5 },
     upperEntry: { x: 0, y: 3, z: -23.8 },
@@ -132,6 +135,7 @@ export function createPassageDefinition() {
   return { version: 1, id: 'passage-des-noms', units: 'meters', boxes, colliders, anchors, fallY: -8,
     bounds: { min: [-22, -9, -74], max: [22, 27, 21] },
     navPaths: {
+      liseReturn:[{x:-3,y:3,z:-27},{x:-2.2,y:3,z:-23.5},{x:-2.2,y:2.5,z:-20},{x:-2.2,y:1.5,z:-16},{x:-2.2,y:.5,z:-12},{x:-2.2,y:0,z:-8.5},{x:-3.2,y:0,z:0},{x:-3.2,y:0,z:4.5},{x:-5.7,y:0,z:4.5}],
       approach: [{x:-3.2,y:0,z:5.2},{x:0,y:0,z:0},{x:0,y:0,z:-8.5},{x:0,y:.5,z:-12},{x:0,y:1.5,z:-16},{x:0,y:2.5,z:-20},{x:0,y:3,z:-23},{x:3,y:3,z:-25.4}],
       bridge: [{x:0,y:3,z:-33.1},{x:1.8,y:3,z:-33.1},{x:1.8,y:3,z:-35.2},{x:0,y:3,z:-39},{x:0,y:3,z:-44},{x:0,y:3,z:-50},{x:2,y:3,z:-54.4},{x:0,y:3,z:-62}],
       detour: [{x:-8,y:3,z:-33},{x:-15.5,y:3,z:-34},{x:-16.1,y:3,z:-36},{x:-16.1,y:3,z:-42},{x:-16.1,y:3,z:-49},{x:-12,y:3,z:-51},{x:-6,y:3,z:-53},{x:2,y:3,z:-54.4},{x:0,y:3,z:-62}],
@@ -165,12 +169,12 @@ export function buildPassageWorld(THREE, scene, options = {}) {
     paleStone: material({ color: '#c9c4b6', map: stoneMap, normalMap: stoneNormal, roughnessMap: stoneRough, normalScale: new THREE.Vector2(.30, .30), roughness: .9, metalness: .03 }),
     warmStone: material({ color: '#bba181', map: stoneMap, normalMap: stoneNormal, roughnessMap: stoneRough, normalScale: new THREE.Vector2(.4, .4), roughness: .88, metalness: .03 }),
     masonry: material({ color: '#867a75', map: wallMap, normalMap: wallNormal, roughnessMap: wallRough, normalScale: new THREE.Vector2(.45, .45), roughness: .9 }),
-    blackStone: material({ color: '#24262a', roughness: .58, metalness: .12 }),
+    blackStone: material({ color: '#333640', roughness: .6, metalness: .18, normalMap:stoneNormal, normalScale:new THREE.Vector2(.09,.09) }),
     bronze: material({ color: '#98815c', roughness: .42, metalness: .72 }),
     bridge: material({ color: '#655844', roughness: .78, metalness: .20 }),
     wood: material({ color: '#5d4c3b', roughness: .95 }),
     ivory: material({ color: '#e1d5b9', roughness: .67, metalness: .06 }),
-    brass: material({ color: '#c6a267', roughness: .36, metalness: .77 }),
+    brass: material({ color: '#c6a267', roughness: .4, metalness: .77, normalMap:stoneNormal, normalScale:new THREE.Vector2(.045,.045) }),
     glow: material({ color: '#f2c77f', emissive: '#edaa4d', emissiveIntensity: 1.15, roughness: .6 }),
     gate: material({ color: '#627882', metalness: .68, roughness: .38 }),
   };
@@ -198,6 +202,7 @@ export function buildPassageWorld(THREE, scene, options = {}) {
   const exitRoot = new THREE.Group(); exitRoot.name = 'carillon threshold'; root.add(exitRoot);
   const brokenRoot=new THREE.Group();brokenRoot.name='broken bridge boundary';brokenRoot.visible=false;root.add(brokenRoot);
   for (const item of spec.boxes) {
+    if(item.id.startsWith('name-door-'))continue; // Authored GLB, same collider footprint.
     if (item.id === 'bridge-gate' || item.id === 'exit-gate') {
       // The physical slab contains an ornamental portcullis; it never becomes a
       // visually open structure that still blocks the capsule after release.
@@ -235,7 +240,7 @@ export function buildPassageWorld(THREE, scene, options = {}) {
     const ring = new THREE.RingGeometry(r - .035, r + .035, 64); ring.rotateX(-Math.PI / 2); addGeometry(ring, transform([cx, cy, cz]), 'brass');
     for (let i = 0; i < 9; i++) { const a = i * .71; box([cx + Math.sin(a) * r, cy + .008, cz + Math.cos(a) * r], [.055, .025, .32], 'brass', [0, Math.sin(a / 2), 0, Math.cos(a / 2)]); }
   }
-  for (const [x, y, z] of [[-5.7, 1.6, 3.0], [5.8, 4.15, -31.4]]) {
+  for (const [x, y, z] of [[5.8, 4.15, -31.4]]) {
     for (let i = -2; i <= 2; i++) box([x + i * .19, y + .14 * Math.sin(i), z], [.025, .55 - Math.abs(i) * .06, .035], 'glow');
   }
   const counterWeight = new THREE.Group(); root.add(counterWeight); counterWeight.position.set(6.7, 7.3, -32.2);
@@ -264,8 +269,11 @@ export function buildPassageWorld(THREE, scene, options = {}) {
   // walking surfaces. Their offsets break the old repeated-cylinder silhouette.
   for (let i = 0; i < 14; i++) {
     const side = i % 2 ? -1 : 1, x = side * (21 + (i % 3) * 3.4), z = 18 - i * 6.9, top = 5 + (i % 4) * 2.7;
-    box([x, top / 2 - 3, z], [3.8 + (i % 3), top + 8, 5.1], 'blackStone',IDENTITY,root,true);
-    box([x - side * 1.3, top - 1.1, z], [2.8, .55, 5.8], 'warmStone',IDENTITY,root,true);
+    // Tapered ribs / broken crowns replace the repeated cubic skyline. They
+    // are unreachable vertical masses, never additional walking platforms.
+    addGeometry(new THREE.CylinderGeometry(.40,2.2,top+14,6),transform([x,top/2-3,z]),'blackStone',root,true);
+    addGeometry(new THREE.CylinderGeometry(.035,.65,6+i%3,6),transform([x,top+4,z]),'bronze',root,true);
+    if(i%3===0){addGeometry(archGeometry(6.1,top-1,4.7,.65,.6),transform([x+side*3.3,-1,z]),'blackStone',root,true);}
   }
 
   for (const [batchKey, b] of batches) {
@@ -277,6 +285,9 @@ export function buildPassageWorld(THREE, scene, options = {}) {
   const bondRoot = new THREE.Group(); bondRoot.name = 'visible serment attachment'; root.add(bondRoot);
   const bondCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(-2.3, 4.1, -32.2), new THREE.Vector3(-1.3, 5.2, -33.2), new THREE.Vector3(0, 4.2, -34.2), new THREE.Vector3(3.2, 7.5, -33.1), new THREE.Vector3(6.7, 7.3, -32.2)]);
   const bondGeometry = new THREE.TubeGeometry(bondCurve, 36, .025, 5, false); geometries.add(bondGeometry); const bond = new THREE.Mesh(bondGeometry, palette.glow); bondRoot.add(bond); meshes.push(bond);
+  const nameThread=new THREE.CatmullRomCurve3([new THREE.Vector3(-5.7,2.75,3.05),new THREE.Vector3(-4.4,6.2,-2),new THREE.Vector3(-2,7,-12),new THREE.Vector3(0,7.8,-23),new THREE.Vector3(0,6.45,-32.2)]);
+  const nameThreadGeometry=new THREE.TubeGeometry(nameThread,64,.014,4,false);geometries.add(nameThreadGeometry);const thread=new THREE.Mesh(nameThreadGeometry,palette.glow);thread.name='Lise — one name, door and bridge';bondRoot.add(thread);
+  const nameDoor=createNameDoor(THREE,options.gltfLoader,{parent:root,palette,occlusion,base:textureBase});pending.push(nameDoor.ready);
 
   const clothMat = material({ color: '#ac9679', roughness: .98, metalness: 0, side: THREE.DoubleSide }); clothMat.forceSinglePass = true;
   const makeVeil = (side, z, length, height, width) => {
@@ -292,15 +303,15 @@ export function buildPassageWorld(THREE, scene, options = {}) {
   makeVeil(-1, 10.5, 12, 18.3, 5.5); makeVeil(1, -22.7, 13, 23, 8); makeVeil(-1, -58.8, 16, 27, 8.2);
 
   const skyGeometry = new THREE.SphereGeometry(140, 32, 16); geometries.add(skyGeometry);
-  const skyMaterial = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: {}, vertexShader: 'varying vec3 vDirection;void main(){vDirection=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}', fragmentShader: 'varying vec3 vDirection;void main(){float h=normalize(vDirection).y;vec3 lo=vec3(.29,.18,.13),hi=vec3(.035,.045,.075);float t=smoothstep(-.05,.72,h);gl_FragColor=vec4(mix(lo,hi,t),1.0);}' }); materials.add(skyMaterial);
+  const skyMaterial = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: {}, vertexShader: 'varying vec3 vDirection;void main(){vDirection=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}', fragmentShader: 'varying vec3 vDirection;void main(){float h=normalize(vDirection).y;vec3 lo=vec3(.70,.26,.055),hi=vec3(.035,.045,.075);float t=smoothstep(-.05,.72,h);gl_FragColor=vec4(mix(lo,hi,t),1.0);}' }); materials.add(skyMaterial);
   const sky = new THREE.Mesh(skyGeometry, skyMaterial); sky.name = 'composed twilight sky'; sky.renderOrder = -10; root.add(sky);
   const sunMaterial = new THREE.MeshBasicMaterial({ color: '#e4a247', fog:false, toneMapped: false, depthWrite: false }); materials.add(sunMaterial);
   const sunGeo = new THREE.CircleGeometry(12, 80); geometries.add(sunGeo); const sun = new THREE.Mesh(sunGeo, sunMaterial); sun.position.set(0, 14, -93); root.add(sun);
   const eclipseMaterial = new THREE.MeshBasicMaterial({ color: '#131218', fog:false, toneMapped: false, depthWrite: false }); materials.add(eclipseMaterial); const eclipseGeo = new THREE.CircleGeometry(10.8, 80); geometries.add(eclipseGeo); const eclipse = new THREE.Mesh(eclipseGeo, eclipseMaterial); eclipse.position.set(1.7, 15.2, -92.9); root.add(eclipse);
 
-  const hemisphere = new THREE.HemisphereLight('#bbc7d8', '#39303b', 1.8); hemisphere.name = 'sky / stone fill'; root.add(hemisphere);
-  const key = new THREE.DirectionalLight('#ffe3b4', 2.8); key.position.set(18, 30, 4); key.target.position.set(0, 1, -24); key.castShadow = true; root.add(key, key.target); key.shadow.mapSize.set(quality === 'light' ? 1024 : 2048, quality === 'light' ? 1024 : 2048); Object.assign(key.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: .5, far: 85 }); key.shadow.bias = -.00012; key.shadow.normalBias = .025; key.shadow.radius = 2;
-  const fill = new THREE.DirectionalLight('#a5bfd5', .85); fill.position.set(-16, 10, 13); root.add(fill);
+  const hemisphere = new THREE.HemisphereLight('#bbc7d8', '#39303b', 1.05); hemisphere.name = 'sky / stone fill'; root.add(hemisphere);
+  const key = new THREE.DirectionalLight('#ffe3b4', 3.0); key.position.set(18, 30, 4); key.target.position.set(0, 1, -24); key.castShadow = true; root.add(key, key.target); key.shadow.mapSize.set(quality === 'light' ? 1024 : 2048, quality === 'light' ? 1024 : 2048); Object.assign(key.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: .5, far: 85 }); key.shadow.bias = -.00012; key.shadow.normalBias = .025; key.shadow.radius = 2;
+  const fill = new THREE.DirectionalLight('#a5bfd5', .65); fill.position.set(-16, 10, 13); root.add(fill);
   const warmth = new THREE.PointLight('#efb86a', 8, 9, 2); warmth.position.set(-12, 2.1, 3.8); root.add(warmth);
   const sermentLight = new THREE.PointLight('#e5b977', 7, 8, 2); sermentLight.position.set(0, 5.1, -34.1); root.add(sermentLight);
   const bellLight = new THREE.PointLight('#c3d4d7', 7, 12, 2); bellLight.position.set(0, 9, -69.5); root.add(bellLight);
@@ -312,6 +323,9 @@ export function buildPassageWorld(THREE, scene, options = {}) {
     root, colliders: spec.colliders, anchors: copy(spec.anchors), routes: copy(spec.routes), navPaths: copy(spec.navPaths), definition: spec,
     lights: { key, fill, hemisphere, warmth, sermentLight, bellLight }, meshes, fallY: spec.fallY,
     ready: Promise.all(pending),
+    get nameDoorState(){return nameDoor.state;},get nameDoorAperture(){return nameDoor.aperture;},
+    setNameDoorState(phase){nameDoor.setState(phase);const enabled=phase!=='released',item=spec.colliders.find(c=>c.id==='name-door-body');item.enabled=enabled;return[{id:item.id,enabled}];},
+    callName(){nameDoor.pulse(1);},
     setBridgeState(phase) {
       if (!['bound', 'released', 'broken'].includes(phase)) throw new TypeError('Unknown bridge phase');
       bridgePhase = phase; const deck = phase !== 'broken', gate = phase !== 'released'; bridgeRoot.visible = deck; gateRoot.visible = gate; bondRoot.visible = phase === 'bound';
@@ -325,6 +339,7 @@ export function buildPassageWorld(THREE, scene, options = {}) {
     setQuality(next) { const choice=next === 'light' ? 'light' : 'standard';if(choice===quality)return;quality=choice; for (const t of textures) { t.anisotropy = quality === 'light' ? 2 : 4; t.needsUpdate = true; } key.shadow.mapSize.set(quality === 'light' ? 1024 : 2048, quality === 'light' ? 1024 : 2048); if (key.shadow.map) { key.shadow.map.dispose(); key.shadow.map = null; } key.shadow.needsUpdate = true; },
     update(dt, context = {}) {
       if (disposed) return; dt = Math.min(.1, Math.max(0, Number.isFinite(dt) ? dt : 0)); time += dt; clothTime += dt;
+      nameDoor.update(dt);
       occlusion.update(context);
       const player = context.player || (Number.isFinite(context.x) ? context : null);
       if (player) { const anchor=shadowAnchor(player,key.shadow.mapSize.x);key.position.set(anchor.x+18,anchor.y+27,anchor.z+12);key.target.position.set(anchor.x,anchor.y,anchor.z);sky.position.set(player.x,player.y,player.z); }
@@ -332,7 +347,7 @@ export function buildPassageWorld(THREE, scene, options = {}) {
       sermentLight.intensity = bridgePhase === 'released' ? 9 : bridgePhase === 'broken' ? 2.5 : 6.5 + Math.sin(time * .8) * .4;
       bellLight.intensity = exitOpen ? 11 : 7;
     },
-    dispose() { if (disposed) return; disposed = true; root.removeFromParent(); for (const g of geometries) g.dispose(); for (const m of materials) m.dispose(); for (const t of textures) t.dispose(); key.shadow.map?.dispose(); root.clear(); },
+    dispose() { if (disposed) return; disposed = true; nameDoor.dispose();root.removeFromParent(); for (const g of geometries) g.dispose(); for (const m of materials) m.dispose(); for (const t of textures) t.dispose(); key.shadow.map?.dispose(); root.clear(); },
   };
   return api;
 }

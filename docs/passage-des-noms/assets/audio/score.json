@@ -1,23 +1,80 @@
 {
   "title": "Les noms dans la pierre",
-  "author": "Les Royaumes de l’Éclipse project — original procedural composition",
-  "license": "CC0-1.0",
-  "production": "Offline original additive/modal and filtered-noise synthesis. No recorded orchestra, actor performance, borrowed melody or external sample.",
+  "author": "Les Royaumes de l’Éclipse project — original chamber composition",
+  "license": "Composition CC0-1.0; instrument samples GeneralUser GS 2.0 licence",
+  "production": "Original chamber score: sampled cello, strings, harp, piano, low horns and timpani, rendered offline with FluidSynth and GeneralUser GS 2.0.3. Original modal/noise SFX. No runtime synth, API, subscription or live orchestra.",
   "sample_rate": 24000,
   "loop_seconds": 48,
   "tempo_bpm": 60,
   "key": "D minor / suspended fifths",
-  "motif_midi": [62, 69, 65],
-  "resolution_midi": [62, 69, 65, 64, 74],
-  "chords_midi": [[50,57,62,64],[46,53,57,62],[43,50,55,57],[45,52,57,62],[50,57,60,65],[45,52,57,61]],
+  "motif_midi": [
+    62,
+    69,
+    65
+  ],
+  "resolution_midi": [
+    62,
+    69,
+    65,
+    64,
+    74
+  ],
+  "chords_midi": [
+    [
+      50,
+      57,
+      62,
+      64
+    ],
+    [
+      46,
+      53,
+      57,
+      62
+    ],
+    [
+      43,
+      50,
+      55,
+      57
+    ],
+    [
+      45,
+      52,
+      57,
+      62
+    ],
+    [
+      50,
+      57,
+      60,
+      65
+    ],
+    [
+      45,
+      52,
+      57,
+      61
+    ]
+  ],
   "chord_seconds": 8,
-  "motif_starts_seconds": [2.4, 17.2, 33.2],
+  "motif_starts_seconds": [
+    2.4,
+    17.2,
+    33.2
+  ],
   "intent": {
     "exploration": "Low bowed fabric, incomplete three-note name, breaths and deliberate silence between phrases.",
     "tension": "A restrained upper harmonic seam, sparse friction and one unresolved fifth; does not obscure warnings.",
     "percussion": "Muted skin and stone pulses with rests; no continuous snare rhythm.",
     "resolution": "The original name completes its descending answer and opens upward, with a quiet ending."
   },
-  "mix_runtime": {"exploration": 0.32, "tension": 0.19, "percussion": 0.25, "master": 0.7},
-  "seed": 20261202
+  "mix_runtime": {
+    "exploration": 0.32,
+    "tension": 0.19,
+    "percussion": 0.25,
+    "master": 0.7
+  },
+  "seed": 20261202,
+  "orchestration_source": "source/audio/partition.json + scripts/author_score.py"
 }

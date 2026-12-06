@@ -1,26 +1,38 @@
-# Validation · séquence 5 · monde et caméra
+# Validation · 2.0-sequence-6
 
-Cette passe traite les limites de plateforme peu lisibles et la caméra brusquement rapprochée par les poteaux. Elle conserve les commandes, les quatre créatures, les gestes, les sauvegardes et les issues de la séquence 4. Le périmètre reste la Lame et le Passage des noms ; autres héros, chapitres, bot et LAN historiques restent dans la 1.10. Aucun agent n’a été utilisé.
+Fabrication gratuite du 6 décembre 2026 : **La porte qui oublie**. La cible AAA du jeu entier reste ouverte. Cette passe produit une ouverture, une sculpture et une partition cohérentes ; elle ne termine ni les trois chapitres ni les onze héros. La Lame et les quatre créatures réemploient leurs modèles de référence déjà conservés.
 
-## Résultat fabriqué
+## Changement perceptible
 
-- **Caméra distincte de la physique du personnage** : volume lié au plan proche, FOV constant, léger décalage d’épaule, contrôle final de la position interpolée. Les vrais murs, portes de progression et sols restent des obstacles de caméra. Le retour après dégagement attend 0,22 s et se limite à 2,6 m/s, pour éviter un saut immédiat vers la distance complète.
-- Poteaux, petits éléments et architecture décorative entre caméra et héros ont un masque de premier plan dans les géométries regroupées. Le corps reste lisible sans raccourcir le bras devant chaque poteau. **L’estompage conserve la collision des objets et leurs ombres** ; le couvert devant le héros et les sols ne sont pas effacés.
-- **Limites tirées des vrais supports** : garde-corps continus sur les bords exposés, ouvertures conservées vers refuge, rampe, escaliers, pont et détour ; flancs de rampe/marches et soubassements maçonnés. Quand le pont est brisé, le dernier palier reçoit une barrière visuelle et physique correspondante. Les fondations ne restaurent pas son support.
-- La scène garde **24 maillages regroupés** dans le contrôle de fabrication. Le traitement ne crée pas un matériau transparent ou un appel de rendu par poteau. Cela ne constitue pas une mesure de FPS sur appareil physique.
+- La porte n’est plus un bloc : sculpture originale, gravures, couronne, deux panneaux et source Blender. La physique conserve un seuil central et des montants solides.
+- Iria rejoint la porte, tend le bras vers son véritable point de contact et reçoit un refus. Le fil rejoint visuellement l’attache du gardien. Le joueur conserve ses commandes ; pause et reprise respectent le temps de simulation.
+- Délier libère physiquement la porte. Lise descend réellement la rampe et contourne les montants pour la franchir ; briser conserve la porte fermée. Le pont et ses deux issues restent ceux des règles déjà produites.
+- Le menu est cadré autour du vrai lieu. Une lumière réfléchie originale filtrée au premier choix Détaillé modèle les métaux et silhouettes ; ciel, matières et masses lointaines sont repris.
+- Une partition de chambre originale remplace les anciennes nappes : violoncelle, cordes, harpe, piano, cors graves et timbales, échantillonnés via GeneralUser GS/FluidSynth hors ligne. Trois stems synchronisés, appels/refus, mécanisme et Carillon locaux. Banque, partition, licence et provenance sont conservées hors du téléchargement du jeu.
+- L’entrée en partie n’attend plus tout l’audio. Les appels et avertissements chargent en priorité ; la musique démarre dès que ses trois pistes sont prêtes. Une rencontre réactive tension/percussion après une libération.
 
-## Preuves
+## Vérifications
 
-Les [reproductions avant](preuves/camera-world/avant.json) et [après](preuves/camera-world/apres.json) utilisent le même niveau, des positions prescrites, le rendu du vrai moteur, PC 1100×750/DPR1 en Léger et des angles connus. Devant le poteau d’entrée, la distance de l’œil à la caméra passe de **0,91 m à 8,20 m**. Au refuge, elle passe de **1,48 m à 8,20 m**. Le léger décalage d’épaule fait partie de la nouvelle caméra ; ce n’est ni un benchmark d’images ni une mesure matérielle. Une revue finale ajoute les piliers décoratifs du Carillon.
+| Contrôle | Résultat et preuve | Limite |
+|---|---|---|
+| 18 suites CPU/DOM | PASS : `preuves/integration-cpu.json`. Règles, contacts, ciblage, commandes, caméra, frontières, physique, navigation, acteurs, porte et cycle audio. Interface sur six tailles, GPU désactivé. | Ni esthétique, ni plaisir ou cadence matérielle. |
+| Main d’Iria | PASS sur le rig réel : test `acteurs.mjs`, écart main/point de porte inférieur à 0,13 m ; pose civile, pas de garde d’arme imposée. | Doigts/visage et déformations finales non produits. |
+| Trajet de Lise | PASS : `narrative-physics.mjs`. Cour/rampe/supports, détour des montants, blocage porte fermée et passage libéré. | Parcours automatique ; revue humaine et foule non couvertes. |
+| Audio exporté | PASS : 31 fichiers, 2 449 661 octets, décodés avec FFmpeg sans écrêtage. `assets/audio/VALIDATION.json`. | Pas d’écoute sur sortie physique ou d’orchestre live. |
+| Audio progressif / mix | PASS CPU sur un effet retenu : les stems démarrent et les avertissements restent utilisables. Reprise des stems à la rencontre suivante testée. | Validation de ressources/états, pas jugement musical. |
+| Boucle native PC/portrait/paysage | PASS : `preuves/browser-all.json`. Formats 1100×750/DPR1 détaillé, 390×844/DPR3 détaillé, 844×390/DPR3 léger. Pixels, temps, deux pouces, regard, annulation, focus visible, vraie pause, audio et erreurs. | Chromium/WebGL logiciel ; aucune cadence iPhone revendiquée. Le dernier ajustement de mix est revérifié au CPU et dans les parcours finaux. |
+| Contacts et conclusion | PASS dans le même rapport : parades, libération, rupture, collisions du pont, sauvegarde/reprise puis gardiens/boss/conclusion par vrais contacts. | Positions placées et ennemis isolés pour le contrôle ; pas une mesure de difficulté humaine. |
+| Parcours tactile de l’ouverture au combat | PASS : `preuves/prise-en-main/first-encounter.json`. Un fichier audio est volontairement retenu jusqu’après les commandes natives. | Pas de téléportation dans ce parcours ; WebGL logiciel, pas Safari physique. |
+| Comparaison et conséquences de l’ouverture | PASS : `preuves/ouverture-apres.json`, images `ouverture-*` dans `preuves/media/`. Deux parades et vraie libération, puis retour de Lise par la simulation réelle. | Revue placée, PC Détaillé 1100×750/DPR1 ; avant en Léger sans reflets, même pose/format. Pas temps réel matériel ou jeu humain. |
 
-Les [sept suites CPU](preuves/integration-cpu.json) couvrent : reproduction sur le vrai poteau, collision du personnage conservée, mur réel, retour borné, orbite et volume de projection ; frontières physiques et refuge ouvert ; support du pont réellement absent ; seize cas de physique ; deux routes et douze marches ; géométrie/collisions communes ; vingt cas de combat ; premier plan limité au héros, sols opaques et programme shader conservé.
+## Préservation et publication
 
-Les [contrôles natifs](preuves/browser-all.json) de la dernière fabrication sur PC 1100×750, portrait 390×844/DPR3 et paysage 844×390/DPR3 passent : RAF, pixels, mouvement/attaque/caméra à deux pouces, annulation et pause/reprise. L’intégration contrôlée atteint les deux issues du serment, la reprise, les trois familles et la conclusion au Carillon, avec positions placées et vrais contacts, sans PV assignés. La revue caméra finale couvre aussi les piliers décoratifs du Carillon, sans erreurs. Les empreintes des modules examinés correspondent à la fabrication finale déterministe. Les shaders sont contrôlés dans Chromium WebGL logiciel, avec collecte des erreurs de compilation de console ; ces essais ne certifient pas Safari physique.
+Les sources/sortie complètes 5 restent dans `388c050`, les métadonnées dans `e6080c2`, les preuves sont copiées dans `historique/2.0-sequence-5/`. La 1.10, ses onze héros, chapitres, bot, LAN et sauvegardes sont préservés. Empreintes du HTML 1.10, ZIP, modèle Lame et VERSION racine confirmées : `preuves/preservation.json`. Le constructeur historique n’a pas été exécuté.
 
-## Références et limites
+Les contrôles locaux passent, y compris les liens de comparaison sur trois formats. La fabrication finale est déterministe et correspond aux modules réellement examinés ; l’artefact public exclut la banque/source et conserve les anciennes versions. La vérification distante est en cours. `PUBLICATION.json` reste celui de la livraison 5 jusqu’à la vérification distante de la 6 ; ne pas le lire comme un succès de publication de la 6.
 
-Documentation officielle consultée le 3 décembre : [Spring arm / plan proche et volume balayé](https://github.com/godotengine/godot-docs/blob/master/tutorials/3d/spring_arm.rst) et [Three.js r160 Material.onBeforeCompile](https://github.com/mrdoob/three.js/blob/r160/docs/api/en/materials/Material.html). Le site de documentation Godot refusait l’accès ; le miroir officiel a été lu. Ces principes sont appliqués au moteur existant, sans migration.
+## Écarts et prochain chantier majeur
 
-Les murs peuvent encore nécessiter un rapprochement réel ; une caméra ne traverse pas arbitrairement un volume fermé. Les détails d’architecture, les déformations des personnages, la durée et difficulté humaines, les performances et la chauffe sur PC/téléphone identifiés restent ouverts. Le fond monumental conserve des formes procédurales. La parité AAA n’est pas déclarée par ces contrôles.
+L’environnement demeure modulaire et plusieurs volumes sont sommaires. Anatomie, mains, visages, déformations, transitions et gestes de combat restent très en deçà des références. Les autres héros/chapitres et modes ne sont pas encore portés ici. La scène brisée ne produit pas encore le sauvetage interactif complet du scénario de référence. Ni voix d’acteurs, orchestre live, durée humaine de 10–15 minutes, performances physiques, fonctionnement LAN natif ou parité AAA ne sont démontrés.
 
-[Archive gelée de la séquence 4](historique/2.0-sequence-4/ARCHIVE.md). Publication vérifiée le 4 décembre : [relevé](PUBLICATION.json), workflow **47298867694** réussi pour `388c050`. Les **102 fichiers** publics et les six modèles historiques contrôlés sont conformes ; scène et commandes natives publiques passent. La livraison est gelée ; les deux fabricants refusent de réécrire ses ressources.
+Prochain chantier majeur : produire le corps, le rig et le jeu d’animation de la Lame en cohérence avec la caméra et les contacts, puis étendre cette fabrication. Les [outils gratuits réellement utilisés](OUTILS-GRATUITS.md) sont disponibles ; ajouter un connecteur ne fabrique pas ces ressources.

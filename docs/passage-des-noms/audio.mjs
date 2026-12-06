@@ -5,6 +5,7 @@ const MAX_VOICES = 16;
 const RESOLUTIONS = new Set([null, 'released', 'broken', 'victory']);
 const STEM_LEVEL = Object.freeze({ exploration: .32, tension: .19, percussion: .25 });
 const EVENTS = Object.freeze({
+  'name-call':['name-call-1'],'door-refuse':['door-refuse-1'],mechanism:['mechanism-1'],'carillon-call':['carillon-call-1'],
   step: ['step-stone-1', 'step-stone-2'],
   'step-wood': ['step-wood-1', 'step-wood-2'],
   attack: ['miss-1', 'miss-2'], miss: ['miss-1', 'miss-2'],
@@ -99,7 +100,7 @@ export async function createPassageAudio({ baseURL = './assets/audio/', onProgre
       tension: STEM_LEVEL.tension * clamp(Math.max(state.combat ? .65 : 0, Number(state.tension) || 0), 0, 1),
       percussion: STEM_LEVEL.percussion * (state.combat ? .9 : .08),
     };
-    if (state.resolution === 'released' || state.resolution === 'victory') { gains.tension = 0; gains.percussion = 0; gains.exploration *= .75; }
+    if ((state.resolution === 'released' && !state.combat) || state.resolution === 'victory') { gains.tension = 0; gains.percussion = 0; gains.exploration *= .75; }
     if (state.resolution === 'broken') { gains.tension = STEM_LEVEL.tension * .8; gains.percussion *= .55; }
     for (const [id, item] of stems) {
       const target = gains[id] || 0;
@@ -156,6 +157,7 @@ export async function createPassageAudio({ baseURL = './assets/audio/', onProgre
         const buffer = await context.decodeAudioData(bytes);
         if (disposed) return;
         buffers.set(id, buffer); stats.formats[id] = file.mime; stats.loaded++;
+        if(Object.keys(STEM_LEVEL).every(key=>buffers.has(key)))startStems();
         safeProgress(onProgress, { loaded: stats.loaded, total: Object.keys(entries).length, label: id }); return;
       } catch (error) { if (disposed) return; /* A MP3 fallback follows the optional Ogg decode. */ }
     }
@@ -176,7 +178,9 @@ export async function createPassageAudio({ baseURL = './assets/audio/', onProgre
       const resumed = context.resume();
       unlocking = (async () => {
         await resumed;
-        const jobs = Object.entries(entries); let next = 0;
+        const priority=['name-call-1','door-refuse-1','step-stone-1','warning-1','exploration','metal-hit-1','block-1','tension','percussion'];
+        const rank=id=>priority.includes(id)?priority.indexOf(id):100;
+        const jobs = Object.entries(entries).sort((a,b)=>rank(a[0])-rank(b[0])); let next = 0;
         await Promise.all(Array.from({ length: Math.min(4, jobs.length) }, async () => { while (next < jobs.length && !disposed) { const [id, entry] = jobs[next++]; await loadEntry(id, entry); } }));
         if (disposed) return false;
         if (!buffers.size) { stats.state = 'unavailable'; await context.suspend(); return false; }

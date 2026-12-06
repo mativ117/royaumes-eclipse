@@ -14,11 +14,11 @@
   <canvas id="world" tabindex="0" aria-label="Le Passage des noms, scène de jeu en trois dimensions"></canvas>
   <div id="worldShade" aria-hidden="true"></div>
   <main id="front" class="front-screen" aria-labelledby="journeyTitle">
-    <header class="front-header"><a class="wordmark" href="../index.html?v=1.10-rc1">LES ROYAUMES<br><span>DE L’ÉCLIPSE</span></a><span class="edition-label">SÉQUENCE DE REFONTE</span></header>
+    <header class="front-header"><a class="wordmark" href="../index.html?v=1.10-rc1">LES ROYAUMES<br><span>DE L’ÉCLIPSE</span></a><span class="edition-label">UNE HISTOIRE DES ROYAUMES</span></header>
     <section class="journey-intro">
       <p class="eyebrow">I · LE PASSAGE DES NOMS</p>
       <h1 id="journeyTitle">Ce que la pierre<br>ne doit pas <em>garder.</em></h1>
-      <p class="journey-promise">La porte a oublié Lise. Sa sœur Iria vous attend sous les voiles du Carillon. Retrouvez ce qui la retient et choisissez comment le délier.</p>
+      <p class="journey-promise">Une porte a oublié une vivante. Iria refuse d’y laisser sa sœur. Remontez le fil, affrontez ses gardiens et choisissez ce qui pourra passer.</p>
       <div class="journey-actions"><button id="continueJourney" class="primary" hidden>Reprendre le passage →</button><button id="enterJourney" class="primary" disabled>Préparation du passage…</button><button id="frontSettings" class="quiet-button">Commandes et réglages</button></div>
       <div id="loadStatus" class="load-status" role="status" aria-live="polite"><span id="loadLabel">La pierre retrouve ses contours.</span><progress id="loadProgress" max="1" value="0" aria-label="Chargement du passage"></progress></div>
       <p class="journey-footnote">La Lame d’Éclipse · Aventure solo · Clavier, souris ou commandes tactiles</p>
@@ -27,6 +27,7 @@
   </main>
 
   <section id="gameHUD" class="game-hud" hidden aria-label="Informations de partie">
+    <div id="chapterReveal" class="chapter-reveal" hidden aria-hidden="true"><span>LES ROYAUMES DE L’ÉCLIPSE</span><p>La porte qui oublie.</p><i>Le Passage des noms</i></div>
     <div class="status-block"><div class="vitality-line"><span id="areaName" class="area-label">LE PASSAGE DES NOMS</span><span id="healthText">125 / 125</span></div><div class="health-track" role="progressbar" aria-label="Vie" aria-valuemin="0" aria-valuemax="125" aria-valuenow="125"><span id="healthFill"></span></div><button id="objectiveHelp" class="objective-summary" aria-label="Lire l’objectif et les commandes"><span id="objectiveText" class="objective-text">Rejoindre Iria.</span><span id="objectiveDetail" class="objective-detail" hidden></span><span class="objective-read">Objectif et aide +</span></button><button id="targetLock" class="target-card" hidden aria-label="Cible de combat" aria-describedby="targetValues"><span id="targetName"></span><span id="targetValues"></span><span class="target-tracks"><i id="targetHealth"></i><i id="targetPosture"></i></span></button><p id="combatFeedback" class="combat-feedback" role="status" hidden></p></div>
     <button id="pauseJourney" class="pause-button" aria-label="Mettre le jeu en pause">Pause <kbd data-binding="pause">Échap</kbd></button>
     <div id="subtitle" class="subtitle" hidden><span id="subtitleSpeaker" class="subtitle-speaker"></span><p id="subtitleText"></p><button id="readSubtitle" class="subtitle-read" aria-label="Lire les paroles en entier">Lire</button></div>

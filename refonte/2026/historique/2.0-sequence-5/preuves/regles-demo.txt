@@ -1,0 +1,131 @@
+SIMULATION DE RÈGLES — proposition de refonte 2026, PAS une séquence jouable 3D.
+{
+  "scenario": "Même gardien, même personne, même passerelle ; deux résolutions locales distinctes.",
+  "scope": "Pas de rendu, d’animation, de son, de collision d’arme ou de preuve de qualité AAA.",
+  "released": {
+    "state": {
+      "schemaVersion": 1,
+      "id": "carillon-001",
+      "time": 1,
+      "phase": "released",
+      "exposedUntil": null,
+      "config": {
+        "maxHealth": 120,
+        "maxPosture": 60,
+        "exposedDuration": 1.5,
+        "releaseRange": 2.4
+      },
+      "guardian": {
+        "id": "gardien-carillon",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "health": 120,
+        "posture": 0,
+        "alive": true,
+        "pacified": true
+      },
+      "person": {
+        "id": "lise",
+        "name": "Lise",
+        "nameRecognized": true,
+        "status": "safe"
+      },
+      "passage": {
+        "id": "passerelle-du-carillon",
+        "bridge": "safe",
+        "detourOpen": true
+      },
+      "resolution": "released",
+      "consequenceCount": 1
+    },
+    "events": [
+      {
+        "type": "guardian-posture-hit",
+        "guardianId": "gardien-carillon",
+        "amount": 35
+      },
+      {
+        "type": "serment-exposed",
+        "sermentId": "carillon-001",
+        "until": 1.95
+      },
+      {
+        "type": "serment-released",
+        "sermentId": "carillon-001",
+        "personId": "lise",
+        "guardianId": "gardien-carillon",
+        "passageId": "passerelle-du-carillon"
+      }
+    ],
+    "accessibleRoutes": {
+      "bridge": true,
+      "detour": true
+    }
+  },
+  "broken": {
+    "state": {
+      "schemaVersion": 1,
+      "id": "carillon-001",
+      "time": 0.45,
+      "phase": "broken",
+      "exposedUntil": null,
+      "config": {
+        "maxHealth": 120,
+        "maxPosture": 60,
+        "exposedDuration": 1.5,
+        "releaseRange": 2.4
+      },
+      "guardian": {
+        "id": "gardien-carillon",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "health": 0,
+        "posture": 0,
+        "alive": false,
+        "pacified": false
+      },
+      "person": {
+        "id": "lise",
+        "name": "Lise",
+        "nameRecognized": false,
+        "status": "at-risk"
+      },
+      "passage": {
+        "id": "passerelle-du-carillon",
+        "bridge": "closed",
+        "detourOpen": true
+      },
+      "resolution": "broken",
+      "consequenceCount": 1
+    },
+    "events": [
+      {
+        "type": "guardian-posture-hit",
+        "guardianId": "gardien-carillon",
+        "amount": 35
+      },
+      {
+        "type": "serment-exposed",
+        "sermentId": "carillon-001",
+        "until": 1.95
+      },
+      {
+        "type": "serment-broken",
+        "sermentId": "carillon-001",
+        "personId": "lise",
+        "guardianId": "gardien-carillon",
+        "passageId": "passerelle-du-carillon"
+      }
+    ],
+    "accessibleRoutes": {
+      "bridge": false,
+      "detour": true
+    }
+  }
+}

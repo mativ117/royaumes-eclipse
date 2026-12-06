@@ -155,6 +155,7 @@ export function createUI(callbacks={},options={}) {
   listen($('resetBindings'),'click',()=>{settings.bindings={...DEFAULT_BINDINGS};captureAction=null;renderBindings();$('bindingStatus').textContent='Commandes rétablies.';saveSettings();});
   renderBindings();doc.body.classList.toggle('reduced-motion',settings.reducedMotion);updateTouch();syncLoading();scheduleHUDLayout();
   return {input,settings,getSettings,updateHUD,say,setLoading,setError,setResumeAvailable,showMenu,showPlaying,showPause,showEnd,openSettings,closeSettings,openObjective,closeObjective,clearInput,
+    chapter(visible){$('chapterReveal').hidden=!visible;},
     announce(message){$('announcement').textContent=text(message,350);},
     consumeLook(){const out={x:input.lookX,y:input.lookY,zoom:input.zoomDelta,lookX:input.lookX,lookY:input.lookY};input.lookX=input.lookY=input.zoomDelta=0;return out;},
     consumeActions(){const out=input.actions.splice(0);return out;},

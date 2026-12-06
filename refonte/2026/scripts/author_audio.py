@@ -1,10 +1,12 @@
-"""Reproducible original offline synthesis for Passage des noms. No external samples.
-Requires Python/numpy and FFmpeg. Editable score lives beside the rendered files.
+"""Original SFX synthesis and sampled chamber-score rendering for Passage des noms.
+Music uses the separately licensed GeneralUser GS bank via author_score.py.
+Requires NumPy, FluidSynth and FFmpeg; sources and licences are retained.
 """
 from pathlib import Path
 import hashlib,json,math,subprocess,tempfile,wave
 import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
+if (ROOT/'PUBLICATION.json').exists() and json.loads((ROOT/'PUBLICATION.json').read_text()).get('version')==(ROOT/'VERSION').read_text().strip():raise RuntimeError('Published version is frozen')
 OUT=ROOT/'assets/audio';SCORE=json.loads((OUT/'score.json').read_text());SR=SCORE['sample_rate'];SEED=SCORE['seed']
 rng=np.random.default_rng(SEED)
 def midi(n):return 440*2**((n-69)/12)
@@ -35,7 +37,7 @@ def note(n,d,kind='bow',v=.1,pan=0):
 def add_loop(buf,a,start):
  j=int(start*SR);indices=(np.arange(len(a))+j)%len(buf)
  np.add.at(buf,indices,a)
-def render_stems():
+def render_synthetic_stems():
  n=int(SCORE['loop_seconds']*SR);explore=np.zeros((n,2));tense=explore.copy();drums=explore.copy()
  for i,chord in enumerate(SCORE['chords_midi']):
   for j,key in enumerate(chord):add_loop(explore,note(key,10.5,'bow',.066 if j<2 else .047,(j-1.5)*.23),i*8-.7+j*.19)
@@ -58,9 +60,25 @@ def render_stems():
    add_loop(drums,np.column_stack((a*.72,a*.72)),bar*4+offset)
  return {'exploration':explore,'tension':tense,'percussion':drums}
 def sfx(kind,variant=0):
- d={'step-stone':.26,'step-wood':.29,'miss':.44,'metal-hit':.55,'stone-hit':.48,'block':.5,'dodge':.65,'hurt':.65,'warning':1.12,'release':3.7,'broken':1.7,'interact':.65,'victory':6.2,'power':1.1}[kind]
+ d={'step-stone':.26,'step-wood':.29,'miss':.44,'metal-hit':.55,'stone-hit':.48,'block':.5,'dodge':.65,'hurt':.65,'warning':1.12,'release':3.7,'broken':1.7,'interact':.65,'victory':6.2,'power':1.1,'name-call':1.8,'door-refuse':1.7,'mechanism':4.8,'carillon-call':5.4}[kind]
  t=np.arange(int(d*SR))/SR;v=1+variant*.045;z=np.zeros(len(t))
- if kind.startswith('step'):
+ if kind in ('name-call','door-refuse','mechanism','carillon-call'):
+  if kind=='name-call':
+   for j,key in enumerate(SCORE['motif_midi']):
+    at=int(j*.42*SR);a=note(key,.85,'chime',.13).mean(axis=1);end=min(len(z),at+len(a));z[at:end]+=a[:end-at]
+   z*=np.minimum(1,np.maximum(0,(1.5-t))/.04)
+  elif kind=='door-refuse':
+   z=noise(len(t),90,1300)*np.exp(-t*3)*.10
+   for f,g in [(73,.12),(121,.09),(248,.035)]:z+=np.sin(2*np.pi*f*t)*np.exp(-t*4)*g
+  elif kind=='mechanism':
+   grind=noise(len(t),75,1600)*np.sin(np.pi*t/d)**2*.12
+   grind*=.65+.35*np.sin(2*np.pi*7.5*t)**2;z=grind
+   for offset in [.1,1.35,3.8]:z+=noise(len(t),110,2800)*np.exp(-np.maximum(0,t-offset)*21)*(t>=offset)*.17
+   a=note(74,2.7,'chime',.19).mean(axis=1);at=int(2*SR);z[at:at+len(a)]+=a
+  else:
+   for partial,g,decay in [(1,.23,3.3),(2.01,.12,2.1),(2.756,.07,1.7),(4.07,.04,.8)]:z+=np.sin(2*np.pi*98*partial*t)*g*np.exp(-t/decay)
+   z+=noise(len(t),600,4000)*np.exp(-t*65)*.20
+ elif kind.startswith('step'):
   z=noise(len(t),90 if kind=='step-stone' else 120,2400 if kind=='step-stone' else 1300)*np.exp(-t*(33 if kind=='step-stone' else 24))*.42
   z+=np.sin(2*np.pi*(138 if kind=='step-stone' else 190)*v*t)*np.exp(-t*39)*.18
  elif kind=='miss':
@@ -109,17 +127,19 @@ def export(name,a,music=False):
    path=OUT/(name+'.'+fmt)
    cmd=['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(wav),'-map_metadata','-1']
    if fmt=='ogg':cmd+=['-c:a','libvorbis','-q:a','0']
-   else:cmd+=['-c:a','libmp3lame','-b:a','56k' if music else '64k']
+   else:cmd+=['-c:a','libmp3lame','-b:a','96k' if music else '64k']
    subprocess.run(cmd+['-fflags','+bitexact','-flags:a','+bitexact',str(path)],check=True)
    files.append({'file':path.name,'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'mime':'audio/ogg' if fmt=='ogg' else 'audio/mpeg'})
  return {'duration':round(len(a)/SR,5),'channels':channels,'peak':float(np.max(np.abs(a))),'rms':float(np.sqrt(np.mean(a*a))),'seam_step':float(np.max(np.abs(a[-1]-a[0]))) if music else None,'files':files}
 def main():
  OUT.mkdir(parents=True,exist_ok=True);items={}
- for name,a in render_stems().items():items[name]=export(name,a,True)
+ from author_score import render_orchestra
+ for name,a in render_orchestra(SCORE).items():items[name]=export(name,a,True)
  for kind,count in [('step-stone',2),('step-wood',2),('miss',2),('metal-hit',2),('stone-hit',2),('block',2),('dodge',2),('hurt',1),('power',1),('warning',1),('release',1),('broken',1),('interact',1),('victory',1)]:
   for i in range(count):items[f'{kind}-{i+1}']=export(f'{kind}-{i+1}',sfx(kind,i))
- manifest={'schemaVersion':1,'title':SCORE['title'],'license':'CC0-1.0','source':'score.json + ../../scripts/author_audio.py','production':SCORE['production'],'loopSeconds':SCORE['loop_seconds'],'stems':{k:items[k] for k in ('exploration','tension','percussion')},'effects':{k:v for k,v in items.items() if k not in ('exploration','tension','percussion')},'totalBytes':sum(f['bytes'] for item in items.values() for f in item['files'])}
+ for kind in ['name-call','door-refuse','mechanism','carillon-call']:items[kind+'-1']=export(kind+'-1',sfx(kind))
+ manifest={'schemaVersion':1,'title':SCORE['title'],'license':'Original composition and SFX CC0-1.0; recorded instrument samples under GeneralUser GS 2.0 licence (GENERALUSER-LICENSE.txt)','source':'score.json + source/audio/partition.json + scripts/author_score.py + scripts/author_audio.py','production':SCORE['production'],'loopSeconds':SCORE['loop_seconds'],'stems':{k:items[k] for k in ('exploration','tension','percussion')},'effects':{k:v for k,v in items.items() if k not in ('exploration','tension','percussion')},'totalBytes':sum(f['bytes'] for item in items.values() for f in item['files'])}
  (OUT/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
- prov={'license':'CC0-1.0','copyright':'Original project composition and original offline synthesis; no external samples or recordings.','authors':'Les Royaumes de l’Éclipse project','seed':SEED,'score_sha256':hashlib.sha256((OUT/'score.json').read_bytes()).hexdigest(),'generator_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'ffmpeg':subprocess.check_output(['ffmpeg','-version'],text=True).splitlines()[0],'sampleRate':SR,'totalExportedBytes':manifest['totalBytes'],'scope':'Peak/RMS/seam analysis of authored PCM and encoded media. No claim of live musicians, recorded instruments, physical audio-device mix or AAA artistic acceptance.'}
+ prov={'license':manifest['license'],'copyright':'Original project score and SFX; music rendered offline with GeneralUser GS sampled instruments by S. Christian Collins and credited authors. Source and licence retained in source/audio.','authors':'Les Royaumes de l’Éclipse project; instrument samples credited separately','seed':SEED,'score_sha256':hashlib.sha256((OUT/'score.json').read_bytes()).hexdigest(),'generator_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'orchestration_sha256':hashlib.sha256(Path(__file__).with_name('author_score.py').read_bytes()).hexdigest(),'ffmpeg':subprocess.check_output(['ffmpeg','-version'],text=True).splitlines()[0],'sampleRate':SR,'totalExportedBytes':manifest['totalBytes'],'scope':'Offline instrument rendering and original synthesis; decoded media analysis. No live orchestra, voice acting, physical-device mix or AAA acceptance claimed.'}
  (OUT/'PROVENANCE.json').write_text(json.dumps(prov,ensure_ascii=False,indent=2)+'\n');print(json.dumps({'files':len(items),'bytes':manifest['totalBytes'],'peak':max(i['peak'] for i in items.values()),'music_seam_steps':{k:items[k]['seam_step'] for k in ('exploration','tension','percussion')}},indent=2))
 if __name__=='__main__':main()

@@ -1,39 +1,15 @@
 {
-  "date": "2026-12-02T10:08:44.770320+00:00",
-  "source_commit": "a5797b65ec72e1ea2d57f048c5a33f9d8c2e6e87",
-  "status": "proposal_and_engine_independent_rules",
-  "tools_verified": {
-    "godot": "4.7.2.stable.official.ed1daf0bf",
-    "blender": "4.3.2",
-    "node": "24.22.3",
-    "ffmpeg": "7.1.5"
-  },
-  "scope": "Read-only audit of current code and asset metadata; inspected actual-engine historical/current captures. New pure rule model and its tests. No new 3D scene, renderer migration, hardware measurement or complete-game quality proof.",
-  "preserved": {
-    "VERSION": {
-      "bytes": 9,
-      "sha256": "e04b889ad5a5519709aec84a9328c439a0299735bf9d0cf819fc8be9c7b07a6d"
-    },
-    "docs/index.html": {
-      "bytes": 4239875,
-      "sha256": "8366eb6cb5bab33c7b5c20c6faf541104456fe6a214c9c0eb71edbd09ea60b3d"
-    },
-    "assets/characters/lame.glb": {
-      "bytes": 7529184,
-      "sha256": "6a15833d360661521cfe8546bb68aea8b58af49a957050d8ceae29d2ecc9185f"
-    },
-    "historique/livraisons-zip/royaumes-eclipse-1.10-rc1-projet.zip": {
-      "bytes": 102176924,
-      "sha256": "909805647e8ad72e59ba8214187fd271a60314ffc7e1bb316da5bbb5fc3fd03c"
-    }
-  },
-  "changed_paths": [
-    "?? refonte/2026/README.md",
-    "?? refonte/2026/REFONTE.md",
-    "?? refonte/2026/core/demo-serment.mjs",
-    "?? refonte/2026/core/serment.mjs",
-    "?? refonte/2026/core/serment.test.mjs",
-    "?? refonte/2026/preuves/regles-demo.txt",
-    "?? refonte/2026/preuves/regles-test.txt"
+  "version": "2.0-sequence-6",
+  "state": "local_validated_publication_pending",
+  "scope": "Lame/Passage reference; legacy entire campaign/modes preserved.",
+  "reports": [
+    "integration-cpu.json",
+    "browser-all.json",
+    "prise-en-main/first-encounter.json",
+    "ouverture-apres.json",
+    "comparison-dom.json",
+    "final-build.json",
+    "preservation.json",
+    "publication-staging.json"
   ]
 }

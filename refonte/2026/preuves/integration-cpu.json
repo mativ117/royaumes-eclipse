@@ -1,70 +1,143 @@
 {
-  "version": "2.0-sequence-5",
-  "date": "2026-12-03T23:33:46.738699+00:00",
-  "results": [
+  "version": "2.0-sequence-6",
+  "status": "PASS",
+  "scope": "CPU rules, geometry, narration and resource lifecycle; DOM without GPU. No artistic, physical-device, duration or AAA certification.",
+  "suites": [
     {
-      "command": [
-        "node",
-        "refonte/2026/tests/camera.mjs"
-      ],
-      "exit": 0,
-      "stdout": "PASS actual pole reproduction, retained actor collision, real-wall clearance, delayed bounded extension, orbit safety and projection-sized probe. No hardware FPS claim.\n",
+      "command": "node refonte/2026/core/serment.test.mjs",
+      "exit_code": 0,
+      "seconds": 0.069,
+      "output": "PASS Only the confirmed contact at current game time can expose the serment\nPASS Release requires an open window and real 3D proximity, including elevation\nPASS A moving guardian uses the confirmed current pose without changing the open window\nPASS The contact window is inclusive at opening and exclusive at expiry\nPASS Expiry and outcomes agree across 30/60/120 Hz and one long time step\nPASS Release changes the guardian, person and bridge atomically exactly once\nPASS Lethal damage without release breaks the tie once, even during exposure\nPASS Both resolutions leave an accessible route; their consequences remain distinct\nPASS Malformed commands and state are rejected without mutation or getter execution\nPASS Successful commands neither freeze nor rewrite caller-owned mutable data\nPASS 10 meaningful rule groups. No renderer, network, movement animation or AAA assessment.",
       "stderr": ""
     },
     {
-      "command": [
-        "node",
-        "refonte/2026/tests/boundaries.mjs"
-      ],
-      "exit": 0,
-      "stdout": "PASS real terrace edges, open refuge connection, upper chasm boundary, broken far-side cap and absent bridge support.\n",
+      "command": "node refonte/2026/tests/opening.mjs",
+      "exit_code": 0,
+      "seconds": 0.078,
+      "output": "PASS playable opening: proximity, cues, pause, independent resolution and checkpoint reset",
       "stderr": ""
     },
     {
-      "command": [
-        "node",
-        "refonte/2026/tests/physique.mjs"
-      ],
-      "exit": 0,
-      "stdout": "PASS grounded displacement and rest @30Hz\nPASS thin closed/open door, queries and explicit state @30Hz\nPASS actual 24cm steps @30Hz\nPASS true 3m ramp with elevated landing @30Hz\nPASS ledge fall, no flat-plane clamp @30Hz\nPASS grounded displacement and rest @60Hz\nPASS thin closed/open door, queries and explicit state @60Hz\nPASS actual 24cm steps @60Hz\nPASS true 3m ramp with elevated landing @60Hz\nPASS ledge fall, no flat-plane clamp @60Hz\nPASS grounded displacement and rest @120Hz\nPASS thin closed/open door, queries and explicit state @120Hz\nPASS actual 24cm steps @120Hz\nPASS true 3m ramp with elevated landing @120Hz\nPASS ledge fall, no flat-plane clamp @120Hz\nPASS steep wall/rotated collider/actor query exclusion/reset/removal\nPASS physics: real Rapier WASM, 30/60/120Hz floor/door/steps/ramp/fall and resource cleanup. No FPS/AAA claim.\n",
+      "command": "node refonte/2026/tests/narrative-physics.mjs",
+      "exit_code": 0,
+      "seconds": 2.736,
+      "output": "PASS Lise: real upper court, ramp, jamb detour, closed door collision and released crossing {\n  index: 9,\n  position: {\n    x: -5.505065441131592,\n    y: 0.01147925853729248,\n    z: 4.486114501953125\n  },\n  minGround: 0.01070249080657959\n}",
       "stderr": ""
     },
     {
-      "command": [
-        "node",
-        "refonte/2026/tests/navigation.mjs"
-      ],
-      "exit": 0,
-      "stdout": "PASS actual authored course released approach/elevation/crossing/support\nPASS actual authored course broken approach/elevation/crossing/support\nPASS actual twelve stairs match visual height. No renderer/device FPS claim.\n",
+      "command": "node refonte/2026/tests/combat.mjs",
+      "exit_code": 0,
+      "seconds": 1.962,
+      "output": "✔ Player contact uses clip timing, true damage once, and deterministic rates (6.250102ms)\n✔ Cover and actual weapon sweep veto analytical proximity hits (3.320937ms)\n✔ Dodge travels exactly three units at every simulated cadence and locks direction (1.304277ms)\n✔ Dodge invulnerability is an explicit sub-window, not the entire animation (4.335506ms)\n✔ Real Rapier actor contact stops a charge: held guard blocks, timed guard parries (263.168917ms)\n✔ Sentinel frontal shield protects health and flanking rewards real placement (1.155492ms)\n✔ Dead and pacified actors never attack; death time still advances for presentation (13.826645ms)\n✔ Oracle and Porter have distinct tells, hazards and spatial reach; walls stop their damage (50.631129ms)\n✔ Boss enters a genuine second phase with two attack intents and delayed echo (2.899872ms)\n✔ A power has a separate travel/impact path; public snapshots do not mutate rules (6.980183ms)\n✔ Occlusion freezes the remembered target position instead of tracking hidden movement (6.572939ms)\n✔ Recovering a continuously held guard after dodge does not manufacture a parry press (1.978122ms)\n✔ The bell keeper stays physically anchored rather than sliding without a gait (9.210846ms)\n✔ A tactile tap in the last recovery buffer chains at the legal cancel time, not the clip end (0.619574ms)\n✔ A dodge press in the short contact buffer waits for contact completion and retains direction (0.706304ms)\n✔ Group windups are spaced and only one melee family commits at a time (55.084583ms)\n✔ Held preparation belongs to the heavy windup and cannot cause an early or duplicate hit (0.699334ms)\n✔ An instant release acquires the supplied heading before the real contact window (0.355426ms)\n✔ Cancelling held preparation never becomes a light or heavy attack later (2.145159ms)\n✔ Clearing input for a pause cancels held charge, guard and buffered future actions (0.588567ms)\nℹ tests 20\nℹ suites 0\nℹ pass 20\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 462.673537",
       "stderr": ""
     },
     {
-      "command": [
-        "node",
-        "refonte/2026/assets/environment/verify-world.mjs"
-      ],
-      "exit": 0,
-      "stdout": "{\n  \"status\": \"PASS\",\n  \"colliders\": 143,\n  \"meshes\": 24,\n  \"triangles\": 12868,\n  \"ramp\": {\n    \"near\": [\n      0,\n      2.220446049250313e-16,\n      -9.951492874992734\n    ],\n    \"far\": [\n      0,\n      3,\n      -21.95149287499273\n    ]\n  },\n  \"scope\": \"CPU geometry, matching box transforms, route support, bridge visibility/collider states, quality and cleanup. Not GPU, device performance, aesthetics or playtime.\"\n}\n",
-      "stderr": "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation\n"
-    },
-    {
-      "command": [
-        "node",
-        "refonte/2026/tests/combat.mjs"
-      ],
-      "exit": 0,
-      "stdout": "✔ Player contact uses clip timing, true damage once, and deterministic rates (17.084781ms)\n✔ Cover and actual weapon sweep veto analytical proximity hits (3.375182ms)\n✔ Dodge travels exactly three units at every simulated cadence and locks direction (1.494663ms)\n✔ Dodge invulnerability is an explicit sub-window, not the entire animation (5.438768ms)\n✔ Real Rapier actor contact stops a charge: held guard blocks, timed guard parries (338.129215ms)\n✔ Sentinel frontal shield protects health and flanking rewards real placement (0.837853ms)\n✔ Dead and pacified actors never attack; death time still advances for presentation (2.00368ms)\n✔ Oracle and Porter have distinct tells, hazards and spatial reach; walls stop their damage (4.566934ms)\n✔ Boss enters a genuine second phase with two attack intents and delayed echo (8.191578ms)\n✔ A power has a separate travel/impact path; public snapshots do not mutate rules (0.8425ms)\n✔ Occlusion freezes the remembered target position instead of tracking hidden movement (1.526652ms)\n✔ Recovering a continuously held guard after dodge does not manufacture a parry press (9.207779ms)\n✔ The bell keeper stays physically anchored rather than sliding without a gait (9.259657ms)\n✔ A tactile tap in the last recovery buffer chains at the legal cancel time, not the clip end (0.500925ms)\n✔ A dodge press in the short contact buffer waits for contact completion and retains direction (4.462126ms)\n✔ Group windups are spaced and only one melee family commits at a time (8.941898ms)\n✔ Held preparation belongs to the heavy windup and cannot cause an early or duplicate hit (0.411691ms)\n✔ An instant release acquires the supplied heading before the real contact window (0.214163ms)\n✔ Cancelling held preparation never becomes a light or heavy attack later (0.675909ms)\n✔ Clearing input for a pause cancels held charge, guard and buffered future actions (0.76978ms)\nℹ tests 20\nℹ suites 0\nℹ pass 20\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 479.660853\n",
+      "command": "node refonte/2026/tests/targeting.mjs",
+      "exit_code": 0,
+      "seconds": 0.099,
+      "output": "PASS target selection: stable ownership, no occluded/inactive/pacified acquisition, expiry, manual look grace and frame-rate independent follow.",
       "stderr": ""
     },
     {
-      "command": [
-        "node",
-        "refonte/2026/tests/occlusion.mjs"
-      ],
-      "exit": 0,
-      "stdout": "PASS foreground-only fade extent, opaque support, explicit occluder tagging, stable shader program and menu reset. GPU compilation checked separately.\n",
-      "stderr": "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation\n"
+      "command": "node refonte/2026/tests/presentation.mjs",
+      "exit_code": 0,
+      "seconds": 0.076,
+      "output": "PASS actual control helpers: 30/60/120 Hz starts/stops/reversals, no retained dodge/wall momentum, bounded resolution hysteresis and shadow-plane texel snapping. No hardware FPS or artistic claim.",
+      "stderr": ""
+    },
+    {
+      "command": "node refonte/2026/tests/performance.mjs",
+      "exit_code": 0,
+      "seconds": 0.053,
+      "output": "PASS acted reactions: event ownership, distinct impact/block/parry/rebound, pause, expiry and bounded weight transfer at 30/60/120Hz. No visual or hardware certification.",
+      "stderr": ""
+    },
+    {
+      "command": "node refonte/2026/tests/camera.mjs",
+      "exit_code": 0,
+      "seconds": 1.883,
+      "output": "PASS actual pole reproduction, retained actor collision, real-wall clearance, delayed bounded extension, orbit safety and projection-sized probe. No hardware FPS claim.",
+      "stderr": ""
+    },
+    {
+      "command": "node refonte/2026/tests/boundaries.mjs",
+      "exit_code": 0,
+      "seconds": 1.579,
+      "output": "PASS real terrace edges, open refuge connection, upper chasm boundary, broken far-side cap and absent bridge support.",
+      "stderr": ""
+    },
+    {
+      "command": "node refonte/2026/tests/occlusion.mjs",
+      "exit_code": 0,
+      "seconds": 0.091,
+      "output": "PASS foreground-only fade extent, opaque support, explicit occluder tagging, stable shader program and menu reset. GPU compilation checked separately.",
+      "stderr": "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+    },
+    {
+      "command": "node refonte/2026/tests/effects.mjs",
+      "exit_code": 0,
+      "seconds": 0.09,
+      "output": "PASS effect ownership: true heading, replaced/cancelled/expired threats, fixed 96-particle capacity and disposal. No GPU or artistic certification.",
+      "stderr": "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+    },
+    {
+      "command": "node refonte/2026/tests/physique.mjs",
+      "exit_code": 0,
+      "seconds": 1.995,
+      "output": "PASS grounded displacement and rest @30Hz\nPASS thin closed/open door, queries and explicit state @30Hz\nPASS actual 24cm steps @30Hz\nPASS true 3m ramp with elevated landing @30Hz\nPASS ledge fall, no flat-plane clamp @30Hz\nPASS grounded displacement and rest @60Hz\nPASS thin closed/open door, queries and explicit state @60Hz\nPASS actual 24cm steps @60Hz\nPASS true 3m ramp with elevated landing @60Hz\nPASS ledge fall, no flat-plane clamp @60Hz\nPASS grounded displacement and rest @120Hz\nPASS thin closed/open door, queries and explicit state @120Hz\nPASS actual 24cm steps @120Hz\nPASS true 3m ramp with elevated landing @120Hz\nPASS ledge fall, no flat-plane clamp @120Hz\nPASS steep wall/rotated collider/actor query exclusion/reset/removal\nPASS physics: real Rapier WASM, 30/60/120Hz floor/door/steps/ramp/fall and resource cleanup. No FPS/AAA claim.",
+      "stderr": ""
+    },
+    {
+      "command": "node refonte/2026/tests/navigation.mjs",
+      "exit_code": 0,
+      "seconds": 2.801,
+      "output": "PASS actual authored course released approach/elevation/crossing/support\nPASS actual authored course broken approach/elevation/crossing/support\nPASS actual twelve stairs match visual height. No renderer/device FPS claim.",
+      "stderr": ""
+    },
+    {
+      "command": "node refonte/2026/tests/acteurs.mjs",
+      "exit_code": 0,
+      "seconds": 0.945,
+      "output": "PASS actors CPU: six real GLB sources, lazy loading, independent skins/materials, directional legs, committed/free attack layers, four current dodges, power, grounded 3D snapshots, charge legs, true weapon sockets, scoped atlas repair and ownership-safe disposal. No GPU/visual quality/device cadence claim.",
+      "stderr": "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+    },
+    {
+      "command": "node refonte/2026/assets/environment/verify-world.mjs",
+      "exit_code": 0,
+      "seconds": 0.544,
+      "output": "{\n  \"status\": \"PASS\",\n  \"colliders\": 145,\n  \"meshes\": 34,\n  \"triangles\": 23208,\n  \"ramp\": {\n    \"near\": [\n      0,\n      2.220446049250313e-16,\n      -9.951492874992734\n    ],\n    \"far\": [\n      0,\n      3,\n      -21.95149287499273\n    ]\n  },\n  \"scope\": \"CPU geometry, matching box transforms, route support, bridge visibility/collider states, quality and cleanup. Not GPU, device performance, aesthetics or playtime.\"\n}",
+      "stderr": "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+    },
+    {
+      "command": "node refonte/2026/scripts/test_audio.mjs",
+      "exit_code": 0,
+      "seconds": 0.113,
+      "output": "PASS audio CPU: actual one-voice heavy/light/miss/contact/material/guard/parry/role profiles, bounded damage gain, synchronized loops and codec fallback, 16-voice/filter cap with priorities, no repeated listener/mix writes across600 static frames, warning duck retained under parry, pause/mute/resume and complete idempotent disposal. No audio-device/listening/GPU claim.",
+      "stderr": ""
+    },
+    {
+      "command": "python3 refonte/2026/scripts/check_audio.py",
+      "exit_code": 0,
+      "seconds": 6.511,
+      "output": "PASS encoded audio: 31 files, 2449661 bytes, max decoded peak 0.8041955232620239",
+      "stderr": ""
+    },
+    {
+      "command": "python3 refonte/2026/tests/interface.py",
+      "exit_code": 0,
+      "seconds": 27.581,
+      "output": "PC mouse capture: native lock / escape / resume passed\nPASS: six layouts, 44px controls, non-overlap, two-thumb joystick+attack+look, cancel without release, remap aliases, complete objectives, target state, safe lesson and legacy settings, dead zone, cancellation and confirmed background pause, native keys/remap/focus, subtitles, settings, resume and retry; GPU disabled.",
+      "stderr": ""
     }
   ],
-  "scope": "Actual camera clearance and retained solid geometry, terrain boundaries, route support, physics and combat invariants. No artistic or physical-device performance certification."
+  "followup_checks": [
+    {
+      "command": "node refonte/2026/scripts/test_audio.mjs",
+      "exit_code": 0,
+      "output": "PASS audio CPU: actual one-voice heavy/light/miss/contact/material/guard/parry/role profiles, bounded damage gain, synchronized loops, blocked-effect streaming and codec fallback, 16-voice/filter cap with priorities, no repeated listener/mix writes across600 static frames, warning duck retained under parry, pause/mute/resume and complete idempotent disposal. No audio-device/listening/GPU claim.",
+      "scope": "Final audio priority/streaming, held unrelated effect, resumed score in a later encounter after release."
+    }
+  ],
+  "checked_at": "2026-12-06T08:46:38.062179+00:00",
+  "audio_source_sha256": "06d68cee1b4a405a3b5245820d4638093030ec857db6cd1105182e8cc10ac885"
 }

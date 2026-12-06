@@ -1,8 +1,9 @@
 {
-  "version": "2.0-sequence-5",
+  "version": "2.0-sequence-6",
   "status": "PASS",
-  "files": 442,
-  "bytes": 614763912,
-  "route_files": 102,
-  "scope": "Exact final route plus preserved historical pages; sources and ZIPs remain in GitHub."
+  "bytes": 617345821,
+  "files": 459,
+  "path": "/tmp/eclipse-pages-sequence6-ee53d07d",
+  "source_soundfont_and_blender_excluded": true,
+  "scope": "Public site plus unchanged historical HTML; editable sources and all ZIPs stay in GitHub"
 }

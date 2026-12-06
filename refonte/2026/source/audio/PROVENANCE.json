@@ -1,0 +1,11 @@
+{
+  "title": "GeneralUser GS 2.0.3",
+  "author": "S. Christian Collins and credited sample authors",
+  "homepage": "https://www.schristiancollins.com/generaluser",
+  "source": "https://raw.githubusercontent.com/mrbumpy409/GeneralUser-GS/684543d5e5efaef08d02be50dcda8d552478fa60/GeneralUser-GS.sf2",
+  "upstream_commit": "684543d5e5efaef08d02be50dcda8d552478fa60",
+  "sha256": "9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe",
+  "license": "GeneralUser GS license 2.0; see GeneralUser-GS-LICENSE.txt",
+  "use": "Offline music rendering only. SoundFont is editable source, not shipped or fetched by the browser. Composition belongs to this project; samples are not claimed as original or CC0.",
+  "bytes": 32319396
+}

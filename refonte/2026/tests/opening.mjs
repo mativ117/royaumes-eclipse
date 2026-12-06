@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {createOpening} from '../web/opening.mjs';
+const cues=[],scene=createOpening({onCue:e=>cues.push(e.name)});
+scene.reset();for(let i=0;i<60;i++)scene.step(1/60);assert.equal(scene.snapshot.elapsed,0,'No performance before approaching');
+for(let i=0;i<180;i++)scene.step(1/60,{near:true});assert.deepEqual(cues,['approach','name']);assert(scene.performance.reaching>.8);
+const paused=scene.snapshot;assert.deepEqual(scene.snapshot,paused,'No wall-time ownership');
+for(let i=0;i<720;i++)scene.step(1/60,{near:false});assert.equal(scene.snapshot.phase,'refused');assert.equal(cues.filter(v=>v==='refuse').length,1);assert(!scene.performance.touching);
+scene.resolve('released');scene.resolve('released');assert.equal(cues.filter(v=>v==='released').length,1);assert.equal(scene.snapshot.resolution,'released');
+scene.reset('broken');scene.step(.1,{near:true});assert.equal(scene.snapshot.phase,'resolved');assert.equal(scene.snapshot.elapsed,0,'Resume does not replay the opening');
+scene.reset();assert.equal(scene.snapshot.phase,'waiting');assert.throws(()=>scene.step(NaN));assert.throws(()=>scene.step(2));assert.throws(()=>scene.resolve('open'));
+console.log('PASS playable opening: proximity, cues, pause, independent resolution and checkpoint reset');

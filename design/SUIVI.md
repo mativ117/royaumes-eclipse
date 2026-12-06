@@ -1,4 +1,8 @@
-# Passe courante · séquence 5 · limites du monde et caméra
+# Passe courante · séquence 6 · une scène, un lieu et une partition
+
+Budget entièrement gratuit confirmé. La Porte des noms possède désormais une sculpture originale et source Blender, Iria y marche et tend la main, la pierre refuse Lise et un fil révèle l’attache. Délier ouvre la porte et permet le retour physique de Lise par la rampe. Menu, lumière réfléchie, matériaux/ciel et silhouettes sont repris ensemble. La partition de chambre est rendue hors ligne avec des instruments échantillonnés gratuits et licenciés ; les sons de porte/mécanisme/Carillon sont intégrés. [Validation](../refonte/2026/VALIDATION.md) · [Couverture et écarts](../refonte/2026/COUVERTURE.md) · [Reprise](../refonte/2026/REPRISE-6.md). Les captures, parcours et limites réels sont dans ces relevés. La refonte du corps et des animations de la Lame, puis leur extension à tout le jeu, reste le prochain chantier majeur. Aucune parité AAA n’est déclarée.
+
+# Archive · séquence 5 · limites du monde et caméra
 
 Correction reproduite du bras réduit à 0,91 m devant un poteau, contre 8,20 m après. Caméra à volume de projection, retour progressif après un vrai mur, estompage du seul premier plan sans modifier collision/ombre/sols/couverture. Garde-corps des vrais supports, ouvertures et deux routes conservées, flancs de pente/marches, soubassements et barrière du pont brisé. [Validation](../refonte/2026/VALIDATION.md). Sept suites CPU, démarrages natifs PC/portrait/paysage et conclusion contrôlée passent ; comparatifs finaux conservés. Séquence 5 publiée et vérifiée : [relevé](../refonte/2026/PUBLICATION.json), workflow **47298867694** réussi pour `388c050`, 102 fichiers conformes et commandes publiques passées. Les ressources et preuves 4 sont conservées.
 

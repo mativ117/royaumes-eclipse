@@ -28,6 +28,9 @@ try {
  context.currentTime+=.1;assert(audio.play('warning'));assert.equal(audio.stats.activeVoices,16);assert(context.gains.some(g=>g.gain.events.some(e=>e[0]==='target'&&e[1]===.46)),'A warning ducks music without lowering the warning bus');
  audio.setState({combat:true,tension:.8,listenerPosition:{x:4,y:3,z:-2},listenerForward:[0,0,-1]});assert.equal(context.listener.positionX.value,4);assert.equal(context.listener.forwardZ.value,-1);
  const before=audio.stats.played;context.currentTime+=.3;audio.setState({resolution:'released'});assert.equal(audio.stats.played,before+1);audio.setState({resolution:'released'});assert.equal(audio.stats.played,before+1);
+ const tensionGain=music.find(s=>s.buffer.testFile.startsWith('tension.')).links[0].gain,percussionGain=music.find(s=>s.buffer.testFile.startsWith('percussion.')).links[0].gain;
+ audio.setState({combat:false});assert.equal(tensionGain.value,0);assert.equal(percussionGain.value,0);
+ audio.setState({combat:true});assert(tensionGain.value>0&&percussionGain.value>0,'A new encounter restores the score after the first release');
  audio.setState({paused:true});assert.equal(context.state,'suspended');assert.equal(audio.stats.activeVoices,0);assert.equal(live.size,3,'Only loops are retained while paused');assert.equal(audio.play('hit'),false);
  audio.setState({paused:false});assert.equal(context.state,'running');audio.setMuted(true);assert.equal(audio.play('block'),false);audio.setMuted(false);
  context.currentTime+=1;assert(audio.play('guard'));context.currentTime+=1;assert(audio.play('power'));assert(audio.stats.peakVoices<=16);
@@ -71,6 +74,16 @@ try {
  assert(requests.every(u=>u.pathname.startsWith('/assets/audio/')));
  class Mp3OnlyContext extends Context {async decodeAudioData(bytes){const data=new Uint8Array(bytes);if(String.fromCharCode(...data.slice(0,4))==='OggS')throw Error('Codec not available');return super.decodeAudioData(bytes);}}
  const fallback=await createPassageAudio({baseURL:'http://localhost/assets/audio/',contextFactory:()=>new Mp3OnlyContext()});fallback.setState({paused:false});assert(await fallback.unlock());assert.equal(fallback.stats.failed.length,0);assert(Object.keys(manifest.stems).every(id=>fallback.stats.formats[id]==='audio/mpeg'),'Each music stem must decode through its local MP3 fallback');await fallback.dispose();assert.equal(live.size,0);
+ // One held effect must not hold back the synchronized score or other cues.
+ const fixtureFetch=globalThis.fetch;let releaseEffect;
+ const heldEffect=new Promise(resolve=>releaseEffect=resolve);
+ globalThis.fetch=async input=>{if(new URL(input).pathname.endsWith('/mechanism-1.mp3'))await heldEffect;return fixtureFetch(input);};
+ const streamed=await createPassageAudio({baseURL:'http://localhost/assets/audio/',contextFactory:()=>new Context()});
+ const beforeStream=starts.length,finishedLoading=streamed.unlock();streamed.setState({paused:false});
+ for(let i=0;i<200&&!Object.keys(manifest.stems).every(id=>streamed.stats.formats[id]);i++)await new Promise(resolve=>setTimeout(resolve,5));
+ assert.equal(starts.slice(beforeStream).filter(s=>s.loop).length,3,'Score starts before an unrelated effect finishes loading');
+ assert.equal(streamed.ready,false);assert.equal(streamed.play('warning'),true,'Threat cues already loaded remain usable');
+ releaseEffect();assert(await finishedLoading);assert(streamed.ready);await streamed.dispose();assert.equal(live.size,0);globalThis.fetch=fixtureFetch;
  const unavailable=await createPassageAudio({baseURL:'http://localhost/assets/audio/'});assert.equal(await unavailable.unlock(),false);assert.equal(unavailable.stats.state,'unsupported');await unavailable.dispose();
- console.log('PASS audio CPU: actual one-voice heavy/light/miss/contact/material/guard/parry/role profiles, bounded damage gain, synchronized loops and codec fallback, 16-voice/filter cap with priorities, no repeated listener/mix writes across600 static frames, warning duck retained under parry, pause/mute/resume and complete idempotent disposal. No audio-device/listening/GPU claim.');
+ console.log('PASS audio CPU: actual one-voice heavy/light/miss/contact/material/guard/parry/role profiles, bounded damage gain, synchronized loops, blocked-effect streaming and codec fallback, 16-voice/filter cap with priorities, no repeated listener/mix writes across600 static frames, warning duck retained under parry, pause/mute/resume and complete idempotent disposal. No audio-device/listening/GPU claim.');
 } finally {globalThis.fetch=nativeFetch;}

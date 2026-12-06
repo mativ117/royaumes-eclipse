@@ -1,28 +1,28 @@
 {
   "schemaVersion": 1,
   "title": "Les noms dans la pierre",
-  "license": "CC0-1.0",
-  "source": "score.json + ../../scripts/author_audio.py",
-  "production": "Offline original additive/modal and filtered-noise synthesis. No recorded orchestra, actor performance, borrowed melody or external sample.",
+  "license": "Original composition and SFX CC0-1.0; recorded instrument samples under GeneralUser GS 2.0 licence (GENERALUSER-LICENSE.txt)",
+  "source": "score.json + source/audio/partition.json + scripts/author_score.py + scripts/author_audio.py",
+  "production": "Original chamber score: sampled cello, strings, harp, piano, low horns and timpani, rendered offline with FluidSynth and GeneralUser GS 2.0.3. Original modal/noise SFX. No runtime synth, API, subscription or live orchestra.",
   "loopSeconds": 48,
   "stems": {
     "exploration": {
       "duration": 48.0,
       "channels": 2,
-      "peak": 0.25125672762689555,
-      "rms": 0.05026797186934193,
-      "seam_step": 0.001156038093288664,
+      "peak": 0.04519764706492424,
+      "rms": 0.009900088498909837,
+      "seam_step": 1.2181728379800916e-05,
       "files": [
         {
           "file": "exploration.ogg",
-          "bytes": 178771,
-          "sha256": "e421bf9686068752b4ff18ead818d0b2f5a0ce3bd254b02441a11d0ada71e042",
+          "bytes": 199385,
+          "sha256": "53d3644c04e937081601008056c0ec87de86cbc45470a98846a147107129b21d",
           "mime": "audio/ogg"
         },
         {
           "file": "exploration.mp3",
-          "bytes": 336548,
-          "sha256": "e249898fb0debee9ed7c79f2a6424b37927532c406a6f570ddfda6bf7eb718f7",
+          "bytes": 576884,
+          "sha256": "114cd5e7a5a52a05e1391e16f118a994f658b98b326d8cf117a1d36ce50156fe",
           "mime": "audio/mpeg"
         }
       ]
@@ -30,20 +30,20 @@
     "tension": {
       "duration": 48.0,
       "channels": 2,
-      "peak": 0.06766992572061412,
-      "rms": 0.017651774783537116,
-      "seam_step": 0.0,
+      "peak": 0.03197072073817253,
+      "rms": 0.004185255912487419,
+      "seam_step": 3.658885685808855e-05,
       "files": [
         {
           "file": "tension.ogg",
-          "bytes": 129086,
-          "sha256": "89ebd25d258224736e61459bc51e84a961d4ed8bf687a098b056ffcff66a33d4",
+          "bytes": 127082,
+          "sha256": "5f8f84a87d0c5dfbc9f12775a51201b14004637824adca46e97fd24163132069",
           "mime": "audio/ogg"
         },
         {
           "file": "tension.mp3",
-          "bytes": 336548,
-          "sha256": "1101403fa0e8ffaf6feb6f5619f039680173c70badb09feeba70ed01bc64a0aa",
+          "bytes": 576884,
+          "sha256": "181ad717b0c9470a15add1012e01ac25a82ca2c7932da1fa56b4e1a0b4e1def4",
           "mime": "audio/mpeg"
         }
       ]
@@ -51,20 +51,20 @@
     "percussion": {
       "duration": 48.0,
       "channels": 2,
-      "peak": 0.16018195968194995,
-      "rms": 0.010625712224829876,
-      "seam_step": 0.0,
+      "peak": 0.045723479241132736,
+      "rms": 0.003966768751203569,
+      "seam_step": 4.875619197264314e-07,
       "files": [
         {
           "file": "percussion.ogg",
-          "bytes": 35739,
-          "sha256": "45deae63b708bdd5e68de3a4866e62dd8d98c69e8513122d2d20e5f43c11d02b",
+          "bytes": 94442,
+          "sha256": "b0dcb0e7e49cbcc4401b469dda1e8869526caacb276e4c6d91340ba5c8a9995a",
           "mime": "audio/ogg"
         },
         {
           "file": "percussion.mp3",
-          "bytes": 336548,
-          "sha256": "7cd10cc1594858ec818eb2818b7b7e3fc96da56a629df04e4337ee8949a20eb8",
+          "bytes": 576884,
+          "sha256": "df968e998b1bc2c9fc5381589ea9b77a9f66988281163839bd31343577970c0e",
           "mime": "audio/mpeg"
         }
       ]
@@ -74,14 +74,14 @@
     "step-stone-1": {
       "duration": 0.26,
       "channels": 1,
-      "peak": 0.7936161207485903,
-      "rms": 0.09940008672188386,
+      "peak": 0.7260128683896089,
+      "rms": 0.09376584578571573,
       "seam_step": null,
       "files": [
         {
           "file": "step-stone-1.mp3",
           "bytes": 2708,
-          "sha256": "734df8420fd19b419c41197a1a34b4552544cf75eeacca874a7f4f0119f72232",
+          "sha256": "e007f87e88282119cc0270cc1c7484b05e5107135b816701abaf4bb53a760330",
           "mime": "audio/mpeg"
         }
       ]
@@ -89,14 +89,14 @@
     "step-stone-2": {
       "duration": 0.26,
       "channels": 1,
-      "peak": 0.7920574024221095,
-      "rms": 0.09311020480580545,
+      "peak": 0.82,
+      "rms": 0.08763553136730186,
       "seam_step": null,
       "files": [
         {
           "file": "step-stone-2.mp3",
           "bytes": 2708,
-          "sha256": "5060fc0267e96e3f8159484b7308affb088b0822b4ab295da2c8e2d8a78db537",
+          "sha256": "ab5397107779d0e513eb3f9f5aa22d43981c64937af0760446d5878ef2aef558",
           "mime": "audio/mpeg"
         }
       ]
@@ -105,13 +105,13 @@
       "duration": 0.28996,
       "channels": 1,
       "peak": 0.82,
-      "rms": 0.08524284152353698,
+      "rms": 0.09980373673217065,
       "seam_step": null,
       "files": [
         {
           "file": "step-wood-1.mp3",
           "bytes": 3092,
-          "sha256": "a339c2e81d7aab9bd345546522284fe4899c841306f2839544042e9972b03c56",
+          "sha256": "946b7a37073e0384025e1a83b94a4a42314477dd259eab879e068214edef3455",
           "mime": "audio/mpeg"
         }
       ]
@@ -120,13 +120,13 @@
       "duration": 0.28996,
       "channels": 1,
       "peak": 0.82,
-      "rms": 0.09328917695390579,
+      "rms": 0.09514788582747359,
       "seam_step": null,
       "files": [
         {
           "file": "step-wood-2.mp3",
           "bytes": 3092,
-          "sha256": "2e4e91c6b14175a09844c9c94a9ec48130c9c8e4777725f1e50d76226a6b0d81",
+          "sha256": "b997fe7ef77ba17ef4c4c23554ebc14b5ae8e3e1d422510c2287735b2661af45",
           "mime": "audio/mpeg"
         }
       ]
@@ -135,13 +135,13 @@
       "duration": 0.44,
       "channels": 1,
       "peak": 0.82,
-      "rms": 0.11497627223360021,
+      "rms": 0.13061545076311745,
       "seam_step": null,
       "files": [
         {
           "file": "miss-1.mp3",
           "bytes": 4244,
-          "sha256": "ad1974867fbb992dfe0498c0a053c7b36bb3eeb535388e311794ded92efd71f7",
+          "sha256": "1f119615e03937e5cb23c9f94289465bb661bb44990bab91d4c3af8ba70b04af",
           "mime": "audio/mpeg"
         }
       ]
@@ -150,13 +150,13 @@
       "duration": 0.44,
       "channels": 1,
       "peak": 0.82,
-      "rms": 0.153404070868425,
+      "rms": 0.1336848722441964,
       "seam_step": null,
       "files": [
         {
           "file": "miss-2.mp3",
           "bytes": 4244,
-          "sha256": "e1d673697c771e09eeb396fb458fe9d2a5ed11922ef9e9cad49c63441d764b7a",
+          "sha256": "09ccb2ab4eb39adbd3a26e31d282f56245b60f667e041d476d237d5ff21862ff",
           "mime": "audio/mpeg"
         }
       ]
@@ -164,14 +164,14 @@
     "metal-hit-1": {
       "duration": 0.55,
       "channels": 1,
-      "peak": 0.82,
-      "rms": 0.05501172742950067,
+      "peak": 0.6503541760937528,
+      "rms": 0.05551642293558097,
       "seam_step": null,
       "files": [
         {
           "file": "metal-hit-1.mp3",
           "bytes": 5012,
-          "sha256": "00aa89c63c1ac64d9ffe37ebde36fe598f244f1964b7907d69710533d9cb400d",
+          "sha256": "45c11a1550525f1a965c5b7b0bbe9ea692e3b939b582d5cbb40094d83ba083e1",
           "mime": "audio/mpeg"
         }
       ]
@@ -179,14 +179,14 @@
     "metal-hit-2": {
       "duration": 0.55,
       "channels": 1,
-      "peak": 0.7982798001073892,
-      "rms": 0.055946890843634516,
+      "peak": 0.6446967057879069,
+      "rms": 0.05657658294869819,
       "seam_step": null,
       "files": [
         {
           "file": "metal-hit-2.mp3",
           "bytes": 5012,
-          "sha256": "e1279b9453d7ea8b42e8c083db771519ab0715ce97076cdc5ac24d42ca05d071",
+          "sha256": "169843b222d1792ea27aa20cbfa30fa9bff97ab25b4970d50960ea3a5f912a4b",
           "mime": "audio/mpeg"
         }
       ]
@@ -195,13 +195,13 @@
       "duration": 0.48,
       "channels": 1,
       "peak": 0.82,
-      "rms": 0.07295085112368214,
+      "rms": 0.06862182765089406,
       "seam_step": null,
       "files": [
         {
           "file": "stone-hit-1.mp3",
           "bytes": 4436,
-          "sha256": "47a8c62da73ec1857c6c08a4df8ebc568b639393f025c3e7ce70dd92ee3fa0f1",
+          "sha256": "0d39a14dc452b46d86f8edd78ec8890b622bbb9ea17d9b1e2ae4062cfb1da5f6",
           "mime": "audio/mpeg"
         }
       ]
@@ -210,13 +210,13 @@
       "duration": 0.48,
       "channels": 1,
       "peak": 0.82,
-      "rms": 0.08946360453654754,
+      "rms": 0.08682765282166392,
       "seam_step": null,
       "files": [
         {
           "file": "stone-hit-2.mp3",
           "bytes": 4436,
-          "sha256": "853f5a5812474891c49833fa9919929c0984c9470d200845ae5354fc150128a7",
+          "sha256": "34cfa068881f448045d1f7365c6016f71599cd4474c7104b2135353533c13526",
           "mime": "audio/mpeg"
         }
       ]
@@ -224,14 +224,14 @@
     "block-1": {
       "duration": 0.5,
       "channels": 1,
-      "peak": 0.7694178548687263,
-      "rms": 0.06406500615069154,
+      "peak": 0.6799400350279425,
+      "rms": 0.06325552248712608,
       "seam_step": null,
       "files": [
         {
           "file": "block-1.mp3",
           "bytes": 4628,
-          "sha256": "4ed49991ab51687024d1af0fa4e7ea2187aa75a979aecc0ec4ca6d67841ef912",
+          "sha256": "7c08f20ae7f55564d6dae56da7738bffd33fb5141c7feba40cd2edfdf0e2050c",
           "mime": "audio/mpeg"
         }
       ]
@@ -239,14 +239,14 @@
     "block-2": {
       "duration": 0.5,
       "channels": 1,
-      "peak": 0.6710686037218032,
-      "rms": 0.06260250381439486,
+      "peak": 0.82,
+      "rms": 0.05853622138578531,
       "seam_step": null,
       "files": [
         {
           "file": "block-2.mp3",
           "bytes": 4628,
-          "sha256": "929c9d7ef61c268226947b89380c0ef95544e2604c6a923400e5f3cab8a2f85b",
+          "sha256": "624dc8e4c228cc5d74596a8fc3f6400584413bf0e390501b2230585ed1c26aab",
           "mime": "audio/mpeg"
         }
       ]
@@ -254,14 +254,14 @@
     "dodge-1": {
       "duration": 0.65,
       "channels": 1,
-      "peak": 0.6912306443750688,
-      "rms": 0.11551558531143254,
+      "peak": 0.6480864490146705,
+      "rms": 0.11670466864703168,
       "seam_step": null,
       "files": [
         {
           "file": "dodge-1.mp3",
           "bytes": 5972,
-          "sha256": "49d2308f8f78cece925aba824ef0b423997187e3b1ba736ed4ed4ee9e48671ce",
+          "sha256": "d712c0af09aace23f74ec1dd787f2bf25283d23eb1bad69ff2ac1574daefb208",
           "mime": "audio/mpeg"
         }
       ]
@@ -269,14 +269,14 @@
     "dodge-2": {
       "duration": 0.65,
       "channels": 1,
-      "peak": 0.5960982068062405,
-      "rms": 0.11490365555896924,
+      "peak": 0.62901707022964,
+      "rms": 0.11776718881834526,
       "seam_step": null,
       "files": [
         {
           "file": "dodge-2.mp3",
           "bytes": 5972,
-          "sha256": "44d5154605b06969800d8daa9bf48f6b7bed30b9207444a4c3c5fd7ee92888bd",
+          "sha256": "c594580ce911daf0726ef867326595c91f46b6de746e668b00180707adbc2619",
           "mime": "audio/mpeg"
         }
       ]
@@ -284,14 +284,14 @@
     "hurt-1": {
       "duration": 0.65,
       "channels": 1,
-      "peak": 0.5352221251536782,
-      "rms": 0.1053293733434019,
+      "peak": 0.5204482946044572,
+      "rms": 0.10350096859837365,
       "seam_step": null,
       "files": [
         {
           "file": "hurt-1.mp3",
           "bytes": 5972,
-          "sha256": "a481a18b134596ee5771fee1de4269e8c512edfd655fb51ec70d4d26d148a9dd",
+          "sha256": "c61def284bccb5fb461c0c3bc1098d93901080485c9551744741b91edddd465a",
           "mime": "audio/mpeg"
         }
       ]
@@ -299,14 +299,14 @@
     "power-1": {
       "duration": 1.1,
       "channels": 1,
-      "peak": 0.7282217805276373,
-      "rms": 0.12945882858160768,
+      "peak": 0.7387147187072435,
+      "rms": 0.13235244325609186,
       "seam_step": null,
       "files": [
         {
           "file": "power-1.mp3",
           "bytes": 9428,
-          "sha256": "e2cc793d608fb5456f430d3f5fabdaacc925f5d845fb7b37a58448a4f50b85f7",
+          "sha256": "d363d2154a36ea37f42a7091cfbb2692f9bd8657d47bef1b4ab6ad8cd27f8bec",
           "mime": "audio/mpeg"
         }
       ]
@@ -344,14 +344,14 @@
     "broken-1": {
       "duration": 1.7,
       "channels": 1,
-      "peak": 0.7476368940701659,
-      "rms": 0.07316264263426088,
+      "peak": 0.82,
+      "rms": 0.06425090845427762,
       "seam_step": null,
       "files": [
         {
           "file": "broken-1.mp3",
           "bytes": 14228,
-          "sha256": "1c4f7b801d28f06ecb4f5be979ec93444d9adba9e555eada18454d0aaf233e3f",
+          "sha256": "8d6a5e27ed14c857bb8ddc53fcdc6413a72c4148fbd073b7bedb3b50a48f4489",
           "mime": "audio/mpeg"
         }
       ]
@@ -385,7 +385,67 @@
           "mime": "audio/mpeg"
         }
       ]
+    },
+    "name-call-1": {
+      "duration": 1.8,
+      "channels": 1,
+      "peak": 0.2290843921548265,
+      "rms": 0.0643196610795923,
+      "seam_step": null,
+      "files": [
+        {
+          "file": "name-call-1.mp3",
+          "bytes": 14996,
+          "sha256": "a00ff09b575ac217fd0e3a29fdfe7cf9b077aaa045694dd5cb1a33dbf8811638",
+          "mime": "audio/mpeg"
+        }
+      ]
+    },
+    "door-refuse-1": {
+      "duration": 1.7,
+      "channels": 1,
+      "peak": 0.43507843653552675,
+      "rms": 0.043690264916946116,
+      "seam_step": null,
+      "files": [
+        {
+          "file": "door-refuse-1.mp3",
+          "bytes": 14228,
+          "sha256": "4843523b4cf4ae6fdb154e41ab571b482b82acf5d026f1803706b26c536f72da",
+          "mime": "audio/mpeg"
+        }
+      ]
+    },
+    "mechanism-1": {
+      "duration": 4.8,
+      "channels": 1,
+      "peak": 0.5153223563662811,
+      "rms": 0.07271682415373766,
+      "seam_step": null,
+      "files": [
+        {
+          "file": "mechanism-1.mp3",
+          "bytes": 38996,
+          "sha256": "82433f58b03fb2ad038f1fd3e722d3f1f1e83fbff425c36408b42764f1a7ab31",
+          "mime": "audio/mpeg"
+        }
+      ]
+    },
+    "carillon-call-1": {
+      "duration": 5.4,
+      "channels": 1,
+      "peak": 0.49090616780197016,
+      "rms": 0.1035127533175775,
+      "seam_step": null,
+      "files": [
+        {
+          "file": "carillon-call-1.mp3",
+          "bytes": 43796,
+          "sha256": "f0e9273efe01287d88511f55994a845c73dbe5cd917904891751287e1c4900c0",
+          "mime": "audio/mpeg"
+        }
+      ]
     }
   },
-  "totalBytes": 1539324
+  "totalBytes": 2449661
 }

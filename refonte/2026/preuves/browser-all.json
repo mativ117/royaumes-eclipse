@@ -1,20 +1,24 @@
 {
   "tested_runtime": {
-    "index.html": "936461b010116ce2050d55aef23eb35c213210da90612e93bf6a0c76af2c93cb",
-    "app.mjs": "9b3002226dce6b0dfb1d26f2af08e1f05a12ba97f943e04efc415e78a2d3c918",
-    "ui.mjs": "b6951e45c6dabeb90db6a21029cd151a982cd0454feb092ffa5720c385f3be4c",
-    "style.css": "fd60556a7e3268263f5c519715c016f5f68bbce867ce0fc6ab2b31fb3bcee21a",
-    "actors.mjs": "c2953d9b6efcd4434104a04bc525cf2d3e5801d7497aca285e75f8c79edb00a9",
+    "index.html": "1cbba0b2e438ed551d3515a8677b72d01c18753c6e0d67866f08c845537f2099",
+    "app.mjs": "2c60fa6fd5d434d4146988310743090b7d1e7a0bc47c81d6a809eeb0010ac089",
+    "ui.mjs": "b3cffd307a0990b4800d31a000a30c4c1f3122a85aabbf296b7a6513283ea1bf",
+    "style.css": "fe4966c2eec4639776bb31cd3703a4ecc64266c18c9c9749c39034211ddff47f",
+    "actors.mjs": "878fbfa8d2d304f49fa19ad2e6dfa091d192e1433b9f57c5e23cbfd305947c17",
     "combat.mjs": "b18b6fcbd72c2d3bce9f6b23cf5bc544c1a168dac773161461378fefac682f1f",
     "camera.mjs": "a5aa13b1b18f69b7f6c30e2f9f1ab4701544af2a7ddcec217bcccec61174ca56",
     "occlusion.mjs": "a2e7b265fe3e8b973987afe39b785186ed14599165370442faceee1b4cc6765a",
-    "world.mjs": "d886e3a20af3b22307c8e3abbebc319c6ac9afd1945aa927af10d193fc15d87e",
-    "physics.mjs": "232b716fce5b1c4caf01c71d7bd7c996762f70e183ca7334f050fc314b36fbb6",
+    "world.mjs": "254c72acce06b4b0401b75d42a16ac73b5f0b53d5713b115e80473bf179a0593",
+    "opening.mjs": "327fc4679c19a967f80fa160a66b6a204142084b20ce338abe9d1c5df583f793",
+    "portal.mjs": "0a544ac2820e8dd811bf29f4c92862c5b0c912f068b021e8f6192bd3a80d19d2",
+    "lighting.mjs": "f65ce0715d4c5284bda6fbdc22bec2876db2d7e13a6c23157d68a1b3a348638b",
+    "audio.mjs": "06d68cee1b4a405a3b5245820d4638093030ec857db6cd1105182e8cc10ac885",
+    "physics.mjs": "cc06b614c11e4aa6c8b2fb99b55f1aca7151ea7f021ed1efd57de6524246e7bf",
     "performance.mjs": "c1728d142640fec81e083f6f3354fa34b84f2c5ba22618fef4a5d599e10a8def",
     "targeting.mjs": "2c54ef3ba17b94679a3d703ea884ae680e86a132ae7da0c77a8fdc1b8e318692",
     "fx.mjs": "fcf4956b899343e48bc68db9ff7272e87844f5143d8c629a5af978503ca73073"
   },
-  "version": "2.0-sequence-5",
+  "version": "2.0-sequence-6",
   "scope": "Native RAF in tested layouts; software WebGL. Controlled contacts separate. No hardware FPS, physical Safari, human playtime or AAA claim.",
   "public": false,
   "scenarios": [
@@ -29,21 +33,21 @@
       "touch_regression": null,
       "pixels": [
         [
-          106,
-          85,
-          61,
+          128,
+          104,
+          80,
           255
         ],
         [
-          5,
-          4,
-          3,
+          10,
+          10,
+          10,
           255
         ],
         [
-          82,
-          67,
-          50,
+          96,
+          75,
+          53,
           255
         ],
         [
@@ -54,7 +58,7 @@
         ]
       ],
       "start": {
-        "clock": 0.6000000000000003,
+        "clock": 0.5000000000000007,
         "position": {
           "x": 1.6603171388851479e-06,
           "y": 9.999275207528413e-05,
@@ -68,39 +72,43 @@
       },
       "status": {
         "audio": {
-          "loaded": 24,
+          "loaded": 28,
           "failed": [],
-          "played": 2,
+          "played": 1,
           "dropped": 0,
           "peakVoices": 1,
           "activeVoices": 0,
           "disposed": false,
           "state": "ready",
           "formats": {
-            "exploration": "audio/ogg",
+            "name-call-1": "audio/mpeg",
             "step-stone-1": "audio/mpeg",
-            "percussion": "audio/ogg",
+            "door-refuse-1": "audio/mpeg",
+            "warning-1": "audio/mpeg",
+            "metal-hit-1": "audio/mpeg",
+            "block-1": "audio/mpeg",
             "tension": "audio/ogg",
+            "exploration": "audio/ogg",
             "step-stone-2": "audio/mpeg",
             "step-wood-2": "audio/mpeg",
             "step-wood-1": "audio/mpeg",
-            "miss-1": "audio/mpeg",
+            "percussion": "audio/ogg",
             "miss-2": "audio/mpeg",
+            "miss-1": "audio/mpeg",
             "metal-hit-2": "audio/mpeg",
             "stone-hit-1": "audio/mpeg",
-            "metal-hit-1": "audio/mpeg",
-            "dodge-1": "audio/mpeg",
-            "block-2": "audio/mpeg",
-            "block-1": "audio/mpeg",
             "stone-hit-2": "audio/mpeg",
+            "block-2": "audio/mpeg",
             "dodge-2": "audio/mpeg",
+            "dodge-1": "audio/mpeg",
             "hurt-1": "audio/mpeg",
-            "warning-1": "audio/mpeg",
+            "broken-1": "audio/mpeg",
             "power-1": "audio/mpeg",
             "release-1": "audio/mpeg",
             "interact-1": "audio/mpeg",
-            "broken-1": "audio/mpeg",
-            "victory-1": "audio/mpeg"
+            "mechanism-1": "audio/mpeg",
+            "victory-1": "audio/mpeg",
+            "carillon-call-1": "audio/mpeg"
           },
           "listenerUpdates": 11,
           "mixUpdates": 3,
@@ -108,9 +116,15 @@
           "peakFilters": 0,
           "context": "running"
         },
+        "opening": {
+          "phase": "approach",
+          "elapsed": 2.199999999999997,
+          "resolution": null,
+          "cues": 1
+        },
         "state": "playing",
         "stage": "arrival",
-        "clock": 3.299999999999991,
+        "clock": 3.1999999999999913,
         "primaryOutcome": null,
         "primaryResolved": false,
         "waveStarted": false,
@@ -121,10 +135,10 @@
         "failures": [],
         "physics": {
           "disposed": false,
-          "actors": 3,
-          "colliders": 146,
-          "steps": 201,
-          "queryRefreshes": 403,
+          "actors": 4,
+          "colliders": 149,
+          "steps": 195,
+          "queryRefreshes": 394,
           "engine": "Rapier 0.21.0"
         },
         "models": {
@@ -144,8 +158,8 @@
         }
       },
       "render": {
-        "calls": 71,
-        "triangles": 210886,
+        "calls": 77,
+        "triangles": 219410,
         "dpr": 1,
         "resolution": {
           "dpr": 1,
@@ -186,27 +200,27 @@
       },
       "pixels": [
         [
+          126,
           103,
-          83,
-          58,
+          76,
           255
         ],
         [
-          34,
-          32,
-          26,
-          255
-        ],
-        [
-          44,
+          51,
           40,
-          31,
+          28,
           255
         ],
         [
-          97,
-          83,
+          85,
+          64,
+          44,
+          255
+        ],
+        [
           67,
+          58,
+          51,
           255
         ]
       ],
@@ -219,55 +233,65 @@
         }
       },
       "position_after": {
-        "x": -0.1344863772392273,
-        "y": 0.004099464416503995,
-        "z": 9.442351341247559
+        "x": -0.13448652625083923,
+        "y": 0.004609680175781339,
+        "z": 9.292937278747559
       },
       "status": {
         "audio": {
-          "loaded": 24,
+          "loaded": 28,
           "failed": [],
-          "played": 6,
+          "played": 8,
           "dropped": 0,
           "peakVoices": 1,
           "activeVoices": 0,
           "disposed": false,
           "state": "ready",
           "formats": {
-            "tension": "audio/ogg",
+            "door-refuse-1": "audio/mpeg",
+            "name-call-1": "audio/mpeg",
+            "warning-1": "audio/mpeg",
             "step-stone-1": "audio/mpeg",
-            "percussion": "audio/ogg",
+            "block-1": "audio/mpeg",
+            "metal-hit-1": "audio/mpeg",
             "exploration": "audio/ogg",
+            "tension": "audio/ogg",
             "step-stone-2": "audio/mpeg",
+            "percussion": "audio/ogg",
+            "step-wood-1": "audio/mpeg",
             "step-wood-2": "audio/mpeg",
             "miss-1": "audio/mpeg",
-            "step-wood-1": "audio/mpeg",
-            "miss-2": "audio/mpeg",
-            "metal-hit-1": "audio/mpeg",
-            "stone-hit-1": "audio/mpeg",
             "metal-hit-2": "audio/mpeg",
+            "stone-hit-1": "audio/mpeg",
+            "miss-2": "audio/mpeg",
             "stone-hit-2": "audio/mpeg",
-            "block-1": "audio/mpeg",
             "block-2": "audio/mpeg",
-            "dodge-1": "audio/mpeg",
             "dodge-2": "audio/mpeg",
+            "dodge-1": "audio/mpeg",
+            "broken-1": "audio/mpeg",
             "power-1": "audio/mpeg",
             "hurt-1": "audio/mpeg",
-            "warning-1": "audio/mpeg",
-            "broken-1": "audio/mpeg",
+            "release-1": "audio/mpeg",
             "interact-1": "audio/mpeg",
+            "mechanism-1": "audio/mpeg",
             "victory-1": "audio/mpeg",
-            "release-1": "audio/mpeg"
+            "carillon-call-1": "audio/mpeg"
           },
-          "listenerUpdates": 26,
+          "listenerUpdates": 27,
           "mixUpdates": 3,
           "activeFilters": 0,
           "peakFilters": 1,
           "context": "running"
         },
+        "opening": {
+          "phase": "rejected",
+          "elapsed": 4.333333333333323,
+          "resolution": null,
+          "cues": 4
+        },
         "state": "playing",
         "stage": "arrival",
-        "clock": 6.100000000000093,
+        "clock": 6.000000000000088,
         "primaryOutcome": null,
         "primaryResolved": false,
         "waveStarted": false,
@@ -278,17 +302,17 @@
         "failures": [],
         "physics": {
           "disposed": false,
-          "actors": 3,
-          "colliders": 146,
-          "steps": 369,
-          "queryRefreshes": 739,
+          "actors": 4,
+          "colliders": 149,
+          "steps": 363,
+          "queryRefreshes": 730,
           "engine": "Rapier 0.21.0"
         },
         "models": {
           "loadedSources": [
             "sentinel",
-            "lame",
             "bergere",
+            "lame",
             "oracle",
             "porter",
             "carillonneur"
@@ -301,8 +325,8 @@
         }
       },
       "render": {
-        "calls": 70,
-        "triangles": 210858,
+        "calls": 73,
+        "triangles": 219062,
         "dpr": 1.5,
         "resolution": {
           "dpr": 1.5,
@@ -314,11 +338,11 @@
           "yaw": 0.112,
           "pitch": 0.28,
           "position": [
-            1.4811822898672518,
-            4.761637008273703,
-            18.044591538805303
+            1.4811821557568012,
+            4.762148892963035,
+            17.8951774763053
           ],
-          "boom": 9.533529609752836,
+          "boom": 9.533529609752835,
           "blockedBy": null,
           "radius": 0.22
         }
@@ -337,21 +361,21 @@
       "touch_regression": null,
       "pixels": [
         [
-          98,
-          79,
-          56,
+          91,
+          70,
+          46,
           255
         ],
         [
-          5,
           4,
           3,
+          2,
           255
         ],
         [
-          74,
-          46,
-          33,
+          178,
+          66,
+          14,
           255
         ],
         [
@@ -376,45 +400,55 @@
       },
       "status": {
         "audio": {
-          "loaded": 24,
+          "loaded": 28,
           "failed": [],
           "played": 3,
           "dropped": 0,
           "peakVoices": 1,
-          "activeVoices": 0,
+          "activeVoices": 1,
           "disposed": false,
           "state": "ready",
           "formats": {
-            "exploration": "audio/ogg",
+            "door-refuse-1": "audio/mpeg",
+            "name-call-1": "audio/mpeg",
             "step-stone-1": "audio/mpeg",
-            "percussion": "audio/ogg",
-            "tension": "audio/ogg",
-            "step-stone-2": "audio/mpeg",
-            "step-wood-1": "audio/mpeg",
-            "miss-1": "audio/mpeg",
-            "step-wood-2": "audio/mpeg",
-            "miss-2": "audio/mpeg",
+            "warning-1": "audio/mpeg",
+            "block-1": "audio/mpeg",
             "metal-hit-1": "audio/mpeg",
+            "exploration": "audio/ogg",
+            "tension": "audio/ogg",
+            "step-wood-1": "audio/mpeg",
+            "step-wood-2": "audio/mpeg",
+            "step-stone-2": "audio/mpeg",
+            "percussion": "audio/ogg",
+            "miss-1": "audio/mpeg",
+            "miss-2": "audio/mpeg",
             "metal-hit-2": "audio/mpeg",
             "stone-hit-1": "audio/mpeg",
-            "block-1": "audio/mpeg",
             "stone-hit-2": "audio/mpeg",
             "block-2": "audio/mpeg",
             "dodge-1": "audio/mpeg",
             "dodge-2": "audio/mpeg",
             "hurt-1": "audio/mpeg",
-            "warning-1": "audio/mpeg",
-            "power-1": "audio/mpeg",
             "broken-1": "audio/mpeg",
+            "power-1": "audio/mpeg",
             "release-1": "audio/mpeg",
+            "mechanism-1": "audio/mpeg",
+            "victory-1": "audio/mpeg",
             "interact-1": "audio/mpeg",
-            "victory-1": "audio/mpeg"
+            "carillon-call-1": "audio/mpeg"
           },
           "listenerUpdates": 12,
           "mixUpdates": 3,
           "activeFilters": 0,
           "peakFilters": 0,
           "context": "running"
+        },
+        "opening": {
+          "phase": "calling",
+          "elapsed": 2.499999999999996,
+          "resolution": null,
+          "cues": 2
         },
         "state": "playing",
         "stage": "arrival",
@@ -429,10 +463,10 @@
         "failures": [],
         "physics": {
           "disposed": false,
-          "actors": 3,
-          "colliders": 146,
+          "actors": 4,
+          "colliders": 149,
           "steps": 219,
-          "queryRefreshes": 439,
+          "queryRefreshes": 442,
           "engine": "Rapier 0.21.0"
         },
         "models": {
@@ -440,9 +474,9 @@
             "sentinel",
             "bergere",
             "lame",
-            "porter",
             "carillonneur",
-            "oracle"
+            "oracle",
+            "porter"
           ],
           "instances": 5,
           "created": 5,
@@ -452,8 +486,8 @@
         }
       },
       "render": {
-        "calls": 71,
-        "triangles": 210886,
+        "calls": 77,
+        "triangles": 219410,
         "dpr": 1,
         "resolution": {
           "dpr": 1,
@@ -481,45 +515,55 @@
       "scenario": "controlled-contacts",
       "released": {
         "audio": {
-          "loaded": 24,
+          "loaded": 28,
           "failed": [],
-          "played": 5,
+          "played": 1,
           "dropped": 0,
-          "peakVoices": 5,
-          "activeVoices": 1,
+          "peakVoices": 1,
+          "activeVoices": 0,
           "disposed": false,
           "state": "ready",
           "formats": {
-            "percussion": "audio/ogg",
             "step-stone-1": "audio/mpeg",
+            "door-refuse-1": "audio/mpeg",
+            "name-call-1": "audio/mpeg",
+            "warning-1": "audio/mpeg",
+            "metal-hit-1": "audio/mpeg",
+            "block-1": "audio/mpeg",
+            "exploration": "audio/ogg",
+            "tension": "audio/ogg",
             "step-stone-2": "audio/mpeg",
             "step-wood-1": "audio/mpeg",
             "step-wood-2": "audio/mpeg",
             "miss-1": "audio/mpeg",
             "miss-2": "audio/mpeg",
-            "metal-hit-1": "audio/mpeg",
             "metal-hit-2": "audio/mpeg",
             "stone-hit-1": "audio/mpeg",
-            "tension": "audio/ogg",
             "stone-hit-2": "audio/mpeg",
-            "block-1": "audio/mpeg",
-            "dodge-1": "audio/mpeg",
+            "percussion": "audio/ogg",
             "block-2": "audio/mpeg",
+            "dodge-1": "audio/mpeg",
             "dodge-2": "audio/mpeg",
             "hurt-1": "audio/mpeg",
             "power-1": "audio/mpeg",
-            "warning-1": "audio/mpeg",
-            "exploration": "audio/ogg",
             "interact-1": "audio/mpeg",
             "release-1": "audio/mpeg",
             "broken-1": "audio/mpeg",
-            "victory-1": "audio/mpeg"
+            "victory-1": "audio/mpeg",
+            "carillon-call-1": "audio/mpeg",
+            "mechanism-1": "audio/mpeg"
           },
           "listenerUpdates": 2,
           "mixUpdates": 4,
           "activeFilters": 0,
-          "peakFilters": 3,
+          "peakFilters": 1,
           "context": "running"
+        },
+        "opening": {
+          "phase": "resolved",
+          "elapsed": 0,
+          "resolution": "released",
+          "cues": 0
         },
         "state": "playing",
         "stage": "crossing",
@@ -534,10 +578,10 @@
         "failures": [],
         "physics": {
           "disposed": false,
-          "actors": 3,
-          "colliders": 146,
+          "actors": 4,
+          "colliders": 149,
           "steps": 270,
-          "queryRefreshes": 543,
+          "queryRefreshes": 546,
           "engine": "Rapier 0.21.0"
         },
         "models": {
@@ -558,45 +602,55 @@
       },
       "broken": {
         "audio": {
-          "loaded": 24,
+          "loaded": 28,
           "failed": [],
-          "played": 15,
+          "played": 14,
           "dropped": 0,
-          "peakVoices": 10,
+          "peakVoices": 13,
           "activeVoices": 2,
           "disposed": false,
           "state": "ready",
           "formats": {
-            "percussion": "audio/ogg",
             "step-stone-1": "audio/mpeg",
+            "door-refuse-1": "audio/mpeg",
+            "name-call-1": "audio/mpeg",
+            "warning-1": "audio/mpeg",
+            "metal-hit-1": "audio/mpeg",
+            "block-1": "audio/mpeg",
+            "exploration": "audio/ogg",
+            "tension": "audio/ogg",
             "step-stone-2": "audio/mpeg",
             "step-wood-1": "audio/mpeg",
             "step-wood-2": "audio/mpeg",
             "miss-1": "audio/mpeg",
             "miss-2": "audio/mpeg",
-            "metal-hit-1": "audio/mpeg",
             "metal-hit-2": "audio/mpeg",
             "stone-hit-1": "audio/mpeg",
-            "tension": "audio/ogg",
             "stone-hit-2": "audio/mpeg",
-            "block-1": "audio/mpeg",
-            "dodge-1": "audio/mpeg",
+            "percussion": "audio/ogg",
             "block-2": "audio/mpeg",
+            "dodge-1": "audio/mpeg",
             "dodge-2": "audio/mpeg",
             "hurt-1": "audio/mpeg",
             "power-1": "audio/mpeg",
-            "warning-1": "audio/mpeg",
-            "exploration": "audio/ogg",
             "interact-1": "audio/mpeg",
             "release-1": "audio/mpeg",
             "broken-1": "audio/mpeg",
-            "victory-1": "audio/mpeg"
+            "victory-1": "audio/mpeg",
+            "carillon-call-1": "audio/mpeg",
+            "mechanism-1": "audio/mpeg"
           },
           "listenerUpdates": 4,
           "mixUpdates": 9,
-          "activeFilters": 1,
-          "peakFilters": 7,
+          "activeFilters": 0,
+          "peakFilters": 9,
           "context": "running"
+        },
+        "opening": {
+          "phase": "resolved",
+          "elapsed": 0,
+          "resolution": "broken",
+          "cues": 0
         },
         "state": "playing",
         "stage": "crossing",
@@ -611,10 +665,10 @@
         "failures": [],
         "physics": {
           "disposed": false,
-          "actors": 3,
-          "colliders": 146,
+          "actors": 4,
+          "colliders": 149,
           "steps": 605,
-          "queryRefreshes": 1218,
+          "queryRefreshes": 1267,
           "engine": "Rapier 0.21.0"
         },
         "models": {

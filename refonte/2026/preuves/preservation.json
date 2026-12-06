@@ -24,10 +24,10 @@
     }
   ],
   "previous_sequence": {
-    "version": "2.0-sequence-4",
-    "source_commit": "4c456c8096b83889164ae23ee7679ccc02b3a21d",
-    "metadata_commit": "6ef3adf0d48bd9ef474b2b0006b3cbc8908c2229",
-    "archive": "historique/2.0-sequence-4",
-    "manifest_sha256": "f03a18a5de5e16d5d60df3ab40e0984a73f3cd3fb46f94c1da5f8b50c6838b1f"
+    "version": "2.0-sequence-5",
+    "source_commit": "388c050bb791aa05421596901699573f0077afec",
+    "metadata_commit": "e6080c2847b7b090aaf9632288f600ef4bfaff99",
+    "archive": "historique/2.0-sequence-5",
+    "manifest_sha256": "9d469b38ca19b4fea39aa7e2ad7c37d325f9ab31c240aa75bc92f885d67a9d11"
   }
 }

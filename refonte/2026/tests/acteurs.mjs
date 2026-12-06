@@ -105,6 +105,13 @@ for (const role of ['oracle', 'porter', 'carillonneur']) {
    actor.update(.02,{state:'windup',actionTime:.3,actionDuration:1.4,telegraph:{pattern:'bell-wave'},actionSerial:802});assert.equal(actor.animation.upper,'windup_wave');
   }
 }
+iria.setPosition(-5.7,0,3.48);
+const reachTarget={x:-5.65,y:1.55,z:3.02};
+for(let i=0;i<30;i++)iria.update(1/60,{state:'idle',heading:0,grounded:true,reachTarget,reachWeight:1});
+assert(iria.reachArm,'Iria has a real articulated right arm');
+const hand=iria.reachArm.end.getWorldPosition(new THREE.Vector3()),reachGap=hand.distanceTo(new THREE.Vector3(reachTarget.x,reachTarget.y,reachTarget.z));
+assert(reachGap<.13,`Iria hand must touch the actual door, gap ${reachGap}`);finitePose(iria);
+assert.equal(iria.animation.upper,'idle','Civilian is not held in a weapon guard');
 assert.equal(requests.length, 6);
 assert.throws(() => library.spawn('__proto__')); assert.throws(() => library.spawn('constructor'));
 const unchangedMap = new THREE.Texture(); unchangedMap.name = 'color'; unchangedMap.colorSpace = THREE.SRGBColorSpace;

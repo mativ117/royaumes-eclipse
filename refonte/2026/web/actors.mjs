@@ -148,6 +148,8 @@ class PassageActor {
     this.timings = Object.freeze({ attacks: this.motion?.attacks || {}, dodge: this.combatMotion?.dodge || this.motion?.dodge || {}, power: this.combatMotion?.power || this.motion?.power || {}, enemy: this.family || {} });
     this.legs = [];
     this.update(0, { state: 'idle', grounded: true }); this._initLegs(); this._initWeaponTip();
+    const upper=bone(this.visual,'upper_arm.R'),middle=bone(this.visual,'forearm.R'),end=bone(this.visual,'hand.R');
+    if(upper&&middle&&end){this.root.updateMatrixWorld(true);const p=upper.getWorldPosition(new THREE.Vector3()),q=middle.getWorldPosition(new THREE.Vector3()),r=end.getWorldPosition(new THREE.Vector3());this.reachArm={upper,middle,end,a:p.distanceTo(q),b:q.distanceTo(r)};}
     this.animator = { update: (dt, snapshot) => this.update(dt, snapshot), getState: () => ({ ...this.animation }) };
   }
   _layer(id, lower) {
@@ -273,6 +275,7 @@ class PassageActor {
         explicitTime=actionTime<=hit?actionTime/Math.max(.001,hit)*contact:contact+(actionTime-hit)/Math.max(.001,actionDuration-hit)*(duration-contact);
       }
     }
+    if(['iria','sorel'].includes(this.role)&&state==='idle'&&!moving){upper=lower='idle';fullBody=true;explicitTime=null;}
     const cycleDistance = this.hero ? finite(this.motion?.gaits?.[gait]?.cycleDistance, gait === 'run' ? 1.5 : 1.2) * this.scale : finite(this.family?.move_cycle_distance, 1.8) * this.scale;
     this.phase = (this.phase + speed * dt / Math.max(.2, cycleDistance)) % 1;
     const supported = name => this.clips.has(name) ? name : this.clips.has('idle') ? 'idle' : this.clips.keys().next().value;
@@ -290,6 +293,7 @@ class PassageActor {
     this._act(dt,snapshot,heading,velocity);
     this.root.updateMatrixWorld(true);
     this._plantFeet(dt, lower, snapshot, heading, speed, fullBody);
+    if(this.reachArm&&snapshot.reachTarget&&snapshot.reachWeight>0){const t=snapshot.reachTarget;solveLimb(this.THREE,this.reachArm,new this.THREE.Vector3(t.x,t.y,t.z),new this.THREE.Vector3(1,-.3,.25),clamp(snapshot.reachWeight,0,1));}
     this.animation.upper = upper; this.animation.lower = lower; this.animation.phase = this.phase;
     this.animation.state = state; this.animation.speed = speed;
     this.visual.rotation.z = 0;

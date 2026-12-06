@@ -1,12 +1,17 @@
 {
-  "license": "CC0-1.0",
-  "copyright": "Original project composition and original offline synthesis; no external samples or recordings.",
-  "authors": "Les Royaumes de l’Éclipse project",
+  "license": "Original composition and SFX CC0-1.0; recorded instrument samples under GeneralUser GS 2.0 licence (GENERALUSER-LICENSE.txt)",
+  "copyright": "Original project score and SFX; music rendered offline with GeneralUser GS sampled instruments by S. Christian Collins and credited authors. Source and licence retained in source/audio.",
+  "authors": "Les Royaumes de l’Éclipse project; instrument samples credited separately",
   "seed": 20261202,
-  "score_sha256": "f32cf51e9ab49a263e959d849cf1e4d947efb6d85f2350d3fe587d73e0d7e946",
-  "generator_sha256": "efb7feab1c68cb061ed533951668a196dfaf3a819d58ce38edbea105008d7f8f",
+  "score_sha256": "1d6fd934ee000537ff43b323b3ec87d2643612ea6ce654577cc88ea34b6ce11e",
+  "generator_sha256": "09c2b6bb8479da54a83c0e58bb3a2c21f7c3325128df927973c6b717f082bf57",
+  "orchestration_sha256": "89f82c27543bd23f45708e65de81b876316a053f79d25ad795dbc64f30b33db2",
   "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
   "sampleRate": 24000,
-  "totalExportedBytes": 1539324,
-  "scope": "Peak/RMS/seam analysis of authored PCM and encoded media. No claim of live musicians, recorded instruments, physical audio-device mix or AAA artistic acceptance."
+  "totalExportedBytes": 2449661,
+  "scope": "Offline instrument rendering and original synthesis; decoded media analysis. No live orchestra, voice acting, physical-device mix or AAA acceptance claimed.",
+  "generator_docstring_correction": {
+    "current_sha256": "7d1f38b636278d0c8c4acd116d5917fa9811b6bff638c457606997873923a81f",
+    "scope": "Documentation-only correction after rendering; generator_sha256 records the script at rendering. Export algorithm unchanged. Music samples are credited under their own licence."
+  }
 }

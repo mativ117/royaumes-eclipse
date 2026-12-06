@@ -29,5 +29,20 @@
     "metadata_commit": "e6080c2847b7b090aaf9632288f600ef4bfaff99",
     "archive": "historique/2.0-sequence-5",
     "manifest_sha256": "9d469b38ca19b4fea39aa7e2ad7c37d325f9ab31c240aa75bc92f885d67a9d11"
+  },
+  "legacy_paths_unchanged_vs_previous_release": {
+    "previous_commit": "e6080c2847b7b090aaf9632288f600ef4bfaff99",
+    "source_commit": "28aeec4d217b635499e21c2f27dc236e5734c159",
+    "paths": [
+      "assets",
+      "src",
+      "vendor",
+      "historique",
+      "docs/index.html",
+      "VERSION",
+      ".github"
+    ],
+    "changes": [],
+    "status": "PASS"
   }
 }

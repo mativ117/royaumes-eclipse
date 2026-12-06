@@ -1,9 +1,32 @@
 {
-  "version": "2.0-sequence-5",
+  "version": "2.0-sequence-6",
   "status": "PASS",
-  "build_exit": 1,
-  "authoring_exit": 17,
-  "route_and_cast_unchanged": true,
-  "manifest_sha256": "9d469b38ca19b4fea39aa7e2ad7c37d325f9ab31c240aa75bc92f885d67a9d11",
-  "reason": "Both published-version guards refuse authoring/rebuild before changing resources."
+  "unchanged": {
+    "docs/passage-des-noms/version.json": "bb4b46c8def6fbe4ed32e7df3da2c16d843faf608ab4afebe1ffebf647e3b473",
+    "refonte/2026/assets/environment/porte-des-noms.glb": "4e9ddeb5e7eb469e00f0546691ec5898a18e19b0309fa86b29fa3b28766c7f45",
+    "refonte/2026/assets/audio/manifest.json": "5162d35aa87da9cb46fbaebc4d1e3d3a9de0e9e26619af6469526c2598784c8b",
+    "refonte/2026/assets/cast/sentinel.glb": "b809d3f09441e02241a9595508ff023d03ba10f8a383518257b87202b37142de"
+  },
+  "commands": [
+    {
+      "command": "python3 refonte/2026/scripts/build.py",
+      "exit_code": 1,
+      "refused": true
+    },
+    {
+      "command": "python3 refonte/2026/scripts/author_audio.py",
+      "exit_code": 1,
+      "refused": true
+    },
+    {
+      "command": "blender -b --python-exit-code 17 --python refonte/2026/scripts/author_portal.py",
+      "exit_code": 17,
+      "refused": true
+    },
+    {
+      "command": "blender -b --python-exit-code 17 --python refonte/2026/scripts/author_cast.py",
+      "exit_code": 17,
+      "refused": true
+    }
+  ]
 }

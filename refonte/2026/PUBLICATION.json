@@ -1,22 +1,22 @@
 {
-  "version": "2.0-sequence-5",
+  "version": "2.0-sequence-6",
   "state": "published_and_verified",
-  "checked_at": "2026-12-04T08:40:37.904743+00:00",
-  "source_commit": "388c050bb791aa05421596901699573f0077afec",
-  "source_tree_sha": "0a2a768ce5430361d668ba93c72ec188b2c6cb4d",
-  "url": "https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/?v=2.0-sequence-5",
-  "comparison_url": "https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/fabrication.html?v=2.0-sequence-5",
+  "checked_at": "2026-12-06T09:21:51.741419+00:00",
+  "source_commit": "28aeec4d217b635499e21c2f27dc236e5734c159",
+  "source_tree_sha": "251ee5240797b8f4408a447f98d26332dc40d83d",
+  "url": "https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/?v=2.0-sequence-6",
+  "comparison_url": "https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/fabrication.html?v=2.0-sequence-6",
   "deployment": {
-    "run_id": 47298867694,
-    "url": "https://github.com/mativ117/royaumes-eclipse/actions/runs/47298867694",
+    "run_id": 47632159647,
+    "url": "https://github.com/mativ117/royaumes-eclipse/actions/runs/47632159647",
     "conclusion": "success"
   },
-  "manifest_sha256": "9d469b38ca19b4fea39aa7e2ad7c37d325f9ab31c240aa75bc92f885d67a9d11",
+  "manifest_sha256": "bb4b46c8def6fbe4ed32e7df3da2c16d843faf608ab4afebe1ffebf647e3b473",
   "public_integrity": {
     "report": "preuves/public/integrity.json",
-    "route_files": 102,
+    "route_files": 119,
     "preserved_shared_models": 6,
-    "bytes": 614763912,
+    "bytes": 617345821,
     "status": "PASS"
   },
   "native_public": {
@@ -36,7 +36,7 @@
       "cancellation releases touch",
       "pause/resume",
       "audio running",
-      "no page or shader console errors and no missing resources"
+      "no page/shader errors or missing resources"
     ],
     "regression": {
       "joystick": "native CDP touch",
@@ -72,8 +72,9 @@
   "local_reports": [
     "preuves/integration-cpu.json",
     "preuves/browser-all.json",
-    "preuves/camera-world/avant.json",
-    "preuves/camera-world/apres.json",
+    "preuves/prise-en-main/first-encounter.json",
+    "preuves/ouverture-avant.json",
+    "preuves/ouverture-apres.json",
     "preuves/comparison-dom.json",
     "preuves/final-build.json",
     "preuves/publication-staging.json",
@@ -105,30 +106,62 @@
       }
     ],
     "previous_sequence": {
-      "version": "2.0-sequence-4",
-      "source_commit": "4c456c8096b83889164ae23ee7679ccc02b3a21d",
-      "metadata_commit": "6ef3adf0d48bd9ef474b2b0006b3cbc8908c2229",
-      "archive": "historique/2.0-sequence-4",
-      "manifest_sha256": "f03a18a5de5e16d5d60df3ab40e0984a73f3cd3fb46f94c1da5f8b50c6838b1f"
+      "version": "2.0-sequence-5",
+      "source_commit": "388c050bb791aa05421596901699573f0077afec",
+      "metadata_commit": "e6080c2847b7b090aaf9632288f600ef4bfaff99",
+      "archive": "historique/2.0-sequence-5",
+      "manifest_sha256": "9d469b38ca19b4fea39aa7e2ad7c37d325f9ab31c240aa75bc92f885d67a9d11"
+    },
+    "legacy_paths_unchanged_vs_previous_release": {
+      "previous_commit": "e6080c2847b7b090aaf9632288f600ef4bfaff99",
+      "source_commit": "28aeec4d217b635499e21c2f27dc236e5734c159",
+      "paths": [
+        "assets",
+        "src",
+        "vendor",
+        "historique",
+        "docs/index.html",
+        "VERSION",
+        ".github"
+      ],
+      "changes": [],
+      "status": "PASS"
     }
   },
-  "previous_release": "historique/2.0-sequence-4/PUBLICATION.json",
+  "previous_release": "historique/2.0-sequence-5/PUBLICATION.json",
   "frozen": {
     "route": "docs/passage-des-noms/",
-    "build_guard": "Builder and cast authoring refuse to overwrite a published version. Increment VERSION before a later production."
+    "build_guard": "Builder, audio, portal and cast authoring refuse to overwrite this published version. Increment VERSION before a later production.",
+    "report": "preuves/freeze-guard.json"
   },
   "changes": [
-    "Projection-sized camera clearance separates foreground poles from solid actor/combat collision.",
-    "Constant FOV, safe wall retraction and delayed bounded return to normal distance.",
-    "Batched foreground cutaway keeps support and forward combat cover opaque.",
-    "Support-derived terrace boundaries, connected openings, ramp/stair flanks, masonry foundations and a matching broken-bridge far-side barrier."
+    "Original sculpted name-door with editable Blender source and two separately retracting leaves.",
+    "Played Iria approach/reach/name/refusal opening without camera or input takeover.",
+    "Release opens the physical door and lets Lise return over the real ramp and through it.",
+    "Original chamber score rendered offline with licensed sampled instruments; new local name/door/mechanism/carillon sounds.",
+    "Menu, reflected light, materials, sky and distant silhouettes reworked; Light omits filtered reflections while preserving content and rules.",
+    "Gameplay starts while audio loads; entry cues prioritized, synchronized score starts before unrelated effects finish, later encounters restore tension."
   ],
-  "scope": "Lame and Passage des noms reference only. Legacy eleven heroes, three chapters, bot, LAN and old saves remain unchanged. Human art uses the approved legacy rigs.",
+  "scope": "Lame and Passage des noms reference only. Legacy eleven heroes, three chapters, bot, LAN and old saves remain unchanged. No paid resource, API or new account used.",
   "remaining": [
-    "Human camera review at extreme angles, enclosed spaces and group encounters.",
-    "Final architecture, character deformation, hands and drapes; porting the remaining heroes and chapters.",
-    "Physical-device frame time/heat, Safari, human balance and native LAN pairing.",
-    "AAA parity not established by technical tests."
+    "Final anatomy, rigs, faces/hands, deformations, combat animation and full architectural production.",
+    "Porting the remaining heroes, chapters and useful modes into this new reference.",
+    "Played rescue variant for the broken branch and more developed actor/voice direction.",
+    "Physical-device performance/heat/Safari, human balance/playtime/audio mix and native LAN pairing.",
+    "AAA parity not established by these technical tests."
   ],
-  "inherited_cast_release": "historique/2.0-sequence-4/PUBLICATION.json"
+  "inherited_cast_release": "historique/2.0-sequence-4/PUBLICATION.json",
+  "portal_export": {
+    "file": "assets/environment/porte-des-noms.glb",
+    "source": "source/environment/porte-des-noms.blend",
+    "sha256": "4e9ddeb5e7eb469e00f0546691ec5898a18e19b0309fa86b29fa3b28766c7f45",
+    "license": "CC0-1.0 original sculpture"
+  },
+  "music_source": {
+    "score": "source/audio/partition.json",
+    "bank": "source/audio/GeneralUser-GS.sf2",
+    "provenance": "source/audio/PROVENANCE.json",
+    "license": "GeneralUser GS 2.0 for instrument samples; original composition/SFX CC0",
+    "raw_bank_excluded_from_browser": true
+  }
 }

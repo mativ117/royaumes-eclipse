@@ -1,18 +1,23 @@
 {
-  "version": "2.0-sequence-5",
-  "checked_at": "2026-12-04T08:37:13.672763+00:00",
+  "version": "2.0-sequence-6",
+  "checked_at": "2026-12-06T09:17:43.933410+00:00",
   "status": "PASS",
   "url": "https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/",
   "files": [
     {
       "file": "actors.mjs",
-      "bytes": 27199,
-      "sha256": "c2953d9b6efcd4434104a04bc525cf2d3e5801d7497aca285e75f8c79edb00a9"
+      "bytes": 27951,
+      "sha256": "878fbfa8d2d304f49fa19ad2e6dfa091d192e1433b9f57c5e23cbfd305947c17"
     },
     {
       "file": "app.mjs",
-      "bytes": 31482,
-      "sha256": "9b3002226dce6b0dfb1d26f2af08e1f05a12ba97f943e04efc415e78a2d3c918"
+      "bytes": 33830,
+      "sha256": "2c60fa6fd5d434d4146988310743090b7d1e7a0bc47c81d6a809eeb0010ac089"
+    },
+    {
+      "file": "assets/audio/GENERALUSER-LICENSE.txt",
+      "bytes": 2317,
+      "sha256": "7b32efefdf95ce38a043799f0659853ddc00fbaa14d8c50f0aca16b9b8b405be"
     },
     {
       "file": "assets/audio/LIFECYCLE-CPU.txt",
@@ -21,58 +26,68 @@
     },
     {
       "file": "assets/audio/PROVENANCE.json",
-      "bytes": 714,
-      "sha256": "664399b670478b1ce23880f3d34761dd368b498f411eed2a91647d765e06578d"
+      "bytes": 1375,
+      "sha256": "f8928879d1fa160497ac14c0c6e3d7215cba97d9033becc5dd10c09b97a8a61e"
     },
     {
       "file": "assets/audio/README.md",
-      "bytes": 3691,
-      "sha256": "61514cbb4ae955a1b9f18031f60d75243f66774538558b5f950a21a6c8ba7c7e"
+      "bytes": 1305,
+      "sha256": "8e0b2063d3f9d07026540d6028475a585b7971738bb86ed78314bc70dbc3dc4b"
     },
     {
       "file": "assets/audio/VALIDATION.json",
-      "bytes": 7510,
-      "sha256": "c3f2f8521e3cc9120cf23b81b0e05e72314acc1715096245399bf7cc24aeddae"
+      "bytes": 8674,
+      "sha256": "e9adfe065366f280154dfa3b20be5be345952ebb261a116b056e3bbdf6dc0d9b"
     },
     {
       "file": "assets/audio/block-1.mp3",
       "bytes": 4628,
-      "sha256": "4ed49991ab51687024d1af0fa4e7ea2187aa75a979aecc0ec4ca6d67841ef912"
+      "sha256": "7c08f20ae7f55564d6dae56da7738bffd33fb5141c7feba40cd2edfdf0e2050c"
     },
     {
       "file": "assets/audio/block-2.mp3",
       "bytes": 4628,
-      "sha256": "929c9d7ef61c268226947b89380c0ef95544e2604c6a923400e5f3cab8a2f85b"
+      "sha256": "624dc8e4c228cc5d74596a8fc3f6400584413bf0e390501b2230585ed1c26aab"
     },
     {
       "file": "assets/audio/broken-1.mp3",
       "bytes": 14228,
-      "sha256": "1c4f7b801d28f06ecb4f5be979ec93444d9adba9e555eada18454d0aaf233e3f"
+      "sha256": "8d6a5e27ed14c857bb8ddc53fcdc6413a72c4148fbd073b7bedb3b50a48f4489"
+    },
+    {
+      "file": "assets/audio/carillon-call-1.mp3",
+      "bytes": 43796,
+      "sha256": "f0e9273efe01287d88511f55994a845c73dbe5cd917904891751287e1c4900c0"
     },
     {
       "file": "assets/audio/dodge-1.mp3",
       "bytes": 5972,
-      "sha256": "49d2308f8f78cece925aba824ef0b423997187e3b1ba736ed4ed4ee9e48671ce"
+      "sha256": "d712c0af09aace23f74ec1dd787f2bf25283d23eb1bad69ff2ac1574daefb208"
     },
     {
       "file": "assets/audio/dodge-2.mp3",
       "bytes": 5972,
-      "sha256": "44d5154605b06969800d8daa9bf48f6b7bed30b9207444a4c3c5fd7ee92888bd"
+      "sha256": "c594580ce911daf0726ef867326595c91f46b6de746e668b00180707adbc2619"
+    },
+    {
+      "file": "assets/audio/door-refuse-1.mp3",
+      "bytes": 14228,
+      "sha256": "4843523b4cf4ae6fdb154e41ab571b482b82acf5d026f1803706b26c536f72da"
     },
     {
       "file": "assets/audio/exploration.mp3",
-      "bytes": 336548,
-      "sha256": "e249898fb0debee9ed7c79f2a6424b37927532c406a6f570ddfda6bf7eb718f7"
+      "bytes": 576884,
+      "sha256": "114cd5e7a5a52a05e1391e16f118a994f658b98b326d8cf117a1d36ce50156fe"
     },
     {
       "file": "assets/audio/exploration.ogg",
-      "bytes": 178771,
-      "sha256": "e421bf9686068752b4ff18ead818d0b2f5a0ce3bd254b02441a11d0ada71e042"
+      "bytes": 199385,
+      "sha256": "53d3644c04e937081601008056c0ec87de86cbc45470a98846a147107129b21d"
     },
     {
       "file": "assets/audio/hurt-1.mp3",
       "bytes": 5972,
-      "sha256": "a481a18b134596ee5771fee1de4269e8c512edfd655fb51ec70d4d26d148a9dd"
+      "sha256": "c61def284bccb5fb461c0c3bc1098d93901080485c9551744741b91edddd465a"
     },
     {
       "file": "assets/audio/interact-1.mp3",
@@ -81,43 +96,53 @@
     },
     {
       "file": "assets/audio/manifest.json",
-      "bytes": 10231,
-      "sha256": "2bc9f176ad7ba3b57458b26426a61ed9c387e54c4de8031cef2ef5000706d198"
+      "bytes": 12074,
+      "sha256": "5162d35aa87da9cb46fbaebc4d1e3d3a9de0e9e26619af6469526c2598784c8b"
+    },
+    {
+      "file": "assets/audio/mechanism-1.mp3",
+      "bytes": 38996,
+      "sha256": "82433f58b03fb2ad038f1fd3e722d3f1f1e83fbff425c36408b42764f1a7ab31"
     },
     {
       "file": "assets/audio/metal-hit-1.mp3",
       "bytes": 5012,
-      "sha256": "00aa89c63c1ac64d9ffe37ebde36fe598f244f1964b7907d69710533d9cb400d"
+      "sha256": "45c11a1550525f1a965c5b7b0bbe9ea692e3b939b582d5cbb40094d83ba083e1"
     },
     {
       "file": "assets/audio/metal-hit-2.mp3",
       "bytes": 5012,
-      "sha256": "e1279b9453d7ea8b42e8c083db771519ab0715ce97076cdc5ac24d42ca05d071"
+      "sha256": "169843b222d1792ea27aa20cbfa30fa9bff97ab25b4970d50960ea3a5f912a4b"
     },
     {
       "file": "assets/audio/miss-1.mp3",
       "bytes": 4244,
-      "sha256": "ad1974867fbb992dfe0498c0a053c7b36bb3eeb535388e311794ded92efd71f7"
+      "sha256": "1f119615e03937e5cb23c9f94289465bb661bb44990bab91d4c3af8ba70b04af"
     },
     {
       "file": "assets/audio/miss-2.mp3",
       "bytes": 4244,
-      "sha256": "e1d673697c771e09eeb396fb458fe9d2a5ed11922ef9e9cad49c63441d764b7a"
+      "sha256": "09ccb2ab4eb39adbd3a26e31d282f56245b60f667e041d476d237d5ff21862ff"
+    },
+    {
+      "file": "assets/audio/name-call-1.mp3",
+      "bytes": 14996,
+      "sha256": "a00ff09b575ac217fd0e3a29fdfe7cf9b077aaa045694dd5cb1a33dbf8811638"
     },
     {
       "file": "assets/audio/percussion.mp3",
-      "bytes": 336548,
-      "sha256": "7cd10cc1594858ec818eb2818b7b7e3fc96da56a629df04e4337ee8949a20eb8"
+      "bytes": 576884,
+      "sha256": "df968e998b1bc2c9fc5381589ea9b77a9f66988281163839bd31343577970c0e"
     },
     {
       "file": "assets/audio/percussion.ogg",
-      "bytes": 35739,
-      "sha256": "45deae63b708bdd5e68de3a4866e62dd8d98c69e8513122d2d20e5f43c11d02b"
+      "bytes": 94442,
+      "sha256": "b0dcb0e7e49cbcc4401b469dda1e8869526caacb276e4c6d91340ba5c8a9995a"
     },
     {
       "file": "assets/audio/power-1.mp3",
       "bytes": 9428,
-      "sha256": "e2cc793d608fb5456f430d3f5fabdaacc925f5d845fb7b37a58448a4f50b85f7"
+      "sha256": "d363d2154a36ea37f42a7091cfbb2692f9bd8657d47bef1b4ab6ad8cd27f8bec"
     },
     {
       "file": "assets/audio/release-1.mp3",
@@ -126,48 +151,48 @@
     },
     {
       "file": "assets/audio/score.json",
-      "bytes": 1226,
-      "sha256": "f32cf51e9ab49a263e959d849cf1e4d947efb6d85f2350d3fe587d73e0d7e946"
+      "bytes": 1756,
+      "sha256": "1d6fd934ee000537ff43b323b3ec87d2643612ea6ce654577cc88ea34b6ce11e"
     },
     {
       "file": "assets/audio/step-stone-1.mp3",
       "bytes": 2708,
-      "sha256": "734df8420fd19b419c41197a1a34b4552544cf75eeacca874a7f4f0119f72232"
+      "sha256": "e007f87e88282119cc0270cc1c7484b05e5107135b816701abaf4bb53a760330"
     },
     {
       "file": "assets/audio/step-stone-2.mp3",
       "bytes": 2708,
-      "sha256": "5060fc0267e96e3f8159484b7308affb088b0822b4ab295da2c8e2d8a78db537"
+      "sha256": "ab5397107779d0e513eb3f9f5aa22d43981c64937af0760446d5878ef2aef558"
     },
     {
       "file": "assets/audio/step-wood-1.mp3",
       "bytes": 3092,
-      "sha256": "a339c2e81d7aab9bd345546522284fe4899c841306f2839544042e9972b03c56"
+      "sha256": "946b7a37073e0384025e1a83b94a4a42314477dd259eab879e068214edef3455"
     },
     {
       "file": "assets/audio/step-wood-2.mp3",
       "bytes": 3092,
-      "sha256": "2e4e91c6b14175a09844c9c94a9ec48130c9c8e4777725f1e50d76226a6b0d81"
+      "sha256": "b997fe7ef77ba17ef4c4c23554ebc14b5ae8e3e1d422510c2287735b2661af45"
     },
     {
       "file": "assets/audio/stone-hit-1.mp3",
       "bytes": 4436,
-      "sha256": "47a8c62da73ec1857c6c08a4df8ebc568b639393f025c3e7ce70dd92ee3fa0f1"
+      "sha256": "0d39a14dc452b46d86f8edd78ec8890b622bbb9ea17d9b1e2ae4062cfb1da5f6"
     },
     {
       "file": "assets/audio/stone-hit-2.mp3",
       "bytes": 4436,
-      "sha256": "853f5a5812474891c49833fa9919929c0984c9470d200845ae5354fc150128a7"
+      "sha256": "34cfa068881f448045d1f7365c6016f71599cd4474c7104b2135353533c13526"
     },
     {
       "file": "assets/audio/tension.mp3",
-      "bytes": 336548,
-      "sha256": "1101403fa0e8ffaf6feb6f5619f039680173c70badb09feeba70ed01bc64a0aa"
+      "bytes": 576884,
+      "sha256": "181ad717b0c9470a15add1012e01ac25a82ca2c7932da1fa56b4e1a0b4e1def4"
     },
     {
       "file": "assets/audio/tension.ogg",
-      "bytes": 129086,
-      "sha256": "89ebd25d258224736e61459bc51e84a961d4ed8bf687a098b056ffcff66a33d4"
+      "bytes": 127082,
+      "sha256": "5f8f84a87d0c5dfbc9f12775a51201b14004637824adca46e97fd24163132069"
     },
     {
       "file": "assets/audio/victory-1.mp3",
@@ -245,6 +270,16 @@
       "sha256": "0dbb967fcc89a942bd65afbcef332ee9743b06ca6f392c1b0f61850e776b082f"
     },
     {
+      "file": "assets/environment/porte-des-noms.PROVENANCE.json",
+      "bytes": 601,
+      "sha256": "a48ed8beadd91dff1bc8c620a88247e8a3eb74c5150dea434830bb54f5496c61"
+    },
+    {
+      "file": "assets/environment/porte-des-noms.glb",
+      "bytes": 214544,
+      "sha256": "4e9ddeb5e7eb469e00f0546691ec5898a18e19b0309fa86b29fa3b28766c7f45"
+    },
+    {
       "file": "assets/environment/stone-map.jpg",
       "bytes": 74383,
       "sha256": "07e2ec0625abd3cf7759f984894718d4b618f51690fbd4ec8b8c50773171f2e0"
@@ -261,8 +296,8 @@
     },
     {
       "file": "audio.mjs",
-      "bytes": 18694,
-      "sha256": "791f414f8d49f0efb202512f30b07be53fe979abd19bb8d2e30bd85a12a11bf0"
+      "bytes": 19166,
+      "sha256": "06d68cee1b4a405a3b5245820d4638093030ec857db6cd1105182e8cc10ac885"
     },
     {
       "file": "camera.mjs",
@@ -291,8 +326,8 @@
     },
     {
       "file": "fabrication.html",
-      "bytes": 14607,
-      "sha256": "a24b74c2eda5466057149ad4f2e8565f0f1bfd35e8f22c300d74e9bbda4eec78"
+      "bytes": 17997,
+      "sha256": "1c7d370db2744669af4996cd5a103204955f20dde7f515a1216ba225de22ab20"
     },
     {
       "file": "fx.mjs",
@@ -301,13 +336,23 @@
     },
     {
       "file": "index.html",
-      "bytes": 827502,
-      "sha256": "936461b010116ce2050d55aef23eb35c213210da90612e93bf6a0c76af2c93cb"
+      "bytes": 827688,
+      "sha256": "1cbba0b2e438ed551d3515a8677b72d01c18753c6e0d67866f08c845537f2099"
+    },
+    {
+      "file": "lighting.mjs",
+      "bytes": 1267,
+      "sha256": "f65ce0715d4c5284bda6fbdc22bec2876db2d7e13a6c23157d68a1b3a348638b"
     },
     {
       "file": "occlusion.mjs",
       "bytes": 3383,
       "sha256": "a2e7b265fe3e8b973987afe39b785186ed14599165370442faceee1b4cc6765a"
+    },
+    {
+      "file": "opening.mjs",
+      "bytes": 1665,
+      "sha256": "327fc4679c19a967f80fa160a66b6a204142084b20ce338abe9d1c5df583f793"
     },
     {
       "file": "performance.mjs",
@@ -317,7 +362,12 @@
     {
       "file": "physics.mjs",
       "bytes": 11788,
-      "sha256": "232b716fce5b1c4caf01c71d7bd7c996762f70e183ca7334f050fc314b36fbb6"
+      "sha256": "cc06b614c11e4aa6c8b2fb99b55f1aca7151ea7f021ed1efd57de6524246e7bf"
+    },
+    {
+      "file": "portal.mjs",
+      "bytes": 2393,
+      "sha256": "0a544ac2820e8dd811bf29f4c92862c5b0c912f068b021e8f6192bd3a80d19d2"
     },
     {
       "file": "presentation.mjs",
@@ -366,13 +416,13 @@
     },
     {
       "file": "previews/desktop-menu.jpg",
-      "bytes": 102170,
-      "sha256": "bbb57f1c0aaa9b2d7f96cdd110db045e976adde792a2e95094ccf1d3f7a52fd3"
+      "bytes": 119727,
+      "sha256": "37d4464704f4cf069e838532b8af0eaeece8df4ec4e424d2172fad28e03eb293"
     },
     {
       "file": "previews/desktop-playing.jpg",
-      "bytes": 139082,
-      "sha256": "54f0d32c0b169f2e261df956c5f4d767a46cd29d479dbd5f97700faf92aa1357"
+      "bytes": 159735,
+      "sha256": "25d304a7bd43b5c044cf6e3c3ba08fa6a23e4bf9183937ec4a4f74cadbf2f443"
     },
     {
       "file": "previews/gestes-combat.jpg",
@@ -391,13 +441,13 @@
     },
     {
       "file": "previews/landscape-menu.jpg",
-      "bytes": 214774,
-      "sha256": "6dc0db7c85897c24c086e9c204909a438320ff0b600304234f50d878287405f7"
+      "bytes": 246369,
+      "sha256": "02d7b60e47fbe68001d9d422892ff600744bdc8724d024fd811cba9aa028dc0c"
     },
     {
       "file": "previews/landscape-playing.jpg",
-      "bytes": 264228,
-      "sha256": "5087fbe0e66652a9eab66a128f4c933f4e7707b46a0fea81c057c3c64b1c8e51"
+      "bytes": 293787,
+      "sha256": "80954a0ea0c1fe898c99a1810a44358c846d8285e4606e4610eef4ef8d9ad32b"
     },
     {
       "file": "previews/monde-apres.jpg",
@@ -410,14 +460,44 @@
       "sha256": "5577d37582614bb0c7c47f1ace833b28cfffb48abaee78c3d78feed3b9f302db"
     },
     {
+      "file": "previews/ouverture-horizon-apres.jpg",
+      "bytes": 177317,
+      "sha256": "2b3801bbd837283e1c3f5b29e4416569c8b836e95e9aa26aff8a3c1b2a386ce2"
+    },
+    {
+      "file": "previews/ouverture-horizon-avant.jpg",
+      "bytes": 154496,
+      "sha256": "bbd09a2395693cc02c411028e2b2e71caf85a70c2c908094f6d18247586cbdc9"
+    },
+    {
+      "file": "previews/ouverture-liberation.jpg",
+      "bytes": 199722,
+      "sha256": "aa81c73f0312ce796263a6aa3c39a82a10f0a7d786ceb5bbe466730ccc2e4762"
+    },
+    {
+      "file": "previews/ouverture-porte-apres.jpg",
+      "bytes": 203858,
+      "sha256": "831e605ec52c71798b66c5182982264b07e51af7b856cd1850be1f244a638376"
+    },
+    {
+      "file": "previews/ouverture-porte-avant.jpg",
+      "bytes": 163912,
+      "sha256": "01d76d53199c270bf3e17208139b9ed0a51ce69d3577d06b0eba8bdaa7779bc5"
+    },
+    {
+      "file": "previews/ouverture-refus.jpg",
+      "bytes": 196407,
+      "sha256": "1c59a40c19ed7903fe366bdd35cac4437df1b8551ae45336f20858e92ad5520e"
+    },
+    {
       "file": "previews/phone-menu.jpg",
-      "bytes": 228492,
-      "sha256": "70af805bdb0fe00d6df4383dc0c7b952f6a58f7b2e9e0b6772e831b28cb5b4b0"
+      "bytes": 253330,
+      "sha256": "31376799943555f0a07453a638880478e526e99177109962fcbe310e9270c4d6"
     },
     {
       "file": "previews/phone-playing.jpg",
-      "bytes": 315530,
-      "sha256": "88a15d5b7e8934f6e01b3f7e7016d3508bcfc42cde42847a65db9e1b23ddec38"
+      "bytes": 336636,
+      "sha256": "a2e4b4543bcf6cf601a0ec77eaf744835e3f9a3122ff41139ebf89d424cfe92f"
     },
     {
       "file": "previews/poteau-apres.jpg",
@@ -430,19 +510,24 @@
       "sha256": "d933d23f318eb64980870d9dd2a8153bcc6d86f1c7c18dd03b2e1f13774398c2"
     },
     {
+      "file": "previews/prise-en-main-Iria.jpg",
+      "bytes": 155998,
+      "sha256": "9a671785c0ae0c0f13a0fd133828a943fef63828b1af13cc51bd547afc44fbc3"
+    },
+    {
       "file": "previews/prise-en-main-combat.jpg",
-      "bytes": 140469,
-      "sha256": "6b9b21e9f1f18689c463ca50fbbdf6bffe174c9a5328432c07564cf3262d91b8"
+      "bytes": 143915,
+      "sha256": "69118437d1c18a4ec5e9e84f81eee10f8e449d4637a3237634a54e0ac81bf27d"
     },
     {
       "file": "previews/prise-en-main-consignes.jpg",
-      "bytes": 136855,
-      "sha256": "fc298334b7a4f9a494397b1c4ae8366c9dd3dea9da4843eeb4323a52a12308c2"
+      "bytes": 136901,
+      "sha256": "1cb4290fe3ccc6baeafe0fb86e2b146cde6ac472ac3a1e0b8684cae69a2fbf3f"
     },
     {
       "file": "previews/prise-en-main-resultat.jpg",
-      "bytes": 127002,
-      "sha256": "2610adcd39cf7fdc2a2f2b3824a75b46e424ce6243181390715aa4e73db061be"
+      "bytes": 135243,
+      "sha256": "0694ae5c09fe0e4526a736b4dd71b91b78a3dc49206bad8446e1eb91c9bca537"
     },
     {
       "file": "previews/refuge-apres.jpg",
@@ -456,23 +541,23 @@
     },
     {
       "file": "previews/resolution.jpg",
-      "bytes": 34183,
-      "sha256": "419db57f7aeeee1124574b3365a6f5af1983fd12ca8f9175aae282a6c0e52ecc"
+      "bytes": 35041,
+      "sha256": "2cb18c7d37cdd35a335aa362812af3f1ccfeedf92925bfadfc397df895268903"
     },
     {
       "file": "previews/serment-broken.jpg",
-      "bytes": 124790,
-      "sha256": "cc05f0c366f01ca175851df6d8cc83e41303bce9a106965f7aa1d8a0b6a607b7"
+      "bytes": 138318,
+      "sha256": "c10888a850efe3e8dcd97940e2e9f27e7569ce8b8d9623202de1f1f431addcf2"
     },
     {
       "file": "previews/serment-released.jpg",
-      "bytes": 128681,
-      "sha256": "57f315d4f333471f3e2e85a986bab24dba9aa2a71e29a67caec968f64068106e"
+      "bytes": 139942,
+      "sha256": "556db2f38bec4f9ca9483750cdb56ca6deaa4f0be0e2cce11745a6064b2185c9"
     },
     {
       "file": "style.css",
-      "bytes": 18180,
-      "sha256": "fd60556a7e3268263f5c519715c016f5f68bbce867ce0fc6ab2b31fb3bcee21a"
+      "bytes": 18712,
+      "sha256": "fe4966c2eec4639776bb31cd3703a4ecc64266c18c9c9749c39034211ddff47f"
     },
     {
       "file": "targeting.mjs",
@@ -481,8 +566,8 @@
     },
     {
       "file": "ui.mjs",
-      "bytes": 31401,
-      "sha256": "b6951e45c6dabeb90db6a21029cd151a982cd0454feb092ffa5720c385f3be4c"
+      "bytes": 31460,
+      "sha256": "b3cffd307a0990b4800d31a000a30c4c1f3122a85aabbf296b7a6513283ea1bf"
     },
     {
       "file": "vendor/THREE-LICENSE.txt",
@@ -511,8 +596,8 @@
     },
     {
       "file": "world.mjs",
-      "bytes": 29387,
-      "sha256": "d886e3a20af3b22307c8e3abbebc319c6ac9afd1945aa927af10d193fc15d87e"
+      "bytes": 31299,
+      "sha256": "254c72acce06b4b0401b75d42a16ac73b5f0b53d5713b115e80473bf179a0593"
     }
   ],
   "shared_models": [
@@ -552,6 +637,6 @@
     "sha256": "8366eb6cb5bab33c7b5c20c6faf541104456fe6a214c9c0eb71edbd09ea60b3d",
     "bytes": 4239875
   },
-  "publication_bytes": 614763912,
+  "publication_bytes": 617345821,
   "scope": "Exact published bytes and legacy HTML; no artistic, balance or device performance claim."
 }

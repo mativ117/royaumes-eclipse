@@ -13,3 +13,5 @@ Contrôles et publication : voir `VALIDATION.md`, `preuves/` et `PUBLICATION.jso
 Régression découverte et traitée : le lancement attendait toute la bibliothèque audio. Le jeu prend maintenant la main pendant le chargement, les sons d’entrée passent en priorité et les trois stems démarrent dès qu’ils sont prêts. Un fichier d’effet retenu ne bloque pas la partition ; un fichier retenu dans le parcours tactile ne doit pas bloquer les commandes. Une nouvelle rencontre réactive aussi tension/percussion après une libération.
 
 Le mode Léger évite les reflets filtrés (shader d’environnement), avec mêmes géométrie, directions/couleurs, ombres, informations et règles. La PMREM est fabriquée une seule fois à la première demande de Détaillé, puis conservée. Le coût observé dans le navigateur logiciel n’est pas une mesure de cadence sur téléphone physique.
+
+Publication vérifiée et gelée : `28aeec4`, workflow 47632159647, 119 fichiers conformes, commande tactile publique passée. Les quatre fabricants refusent l’écrasement. Passer à une nouvelle valeur de VERSION pour la prochaine fabrication.

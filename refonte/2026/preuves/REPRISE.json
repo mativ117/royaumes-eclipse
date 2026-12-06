@@ -1,6 +1,6 @@
 {
   "version": "2.0-sequence-6",
-  "state": "local_validated_publication_pending",
+  "state": "published_and_verified_frozen",
   "scope": "Lame/Passage reference; legacy entire campaign/modes preserved.",
   "reports": [
     "integration-cpu.json",
@@ -11,5 +11,7 @@
     "final-build.json",
     "preservation.json",
     "publication-staging.json"
-  ]
+  ],
+  "source_commit": "28aeec4d217b635499e21c2f27dc236e5734c159",
+  "publication": "../PUBLICATION.json"
 }

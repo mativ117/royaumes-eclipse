@@ -29,7 +29,9 @@ Fabrication gratuite du 6 décembre 2026 : **La porte qui oublie**. La cible AAA
 
 Les sources/sortie complètes 5 restent dans `388c050`, les métadonnées dans `e6080c2`, les preuves sont copiées dans `historique/2.0-sequence-5/`. La 1.10, ses onze héros, chapitres, bot, LAN et sauvegardes sont préservés. Empreintes du HTML 1.10, ZIP, modèle Lame et VERSION racine confirmées : `preuves/preservation.json`. Le constructeur historique n’a pas été exécuté.
 
-Les contrôles locaux passent, y compris les liens de comparaison sur trois formats. La fabrication finale est déterministe et correspond aux modules réellement examinés ; l’artefact public exclut la banque/source et conserve les anciennes versions. La vérification distante est en cours. `PUBLICATION.json` reste celui de la livraison 5 jusqu’à la vérification distante de la 6 ; ne pas le lire comme un succès de publication de la 6.
+Les contrôles locaux et distants passent. Publication vérifiée le 6 décembre : commit `28aeec4`, workflow **47632159647** réussi, **119 fichiers** publics et six modèles partagés conformes. Démarrage tactile natif sur le lien public : scène, horloge, deux pouces, regard, annulation, focus visible, pause/reprise et audio passent sans erreur ou fichier manquant. Les fabricants refusent de reconstruire cette livraison et les ressources restent inchangées. Voir `PUBLICATION.json`. L’artefact public de 617 345 821 octets inclut les versions historiques ; la banque instrumentale et les sources Blender en sont exclues.
+
+La fabrication finale est déterministe et correspond aux empreintes réellement testées. Les réglages Détaillé/Léger conservent le même contenu ; Léger évite le shader de reflets filtrés. Les contrôles logiciels ne sont pas un benchmark physique.
 
 ## Écarts et prochain chantier majeur
 

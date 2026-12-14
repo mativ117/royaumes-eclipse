@@ -95,7 +95,7 @@ Les anciennes variantes clavier partagé, groupes et Couronne restent dans les s
 
 La cible de **10–15 minutes par chapitre** reste à mesurer en parties humaines. Les chapitres peuvent être choisis directement. Le secret des trois reflets ouvre l’Éclipse incarnée et son pouvoir supplémentaire Incarnation.
 
-Voltigeur, Dernier Rempart, Lame d’Éclipse, Tisseuse de Failles, Porte-Cendres, Voleur d’Ombres, Bergère des Astres, Colosse de Porcelaine, Accordeur et Enfant du Néant disposent de kits distincts. Le bot utilise ces kits ; il ne remplace pas le chantier des créatures. Fauche-Cendre est la première famille entièrement produite en quadrupède ; le Veilleur et la Raie ajoutent deux anatomies propres en 1.6. Les familles restantes et les boss demandent encore cette production.
+Voltigeur, Dernier Rempart, Lame d’Éclipse, Tisseuse de Failles, Porte-Cendres, Voleur d’Ombres, Bergère des Astres, Colosse de Porcelaine, Accordeur et Enfant du Néant disposent de kits distincts. Le bot utilise ces kits ; il ne remplace pas le chantier des créatures. Fauche-Cendre est la première famille entièrement produite en quadrupède ; le Veilleur et la Raie ajoutent deux anatomies propres en 1.6. Les familles encore héritées demandent cette production ; la finition des créatures et des boss reste à poursuivre.
 
 ## Atelier, commandes et confort
 
@@ -111,14 +111,15 @@ Profil local nommé, statistiques, étapes du secret, chapitres et ancres resten
 
 ## Exécuter et modifier
 
-Le site construit est dans `docs/`, avec les modèles dans `docs/assets/characters/`. Conserver les dossiers lors d’un transfert. GitHub Pages sert les fichiers ; il ne calcule pas les parties.
+Le site construit est dans `docs/`, avec les modèles dans `docs/assets/characters/`. Conserver les dossiers lors d’un transfert. GitHub Pages sert les fichiers ; il ne calcule pas les parties. Pour essayer les livraisons gelées, servir les fichiers existants sans les reconstruire :
 
 ```sh
-python scripts/build.py
-python -m http.server 8000 --directory docs
+python3 -m http.server 8000 --directory docs
 ```
 
-Ouvrir `http://localhost:8000`. Le serveur local évite les restrictions de chargement des modèles d’un HTML ouvert directement. La construction ajoute une CSP à empreintes de scripts et une politique de référent ; elle n’autorise ni `eval` ni les gestionnaires de script dans les attributs HTML.
+Ouvrir `http://localhost:8000` pour la campagne 1.10, ou `http://localhost:8000/passage-des-noms/` pour la séquence 6. Le serveur local évite les restrictions de chargement des modèles d’un HTML ouvert directement.
+
+Pour une nouvelle fabrication de l’aventure historique, changer d’abord le `VERSION` racine avant d’utiliser `python3 scripts/build.py` ; ne pas écraser les HTML ou ZIP publiés. Pour la refonte, suivre son [constructeur et sa version indépendants](refonte/2026/README.md#construire-et-vérifier). La construction ajoute une CSP à empreintes de scripts et une politique de référent ; elle n’autorise ni `eval` ni les gestionnaires de script dans les attributs HTML.
 
 ```text
 src/        Niveaux, campagne, héros, animation, duels et interface
@@ -134,9 +135,9 @@ Le ZIP des sources fourni en haut de page est généré par GitHub pour `main` e
 
 ## Validation et limites
 
-La [validation 1.5](design/VALIDATION-1.5.md), la [matrice](design/PRISE-EN-CHARGE-1.5.md), l’[audit](design/AUDIT-PROFOND-1.5.md) et la [couverture du jeu entier](design/COUVERTURE-QUALITE.md) distinguent correctifs, tests exécutés et travaux ouverts. Les relevés historiques, dont [la validation 1.4](design/VALIDATION-1.4.md), restent datés de leur livraison.
+Pour la campagne gelée, la [validation 1.10](design/VALIDATION-1.10.md) et sa [couverture](design/COUVERTURE-1.10.md) distinguent correctifs, tests exécutés et travaux ouverts. La refonte possède sa [validation indépendante](refonte/2026/VALIDATION.md). Les relevés antérieurs, dont la [validation 1.5](design/VALIDATION-1.5.md), sa [matrice](design/PRISE-EN-CHARGE-1.5.md), l’[audit](design/AUDIT-PROFOND-1.5.md) et la [couverture du jeu entier](design/COUVERTURE-QUALITE.md), restent datés de leur livraison.
 
-Les essais Chromium utilisent notamment tactile et manette simulés ; ils ne prouvent pas cadence, chauffe ou compatibilité d’un téléphone physique. Les parcours de campagne emploient des positions et dégâts contrôlés, sans mesurer une découverte humaine. La physique reste au sol : pas de pentes, escaliers ou corps rigides poussables. Raccords, pas latéraux, esquives, drapés, bestiaire, boss, composition des niveaux, histoire, mix et équilibrage restent à pousser vers la cible artistique.
+Les essais Chromium utilisent notamment tactile et manette simulés ; ils ne prouvent pas cadence, chauffe ou compatibilité d’un téléphone physique. Les parcours de campagne emploient des positions et dégâts contrôlés, sans mesurer une découverte humaine. Dans la campagne 1.10, la physique reste au sol : pas de pentes, escaliers ou corps rigides poussables. Raccords, pas latéraux, esquives, drapés, bestiaire, boss, composition des niveaux, histoire, mix et équilibrage restent à pousser vers la cible artistique.
 
 ## Sources et crédits
 

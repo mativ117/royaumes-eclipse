@@ -1,5 +1,7 @@
 # Document de conception
 
+Ce document conserve la conception initiale : les salons coopératifs, la battle par code ou en équipes et les comptes ci-dessous sont des propositions historiques, pas des fonctionnalités livrées ou un programme courant confirmé. Le chantier actuel est [Le Passage des noms](../refonte/2026/README.md), limité à la Lame ; la [campagne 1.10 gelée](../README.md) conserve les trois chapitres, onze héros, duel contre bot local et LAN manuel expérimental, sans compte ni sauvegarde cloud. Le [suivi](SUIVI.md) distingue les livraisons et le travail restant.
+
 ## Identité
 
 Titre : Les Royaumes de l’Éclipse. Dépôt : `royaumes-eclipse`.

@@ -1,28 +1,32 @@
 # Publication GitHub Pages
 
 - Dépôt : `mativ117/royaumes-eclipse`.
-- Source Pages souhaitée : branche `main`, dossier `/docs`.
-- État lors de l’envoi : branche `main`, racine `/`. La connexion GitHub autorise le code mais refuse ce réglage d’administration (403). Deux redirections à la racine permettent donc de jouer immédiatement, tout en gardant le jeu dans `docs`.
-- Pour ne publier que `docs`, le propriétaire peut choisir Settings → Pages → main → /docs → Save. Les redirections à la racine seront alors simplement ignorées.
-- Adresse principale : https://mativ117.github.io/royaumes-eclipse/
+- Publication active : **GitHub Actions**, avec [`.github/workflows/pages.yml`](../.github/workflows/pages.yml), sur les envois vers `main` ou par déclenchement manuel.
+- Le workflow exécute `scripts/prepare_pages.py` puis déploie `.pages-site`. Il publie les fichiers déjà construits, sans reconstruire le jeu. Le dossier `docs/` reste présent dans les adresses publiques ; il ne s’agit plus d’une source Pages `main /docs` ou `main /`.
+- Séquence courante : [Le Passage des noms · 2.0-sequence-6](https://mativ117.github.io/royaumes-eclipse/docs/passage-des-noms/?v=2.0-sequence-6), [publication vérifiée](../refonte/2026/PUBLICATION.json).
+- Campagne conservée : [1.10-rc1](https://mativ117.github.io/royaumes-eclipse/?v=1.10-rc1), [publication vérifiée](PUBLICATION-1.10.json). L’adresse principale redirige vers `docs/index.html`.
 - Ancien lien conservé : https://mativ117.github.io/royaumes-eclipse/cathedrale-v03.html
+
+L’artefact conserve `docs/`, `design/`, les redirections racine et les anciens HTML de `historique/`. Les sources éditables et les ZIP restent accessibles dans GitHub, hors de cet artefact.
 
 ## Mise à jour du jeu
 
-1. Modifier `src/game.js` ou `src/template.html`.
-2. Lancer `python scripts/build.py`.
-3. Vérifier le site localement et exécuter les tests utiles.
-4. Envoyer les sources et les pages générées dans le même commit sur `main`.
-5. Vérifier le déploiement GitHub Pages puis la version publiée dans `version.json`.
+Les versions 1.10 et 2.0-sequence-6 sont **publiées et gelées**. Ne pas reconstruire ou écraser leurs HTML autonomes, ressources ou ZIP. Pour une nouvelle fabrication :
 
-Ne pas éditer directement `docs/index.html` : une prochaine construction remplacerait ces modifications. Le script ne touche pas aux autres pages indépendantes ajoutées dans `docs`.
+1. Conserver les archives et preuves de la livraison précédente et changer la version concernée avant construction.
+2. Pour Le Passage des noms, modifier `refonte/2026/web/`, `refonte/2026/core/` ou les ressources concernées ; suivre son [README](../refonte/2026/README.md) et utiliser uniquement `python3 refonte/2026/scripts/build.py`. Le constructeur refuse de réécrire sa version publiée.
+3. Pour une nouvelle livraison de l’aventure historique, modifier ses sources `src/` et employer `python3 scripts/build.py` après changement du `VERSION` racine. Ce constructeur ne fabrique pas la route de refonte.
+4. Vérifier le site localement et exécuter les contrôles pertinents, puis envoyer les sources et les pages générées ensemble sur `main`.
+5. Vérifier la réussite du workflow, les fichiers réellement servis et le manifeste de la route concernée : `docs/passage-des-noms/version.json` ou `docs/version.json`. Consigner la publication et ses limites.
+
+Ne pas éditer directement les sorties générées, dont `docs/index.html` et `docs/passage-des-noms/` : une prochaine construction remplacerait ces modifications.
 
 ## Ajouter une page indépendante
 
-Un fichier `docs/exemple.html` devient accessible à `https://mativ117.github.io/royaumes-eclipse/exemple.html`. Aucun changement du réglage Pages n’est nécessaire.
+Un fichier `docs/exemple.html` devient accessible à `https://mativ117.github.io/royaumes-eclipse/docs/exemple.html`. Aucun changement du réglage Pages n’est nécessaire.
 
-Tout ce qui est dans `docs` est destiné à être public. Les sources, documents de conception et anciennes versions sont rangés à l’extérieur. Ne jamais mettre de secret ou de donnée personnelle dans le dépôt.
+Les dossiers publiés sont publics. Ne jamais mettre de secret ou de donnée personnelle dans le dépôt.
 
 ## Archives
 
-`historique/` conserve les fichiers du dépôt avant cette réorganisation. Le fichier vide nommé `historique` a été remplacé par un véritable dossier. `design/GITHUB-INITIAL.md` conserve les anciennes instructions de création ; utiliser cette page pour la publication actuelle.
+`historique/` conserve les anciens jeux et livraisons. Les ZIP restent dans [GitHub](https://github.com/mativ117/royaumes-eclipse/tree/main/historique/livraisons-zip). `design/GITHUB-INITIAL.md` conserve les anciennes instructions de création ; utiliser cette page pour la publication actuelle.

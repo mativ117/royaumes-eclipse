@@ -30,14 +30,19 @@ Un refuge est enregistré après la première résolution du serment. **Reprendr
 
 ## Construire et vérifier
 
-Depuis la racine du dépôt, utiliser uniquement le nouveau constructeur :
+La `2.0-sequence-6` est publiée et gelée. Pour la lancer depuis la racine du dépôt, servir les fichiers déjà construits :
 
 ```sh
-python3 refonte/2026/scripts/build.py
 python3 -m http.server 8765 --directory docs --bind 127.0.0.1
 ```
 
-La route locale est `http://127.0.0.1:8765/passage-des-noms/`. Les sources de `web/`, `core/`, `vendor/` et `assets/` produisent `docs/passage-des-noms/`. La version de cette route est définie dans [VERSION](VERSION), indépendamment de celle de l’aventure historique. Les contrôles et les règles de travail figurent dans [AGENTS.md](AGENTS.md).
+La route locale est `http://127.0.0.1:8765/passage-des-noms/`. Pour une nouvelle fabrication, conserver les preuves précédentes et incrémenter d’abord `refonte/2026/VERSION` ; le constructeur refuse de réécrire la version publiée. Utiliser alors uniquement le nouveau constructeur :
+
+```sh
+python3 refonte/2026/scripts/build.py
+```
+
+Les sources de `web/`, `core/`, `vendor/` et `assets/` produisent `docs/passage-des-noms/`. La version de cette route est définie dans [VERSION](VERSION), indépendamment de celle de l’aventure historique. Les contrôles et les règles de travail figurent dans [AGENTS.md](AGENTS.md).
 
 ## Périmètre
 

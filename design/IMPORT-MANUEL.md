@@ -1,5 +1,7 @@
 # Import manuel de secours du projet complet
 
+Ce guide conserve l’import de la version 0.4 et son ancienne configuration Pages. Pour la publication actuelle par GitHub Actions et les chemins publics, suivre le [guide de publication](PUBLICATION.md). Les livraisons 1.10 et 2.0-sequence-6 sont gelées ; servir leurs fichiers existants sans les reconstruire.
+
 1. Décompresser le ZIP.
 2. Ouvrir le dépôt GitHub, puis Add file → Upload files.
 3. Sur ordinateur, glisser le contenu du dossier décompressé : docs, src, design, historique, scripts, tests, vendor et les fichiers à la racine. Ne pas glisser uniquement le dossier parent et ne pas envoyer le ZIP lui-même.
